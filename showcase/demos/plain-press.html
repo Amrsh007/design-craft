@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title data-ar="المطبعة البسيطة — تصميم تفاعلي متعدد الصفحات" data-en="Plain Press — Multi-Page Interactive Design">Plain Press — Multi-Page Interactive Design</title>
+  <style>
+    :root {
+      --bg: #F7F7F2;
+      --surface: #FFFFFF;
+      --ink: #000000;
+      --muted: #55554F;
+      --line: #DFDFD6;
+      --accent: #000000;
+      --accent-ink: #F7F7F2;
+      --r-card: 0px;
+      --r-inner: 0px;
+      --r-btn: 0px;
+      --font-display: 'Instrument Sans', system-ui, sans-serif;
+      --font-body: 'Instrument Serif', Georgia, serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --shadow: 0 1px 2px rgba(0,0,0,0.06), 0 8px 24px rgba(0,0,0,0.08);
+      --badge-bg: color-mix(in srgb, var(--accent) 14%, transparent);
+      --soft-tint: color-mix(in srgb, var(--ink) 5%, transparent);
+      --hud-bg: color-mix(in srgb, var(--surface) 92%, transparent);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .num { font-variant-numeric: tabular-nums; }
+    .mono { font-family: ui-monospace, 'JetBrains Mono', 'IBM Plex Mono', monospace; }
+    .demo-bar {
+      position: sticky; top: 0; z-index: 90;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 20px;
+      background: var(--hud-bg);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(18px);
+    }
+    body.embed-mode .demo-bar { display: none; }
+    .demo-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 13px; }
+    .demo-dot { width: 10px; height: 10px; border-radius: 999px; background: var(--accent); flex-shrink: 0; }
+    .page-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .page-tab {
+      min-height: 36px; padding: 0 13px; border-radius: 999px;
+      border: 1px solid var(--line); background: transparent; color: var(--muted);
+      font: 600 12px/1 var(--font-body); cursor: pointer;
+      transition: background 140ms var(--ease), color 140ms var(--ease), border-color 140ms var(--ease);
+    }
+    .page-tab.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    .demo-tools { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .tool-btn {
+      min-height: 36px; padding: 0 12px; border-radius: 8px;
+      border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      font: 600 12px/1 var(--font-body); cursor: pointer;
+      transition: border-color 140ms var(--ease), transform 140ms var(--ease);
+    }
+    .tool-btn:active { transform: scale(0.96); }
+    .page-view { display: none; }
+    .page-view.active { display: block; animation: dcFade 220ms var(--ease); }
+    @keyframes dcFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .btn-main {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 44px; padding: 0 22px; border-radius: var(--r-btn);
+      background: var(--accent); color: var(--accent-ink); border: 1px solid transparent;
+      font: 600 14px/1 var(--font-body); cursor: pointer; text-decoration: none;
+      transition: transform 160ms var(--ease), filter 160ms var(--ease);
+    }
+    .btn-main:active { transform: scale(0.96); }
+    .btn-ghost {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 44px; padding: 0 18px; border-radius: var(--r-btn);
+      background: var(--surface); color: var(--ink); border: 1px solid var(--line);
+      font: 600 14px/1 var(--font-body); cursor: pointer; text-decoration: none;
+      transition: transform 160ms var(--ease), border-color 160ms var(--ease);
+    }
+    .btn-ghost:active { transform: scale(0.96); }
+    .btn-disabled { opacity: 0.48; cursor: not-allowed; pointer-events: none; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-card);
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+    .sub-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--r-inner);
+      padding: 16px;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 12px; border-radius: 999px;
+      background: var(--badge-bg); color: var(--ink);
+      font-size: 12px; font-weight: 600;
+    }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 28px 24px 64px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+    .field {
+      width: 100%; min-height: 44px; padding: 10px 14px;
+      border-radius: var(--r-inner); border: 1px solid var(--line);
+      background: var(--bg); color: var(--ink); font: 500 14px/1.4 var(--font-body);
+    }
+    table.dc-tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+    table.dc-tbl th, table.dc-tbl td { padding: 12px 10px; border-bottom: 1px solid var(--line); text-align: start; }
+    table.dc-tbl th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    .spec-drawer {
+      position: fixed; inset-block: 0; inset-inline-end: 0; width: min(460px, 95vw);
+      background: var(--surface); border-inline-start: 1px solid var(--line);
+      box-shadow: var(--shadow); z-index: 120; padding: 20px;
+      overflow-y: auto; transform: translateX(105%);
+      transition: transform 240ms var(--ease);
+    }
+    [dir="rtl"] .spec-drawer { transform: translateX(-105%); }
+    .spec-drawer.open { transform: translateX(0); }
+    .swatch-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 12px; }
+    .swatch-chip { width: 22px; height: 22px; border-radius: 6px; border: 1px solid var(--line); flex-shrink: 0; }
+    .spec-kv { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 12px; }
+    .spec-kv span:first-child { color: var(--muted); }
+    .toast-bar {
+      position: fixed; bottom: 20px; inset-inline-end: 20px; z-index: 150;
+      padding: 10px 16px; border-radius: 10px; background: var(--ink); color: var(--bg);
+      font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none;
+      transition: opacity 180ms var(--ease);
+    }
+    .toast-bar.show { opacity: 1; }
+    @media (hover: hover) and (pointer: fine) {
+      .btn-main:hover { filter: brightness(1.07); transform: translateY(-1px); }
+      .btn-ghost:hover { border-color: var(--accent); }
+      .page-tab:hover:not(.active) { color: var(--ink); border-color: var(--accent); }
+      .tool-btn:hover { border-color: var(--accent); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+    </style>
+</head>
+<body>
+  <header class="demo-bar">
+    <div class="demo-brand">
+      <span class="demo-dot"></span>
+      <span data-ar="المطبعة البسيطة" data-en="Plain Press">Plain Press</span>
+      <span class="pill" style="font-size:11px" data-ar="5 صفحات" data-en="5 Pages">5 Pages</span>
+    </div>
+    <nav class="page-tabs" aria-label="Multi-page switcher"><button type="button" class="page-tab active" data-page="0" data-ar="ترندات 2026" data-en="10 Trends" onclick="goPage(0)">10 Trends</button><button type="button" class="page-tab" data-page="1" data-ar="المعرض" data-en="Poster Strip" onclick="goPage(1)">Poster Strip</button><button type="button" class="page-tab" data-page="2" data-ar="الطباعة" data-en="Weight 400" onclick="goPage(2)">Weight 400</button><button type="button" class="page-tab" data-page="3" data-ar="الحركة" data-en="3D Tilt &amp; Audio" onclick="goPage(3)">3D Tilt &amp; Audio</button><button type="button" class="page-tab" data-page="4" data-ar="القياسات" data-en="Specs" onclick="goPage(4)">Specs</button></nav>
+    <div class="demo-tools">
+      <button type="button" class="tool-btn" onclick="toggleLang()" data-ar="English" data-en="العربية">العربية</button>
+      <button type="button" class="tool-btn" onclick="toggleDrawer()" data-ar="القياسات" data-en="Specs">Specs</button>
+      <button type="button" class="tool-btn" onclick="exportW3CJson()" data-ar="تصدير الرموز" data-en="Tokens JSON">Tokens JSON</button>
+    </div>
+  </header>
+
+  <section class="page-view active" id="dc-page-0">
+    <div class="wrap">
+      <span data-ar="الصفحة 1 · الأسس وهرمية الأسطح" data-en="Page 1 · Foundations &amp; Surface Hierarchy" class="pill">Page 1 · Foundations &amp; Surface Hierarchy</span>
+      <h1 style="font-family:var(--font-display);font-size:clamp(28px,4vw,42px);margin:10px 0 18px" data-ar="المطبعة البسيطة" data-en="Plain Press">Plain Press</h1>
+      <div class="grid-3">
+        <div class="card"><div data-ar="الطبقة 01 · الأساس" data-en="LAYER 01 · BASE" class="mono" style="font-size:11px;color:var(--muted)">LAYER 01 · BASE</div><h3 data-ar="الخلفية والأرضية" data-en="Canvas &amp; Ground" style="margin:8px 0">Canvas &amp; Ground</h3><div class="sub-card" style="height:80px;display:grid;place-items:center"><code class="mono">--bg</code></div></div>
+        <div class="card"><div data-ar="الطبقة 02 · السطح" data-en="LAYER 02 · ELEVATED" class="mono" style="font-size:11px;color:var(--muted)">LAYER 02 · ELEVATED</div><h3 data-ar="البطاقة والحدود الدقيقة" data-en="Card &amp; Hairline" style="margin:8px 0">Card &amp; Hairline</h3><div class="sub-card" style="height:80px;display:grid;place-items:center;background:var(--surface)"><code class="mono">--surface</code></div></div>
+        <div class="card"><div data-ar="الطبقة 03 · الإشارة" data-en="LAYER 03 · SIGNAL" class="mono" style="font-size:11px;color:var(--muted)">LAYER 03 · SIGNAL</div><h3 data-ar="لون التمييز التفاعلي" data-en="Action Accent" style="margin:8px 0">Action Accent</h3><div class="sub-card" style="height:80px;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink)"><code class="mono">--accent</code></div></div>
+      </div>
+    </div>
+    </section><section class="page-view" id="dc-page-1">
+    <div class="wrap">
+      <span data-ar="الصفحة 2 · عناصر التحكم التفاعلية وجميع الحالات" data-en="Page 2 · Interactive Controls &amp; All UI States" class="pill">Page 2 · Interactive Controls &amp; All UI States</span>
+      <h2 data-ar="الأزرار، الشارات، الحقول وحالة التعطيل" data-en="Buttons, Pills, Inputs &amp; Disabled States" style="font-family:var(--font-display);margin:10px 0 18px">Buttons, Pills, Inputs &amp; Disabled States</h2>
+      <div class="card" style="margin-bottom:18px">
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+          <button type="button" class="btn-main" onclick="showToast(tBi('تم تنفيذ الإجراء الرئيسي', 'Primary Action Fired'))" data-ar="إجراء رئيسي" data-en="Primary Action">Primary Action</button>
+          <button type="button" class="btn-ghost" onclick="showToast(tBi('تم تنفيذ الإجراء الثانوي', 'Secondary Action Fired'))" data-ar="إجراء ثانوي" data-en="Secondary Action">Secondary Action</button>
+          <button type="button" class="btn-main btn-disabled" disabled aria-disabled="true" data-ar="حالة معطّلة" data-en="Disabled State">Disabled State</button>
+          <span data-ar="شارة نشطة" data-en="Active Badge" class="pill">Active Badge</span>
+          <span data-ar="توافر 99.98%" data-en="99.98% SLA" class="pill num">99.98% SLA</span>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card"><h3 data-ar="نمط حقول رمز التحقق" data-en="OTP Verification Pattern" style="margin:0 0 12px">OTP Verification Pattern</h3><div style="display:flex;gap:10px" dir="ltr"><input class="field num" style="text-align:center;font-size:22px;font-weight:700" maxlength="1" value="4" /><input class="field num" style="text-align:center;font-size:22px;font-weight:700" maxlength="1" value="8" /><input class="field num" style="text-align:center;font-size:22px;font-weight:700" maxlength="1" value="2" /><input class="field num" style="text-align:center;font-size:22px;font-weight:700" maxlength="1" value="9" /></div></div>
+        <div class="card"><h3 data-ar="مقاسات الأيقونات البصرية (16 ← 64 بكسل)" data-en="Optical Icon Sizing (16px → 64px)" style="margin:0 0 12px">Optical Icon Sizing (16px → 64px)</h3><div style="display:flex;align-items:end;gap:18px"><div style="width:16px;height:16px;border-radius:4px;background:var(--accent)"></div><div style="width:24px;height:24px;border-radius:6px;background:var(--accent)"></div><div style="width:32px;height:32px;border-radius:8px;background:var(--accent)"></div><div style="width:48px;height:48px;border-radius:12px;background:var(--accent)"></div><div style="width:64px;height:64px;border-radius:16px;background:var(--accent)"></div></div></div>
+      </div>
+    </div>
+    </section><section class="page-view" id="dc-page-2">
+    <div class="wrap">
+      <span data-ar="الصفحة 3 · شبكة الأيقونات 1024 بكسل وعينة الهوية" data-en="Page 3 · 1024px Icon Squircle &amp; Brand Specimen" class="pill">Page 3 · 1024px Icon Squircle &amp; Brand Specimen</span>
+      <h2 data-ar="خطوط التوازن البصري والهرمية الطباعية" data-en="Optical Keylines &amp; Typography Hierarchy" style="font-family:var(--font-display);margin:10px 0 18px">Optical Keylines &amp; Typography Hierarchy</h2>
+      <div class="grid-2">
+        <div class="card" style="display:grid;place-items:center;min-height:260px">
+          <div style="width:168px;height:168px;border-radius:38px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;box-shadow:var(--shadow);position:relative">
+            <svg width="76" height="76" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          </div>
+          <div data-ar="أيقونة أساسية 1024 بكسل · نسبة انحناء 22.3% · سماكة خط 1.75 بكسل" data-en="1024px Master · 22.3% Squircle Radius · 1.75px Stroke" class="mono" style="font-size:12px;color:var(--muted);margin-top:14px">1024px Master · 22.3% Squircle Radius · 1.75px Stroke</div>
+        </div>
+        <div class="card">
+          <div data-ar="أ ب ج د 0123" data-en="Aa Bb Cc 0123" style="font-family:var(--font-display);font-size:40px;font-weight:800;line-height:1.06;letter-spacing:-0.03em">Aa Bb Cc 0123</div>
+          <p data-ar="عناوين مضبوطة التباعد مع نصوص مريحة بارتفاع سطر 1.55 وأرقام مجدولة ثابتة المحاذاة: $1,284,990.00" data-en="Display tight tracking (-0.03em) paired with readable 1.55 line-height body and aligned tabular numbers: $1,284,990.00" style="color:var(--muted);font-size:14px">Display tight tracking (-0.03em) paired with readable 1.55 line-height body and aligned tabular numbers: $1,284,990.00</p>
+        </div>
+      </div>
+    </div>
+    </section><section class="page-view" id="dc-page-3">
+    <div class="wrap">
+      <span data-ar="الصفحة 4 · مختبر الحركة والتفاعلات الدقيقة" data-en="Page 4 · Motion &amp; Micro-Interaction Lab" class="pill">Page 4 · Motion &amp; Micro-Interaction Lab</span>
+      <h2 data-ar="معايرة الفيزياء والاستجابة اللمسية" data-en="Live Physics &amp; Gesture Calibration" style="font-family:var(--font-display);margin:10px 0 18px">Live Physics &amp; Gesture Calibration</h2>
+      <div class="card">
+        <p data-ar="اضغط على أي زر لاختبار استجابة الضغط الفوري (0.96) ومنحنيات التباطؤ السلسة." data-en="Click any button to test active press feedback (scale 0.96) and smooth exponential easing." style="color:var(--muted);margin:0 0 16px">Click any button to test active press feedback (scale 0.96) and smooth exponential easing.</p>
+        <div class="grid-3">
+          <button type="button" class="btn-main" onclick="showToast(tBi('تم تشغيل نابض 380 / 32', 'Spring 380/32 triggered'))" data-ar="تشغيل النابض" data-en="Trigger Spring">Trigger Spring</button>
+          <button type="button" class="btn-ghost" onclick="showToast(tBi('انتقال تبويب انزلاقي 200 م.ث', '200ms slide tab transition'))" data-ar="انتقال انزلاقي" data-en="Slide Transition">Slide Transition</button>
+          <button type="button" class="btn-ghost" onclick="toggleDrawer()" data-ar="فتح درج المواصفات" data-en="Open Spec Drawer">Open Spec Drawer</button>
+        </div>
+      </div>
+    </div>
+    </section><section class="page-view" id="dc-page-4">
+    <div class="wrap">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:24px">
+        <div>
+          <span data-ar="الصفحة 5 · المواصفات الهندسية وحزمة التصدير" data-en="Page 5 · Engineering Spec &amp; Import Kit" class="pill">Page 5 · Engineering Spec &amp; Import Kit</span>
+          <h1 style="font-family:var(--font-display);font-size:clamp(24px,3vw,38px);margin:10px 0 6px;letter-spacing:-0.025em" data-ar="المواصفات الهندسية الكاملة · المطبعة البسيطة" data-en="Complete Engineering Specs · Plain Press">Complete Engineering Specs · Plain Press</h1>
+          <p style="margin:0;color:var(--muted);max-width:66ch" data-ar="معرض تحريري مصمم ككتاب اتجاهات مطبوع: ورق وأسود فقط، ووزن خط واحد، وزوايا مربعة، وميلان ثلاثي الأبعاد خفيف مع التمرير." data-en="An editorial gallery set like a printed trend book: paper and black only, one weight, square corners and a gentle 3D scroll tilt.">An editorial gallery set like a printed trend book: paper and black only, one weight, square corners and a gentle 3D scroll tilt.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <button type="button" class="btn-main" onclick="exportCSS()" data-ar="نسخ رموز الأنماط" data-en="Copy CSS :root">Copy CSS :root</button>
+          <button type="button" class="btn-ghost" onclick="exportW3CJson()" data-ar="تحميل رموز التصميم" data-en="Download Tokens JSON">Download Tokens JSON</button>
+          <button type="button" class="btn-ghost" onclick="exportTailwind()" data-ar="نسخ إعدادات تايلويند" data-en="Copy Tailwind Config">Copy Tailwind Config</button>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:18px">
+        <div class="card">
+          <h2 data-ar="1. هندسة الأبعاد والزوايا البصرية" data-en="1. Geometry &amp; Optical Math" style="margin:0 0 12px;font-size:17px">1. Geometry &amp; Optical Math</h2>
+          <div class="spec-kv"><span data-ar="وحدة الشبكة الأساسية" data-en="Base Spatial Grid">Base Spatial Grid</span><strong class="mono">4px</strong></div>
+          <div class="spec-kv"><span data-ar="أقصى عرض للحاوية" data-en="Container Max Width">Container Max Width</span><strong class="mono">1440px</strong></div>
+          <div class="spec-kv"><span data-ar="توزيع الأعمدة" data-en="Grid Columns">Grid Columns</span><strong class="mono">Full-bleed horizontal strips (320px mobile / 440px md, 16px gap)</strong></div>
+          <div class="spec-kv"><span data-ar="انحناء البطاقة الخارجي" data-en="Outer Card Radius">Outer Card Radius</span><strong class="mono">0px</strong></div>
+          <div class="spec-kv"><span data-ar="الحشوة الداخلية للبطاقة" data-en="Card Padding">Card Padding</span><strong class="mono">24px</strong></div>
+          <div class="spec-kv"><span data-ar="انحناء العنصر الداخلي" data-en="Inner Nested Radius">Inner Nested Radius</span><strong class="mono">0px</strong></div>
+          <div class="spec-kv"><span data-ar="معادلة التمركز البصري" data-en="Concentric Formula">Concentric Formula</span><strong class="mono" dir="ltr">0px radius, 0 shadow — typography scale &amp; photography carry hierarchy</strong></div>
+          <div class="spec-kv"><span data-ar="الحد الأدنى لمساحة اللمس" data-en="Min Tap Target (iOS/Android)">Min Tap Target (iOS/Android)</span><strong class="mono">44px × 44px</strong></div>
+          <div class="spec-kv"><span data-ar="نقاط التوقف المتجاوبة" data-en="Breakpoints (px)">Breakpoints (px)</span><strong class="mono">375, 768, 1024, 1280, 1440</strong></div>
+        </div>
+
+        <div class="card">
+          <h2 data-ar="2. نظام الألوان والتباين" data-en="2. Color Tokens &amp; Contrast" style="margin:0 0 12px;font-size:17px">2. Color Tokens &amp; Contrast</h2>
+          <div class="swatch-row"><div style="display:flex;align-items:center;gap:10px"><span class="swatch-chip" style="background:var(--bg)"></span><code class="mono">--bg</code></div><code class="mono">#F7F7F2</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:10px"><span class="swatch-chip" style="background:var(--surface)"></span><code class="mono">--surface</code></div><code class="mono">#FFFFFF</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:10px"><span class="swatch-chip" style="background:var(--ink)"></span><code class="mono">--ink</code></div><code class="mono">#000000</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:10px"><span class="swatch-chip" style="background:var(--muted)"></span><code class="mono">--muted</code></div><code class="mono">#55554F</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:10px"><span class="swatch-chip" style="background:var(--line)"></span><code class="mono">--line</code></div><code class="mono">#DFDFD6</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:10px"><span class="swatch-chip" style="background:var(--accent)"></span><code class="mono">--accent</code></div><code class="mono">#000000</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:10px"><span class="swatch-chip" style="background:var(--accent-ink)"></span><code class="mono">--accent-ink</code></div><code class="mono">#F7F7F2</code></div>
+          <div class="spec-kv" style="margin-top:8px"><span data-ar="معيار التباين البصري" data-en="Contrast Compliance">Contrast Compliance</span><strong>WCAG AAA 19.6:1 (#000000 on #F7F7F2)</strong></div>
+          <div class="spec-kv"><span data-ar="ظل الارتفاع" data-en="Shadow Elevation">Shadow Elevation</span><code class="mono" style="font-size:11px" dir="ltr">0 1px 2px rgba(0,0,0,0.06), 0 8px 24px rgba(0,0,0,0.08)</code></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2 data-ar="3. السلم الطباعي والخطوط" data-en="3. Typography Scale" style="margin:0 0 12px;font-size:17px">3. Typography Scale</h2>
+          <div class="spec-kv"><span data-ar="خط العناوين" data-en="Display Family">Display Family</span><strong class="mono" style="font-size:11px" dir="ltr">&#x27;Instrument Sans&#x27;, system-ui, sans-serif</strong></div>
+          <div class="spec-kv"><span data-ar="خط النصوص" data-en="Body Family">Body Family</span><strong class="mono" style="font-size:11px" dir="ltr">&#x27;Instrument Serif&#x27;, Georgia, serif</strong></div>
+          <table class="dc-tbl" style="margin-top:10px">
+            <thead><tr><th><span data-ar="الدور" data-en="Role">Role</span></th><th><span data-ar="الحجم / ارتفاع السطر / التباعد" data-en="Size / Line-Height / Tracking">Size / Line-Height / Tracking</span></th></tr></thead>
+            <tbody><tr><td><strong>DISPLAY</strong></td><td class="mono" dir="ltr">48px / 48px (1.0) / 400 regular</td></tr><tr><td><strong>H1</strong></td><td class="mono" dir="ltr">30px / 36px / 400 regular</td></tr><tr><td><strong>H2</strong></td><td class="mono" dir="ltr">24px / 32px / 400 regular</td></tr><tr><td><strong>BODY</strong></td><td class="mono" dir="ltr">16px / 24px / 400 serif</td></tr><tr><td><strong>CAPTION</strong></td><td class="mono" dir="ltr">14px / 20px / italic on hover</td></tr><tr><td><strong>MONO</strong></td><td class="mono" dir="ltr">12px / 1.4 / tabular-nums</td></tr></tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h2 data-ar="4. فيزياء الحركة والتفاعل" data-en="4. Motion &amp; Interaction" style="margin:0 0 12px;font-size:17px">4. Motion &amp; Interaction</h2>
+          <div class="spec-kv"><span data-ar="منحنى التسارع الأساسي" data-en="Primary Easing Curve">Primary Easing Curve</span><strong class="mono" dir="ltr">cubic-bezier(0.22, 1, 0.36, 1)</strong></div>
+          <div class="spec-kv"><span data-ar="فيزياء النابض" data-en="Spring Physics">Spring Physics</span><strong class="mono" dir="ltr">open 340ms / close 260ms / 6deg perspective(1000px) scroll tilt + 0.42s click audio</strong></div>
+          <div class="spec-kv"><span data-ar="زمن استجابة التمرير" data-en="Hover Response">Hover Response</span><strong class="mono">140ms</strong></div>
+          <div class="spec-kv"><span data-ar="زمن انتقال الصفحات" data-en="Route / Sheet Transition">Route / Sheet Transition</span><strong class="mono">340ms</strong></div>
+          <div class="spec-kv"><span data-ar="مقياس الضغط الفوري" data-en="Active Press Scale">Active Press Scale</span><strong class="mono" dir="ltr">scale(0.98)</strong></div>
+          <div class="spec-kv"><span data-ar="حماية أجهزة اللمس" data-en="Hover Media Guard">Hover Media Guard</span><strong class="mono" dir="ltr">@media (hover: hover) and (pointer: fine)</strong></div>
+          <div class="spec-kv"><span data-ar="حماية تقليل الحركة" data-en="Reduced Motion Guard">Reduced Motion Guard</span><strong class="mono" dir="ltr">@media (prefers-reduced-motion: reduce)</strong></div>
+          <div style="margin-top:14px;display:flex;gap:10px;align-items:center">
+            <button type="button" class="btn-main" onclick="triggerMotionSample()" data-ar="اختبار الحركة الآن" data-en="Test Motion Now">Test Motion Now</button>
+            <div id="motionBox" style="width:42px;height:42px;border-radius:var(--r-inner);background:var(--accent);transition:transform 360ms var(--ease)"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    </section>
+
+  <aside class="spec-drawer" id="specDrawer" aria-label="Engineering Specifications">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <strong data-ar="القياسات والمواصفات الهندسية" data-en="Engineering Specifications">Engineering Specifications</strong>
+      <button type="button" class="tool-btn" onclick="toggleDrawer()" data-ar="إغلاق" data-en="Close">Close</button>
+    </div>
+    <div class="spec-kv"><span data-ar="الشبكة الأساسية" data-en="Grid Base">Grid Base</span><strong class="mono">4px</strong></div>
+    <div class="spec-kv"><span data-ar="الانحناء الخارجي" data-en="Outer Radius">Outer Radius</span><strong class="mono">0px</strong></div>
+    <div class="spec-kv"><span data-ar="الانحناء الداخلي" data-en="Inner Radius">Inner Radius</span><strong class="mono">0px</strong></div>
+    <div class="spec-kv"><span data-ar="معادلة التداخل" data-en="Formula">Formula</span><strong class="mono" dir="ltr">0px radius, 0 shadow — typography scale &amp; photography carry hierarchy</strong></div>
+    <div class="spec-kv"><span data-ar="أدنى هدف لمس" data-en="Min Tap Target">Min Tap Target</span><strong class="mono">44px</strong></div>
+    <div class="spec-kv"><span data-ar="منحنى الحركة" data-en="Motion Curve">Motion Curve</span><strong class="mono" dir="ltr">cubic-bezier(0.22, 1, 0.36, 1)</strong></div>
+    <div class="spec-kv"><span data-ar="النابض" data-en="Spring">Spring</span><strong class="mono" dir="ltr">open 340ms / close 260ms / 6deg perspective(1000px) scroll tilt + 0.42s click audio</strong></div>
+    <h4 data-ar="رموز الألوان" data-en="Color Tokens" style="margin:16px 0 8px;font-size:13px">Color Tokens</h4>
+    <div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--bg)"></span><code class="mono">--bg</code></div><code class="mono">#F7F7F2</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--surface)"></span><code class="mono">--surface</code></div><code class="mono">#FFFFFF</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--ink)"></span><code class="mono">--ink</code></div><code class="mono">#000000</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--muted)"></span><code class="mono">--muted</code></div><code class="mono">#55554F</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--line)"></span><code class="mono">--line</code></div><code class="mono">#DFDFD6</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--accent)"></span><code class="mono">--accent</code></div><code class="mono">#000000</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--accent-ink)"></span><code class="mono">--accent-ink</code></div><code class="mono">#F7F7F2</code></div>
+    <div style="display:grid;gap:8px;margin-top:16px">
+      <button type="button" class="btn-main" onclick="exportCSS()" data-ar="نسخ رموز الأنماط" data-en="Copy CSS :root">Copy CSS :root</button>
+      <button type="button" class="btn-ghost" onclick="exportW3CJson()" data-ar="تحميل رموز التصميم" data-en="Download Tokens JSON">Download Tokens JSON</button>
+      <button type="button" class="btn-ghost" onclick="exportTailwind()" data-ar="نسخ إعدادات تايلويند" data-en="Copy Tailwind Theme">Copy Tailwind Theme</button>
+    </div>
+  </aside>
+
+  <div class="toast-bar" id="toastBar" role="status" aria-live="polite"></div>
+
+  <script>
+    const DC_ID = "plain-press";
+    const DC_TOKENS = {"--bg": "#F7F7F2", "--surface": "#FFFFFF", "--ink": "#000000", "--muted": "#55554F", "--line": "#DFDFD6", "--accent": "#000000", "--accent-ink": "#F7F7F2", "--radius-card": "0px", "--radius-btn": "0px", "--font-display": "'Instrument Sans', system-ui, sans-serif", "--font-body": "'Instrument Serif', Georgia, serif", "--ease": "cubic-bezier(0.22, 1, 0.36, 1)", "--shadow": "0 1px 2px rgba(0,0,0,0.06), 0 8px 24px rgba(0,0,0,0.08)"};
+    const DC_ENG = {"architecture": "brand-icon-kit", "pages": ["ترندات 2026 · 10 Trends", "المعرض · Poster Strip", "الطباعة · Weight 400", "الحركة · 3D Tilt & Audio", "القياسات · Specs"], "base_grid_px": 4, "container_max_px": 1440, "columns": "Full-bleed horizontal strips (320px mobile / 440px md, 16px gap)", "outer_radius_px": 0, "card_padding_px": 24, "inner_radius_px": 0, "radius_formula": "0px radius, 0 shadow — typography scale & photography carry hierarchy", "min_tap_target_px": 44, "type_scale": {"display": "48px / 48px (1.0) / 400 regular", "h1": "30px / 36px / 400 regular", "h2": "24px / 32px / 400 regular", "body": "16px / 24px / 400 serif", "caption": "14px / 20px / italic on hover", "mono": "12px / 1.4 / tabular-nums"}, "motion": {"curve": "cubic-bezier(0.22, 1, 0.36, 1)", "hover_ms": 140, "transition_ms": 340, "press_scale": 0.98, "spring": "open 340ms / close 260ms / 6deg perspective(1000px) scroll tilt + 0.42s click audio"}, "contrast_target": "WCAG AAA 19.6:1 (#000000 on #F7F7F2)", "breakpoints_px": [375, 768, 1024, 1280, 1440]};
+    function isArLang() { return document.documentElement.getAttribute("lang") === "ar"; }
+    function tBi(ar, en) { return isArLang() ? ar : en; }
+    function applyDemoLang(lang) {
+      const isAr = lang === "ar";
+      document.documentElement.setAttribute("lang", isAr ? "ar" : "en");
+      document.documentElement.setAttribute("dir", isAr ? "rtl" : "ltr");
+      document.querySelectorAll("[data-ar][data-en]").forEach(el => {
+        el.textContent = el.getAttribute(isAr ? "data-ar" : "data-en");
+      });
+      document.querySelectorAll("input[data-val-ar][data-val-en]").forEach(el => {
+        el.value = el.getAttribute(isAr ? "data-val-ar" : "data-val-en");
+      });
+      const titleEl = document.querySelector("title[data-ar][data-en]");
+      if (titleEl) document.title = titleEl.getAttribute(isAr ? "data-ar" : "data-en");
+    }
+    function toggleLang() {
+      const next = isArLang() ? "en" : "ar";
+      applyDemoLang(next);
+      try { localStorage.setItem("dc-lang", next); } catch (e) {}
+      showToast(next === "ar" ? "تم التبديل إلى اللغة العربية" : "Switched to English");
+    }
+    (function initDemoPrefs() {
+      const sp = new URLSearchParams(location.search);
+      if (sp.get("embed") === "1") document.body.classList.add("embed-mode");
+      let wpLang = null, lsLang = null;
+      try { if (window.name && window.name.startsWith("DC_PREFS:")) wpLang = JSON.parse(window.name.slice(9)).lang; } catch (e) {}
+      try { lsLang = localStorage.getItem("dc-lang"); } catch (e) {}
+      const defLang = document.documentElement.getAttribute("lang") === "ar" ? "ar" : "en";
+      const lang = sp.get("lang") || wpLang || lsLang || defLang;
+      applyDemoLang(lang);
+    })();
+    function goPage(idx) {
+      document.querySelectorAll(".page-view").forEach((el, i) => el.classList.toggle("active", i === idx));
+      document.querySelectorAll(".demo-bar .page-tab").forEach((btn, i) => btn.classList.toggle("active", i === idx));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function toggleDrawer() {
+      document.getElementById("specDrawer").classList.toggle("open");
+    }
+    let motionFlip = false;
+    function triggerMotionSample() {
+      const box = document.getElementById("motionBox");
+      if (!box) return;
+      motionFlip = !motionFlip;
+      const dx = isArLang() ? -84 : 84;
+      box.style.transform = motionFlip ? `translateX(${dx}px) scale(1.06)` : "translateX(0) scale(1)";
+    }
+    function showToast(msg) {
+      const t = document.getElementById("toastBar");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window._dcToast);
+      window._dcToast = setTimeout(() => t.classList.remove("show"), 2200);
+    }
+    function exportCSS() {
+      const css = ":root {\n" + Object.entries(DC_TOKENS).map(([k,v]) => `  ${k}: ${v};`).join("\n") + "\n}";
+      navigator.clipboard?.writeText(css);
+      showToast(tBi("تم نسخ رموز الأنماط!", "CSS :root tokens copied!"));
+    }
+    function exportTailwind() {
+      const tw = JSON.stringify({
+        theme: {
+          extend: {
+            colors: { bg: DC_TOKENS["--bg"], surface: DC_TOKENS["--surface"], ink: DC_TOKENS["--ink"], muted: DC_TOKENS["--muted"], accent: DC_TOKENS["--accent"] },
+            borderRadius: { card: DC_TOKENS["--radius-card"], btn: DC_TOKENS["--radius-btn"] }
+          }
+        }
+      }, null, 2);
+      navigator.clipboard?.writeText(tw);
+      showToast(tBi("تم نسخ إعدادات تايلويند!", "Tailwind config copied!"));
+    }
+    function exportW3CJson() {
+      const w3c = { system: DC_ID, tokens: DC_TOKENS, engineering: DC_ENG };
+      const blob = new Blob([JSON.stringify(w3c, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = DC_ID + ".tokens.json";
+      a.click();
+      showToast(tBi("تم تحميل " + DC_ID + ".tokens.json", "Downloaded " + DC_ID + ".tokens.json"));
+    }
+  </script>
+</body>
+</html>

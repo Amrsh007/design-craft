@@ -1,0 +1,15 @@
+---
+description: UI/UX design engineering for apps, websites, desktop software, dashboards, icons and brands, Arabic RTL included. Use for new designs and explicit redesigns. Skip trivial edits (one size, color, margin or copy fix) unless invoked via /design-craft.
+alwaysApply: false
+---
+
+# Design Craft (Cursor Rule)
+
+- **Priority:** `Direct user request > Project rules > This skill`.
+- **Escape Hatch:** If the user asks for speed or a small isolated edit (dimension/color/margin tweak), skip this rule unless explicitly invoked via `/design-craft`.
+- **Workflow:** When activated for comprehensive design or explicit redesign:
+  1. Read `SKILL.md` in your installed `design-craft` directory and ONLY the specific `references/*.md` files (or `references/catalog-data.json` for full system tokens) needed for the task.
+  2. On explicit redesign requests, run `python scripts/generate_design_board.py --title "<Project>" --brief "<what it is, for whom>" --category <apps|websites|dashboards|desktop|components|branding-icons|motion-shaders> --lang <ar|en> --out <board.html>` or reference the 35 multi-page systems in `showcase/index.html`.
+  3. Lock semantic `:root` CSS tokens first (zero raw hex leaks outside `:root`, 60/30/10 tinted palette, 4/8pt spacing, concentric radii).
+  4. Build **Home + Busiest Screen** with all mandatory states (`loading`, `empty`, `error`, `offline`, `dark`, `responsive 360–440pt`, `RTL` logical properties, `@media (hover: hover)`, `:focus-visible`, `prefers-reduced-motion`).
+  5. Audit generated HTML/CSS with `python scripts/validate_ui.py --ui <file.html>`.

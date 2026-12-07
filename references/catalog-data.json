@@ -1,0 +1,2682 @@
+[
+  {
+    "id": "ember-paper",
+    "name_en": "Ember Paper",
+    "name_ar": "ورق الجمر",
+    "categories": [
+      "apps",
+      "websites",
+      "branding-icons"
+    ],
+    "mode": "light",
+    "tags": [
+      "Editorial",
+      "Mobile Apps",
+      "Vermilion Accent",
+      "Warm Paper",
+      "Calm"
+    ],
+    "summary_ar": "خلفية ورقية دافئة وحبر فحمي ولون تمييز قرمزي واحد، مع خط Manrope متماسك وأهداف لمس بحجم 44px.",
+    "summary_en": "Warm paper canvas, charcoal ink and a single vermilion accent, with tight Manrope type and 44px tap targets.",
+    "tokens": {
+      "--bg": "#FCFBF8",
+      "--surface": "#F4F1EC",
+      "--ink": "#17140F",
+      "--muted": "#69635A",
+      "--line": "#E2DDD4",
+      "--accent": "#C8472A",
+      "--accent-ink": "#FFFFFF",
+      "--radius-card": "16px",
+      "--radius-btn": "999px",
+      "--font-display": "'Manrope', system-ui, sans-serif",
+      "--font-body": "'Manrope', system-ui, sans-serif",
+      "--ease": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "--shadow": "0 1px 2px rgba(23,20,15,0.06), 0 8px 24px rgba(23,20,15,0.08)"
+    },
+    "preview_type": "mobile-card",
+    "engineering": {
+      "architecture": "mobile-app",
+      "pages": [
+        "الرئيسية · Home",
+        "الاستكشاف · Explore",
+        "التحليلات · Analytics",
+        "الدفع · Checkout",
+        "الإعدادات والقياسات · Specs"
+      ],
+      "base_grid_px": 8,
+      "container_max_px": 430,
+      "columns": "4-col mobile (16px gutter)",
+      "outer_radius_px": 16,
+      "card_padding_px": 16,
+      "inner_radius_px": 8,
+      "radius_formula": "R_inner (8px) = max(4px, R_outer (16px) - inset)",
+      "min_tap_target_px": 44,
+      "type_scale": {
+        "display": "clamp(32px, 4.5vw, 56px) / 1.06 / -0.03em",
+        "h1": "clamp(24px, 3vw, 36px) / 1.15 / -0.02em",
+        "h2": "20px / 1.25 / -0.015em",
+        "body": "15px / 1.55 / 0em",
+        "caption": "12px / 1.4 / +0.01em",
+        "mono": "12px / 1.4 / tabular-nums"
+      },
+      "motion": {
+        "curve": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "hover_ms": 140,
+        "transition_ms": 220,
+        "press_scale": 0.96,
+        "spring": "stiffness: 380, damping: 32, mass: 1"
+      },
+      "contrast_target": "WCAG AA ≥ 4.5:1 body / ≥ 3:1 UI borders",
+      "breakpoints_px": [
+        375,
+        768,
+        1024,
+        1280,
+        1440
+      ]
+    }
+  },
+  {
+    "id": "prism-bento",
+    "name_en": "Prism Bento",
+    "name_ar": "بينتو المنشور",
+    "categories": [
+      "websites",
+      "dashboards",
+      "branding-icons"
+    ],
+    "mode": "light",
+    "tags": [
+      "Agency",
+      "Bento Grid",
+      "AI Product",
+      "Large Radius",
+      "Indigo Signal"
+    ],
+    "summary_ar": "تخطيطات بينتو بيضاء واسعة بزوايا 28px ولون إشارة نيلي واحد وعناوين Sora واثقة.",
+    "summary_en": "Airy white bento layouts with generous 28px corners, one indigo signal colour and confident Sora headlines.",
+    "tokens": {
+      "--bg": "#FFFFFF",
+      "--surface": "#F6F6FA",
+      "--ink": "#121218",
+      "--muted": "#62626D",
+      "--line": "#E9E9F1",
+      "--accent": "#5B3FD6",
+      "--accent-ink": "#FFFFFF",
+      "--radius-card": "28px",
+      "--radius-btn": "999px",
+      "--font-display": "'Sora', system-ui, sans-serif",
+      "--font-body": "'Inter', system-ui, sans-serif",
+      "--ease": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "--shadow": "0 1px 2px rgba(18,18,24,0.06), 0 8px 24px rgba(18,18,24,0.08)"
+    },
+    "preview_type": "hero-card",
+    "engineering": {
+      "architecture": "multi-page-web",
+      "pages": [
+        "الرئيسية · Home",
+        "المميزات · Features",
+        "الأعمال · Case Study",
+        "الأسعار · Pricing",
+        "الدليل الهندسي · Specs"
+      ],
+      "base_grid_px": 8,
+      "container_max_px": 1240,
+      "columns": "12-col (24px gutter)",
+      "outer_radius_px": 28,
+      "card_padding_px": 24,
+      "inner_radius_px": 20,
+      "radius_formula": "R_inner (20px) = max(4px, R_outer (28px) - inset)",
+      "min_tap_target_px": 44,
+      "type_scale": {
+        "display": "clamp(32px, 4.5vw, 56px) / 1.06 / -0.03em",
+        "h1": "clamp(24px, 3vw, 36px) / 1.15 / -0.02em",
+        "h2": "20px / 1.25 / -0.015em",
+        "body": "15px / 1.55 / 0em",
+        "caption": "12px / 1.4 / +0.01em",
+        "mono": "12px / 1.4 / tabular-nums"
+      },
+      "motion": {
+        "curve": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "hover_ms": 140,
+        "transition_ms": 220,
+        "press_scale": 0.96,
+        "spring": "stiffness: 380, damping: 32, mass: 1"
+      },
+      "contrast_target": "WCAG AA ≥ 4.5:1 body / ≥ 3:1 UI borders",
+      "breakpoints_px": [
+        375,
+        768,
+        1024,
+        1280,
+        1440
+      ]
+    }
+  },
+  {
+    "id": "quiet-ledger",
+    "name_en": "Quiet Ledger",
+    "name_ar": "الدفتر الهادئ",
+    "categories": [
+      "dashboards",
+      "apps",
+      "websites"
+    ],
+    "mode": "light",
+    "tags": [
+      "Fintech",
+      "SaaS",
+      "Warm Paper",
+      "Dot-Matrix KPI",
+      "No Bounce"
+    ],
+    "summary_ar": "لوحات فوترة ومالية هادئة على ورق دافئ، مع أزرار بالأزرق الحبري ومؤشرات بنمط النقاط وحركة تستقر بلا ارتداد.",
+    "summary_en": "Calm billing and finance dashboards on warm paper, ink-blue actions, dot-matrix KPIs and motion that settles without bounce.",
+    "tokens": {
+      "--bg": "#F3F1EC",
+      "--surface": "#FFFFFF",
+      "--ink": "#1A1A1E",
+      "--muted": "#64636B",
+      "--line": "#E3E0D9",
+      "--accent": "#2F5D8A",
+      "--accent-ink": "#FFFFFF",
+      "--radius-card": "22px",
+      "--radius-btn": "999px",
+      "--font-display": "'Schibsted Grotesk', system-ui, sans-serif",
+      "--font-body": "'Inter', system-ui, sans-serif",
+      "--ease": "cubic-bezier(0.2, 0.7, 0.2, 1)",
+      "--shadow": "0 1px 2px rgba(26,26,30,0.06), 0 8px 24px rgba(26,26,30,0.08)"
+    },
+    "preview_type": "kpi-dashboard",
+    "engineering": {
+      "architecture": "saas-dashboard",
+      "pages": [
+        "النظرة العامة · Overview",
+        "التحليلات · Analytics",
+        "المشاريع · Projects",
+        "الفوترة · Billing",
+        "المكوّنات والقياسات · Specs"
+      ],
+      "base_grid_px": 8,
+      "container_max_px": 1440,
+      "columns": "12-col (24px gutter)",
+      "outer_radius_px": 24,
+      "card_padding_px": 24,
+      "inner_radius_px": 16,
+      "radius_formula": "R_inner (16px) = max(4px, R_outer (24px) - inset)",
+      "min_tap_target_px": 44,
+      "type_scale": {
+        "display": "clamp(32px, 4.5vw, 56px) / 1.06 / -0.03em",
+        "h1": "clamp(24px, 3vw, 36px) / 1.15 / -0.02em",
+        "h2": "20px / 1.25 / -0.015em",
+        "body": "15px / 1.55 / 0em",
+        "caption": "12px / 1.4 / +0.01em",
+        "mono": "12px / 1.4 / tabular-nums"
+      },
+      "motion": {
+        "curve": "cubic-bezier(0.2, 0.7, 0.2, 1)",
+        "hover_ms": 140,
+        "transition_ms": 220,
+        "press_scale": 0.96,
+        "spring": "stiffness: 380, damping: 32, mass: 1"
+      },
+      "contrast_target": "WCAG AA ≥ 4.5:1 body / ≥ 3:1 UI borders",
+      "breakpoints_px": [
+        375,
+        768,
+        1024,
+        1280,
+        1440
+      ]
+    }
+  },
+  {
+    "id": "sky-pulse",
+    "name_en": "Sky Pulse",
+    "name_ar": "نبض السماء",
+    "categories": [
+      "apps",
+      "dashboards"
+    ],
+    "mode": "light",
+    "tags": [
+      "Health",
+      "Wearables",
+      "Sky Blue",
+      "Readiness Ring",
+      "Calm Alert"
+    ],
+    "summary_ar": "شاشات صحة وأجهزة قابلة للارتداء بدرجات سماوية ناعمة: حلقة جاهزية رئيسية وأربعة مؤشرات فرعية وتنبيهات هادئة غير مقلقة.",
+    "summary_en": "Wellness and wearable screens in soft sky tones: one hero readiness ring, four quiet sub-metrics and gentle, non-alarming alerts.",
+    "tokens": {
+      "--bg": "#E6F2FB",
+      "--surface": "#F8FBFE",
+      "--ink": "#0B1B2B",
+      "--muted": "#46607A",
+      "--line": "#CDE3F4",
+      "--accent": "#1D6FD1",
+      "--accent-ink": "#FFFFFF",
+      "--radius-card": "24px",
+      "--radius-btn": "999px",
+      "--font-display": "'Figtree', system-ui, sans-serif",
+      "--font-body": "'Figtree', system-ui, sans-serif",
+      "--ease": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "--shadow": "0 1px 2px rgba(11,27,43,0.06), 0 8px 24px rgba(11,27,43,0.08)"
+    },
+    "preview_type": "health-ring",
+    "engineering": {
+      "architecture": "mobile-app",
+      "pages": [
+        "الرئيسية · Home",
+        "الاستكشاف · Explore",
+        "التحليلات · Analytics",
+        "الدفع · Checkout",
+        "الإعدادات والقياسات · Specs"
+      ],
+      "base_grid_px": 8,
+      "container_max_px": 430,
+      "columns": "4-col mobile (16px gutter)",
+      "outer_radius_px": 24,
+      "card_padding_px": 24,
+      "inner_radius_px": 16,
+      "radius_formula": "R_inner (16px) = max(4px, R_outer (24px) - inset)",
+      "min_tap_target_px": 44,
+      "type_scale": {
+        "display": "clamp(32px, 4.5vw, 56px) / 1.06 / -0.03em",
+        "h1": "clamp(24px, 3vw, 36px) / 1.15 / -0.02em",
+        "h2": "20px / 1.25 / -0.015em",
+        "body": "15px / 1.55 / 0em",
+        "caption": "12px / 1.4 / +0.01em",
+        "mono": "12px / 1.4 / tabular-nums"
+      },
+      "motion": {
+        "curve": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "hover_ms": 140,
+        "transition_ms": 220,
+        "press_scale": 0.96,
+        "spring": "stiffness: 380, damping: 32, mass: 1"
+      },
+      "contrast_target": "WCAG AA ≥ 4.5:1 body / ≥ 3:1 UI borders",
+      "breakpoints_px": [
+        375,
+        768,
+        1024,
+        1280,
+        1440
+      ]
+    }
+  },
+  {
+    "id": "tactile-noir",
+    "name_en": "Tactile Noir",
+    "name_ar": "اللمس الداكن",
+    "categories": [
+      "components",
+      "desktop",
+      "motion-shaders"
+    ],
+    "mode": "dark",
+    "tags": [
+      "Micro-interactions",
+      "Spring Physics",
+      "OLED Dark",
+      "Hairline",
+      "Amber Signal"
+    ],
+    "summary_ar": "أسطح تحكم بسواد OLED وخطوط شعرية 1px ونوابض حادة ولون كهرماني محجوز للإجراء الأهم فقط.",
+    "summary_en": "OLED-black control surfaces with 1px hairlines, crisp springs and an amber signal reserved for the one action that matters.",
+    "tokens": {
+      "--bg": "#050505",
+      "--surface": "#161616",
+      "--ink": "#F5F5F5",
+      "--muted": "#9C9C9C",
+      "--line": "rgba(255,255,255,0.10)",
+      "--accent": "#F5A524",
+      "--accent-ink": "#111111",
+      "--radius-card": "20px",
+      "--radius-btn": "999px",
+      "--font-display": "'Onest', system-ui, sans-serif",
+      "--font-body": "'Onest', system-ui, sans-serif",
+      "--ease": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "--shadow": "0 0 0 1px rgba(255,255,255,0.06), 0 12px 32px rgba(0,0,0,0.45)"
+    },
+    "preview_type": "interactive-controls",
+    "engineering": {
+      "architecture": "component-system",
+      "pages": [
+        "الأساسيات · Foundations",
+        "الأزرار والحالات · Controls",
+        "النماذج وOTP · Forms",
+        "الحركة · Motion Lab",
+        "المواصفات · Token Sheet"
+      ],
+      "base_grid_px": 4,
+      "container_max_px": 430,
+      "columns": "12-col Swiss (16px gutter)",
+      "outer_radius_px": 20,
+      "card_padding_px": 24,
+      "inner_radius_px": 12,
+      "radius_formula": "R_inner (12px) = max(4px, R_outer (20px) - inset)",
+      "min_tap_target_px": 44,
+      "type_scale": {
+        "display": "clamp(32px, 4.5vw, 56px) / 1.06 / -0.03em",
+        "h1": "clamp(24px, 3vw, 36px) / 1.15 / -0.02em",
+        "h2": "20px / 1.25 / -0.015em",
+        "body": "15px / 1.55 / 0em",
+        "caption": "12px / 1.4 / +0.01em",
+        "mono": "12px / 1.4 / tabular-nums"
+      },
+      "motion": {
+        "curve": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "hover_ms": 140,
+        "transition_ms": 220,
+        "press_scale": 0.96,
+        "spring": "stiffness: 380, damping: 32, mass: 1"
+      },
+      "contrast_target": "WCAG AA ≥ 4.5:1 body / ≥ 3:1 UI borders",
+      "breakpoints_px": [
+        375,
+        768,
+        1024,
+        1280,
+        1440
+      ]
+    }
+  },
+  {
+    "id": "keyline-shell",
+    "name_en": "Keyline Shell",
+    "name_ar": "هيكل الخطوط الدقيقة",
+    "categories": [
+      "components",
+      "desktop",
+      "dashboards"
+    ],
+    "mode": "dark",
+    "tags": [
+      "App Shell",
+      "Concentric Radius",
+      "Accessibility",
+      "Keyboard First",
+      "Tabs"
+    ],
+    "summary_ar": "هيكل تطبيق داكن سهل الوصول مبني على زوايا متداخلة وترتيب تركيز بلوحة المفاتيح أولاً ولون تركيز سماوي هادئ.",
+    "summary_en": "An accessible dark app shell built on concentric radii, keyboard-first focus order and a calm cyan focus colour.",
+    "tokens": {
+      "--bg": "#0E1014",
+      "--surface": "#171A21",
+      "--ink": "#F3F4F6",
+      "--muted": "#9AA0AC",
+      "--line": "rgba(255,255,255,0.10)",
+      "--accent": "#2BB3C8",
+      "--accent-ink": "#04161A",
+      "--radius-card": "14px",
+      "--radius-btn": "8px",
+      "--font-display": "'IBM Plex Sans', system-ui, sans-serif",
+      "--font-body": "'IBM Plex Sans', system-ui, sans-serif",
+      "--ease": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+      "--shadow": "0 0 0 1px rgba(255,255,255,0.06), 0 12px 32px rgba(0,0,0,0.45)"
+    },
+    "preview_type": "app-shell",
+    "engineering": {
+      "architecture": "saas-dashboard",
+      "pages": [
+        "النظرة العامة · Overview",
+        "التحليلات · Analytics",
+        "المشاريع · Projects",
+        "الفوترة · Billing",
+        "المكوّنات والقياسات · Specs"
+      ],
+      "base_grid_px": 8,
+      "container_max_px": 1440,
+      "columns": "12-col (24px gutter)",
+      "outer_radius_px": 14,
+      "card_padding_px": 16,
+      "inner_radius_px": 10,
+      "radius_formula": "R_inner (10px) = max(4px, R_outer (14px) - inset)",
+      "min_tap_target_px": 44,
+      "type_scale": {
+        "display": "clamp(32px, 4.5vw, 56px) / 1.06 / -0.03em",
+        "h1": "clamp(24px, 3vw, 36px) / 1.15 / -0.02em",
+        "h2": "20px / 1.25 / -0.015em",
+        "body": "15px / 1.55 / 0em",
+        "caption": "12px / 1.4 / +0.01em",
+        "mono": "12px / 1.4 / tabular-nums"
+      },
+      "motion": {
+        "curve": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "hover_ms": 140,
+        "transition_ms": 220,
+        "press_scale": 0.96,
+        "spring": "stiffness: 380, damping: 32, mass: 1"
+      },
+      "contrast_target": "WCAG AA ≥ 4.5:1 body / ≥ 3:1 UI borders",
+      "breakpoints_px": [
+        375,
+        768,
+        1024,
+        1280,
+        1440
+      ]
+    }
+  },
+  {
+    "id": "orbit-launch",
+    "name_en": "Orbit Launch",
+    "name_ar": "إطلاق المدار",
+    "categories": [
+      "websites",
+      "motion-shaders"
+    ],
+    "mode": "light",
+    "tags": [
+      "Startup",
+      "Launch Site",
+      "Pine Green",
+      "Motion",
+      "Dark Room"
+    ],
+    "summary_ar": "موقع إطلاق يعتمد على الحركة: أقسام فاتحة واضحة وغرفة عرض داكنة واحدة وزر إجراء بالأخضر الصنوبري.",
+    "summary_en": "A motion-forward launch site: crisp light sections, one dark showcase room and a pine-green call to action.",
+    "tokens": {
+      "--bg": "#F4F4F6",
+      "--surface": "#FFFFFF",
+      "--ink": "#0B0B0F",
+      "--muted": "#56565F",
+      "--line": "#E2E2E8",
+      "--accent": "#0E7C66",
+      "--accent-ink": "#FFFFFF",
+      "--radius-card": "24px",
+      "--radius-btn": "999px",
+      "--font-display": "'Instrument Sans', system-ui, sans-serif",
+      "--font-body": "'Instrument Sans', system-ui, sans-serif",
+      "--ease": "cubic-bezier(0.65, 0, 0.35, 1)",
+      "--shadow": "0 1px 2px rgba(11,11,15,0.06), 0 8px 24px rgba(11,11,15,0.08)"
+    },
+    "preview_type": "hero-card",
+    "engineering": {
+      "architecture": "multi-page-web",
+      "pages": [
+        "الرئيسية · Home",
+        "المميزات · Features",
+        "الأعمال · Case Study",
+        "الأسعار · Pricing",
+        "الدليل الهندسي · Specs"
+      ],
+      "base_grid_px": 8,
+      "container_max_px": 1240,
+      "columns": "12-col (24px gutter)",
+      "outer_radius_px": 24,
+      "card_padding_px": 24,
+      "inner_radius_px": 16,
+      "radius_formula": "R_inner (16px) = max(4px, R_outer (24px) - inset)",
+      "min_tap_target_px": 44,
+      "type_scale": {
+        "display": "clamp(32px, 4.5vw, 56px) / 1.06 / -0.03em",
+        "h1": "clamp(24px, 3vw, 36px) / 1.15 / -0.02em",
+        "h2": "20px / 1.25 / -0.015em",
+        "body": "15px / 1.55 / 0em",
+        "caption": "12px / 1.4 / +0.01em",
+        "mono": "12px / 1.4 / tabular-nums"
+      },
+      "motion": {
+        "curve": "cubic-bezier(0.65, 0, 0.35, 1)",
+        "hover_ms": 140,
+        "transition_ms": 220,
+        "press_scale": 0.96,
+        "spring": "stiffness: 380, damping: 32, mass: 1"
+      },
+      "contrast_target": "WCAG AA ≥ 4.5:1 body / ≥ 3:1 UI borders",
+      "breakpoints_px": [
+        375,
+        768,
+        1024,
+        1280,
+        1440
+      ]
+    }
+  },
+  {
+    "id": "crimson-cart",
+    "name_en": "Crimson Cart",
+    "name_ar": "سلة القرمز",
+    "categories": [
+      "websites",
+      "apps"
+    ],
+    "mode": "light",
+    "tags": [
+      "E-commerce",
+      "Real Estate",
+      "Crimson",
+      "Big Radius",
+      "Scroll Reveal"
+    ],
+    "summary_ar": "صفحات تجارة جريئة بكتل مستديرة كبيرة ولون قرمزي واثق وظهور تدريجي مع التمرير.",
+    "summary_en": "Bold commerce pages with oversized rounded blocks, a confident crimson accent and scroll-driven reveals.",
+    "tokens": {
+      "--bg": "#FFFFFF",
+      "--surface": "#F6F6F7",
+      "--ink": "#111113",
+      "--muted": "#66666E",
+      "--line": "#EBEBEE",
+      "--accent": "#C81E3A",
+      "--accent-ink": "#FFFFFF",
+      "--radius-card": "32px",
+      "--radius-btn": "26px",
+      "--font-display": "'Bricolage Grotesque', system-ui, sans-serif",
+      "--font-body": "'Inter', system-ui, sans-serif",
+      "--ease": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "--shadow": "0 1px 2px rgba(17,17,19,0.06), 0 8px 24px rgba(17,17,19,0.08)"
+    },
+    "preview_type": "commerce-card",
+    "engineering": {
+      "architecture": "multi-page-web",
+      "pages": [
+        "الرئيسية · Home",
+        "المميزات · Features",
+        "الأعمال · Case Study",
+        "الأسعار · Pricing",
+        "الدليل الهندسي · Specs"
+      ],
+      "base_grid_px": 8,
+      "container_max_px": 1240,
+      "columns": "12-col (24px gutter)",
+      "outer_radius_px": 32,
+      "card_padding_px": 24,
+      "inner_radius_px": 24,
+      "radius_formula": "R_inner (24px) = max(4px, R_outer (32px) - inset)",
+      "min_tap_target_px": 44,
+      "type_scale": {
+        "display": "clamp(32px, 4.5vw, 56px) / 1.06 / -0.03em",
+        "h1": "clamp(24px, 3vw, 36px) / 1.15 / -0.02em",
+        "h2": "20px / 1.25 / -0.015em",
+        "body": "15px / 1.55 / 0em",
+        "caption": "12px / 1.4 / +0.01em",
+        "mono": "12px / 1.4 / tabular-nums"
+      },
+      "motion": {
+        "curve": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "hover_ms": 140,
+        "transition_ms": 220,
+        "press_scale": 0.96,
+        "spring": "stiffness: 380, damping: 32, mass: 1"
+      },
+      "contrast_target": "WCAG AA ≥ 4.5:1 body / ≥ 3:1 UI borders",
+      "breakpoints_px": [
+        375,
+        768,
+        1024,
+        1280,
+        1440
+      ]
+    }
+  },
+  {
+    "id": "tidewater-night",
+    "name_en": "Tidewater Night",
+    "name_ar": "ليل المدّ",
+    "categories": [
+      "apps",
+      "branding-icons"
+    ],
+    "mode": "dark",
+    "tags": [
+      "iOS",
+      "Personal Finance",
+      "Editorial Serif",
+      "Frosted Dark",
+      "Sea Glass"
+    ],
+    "summary_ar": "تطبيق مالية شخصية بلون مياه الليل: بطاقات داكنة مصقعة ولون زجاج بحري وأرقام بخط Fraunces لهدوء لحظات المال.",
+    "summary_en": "A night-water personal finance app: frosted dark cards, a sea-glass accent and Fraunces serif numerals for calm money moments.",
+    "tokens": {
+      "--bg": "#0A1424",
+      "--surface": "#16202F",
+      "--ink": "#F2F6FA",
+      "--muted": "#98A6BB",
+      "--line": "#26324A",
+      "--accent": "#6FC2B0",
+      "--accent-ink": "#07211C",
+      "--radius-card": "24px",
+      "--radius-btn": "999px",
+      "--font-display": "'Fraunces', Georgia, serif",
+      "--font-body": "'Inter', system-ui, sans-serif",
+      "--ease": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "--shadow": "0 0 0 1px rgba(255,255,255,0.06), 0 12px 32px rgba(0,0,0,0.45)"
+    },
+    "preview_type": "mobile-card",
+    "engineering": {
+      "architecture": "mobile-app",
+      "pages": [
+        "الرئيسية · Home",
+        "الاستكشاف · Explore",
+        "التحليلات · Analytics",
+        "الدفع · Checkout",
+        "الإعدادات والقياسات · Specs"
+      ],
+      "base_grid_px": 8,
+      "container_max_px": 430,
+      "columns": "4-col mobile (16px gutter)",
+      "outer_radius_px": 24,
+      "card_padding_px": 24,
+      "inner_radius_px": 16,
+      "radius_formula": "R_inner (16px) = max(4px, R_outer (24px) - inset)",
+      "min_tap_target_px": 44,
+      "type_scale": {
+        "display": "clamp(32px, 4.5vw, 56px) / 1.06 / -0.03em",
+        "h1": "clamp(24px, 3vw, 36px) / 1.15 / -0.02em",
+        "h2": "20px / 1.25 / -0.015em",
+        "body": "15px / 1.55 / 0em",
+        "caption": "12px / 1.4 / +0.01em",
+        "mono": "12px / 1.4 / tabular-nums"
+      },
+      "motion": {
+        "curve": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "hover_ms": 140,
+        "transition_ms": 220,
+        "press_scale": 0.96,
+        "spring": "stiffness: 380, damping: 32, mass: 1"
+      },
+      "contrast_target": "WCAG AA ≥ 4.5:1 body / ≥ 3:1 UI borders",
+      "breakpoints_px": [
+        375,
+        768,
+        1024,
+        1280,
+        1440
+      ]
+    }
+  },
+  {
+    "id": "rust-and-paper",
+    "name_en": "Rust & Paper",
+    "name_ar": "صدأ وورق",
+    "categories": [
+      "websites",
+      "branding-icons"
+    ],
+    "mode": "light",
+    "tags": [
+      "Indie",
+      "Neo-Brutal",
+      "Warm Paper",
+      "Rust",
+      "Editorial"
+    ],
+    "summary_ar": "ورق دافئ بأسلوب نيو-بروتال: حدود حبر 2px وظلال صلبة مزاحة ولمسات صدئية وثنائي خطوط Archivo وNewsreader.",
+    "summary_en": "Neo-brutal warm paper: 2px ink borders, solid offset shadows, rust accents and an Archivo + Newsreader pairing.",
+    "tokens": {
+      "--bg": "#F1ECE2",
+      "--surface": "#FFFFFF",
+      "--ink": "#1C1A17",
+      "--muted": "#575148",
+      "--line": "#1C1A17",
+      "--accent": "#9A3412",
+      "--accent-ink": "#FFF7ED",
+      "--radius-card": "14px",
+      "--radius-btn": "7px",
+      "--font-display": "'Archivo', system-ui, sans-serif",
+      "--font-body": "'Newsreader', Georgia, serif",
+      "--ease": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+      "--shadow": "0 1px 2px rgba(28,26,23,0.06), 0 8px 24px rgba(28,26,23,0.08)"
+    },
+    "preview_type": "brutal-card",
+    "engineering": {
+      "architecture": "multi-page-web",
+      "pages": [
+        "الرئيسية · Home",
+        "المميزات · Features",
+        "الأعمال · Case Study",
+        "الأسعار · Pricing",
+        "الدليل الهندسي · Specs"
+      ],
+      "base_grid_px": 8,
+      "container_max_px": 1240,
+      "columns": "12-col (24px gutter)",
+      "outer_radius_px": 14,
+      "card_padding_px": 16,
+      "inner_radius_px": 10,
+      "radius_formula": "R_inner (10px) = max(4px, R_outer (14px) - inset)",
+      "min_tap_target_px": 44,
+      "type_scale": {
+        "display": "clamp(32px, 4.5vw, 56px) / 1.06 / -0.03em",
+        "h1": "clamp(24px, 3vw, 36px) / 1.15 / -0.02em",
+        "h2": "20px / 1.25 / -0.015em",
+        "body": "15px / 1.55 / 0em",
+        "caption": "12px / 1.4 / +0.01em",
+        "mono": "12px / 1.4 / tabular-nums"
+      },
+      "motion": {
+        "curve": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "hover_ms": 140,
+        "transition_ms": 220,
+        "press_scale": 0.96,
+        "spring": "stiffness: 380, damping: 32, mass: 1"
+      },
+      "contrast_target": "WCAG AA ≥ 4.5:1 body / ≥ 3:1 UI borders",
+      "breakpoints_px": [
+        375,
+        768,
+        1024,
+        1280,
+        1440
+      ]
+    }
+  },
+  {
+    "id": "obsidian-flare",
+    "name_en": "Obsidian Flare",
+    "name_ar": "وهج السبج",
+    "categories": [
+      "dashboards",
+      "websites",
+      "desktop"
+    ],
+    "mode": "dark",
+    "tags": [
+      "Dark Luxury",
+      "ERP",
+      "Fluid Sidebar",
+      "Coral Flare",
+      "Cinematic"
+    ],
+    "summary_ar": "لوحات تحكم داكنة سينمائية: ألواح زجاجية شبه سوداء وشريط جانبي انسيابي ووهج مرجاني واحد للحالات الحية.",
+    "summary_en": "Cinematic dark dashboards: near-black glass panels, a fluid sidebar and a single coral flare for live states.",
+    "tokens": {
+      "--bg": "#060606",
+      "--surface": "#0F1011",
+      "--ink": "#F2F2F0",
+      "--muted": "#8F8F8F",
+      "--line": "#232323",
+      "--accent": "#FF6B4A",
+      "--accent-ink": "#120604",
+      "--radius-card": "24px",
+      "--radius-btn": "999px",
+      "--font-display": "'Inter Tight', system-ui, sans-serif",
+      "--font-body": "'Inter', system-ui, sans-serif",
+      "--ease": "cubic-bezier(0.76, 0, 0.24, 1)",
+      "--shadow": "0 0 0 1px rgba(255,255,255,0.06), 0 12px 32px rgba(0,0,0,0.45)"
+    },
+    "preview_type": "kpi-dashboard",
+    "engineering": {
+      "architecture": "saas-dashboard",
+      "pages": [
+        "النظرة العامة · Overview",
+        "التحليلات · Analytics",
+        "المشاريع · Projects",
+        "الفوترة · Billing",
+        "المكوّنات والقياسات · Specs"
+      ],
+      "base_grid_px": 8,
+      "container_max_px": 1440,
+      "columns": "12-col (24px gutter)",
+      "outer_radius_px": 24,
+      "card_padding_px": 24,
+      "inner_radius_px": 16,
+      "radius_formula": "R_inner (16px) = max(4px, R_outer (24px) - inset)",
+      "min_tap_target_px": 44,
+      "type_scale": {
+        "display": "clamp(32px, 4.5vw, 56px) / 1.06 / -0.03em",
+        "h1": "clamp(24px, 3vw, 36px) / 1.15 / -0.02em",
+        "h2": "20px / 1.25 / -0.015em",
+        "body": "15px / 1.55 / 0em",
+        "caption": "12px / 1.4 / +0.01em",
+        "mono": "12px / 1.4 / tabular-nums"
+      },
+      "motion": {
+        "curve": "cubic-bezier(0.76, 0, 0.24, 1)",
+        "hover_ms": 140,
+        "transition_ms": 220,
+        "press_scale": 0.96,
+        "spring": "stiffness: 380, damping: 32, mass: 1"
+      },
+      "contrast_target": "WCAG AA ≥ 4.5:1 body / ≥ 3:1 UI borders",
+      "breakpoints_px": [
+        375,
+        768,
+        1024,
+        1280,
+        1440
+      ]
+    }
+  },
+  {
+    "id": "frost-glass",
+    "name_en": "Frost Glass",
+    "name_ar": "الزجاج المصقع",
+    "categories": [
+      "components",
+      "dashboards",
+      "apps"
+    ],
+    "mode": "light",
+    "tags": [
+      "Glassmorphism",
+      "OTP",
+      "Floating Dock",
+      "Dock Spring",
+      "Rose Accent"
+    ],
+    "summary_ar": "لوحات زجاجية مصقعة وتدفقات تحقق مع شريط عائم وحركة نابضية ناعمة ولون وردي.",
+    "summary_en": "Frosted glass dashboards and verification flows with a floating dock, soft spring motion and a rose accent.",
+    "tokens": {
+      "--bg": "#F3F4F7",
+      "--surface": "rgba(255,255,255,0.78)",
+      "--ink": "#1C1D22",
+      "--muted": "#64656E",
+      "--line": "#D3D5DC",
+      "--accent": "#C2255C",
+      "--accent-ink": "#FFFFFF",
+      "--radius-card": "22px",
+      "--radius-btn": "14px",
+      "--font-display": "'Urbanist', system-ui, sans-serif",
+      "--font-body": "'Plus Jakarta Sans', system-ui, sans-serif",
+      "--ease": "cubic-bezier(0.3, 0.8, 0.3, 1)",
+      "--shadow": "0 1px 2px rgba(28,29,34,0.06), 0 8px 24px rgba(28,29,34,0.08)"
+    },
+    "preview_type": "glass-otp",
+    "engineering": {
+      "architecture": "component-system",
+      "pages": [
+        "الأساسيات · Foundations",
+        "الأزرار والحالات · Controls",
+        "النماذج وOTP · Forms",
+        "الحركة · Motion Lab",
+        "المواصفات · Token Sheet"
+      ],
+      "base_grid_px": 4,
+      "container_max_px": 430,
+      "columns": "12-col Swiss (16px gutter)",
+      "outer_radius_px": 22,
+      "card_padding_px": 24,
+      "inner_radius_px": 14,
+      "radius_formula": "R_inner (14px) = max(4px, R_outer (22px) - inset)",
+      "min_tap_target_px": 44,
+      "type_scale": {
+        "display": "clamp(32px, 4.5vw, 56px) / 1.06 / -0.03em",
+        "h1": "clamp(24px, 3vw, 36px) / 1.15 / -0.02em",
+        "h2": "20px / 1.25 / -0.015em",
+        "body": "15px / 1.55 / 0em",
+        "caption": "12px / 1.4 / +0.01em",
+        "mono": "12px / 1.4 / tabular-nums"
+      },
+      "motion": {
+        "curve": "cubic-bezier(0.3, 0.8, 0.3, 1)",
+        "hover_ms": 140,
+        "transition_ms": 220,
+        "press_scale": 0.96,
+        "spring": "stiffness: 380, damping: 32, mass: 1"
+      },
+      "contrast_target": "WCAG AA ≥ 4.5:1 body / ≥ 3:1 UI borders",
+      "breakpoints_px": [
+        375,
+        768,
+        1024,
+        1280,
+        1440
+      ]
+    }
+  },
+  {
+    "id": "deep-ink-shader",
+    "name_en": "Deep Ink Shader",
+    "name_ar": "ظلال الحبر العميق",
+    "categories": [
+      "motion-shaders",
+      "websites",
+      "desktop"
+    ],
+    "mode": "dark",
+    "tags": [
+      "Shaders",
+      "WebGL",
+      "Copper Ink",
+      "Display + Mono",
+      "Creative Coding"
+    ],
+    "summary_ar": "لوحات برمجة إبداعية على حبر عميق مع إبرازات نحاسية وخط عرض Unbounded وقراءات بخط أحادي المسافة.",
+    "summary_en": "Creative-coding canvases on deep ink, copper highlights, Unbounded display type and monospace readouts.",
+    "tokens": {
+      "--bg": "#060504",
+      "--surface": "#0F0C0A",
+      "--ink": "#F3ECE3",
+      "--muted": "#A89E92",
+      "--line": "rgba(217,142,90,0.20)",
+      "--accent": "#D98E5A",
+      "--accent-ink": "#1A0E06",
+      "--radius-card": "16px",
+      "--radius-btn": "4px",
+      "--font-display": "'Unbounded', system-ui, sans-serif",
+      "--font-body": "'JetBrains Mono', ui-monospace, monospace",
+      "--ease": "cubic-bezier(0.2, 0.7, 0.1, 1)",
+      "--shadow": "0 0 0 1px rgba(255,255,255,0.06), 0 12px 32px rgba(0,0,0,0.45)"
+    },
+    "preview_type": "shader-card",
+    "engineering": {
+      "architecture": "multi-page-web",
+      "pages": [
+        "الرئيسية · Home",
+        "المميزات · Features",
+        "الأعمال · Case Study",
+        "الأسعار · Pricing",
+        "الدليل الهندسي · Specs"
+      ],
+      "base_grid_px": 8,
+      "container_max_px": 1240,
+      "columns": "12-col (24px gutter)",
+      "outer_radius_px": 16,
+      "card_padding_px": 16,
+      "inner_radius_px": 8,
+      "radius_formula": "R_inner (8px) = max(4px, R_outer (16px) - inset)",
+      "min_tap_target_px": 44,
+      "type_scale": {
+        "display": "clamp(32px, 4.5vw, 56px) / 1.06 / -0.03em",
+        "h1": "clamp(24px, 3vw, 36px) / 1.15 / -0.02em",
+        "h2": "20px / 1.25 / -0.015em",
+        "body": "15px / 1.55 / 0em",
+        "caption": "12px / 1.4 / +0.01em",
+        "mono": "12px / 1.4 / tabular-nums"
+      },
+      "motion": {
+        "curve": "cubic-bezier(0.2, 0.7, 0.1, 1)",
+        "hover_ms": 140,
+        "transition_ms": 220,
+        "press_scale": 0.96,
+        "spring": "stiffness: 380, damping: 32, mass: 1"
+      },
+      "contrast_target": "WCAG AA ≥ 4.5:1 body / ≥ 3:1 UI borders",
+      "breakpoints_px": [
+        375,
+        768,
+        1024,
+        1280,
+        1440
+      ]
+    }
+  },
+  {
+    "id": "swiss-rulebook",
+    "name_en": "Swiss Rulebook",
+    "name_ar": "دفتر القواعد السويسري",
+    "categories": [
+      "components",
+      "websites",
+      "desktop"
+    ],
+    "mode": "light",
+    "tags": [
+      "Swiss Grid",
+      "Documentation",
+      "Monospace Labels",
+      "4px Radius",
+      "Signal Red"
+    ],
+    "summary_ar": "نظام توثيق سويسري صارم: زوايا 4px وقواعد مرقّمة وعناوين بخط أحادي المسافة ولون أحمر إشاري واحد.",
+    "summary_en": "A strict Swiss documentation system: 4px corners, numbered rules, monospace labels and a single signal red.",
+    "tokens": {
+      "--bg": "#FFFFFF",
+      "--surface": "#F8F8F8",
+      "--ink": "#1F1F24",
+      "--muted": "#64646E",
+      "--line": "#DEDEDE",
+      "--accent": "#C8231B",
+      "--accent-ink": "#FFFFFF",
+      "--radius-card": "4px",
+      "--radius-btn": "4px",
+      "--font-display": "'Public Sans', system-ui, sans-serif",
+      "--font-body": "'IBM Plex Mono', ui-monospace, monospace",
+      "--ease": "cubic-bezier(0.4, 0, 0.2, 1)",
+      "--shadow": "0 1px 2px rgba(31,31,36,0.06), 0 8px 24px rgba(31,31,36,0.08)"
+    },
+    "preview_type": "swiss-rule",
+    "engineering": {
+      "architecture": "desktop-software",
+      "pages": [
+        "مساحة العمل · Workspace",
+        "المهام · Issues",
+        "المستندات · Docs",
+        "لوحة الأوامر · ⌘K",
+        "القياسات والرموز · Specs"
+      ],
+      "base_grid_px": 4,
+      "container_max_px": 1440,
+      "columns": "12-col Swiss (16px gutter)",
+      "outer_radius_px": 4,
+      "card_padding_px": 16,
+      "inner_radius_px": 4,
+      "radius_formula": "R_inner (4px) = max(4px, R_outer (4px) - inset)",
+      "min_tap_target_px": 44,
+      "type_scale": {
+        "display": "clamp(32px, 4.5vw, 56px) / 1.06 / -0.03em",
+        "h1": "clamp(24px, 3vw, 36px) / 1.15 / -0.02em",
+        "h2": "20px / 1.25 / -0.015em",
+        "body": "13px / 1.45 / 0em",
+        "caption": "12px / 1.4 / +0.01em",
+        "mono": "12px / 1.4 / tabular-nums"
+      },
+      "motion": {
+        "curve": "cubic-bezier(0.4, 0, 0.2, 1)",
+        "hover_ms": 80,
+        "transition_ms": 220,
+        "press_scale": 0.96,
+        "spring": "stiffness: 380, damping: 32, mass: 1"
+      },
+      "contrast_target": "WCAG AA ≥ 4.5:1 body / ≥ 3:1 UI borders",
+      "breakpoints_px": [
+        375,
+        768,
+        1024,
+        1280,
+        1440
+      ]
+    }
+  },
+  {
+    "id": "iris-console",
+    "name_en": "Iris Console",
+    "name_ar": "السوسن الليلي",
+    "categories": [
+      "desktop",
+      "dashboards",
+      "components"
+    ],
+    "mode": "dark",
+    "tags": [
+      "Desktop Software",
+      "Issue Tracker",
+      "Dense 13px",
+      "Fast Hover",
+      "Command Palette"
+    ],
+    "summary_ar": "مساحة عمل داكنة كثيفة لتتبع المهام: نص 13px وصفوف 32px وخطوط شعرية 8% ولون قزحي وقائمة أوامر.",
+    "summary_en": "A dense dark workspace for issue tracking: 13px body, 32px rows, 8% hairlines, an iris accent and a command palette.",
+    "tokens": {
+      "--bg": "#0B0C10",
+      "--surface": "#14161C",
+      "--ink": "#ECEDEF",
+      "--muted": "#8B909A",
+      "--line": "rgba(255,255,255,0.08)",
+      "--accent": "#8B7CF6",
+      "--accent-ink": "#0B0820",
+      "--radius-card": "12px",
+      "--radius-btn": "6px",
+      "--font-display": "'Geist', system-ui, sans-serif",
+      "--font-body": "'Geist', system-ui, sans-serif",
+      "--ease": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+      "--shadow": "0 0 0 1px rgba(255,255,255,0.06), 0 12px 32px rgba(0,0,0,0.45)"
+    },
+    "preview_type": "desktop-list",
+    "engineering": {
+      "architecture": "saas-dashboard",
+      "pages": [
+        "النظرة العامة · Overview",
+        "التحليلات · Analytics",
+        "المشاريع · Projects",
+        "الفوترة · Billing",
+        "المكوّنات والقياسات · Specs"
+      ],
+      "base_grid_px": 8,
+      "container_max_px": 1440,
+      "columns": "12-col (24px gutter)",
+      "outer_radius_px": 12,
+      "card_padding_px": 16,
+      "inner_radius_px": 8,
+      "radius_formula": "R_inner (8px) = max(4px, R_outer (12px) - inset)",
+      "min_tap_target_px": 44,
+      "type_scale": {
+        "display": "clamp(32px, 4.5vw, 56px) / 1.06 / -0.03em",
+        "h1": "clamp(24px, 3vw, 36px) / 1.15 / -0.02em",
+        "h2": "20px / 1.25 / -0.015em",
+        "body": "15px / 1.55 / 0em",
+        "caption": "12px / 1.4 / +0.01em",
+        "mono": "12px / 1.4 / tabular-nums"
+      },
+      "motion": {
+        "curve": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "hover_ms": 140,
+        "transition_ms": 220,
+        "press_scale": 0.96,
+        "spring": "stiffness: 380, damping: 32, mass: 1"
+      },
+      "contrast_target": "WCAG AA ≥ 4.5:1 body / ≥ 3:1 UI borders",
+      "breakpoints_px": [
+        375,
+        768,
+        1024,
+        1280,
+        1440
+      ]
+    }
+  },
+  {
+    "id": "harbor-service",
+    "name_en": "Harbor Service",
+    "name_ar": "خدمة المرفأ",
+    "categories": [
+      "apps",
+      "branding-icons"
+    ],
+    "mode": "light",
+    "tags": [
+      "Mobile Service",
+      "Navy + Teal",
+      "Bottom Nav",
+      "Two-Layer Shadow",
+      "Booking"
+    ],
+    "summary_ar": "تطبيق حجز وخدمات بألوان المرفأ: حبر كحلي عميق وأزرار بالأخضر البحري وشريط سفلي داكن وظلال ناعمة بطبقتين.",
+    "summary_en": "A booking and service app in harbor tones: deep navy ink, sea-teal actions, a dark bottom bar and two-layer soft shadows.",
+    "tokens": {
+      "--bg": "#EEF6FA",
+      "--surface": "#FFFFFF",
+      "--ink": "#0B2545",
+      "--muted": "#4C6680",
+      "--line": "#CFE3EE",
+      "--accent": "#13A89E",
+      "--accent-ink": "#04201E",
+      "--radius-card": "20px",
+      "--radius-btn": "999px",
+      "--font-display": "'Lexend', system-ui, sans-serif",
+      "--font-body": "'Lexend', system-ui, sans-serif",
+      "--ease": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "--shadow": "0 1px 2px rgba(11,37,69,0.06), 0 8px 24px rgba(11,37,69,0.08)"
+    },
+    "preview_type": "mobile-card",
+    "engineering": {
+      "architecture": "mobile-app",
+      "pages": [
+        "الرئيسية · Home",
+        "الاستكشاف · Explore",
+        "التحليلات · Analytics",
+        "الدفع · Checkout",
+        "الإعدادات والقياسات · Specs"
+      ],
+      "base_grid_px": 8,
+      "container_max_px": 430,
+      "columns": "4-col mobile (16px gutter)",
+      "outer_radius_px": 20,
+      "card_padding_px": 24,
+      "inner_radius_px": 12,
+      "radius_formula": "R_inner (12px) = max(4px, R_outer (20px) - inset)",
+      "min_tap_target_px": 44,
+      "type_scale": {
+        "display": "clamp(32px, 4.5vw, 56px) / 1.06 / -0.03em",
+        "h1": "clamp(24px, 3vw, 36px) / 1.15 / -0.02em",
+        "h2": "20px / 1.25 / -0.015em",
+        "body": "15px / 1.55 / 0em",
+        "caption": "12px / 1.4 / +0.01em",
+        "mono": "12px / 1.4 / tabular-nums"
+      },
+      "motion": {
+        "curve": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "hover_ms": 140,
+        "transition_ms": 220,
+        "press_scale": 0.96,
+        "spring": "stiffness: 380, damping: 32, mass: 1"
+      },
+      "contrast_target": "WCAG AA ≥ 4.5:1 body / ≥ 3:1 UI borders",
+      "breakpoints_px": [
+        375,
+        768,
+        1024,
+        1280,
+        1440
+      ]
+    }
+  },
+  {
+    "id": "mono-glyph",
+    "name_en": "Mono Glyph",
+    "name_ar": "الحرف الأحادي",
+    "categories": [
+      "branding-icons"
+    ],
+    "mode": "light",
+    "tags": [
+      "Logos",
+      "App Icons",
+      "Wordmark",
+      "Monochrome",
+      "Geometric"
+    ],
+    "summary_ar": "شعارات نصية وأيقونات مبنية من هندسة خالصة: أحادية اللون أولاً، ولون عنابي واحد، وبلا زخرفة.",
+    "summary_en": "Wordmarks and icons built from pure geometry: monochrome first, one oxblood accent, zero ornament.",
+    "tokens": {
+      "--bg": "#ECECEC",
+      "--surface": "#FFFFFF",
+      "--ink": "#151515",
+      "--muted": "#555555",
+      "--line": "rgba(0,0,0,0.09)",
+      "--accent": "#7A1F2B",
+      "--accent-ink": "#FFFFFF",
+      "--radius-card": "5px",
+      "--radius-btn": "3px",
+      "--font-display": "'Red Hat Display', system-ui, sans-serif",
+      "--font-body": "'Red Hat Text', system-ui, sans-serif",
+      "--ease": "cubic-bezier(0.77, 0, 0.175, 1)",
+      "--shadow": "0 1px 2px rgba(21,21,21,0.06), 0 8px 24px rgba(21,21,21,0.08)"
+    },
+    "preview_type": "logo-icon-grid",
+    "engineering": {
+      "architecture": "brand-icon-kit",
+      "pages": [
+        "الهوية · Brand Book",
+        "الأيقونات · 1024px Grid",
+        "الخطوط · Type Scale",
+        "الألوان · Palette",
+        "التصدير · Export Kit"
+      ],
+      "base_grid_px": 8,
+      "container_max_px": 430,
+      "columns": "12-col Swiss (16px gutter)",
+      "outer_radius_px": 5,
+      "card_padding_px": 16,
+      "inner_radius_px": 4,
+      "radius_formula": "R_inner (4px) = max(4px, R_outer (5px) - inset)",
+      "min_tap_target_px": 44,
+      "type_scale": {
+        "display": "clamp(32px, 4.5vw, 56px) / 1.06 / -0.03em",
+        "h1": "clamp(24px, 3vw, 36px) / 1.15 / -0.02em",
+        "h2": "20px / 1.25 / -0.015em",
+        "body": "15px / 1.55 / 0em",
+        "caption": "12px / 1.4 / +0.01em",
+        "mono": "12px / 1.4 / tabular-nums"
+      },
+      "motion": {
+        "curve": "cubic-bezier(0.77, 0, 0.175, 1)",
+        "hover_ms": 140,
+        "transition_ms": 220,
+        "press_scale": 0.96,
+        "spring": "stiffness: 380, damping: 32, mass: 1"
+      },
+      "contrast_target": "WCAG AA ≥ 4.5:1 body / ≥ 3:1 UI borders",
+      "breakpoints_px": [
+        375,
+        768,
+        1024,
+        1280,
+        1440
+      ]
+    }
+  },
+  {
+    "id": "zero-chroma",
+    "name_en": "Zero Chroma",
+    "name_ar": "بلا ألوان",
+    "categories": [
+      "websites",
+      "dashboards",
+      "desktop"
+    ],
+    "mode": "light",
+    "tags": [
+      "Deep Tech",
+      "Monochrome",
+      "Dot Matrix",
+      "Zero Color",
+      "B2B"
+    ],
+    "summary_ar": "أبيض وأسود خالص للتقنيات العميقة وتحليلات الشركات: رسوم بنمط النقاط وعناوين بدرجتين وبلا أي لون.",
+    "summary_en": "Pure black and white for deep-tech and B2B analytics: dot-matrix graphics, two-tone headlines and no colour at all.",
+    "tokens": {
+      "--bg": "#FFFFFF",
+      "--surface": "#F5F5F5",
+      "--ink": "#0A0A0A",
+      "--muted": "#6E6E6E",
+      "--line": "#E5E5E5",
+      "--accent": "#111111",
+      "--accent-ink": "#FFFFFF",
+      "--radius-card": "20px",
+      "--radius-btn": "10px",
+      "--font-display": "'Space Grotesk', system-ui, sans-serif",
+      "--font-body": "'Space Mono', ui-monospace, monospace",
+      "--ease": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "--shadow": "0 1px 2px rgba(10,10,10,0.06), 0 8px 24px rgba(10,10,10,0.08)"
+    },
+    "preview_type": "swiss-rule",
+    "engineering": {
+      "architecture": "desktop-software",
+      "pages": [
+        "مساحة العمل · Workspace",
+        "المهام · Issues",
+        "المستندات · Docs",
+        "لوحة الأوامر · ⌘K",
+        "القياسات والرموز · Specs"
+      ],
+      "base_grid_px": 4,
+      "container_max_px": 1440,
+      "columns": "12-col Swiss (16px gutter)",
+      "outer_radius_px": 20,
+      "card_padding_px": 24,
+      "inner_radius_px": 12,
+      "radius_formula": "R_inner (12px) = max(4px, R_outer (20px) - inset)",
+      "min_tap_target_px": 44,
+      "type_scale": {
+        "display": "clamp(32px, 4.5vw, 56px) / 1.06 / -0.03em",
+        "h1": "clamp(24px, 3vw, 36px) / 1.15 / -0.02em",
+        "h2": "20px / 1.25 / -0.015em",
+        "body": "13px / 1.45 / 0em",
+        "caption": "12px / 1.4 / +0.01em",
+        "mono": "12px / 1.4 / tabular-nums"
+      },
+      "motion": {
+        "curve": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "hover_ms": 80,
+        "transition_ms": 220,
+        "press_scale": 0.96,
+        "spring": "stiffness: 380, damping: 32, mass: 1"
+      },
+      "contrast_target": "WCAG AA ≥ 4.5:1 body / ≥ 3:1 UI borders",
+      "breakpoints_px": [
+        375,
+        768,
+        1024,
+        1280,
+        1440
+      ]
+    }
+  },
+  {
+    "id": "pocket-cards",
+    "name_en": "Pocket Cards",
+    "name_ar": "بطاقات الجيب",
+    "categories": [
+      "apps",
+      "components"
+    ],
+    "mode": "light",
+    "tags": [
+      "Mobile",
+      "Consumer App",
+      "Bottom Sheet",
+      "44px Touch",
+      "Berry Accent"
+    ],
+    "summary_ar": "مجموعة واجهات جوال من بطاقات متراكبة ولوحات سفلية وأهداف لمس 44px ولون توتي على خلفية رمادية باردة.",
+    "summary_en": "A consumer mobile kit of stacked cards and bottom sheets, 44px touch targets and a berry accent on a cool grey canvas.",
+    "tokens": {
+      "--bg": "#F6F7F9",
+      "--surface": "#FFFFFF",
+      "--ink": "#10141C",
+      "--muted": "#5B6576",
+      "--line": "#E4E7EC",
+      "--accent": "#B4236A",
+      "--accent-ink": "#FFFFFF",
+      "--radius-card": "22px",
+      "--radius-btn": "14px",
+      "--font-display": "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+      "--font-body": "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+      "--ease": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "--shadow": "0 1px 2px rgba(16,20,28,0.06), 0 8px 24px rgba(16,20,28,0.08)"
+    },
+    "preview_type": "mobile-card",
+    "engineering": {
+      "architecture": "mobile-app",
+      "pages": [
+        "الرئيسية · Home",
+        "الاستكشاف · Explore",
+        "التحليلات · Analytics",
+        "الدفع · Checkout",
+        "الإعدادات والقياسات · Specs"
+      ],
+      "base_grid_px": 8,
+      "container_max_px": 430,
+      "columns": "4-col mobile (16px gutter)",
+      "outer_radius_px": 22,
+      "card_padding_px": 24,
+      "inner_radius_px": 14,
+      "radius_formula": "R_inner (14px) = max(4px, R_outer (22px) - inset)",
+      "min_tap_target_px": 44,
+      "type_scale": {
+        "display": "clamp(32px, 4.5vw, 56px) / 1.06 / -0.03em",
+        "h1": "clamp(24px, 3vw, 36px) / 1.15 / -0.02em",
+        "h2": "20px / 1.25 / -0.015em",
+        "body": "15px / 1.55 / 0em",
+        "caption": "12px / 1.4 / +0.01em",
+        "mono": "12px / 1.4 / tabular-nums"
+      },
+      "motion": {
+        "curve": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "hover_ms": 140,
+        "transition_ms": 220,
+        "press_scale": 0.96,
+        "spring": "stiffness: 380, damping: 32, mass: 1"
+      },
+      "contrast_target": "WCAG AA ≥ 4.5:1 body / ≥ 3:1 UI borders",
+      "breakpoints_px": [
+        375,
+        768,
+        1024,
+        1280,
+        1440
+      ]
+    }
+  },
+  {
+    "id": "choreo-dark",
+    "name_en": "Choreo Dark",
+    "name_ar": "كوريغرافيا داكنة",
+    "categories": [
+      "motion-shaders",
+      "components",
+      "apps"
+    ],
+    "mode": "dark",
+    "tags": [
+      "Choreography",
+      "Springs",
+      "Shared Element",
+      "Micro-UI",
+      "Lime Accent"
+    ],
+    "summary_ar": "تصميم حركة على مسرح داكن: انتقالات بعناصر مشتركة ونوابض مضبوطة ولون ليموني للجزء المتحرك.",
+    "summary_en": "Motion choreography on a dark stage: shared-element transitions, tuned springs and a lime accent for the moving part.",
+    "tokens": {
+      "--bg": "#0A0B0F",
+      "--surface": "#14161F",
+      "--ink": "#F4F6FC",
+      "--muted": "#939BB2",
+      "--line": "rgba(255,255,255,0.10)",
+      "--accent": "#A3E635",
+      "--accent-ink": "#0E1A02",
+      "--radius-card": "20px",
+      "--radius-btn": "12px",
+      "--font-display": "'Plus Jakarta Sans', system-ui, sans-serif",
+      "--font-body": "'Inter', system-ui, sans-serif",
+      "--ease": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "--shadow": "0 0 0 1px rgba(255,255,255,0.06), 0 12px 32px rgba(0,0,0,0.45)"
+    },
+    "preview_type": "interactive-controls",
+    "engineering": {
+      "architecture": "component-system",
+      "pages": [
+        "الأساسيات · Foundations",
+        "الأزرار والحالات · Controls",
+        "النماذج وOTP · Forms",
+        "الحركة · Motion Lab",
+        "المواصفات · Token Sheet"
+      ],
+      "base_grid_px": 4,
+      "container_max_px": 430,
+      "columns": "12-col Swiss (16px gutter)",
+      "outer_radius_px": 20,
+      "card_padding_px": 24,
+      "inner_radius_px": 12,
+      "radius_formula": "R_inner (12px) = max(4px, R_outer (20px) - inset)",
+      "min_tap_target_px": 44,
+      "type_scale": {
+        "display": "clamp(32px, 4.5vw, 56px) / 1.06 / -0.03em",
+        "h1": "clamp(24px, 3vw, 36px) / 1.15 / -0.02em",
+        "h2": "20px / 1.25 / -0.015em",
+        "body": "15px / 1.55 / 0em",
+        "caption": "12px / 1.4 / +0.01em",
+        "mono": "12px / 1.4 / tabular-nums"
+      },
+      "motion": {
+        "curve": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "hover_ms": 140,
+        "transition_ms": 220,
+        "press_scale": 0.96,
+        "spring": "stiffness: 380, damping: 32, mass: 1"
+      },
+      "contrast_target": "WCAG AA ≥ 4.5:1 body / ≥ 3:1 UI borders",
+      "breakpoints_px": [
+        375,
+        768,
+        1024,
+        1280,
+        1440
+      ]
+    }
+  },
+  {
+    "id": "soft-bevel",
+    "name_en": "Soft Bevel",
+    "name_ar": "الحواف الناعمة",
+    "categories": [
+      "apps",
+      "components",
+      "branding-icons"
+    ],
+    "mode": "light",
+    "tags": [
+      "Tactile",
+      "Soft Bevel",
+      "Creative Tool",
+      "Warm Neutral",
+      "Playful"
+    ],
+    "summary_ar": "أداة إبداعية مرحة بعناصر تحكم ذات حواف ناعمة ودرجات محايدة دافئة ولون لافندر يدعو للمس.",
+    "summary_en": "A playful creative tool with soft bevelled controls, warm neutrals and a lavender accent that feels touchable.",
+    "tokens": {
+      "--bg": "#F4F2ED",
+      "--surface": "#FFFDF9",
+      "--ink": "#181715",
+      "--muted": "#67635A",
+      "--line": "#E2DDD2",
+      "--accent": "#6E56CF",
+      "--accent-ink": "#FFFFFF",
+      "--radius-card": "24px",
+      "--radius-btn": "16px",
+      "--font-display": "'Nunito', system-ui, sans-serif",
+      "--font-body": "'Nunito', system-ui, sans-serif",
+      "--ease": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "--shadow": "0 1px 2px rgba(24,23,21,0.06), 0 8px 24px rgba(24,23,21,0.08)"
+    },
+    "preview_type": "mobile-card",
+    "engineering": {
+      "architecture": "mobile-app",
+      "pages": [
+        "الرئيسية · Home",
+        "الاستكشاف · Explore",
+        "التحليلات · Analytics",
+        "الدفع · Checkout",
+        "الإعدادات والقياسات · Specs"
+      ],
+      "base_grid_px": 8,
+      "container_max_px": 430,
+      "columns": "4-col mobile (16px gutter)",
+      "outer_radius_px": 24,
+      "card_padding_px": 24,
+      "inner_radius_px": 16,
+      "radius_formula": "R_inner (16px) = max(4px, R_outer (24px) - inset)",
+      "min_tap_target_px": 44,
+      "type_scale": {
+        "display": "clamp(32px, 4.5vw, 56px) / 1.06 / -0.03em",
+        "h1": "clamp(24px, 3vw, 36px) / 1.15 / -0.02em",
+        "h2": "20px / 1.25 / -0.015em",
+        "body": "15px / 1.55 / 0em",
+        "caption": "12px / 1.4 / +0.01em",
+        "mono": "12px / 1.4 / tabular-nums"
+      },
+      "motion": {
+        "curve": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "hover_ms": 140,
+        "transition_ms": 220,
+        "press_scale": 0.96,
+        "spring": "stiffness: 380, damping: 32, mass: 1"
+      },
+      "contrast_target": "WCAG AA ≥ 4.5:1 body / ≥ 3:1 UI borders",
+      "breakpoints_px": [
+        375,
+        768,
+        1024,
+        1280,
+        1440
+      ]
+    }
+  },
+  {
+    "id": "midnight-launch",
+    "name_en": "Midnight Launch",
+    "name_ar": "إطلاق منتصف الليل",
+    "categories": [
+      "websites",
+      "dashboards",
+      "motion-shaders"
+    ],
+    "mode": "dark",
+    "tags": [
+      "Dark Flagship",
+      "Product Launch",
+      "Bento Grid",
+      "Hairline 8%",
+      "Mono KPI"
+    ],
+    "summary_ar": "صفحة إطلاق رئيسية داكنة: شبكات بينتو وخطوط شعرية 8% ومؤشرات بخط أحادي المسافة ولون وردي بقدر محدود.",
+    "summary_en": "A dark flagship launch page: bento grids, 8% hairlines, monospace KPIs and a pink accent used sparingly.",
+    "tokens": {
+      "--bg": "#090A0D",
+      "--surface": "#12141A",
+      "--ink": "#F3F4F6",
+      "--muted": "#8B91A0",
+      "--line": "rgba(255,255,255,0.09)",
+      "--accent": "#F472B6",
+      "--accent-ink": "#1F0614",
+      "--radius-card": "24px",
+      "--radius-btn": "999px",
+      "--font-display": "'Albert Sans', system-ui, sans-serif",
+      "--font-body": "'Albert Sans', system-ui, sans-serif",
+      "--ease": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "--shadow": "0 0 0 1px rgba(255,255,255,0.06), 0 12px 32px rgba(0,0,0,0.45)"
+    },
+    "preview_type": "hero-card",
+    "engineering": {
+      "architecture": "multi-page-web",
+      "pages": [
+        "الرئيسية · Home",
+        "المميزات · Features",
+        "الأعمال · Case Study",
+        "الأسعار · Pricing",
+        "الدليل الهندسي · Specs"
+      ],
+      "base_grid_px": 8,
+      "container_max_px": 1240,
+      "columns": "12-col (24px gutter)",
+      "outer_radius_px": 24,
+      "card_padding_px": 24,
+      "inner_radius_px": 16,
+      "radius_formula": "R_inner (16px) = max(4px, R_outer (24px) - inset)",
+      "min_tap_target_px": 44,
+      "type_scale": {
+        "display": "clamp(32px, 4.5vw, 56px) / 1.06 / -0.03em",
+        "h1": "clamp(24px, 3vw, 36px) / 1.15 / -0.02em",
+        "h2": "20px / 1.25 / -0.015em",
+        "body": "15px / 1.55 / 0em",
+        "caption": "12px / 1.4 / +0.01em",
+        "mono": "12px / 1.4 / tabular-nums"
+      },
+      "motion": {
+        "curve": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "hover_ms": 140,
+        "transition_ms": 220,
+        "press_scale": 0.96,
+        "spring": "stiffness: 380, damping: 32, mass: 1"
+      },
+      "contrast_target": "WCAG AA ≥ 4.5:1 body / ≥ 3:1 UI borders",
+      "breakpoints_px": [
+        375,
+        768,
+        1024,
+        1280,
+        1440
+      ]
+    }
+  },
+  {
+    "id": "arabic-rtl-fintech",
+    "name_en": "Arabic RTL Sovereign Fintech",
+    "name_ar": "النظام العربي RTL للبنوك الرقمية والمنصات المالية",
+    "categories": [
+      "apps",
+      "dashboards",
+      "websites"
+    ],
+    "mode": "dark",
+    "tags": [
+      "Arabic RTL",
+      "Fintech",
+      "Emerald Signal",
+      "Logical CSS",
+      "Tabular Numbers"
+    ],
+    "summary_ar": "نظام عربي أصيل بـ dir=rtl وخصائص CSS منطقية (margin-inline / padding-inline)، أرقام محاذية بـ tabular-nums وتباين WCAG AAA داكن.",
+    "summary_en": "Native Arabic RTL financial system built with logical CSS properties, tabular-nums precision, calm emerald/gold signals, and AAA dark contrast.",
+    "tokens": {
+      "--bg": "#070B0E",
+      "--surface": "#10171D",
+      "--ink": "#F1F5F9",
+      "--muted": "#8DA0B2",
+      "--line": "rgba(255,255,255,0.10)",
+      "--accent": "#10B981",
+      "--accent-ink": "#041610",
+      "--radius-card": "20px",
+      "--radius-btn": "12px",
+      "--font-display": "'IBM Plex Sans Arabic', 'Tajawal', system-ui, sans-serif",
+      "--font-body": "'IBM Plex Sans Arabic', 'Tajawal', system-ui, sans-serif",
+      "--ease": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "--shadow": "0 14px 36px rgba(0,0,0,0.42)"
+    },
+    "preview_type": "kpi-dashboard",
+    "rtl": true,
+    "engineering": {
+      "architecture": "saas-dashboard",
+      "pages": [
+        "النظرة العامة · Overview",
+        "التحليلات · Analytics",
+        "المشاريع · Projects",
+        "الفوترة · Billing",
+        "المكوّنات والقياسات · Specs"
+      ],
+      "base_grid_px": 8,
+      "container_max_px": 1440,
+      "columns": "12-col (24px gutter)",
+      "outer_radius_px": 20,
+      "card_padding_px": 24,
+      "inner_radius_px": 12,
+      "radius_formula": "R_inner (12px) = max(4px, R_outer (20px) - inset)",
+      "min_tap_target_px": 44,
+      "type_scale": {
+        "display": "clamp(32px, 4.5vw, 56px) / 1.06 / -0.03em",
+        "h1": "clamp(24px, 3vw, 36px) / 1.15 / -0.02em",
+        "h2": "20px / 1.25 / -0.015em",
+        "body": "15px / 1.55 / 0em",
+        "caption": "12px / 1.4 / +0.01em",
+        "mono": "12px / 1.4 / tabular-nums"
+      },
+      "motion": {
+        "curve": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "hover_ms": 140,
+        "transition_ms": 220,
+        "press_scale": 0.96,
+        "spring": "stiffness: 380, damping: 32, mass: 1"
+      },
+      "contrast_target": "WCAG AA ≥ 4.5:1 body / ≥ 3:1 UI borders",
+      "breakpoints_px": [
+        375,
+        768,
+        1024,
+        1280,
+        1440
+      ]
+    }
+  },
+  {
+    "id": "icon-brand-grid",
+    "name_en": "Optical Icon & Brand Grid System",
+    "name_ar": "نظام الشبكة البصرية للأيقونات والشعارات والهويات",
+    "categories": [
+      "branding-icons",
+      "components"
+    ],
+    "mode": "light",
+    "tags": [
+      "1024px Grid",
+      "Squircle",
+      "24px Keylines",
+      "Stroke 1.75px",
+      "Brand Book"
+    ],
+    "summary_ar": "نظام متكامل لهندسة أيقونات التطبيقات (1024px squircle، خطوط إرشادية 24px بسماكة 1.75px) مع اختبارات التصغير من 16px إلى 512px ودليل هوية كامل.",
+    "summary_en": "Complete optical icon & brand engineering kit: 1024px squircle grid, 24px keylines with 1.75px stroke, 16px-to-512px legibility tests, and brand sheet.",
+    "tokens": {
+      "--bg": "#F8F8F7",
+      "--surface": "#FFFFFF",
+      "--ink": "#121212",
+      "--muted": "#666666",
+      "--line": "#E5E5E3",
+      "--accent": "#0F766E",
+      "--accent-ink": "#FFFFFF",
+      "--radius-card": "18px",
+      "--radius-btn": "10px",
+      "--font-display": "'Plus Jakarta Sans', 'Inter', sans-serif",
+      "--font-body": "'IBM Plex Mono', monospace",
+      "--ease": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+      "--shadow": "0 6px 20px rgba(18,18,18,0.06)"
+    },
+    "preview_type": "logo-icon-grid",
+    "engineering": {
+      "architecture": "brand-icon-kit",
+      "pages": [
+        "الهوية · Brand Book",
+        "الأيقونات · 1024px Grid",
+        "الخطوط · Type Scale",
+        "الألوان · Palette",
+        "التصدير · Export Kit"
+      ],
+      "base_grid_px": 8,
+      "container_max_px": 430,
+      "columns": "12-col Swiss (16px gutter)",
+      "outer_radius_px": 18,
+      "card_padding_px": 16,
+      "inner_radius_px": 10,
+      "radius_formula": "R_inner (10px) = max(4px, R_outer (18px) - inset)",
+      "min_tap_target_px": 44,
+      "type_scale": {
+        "display": "clamp(32px, 4.5vw, 56px) / 1.06 / -0.03em",
+        "h1": "clamp(24px, 3vw, 36px) / 1.15 / -0.02em",
+        "h2": "20px / 1.25 / -0.015em",
+        "body": "15px / 1.55 / 0em",
+        "caption": "12px / 1.4 / +0.01em",
+        "mono": "12px / 1.4 / tabular-nums"
+      },
+      "motion": {
+        "curve": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "hover_ms": 140,
+        "transition_ms": 220,
+        "press_scale": 0.96,
+        "spring": "stiffness: 380, damping: 32, mass: 1"
+      },
+      "contrast_target": "WCAG AA ≥ 4.5:1 body / ≥ 3:1 UI borders",
+      "breakpoints_px": [
+        375,
+        768,
+        1024,
+        1280,
+        1440
+      ]
+    }
+  },
+  {
+    "id": "rail-grid",
+    "name_en": "Rail Grid",
+    "name_ar": "شبكة القضبان",
+    "categories": [
+      "websites",
+      "desktop",
+      "components"
+    ],
+    "mode": "light",
+    "tags": [
+      "Cobalt",
+      "Product Hub",
+      "1024px Grid",
+      "Tool Directory",
+      "Minimal"
+    ],
+    "summary_ar": "مركز منتجات بسيط على شبكة قضبان متقطعة بعرض 1024px وزوايا صغيرة 6-12px وروابط كوبالت وظهور متتابع مع التمرير.",
+    "summary_en": "A minimal product hub on a 1024px dashed rail grid, small 6-12px radii, cobalt links and staggered scroll reveals.",
+    "tokens": {
+      "--bg": "#F6F6F4",
+      "--surface": "#FDFDFC",
+      "--ink": "#212223",
+      "--muted": "#585858",
+      "--line": "#E9E9E4",
+      "--accent": "#1D4ED8",
+      "--accent-ink": "#FFFFFF",
+      "--radius-card": "12px",
+      "--radius-btn": "8px",
+      "--font-display": "'Inter', system-ui, sans-serif",
+      "--font-body": "'Inter', system-ui, sans-serif",
+      "--ease": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "--shadow": "0 1px 2px rgba(33,34,35,0.06), 0 8px 24px rgba(33,34,35,0.08)"
+    },
+    "preview_type": "desktop-shell",
+    "engineering": {
+      "architecture": "desktop-software",
+      "pages": [
+        "مساحة العمل · Workspace",
+        "مفاهيم AI · Concepts",
+        "دراسات الحالة · Case Studies",
+        "المكتبة · AI Guide",
+        "القياسات · Specs"
+      ],
+      "base_grid_px": 8,
+      "container_max_px": 1024,
+      "columns": "12-col with 40px side rails & 1px dashed borders",
+      "outer_radius_px": 12,
+      "card_padding_px": 16,
+      "inner_radius_px": 6,
+      "radius_formula": "sm 6px · md 8px · lg 12px · pill 999px",
+      "min_tap_target_px": 40,
+      "type_scale": {
+        "display": "clamp(38px, 4.6vw, 58px) / 1.04 / -0.05em",
+        "h1": "clamp(32px, 3.8vw, 44px) / 1.12 / -0.04em",
+        "h2": "24px / 1.25 / -0.025em",
+        "body": "16px / 1.72 / 0em",
+        "caption": "12px / 1.4 / +0.07em",
+        "mono": "13px / 1.4 / tabular-nums"
+      },
+      "motion": {
+        "curve": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "hover_ms": 150,
+        "transition_ms": 220,
+        "press_scale": 0.97,
+        "spring": "scroll-reveal 700ms + 40ms stagger"
+      },
+      "contrast_target": "WCAG AA >= 4.5:1 (blue-text #0D7FD0)",
+      "breakpoints_px": [
+        375,
+        768,
+        920,
+        1024,
+        1440
+      ]
+    }
+  },
+  {
+    "id": "meadow-grid",
+    "name_en": "Meadow Grid",
+    "name_ar": "شبكة المرج",
+    "categories": [
+      "dashboards",
+      "websites"
+    ],
+    "mode": "light",
+    "tags": [
+      "Energy SaaS",
+      "Forest Ink",
+      "Sunflower",
+      "Data Viz",
+      "Warm Paper"
+    ],
+    "summary_ar": "تحليلات طاقة ومناخ على ورق دافئ: حبر أخضر غابي وخمس درجات دلالية للمصادر ولون تركيز بلون دوّار الشمس.",
+    "summary_en": "Energy and climate analytics on warm paper: forest-green ink, five semantic source hues and a sunflower focus colour.",
+    "tokens": {
+      "--bg": "#FBFAF3",
+      "--surface": "#F4F2E8",
+      "--ink": "#0F2A1E",
+      "--muted": "#3F6155",
+      "--line": "#E0DCC9",
+      "--accent": "#F2C230",
+      "--accent-ink": "#1F1A04",
+      "--radius-card": "14px",
+      "--radius-btn": "8px",
+      "--font-display": "'Albert Sans', system-ui, sans-serif",
+      "--font-body": "'Work Sans', system-ui, sans-serif",
+      "--ease": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "--shadow": "0 1px 2px rgba(15,42,30,0.06), 0 8px 24px rgba(15,42,30,0.08)"
+    },
+    "preview_type": "dashboard-card",
+    "engineering": {
+      "architecture": "saas-dashboard",
+      "pages": [
+        "اللوحة · Grid Overview",
+        "الطاقة · Solar & HVAC",
+        "الذروة · Peak Shaving",
+        "الفواتير · Savings ROI",
+        "القياسات · Specs"
+      ],
+      "base_grid_px": 8,
+      "container_max_px": 1200,
+      "columns": "12-col data grid (16px gutter)",
+      "outer_radius_px": 14,
+      "card_padding_px": 20,
+      "inner_radius_px": 8,
+      "radius_formula": "R_inner (8px) = max(4px, R_outer (14px) - 6px)",
+      "min_tap_target_px": 44,
+      "type_scale": {
+        "display": "clamp(44px, 7.4vw, 108px) / 0.98 / -0.03em",
+        "h1": "clamp(28px, 3.6vw, 44px) / 1.1 / -0.025em",
+        "h2": "20px / 1.25 / -0.015em",
+        "body": "15px / 1.55 / 0em",
+        "caption": "11px / 1.4 / +0.13em",
+        "mono": "12px / 1.4 / Roboto Mono tabular-nums"
+      },
+      "motion": {
+        "curve": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "hover_ms": 140,
+        "transition_ms": 350,
+        "press_scale": 0.97,
+        "spring": "gdFade 350ms + gdPulse 2400ms volt glow"
+      },
+      "contrast_target": "WCAG AAA forest ink #06251B on #FBFAF3 & #C3F53C",
+      "breakpoints_px": [
+        375,
+        768,
+        1024,
+        1200,
+        1440
+      ]
+    }
+  },
+  {
+    "id": "pine-voyage",
+    "name_en": "Pine Voyage",
+    "name_ar": "رحلة الصنوبر",
+    "categories": [
+      "websites",
+      "motion-shaders"
+    ],
+    "mode": "dark",
+    "tags": [
+      "Zero Radius",
+      "Pine Black",
+      "Brass",
+      "Editorial Serif",
+      "Slow Reveal"
+    ],
+    "summary_ar": "حملات سفر تحريرية داكنة: خلفية صنوبرية سوداء وزوايا مربعة صارمة ولمسات نحاسية وظهور بطيء ضبابي للواجهة.",
+    "summary_en": "Dark editorial travel campaigns: pine-black canvas, strict square corners, brass accents and slow blurred hero reveals.",
+    "tokens": {
+      "--bg": "#0B1713",
+      "--surface": "#16281F",
+      "--ink": "#F1F0E7",
+      "--muted": "#B4C0B0",
+      "--line": "#263B30",
+      "--accent": "#D9A441",
+      "--accent-ink": "#0B1713",
+      "--radius-card": "0px",
+      "--radius-btn": "0px",
+      "--font-display": "'Newsreader', Georgia, serif",
+      "--font-body": "'DM Sans', system-ui, sans-serif",
+      "--ease": "cubic-bezier(0.2, 0.7, 0.15, 1)",
+      "--shadow": "0 0 0 1px rgba(255,255,255,0.06), 0 12px 32px rgba(0,0,0,0.45)"
+    },
+    "preview_type": "hero-card",
+    "engineering": {
+      "architecture": "multi-page-web",
+      "pages": [
+        "الواجهة · Hero Portal",
+        "الوجهات · Destinations",
+        "المسارات · Itineraries",
+        "العضوية · Passes",
+        "القياسات · Specs"
+      ],
+      "base_grid_px": 8,
+      "container_max_px": 1280,
+      "columns": "12-col architectural grid (0px radius)",
+      "outer_radius_px": 0,
+      "card_padding_px": 24,
+      "inner_radius_px": 0,
+      "radius_formula": "Strict 0px architectural corners across cards & CTAs",
+      "min_tap_target_px": 44,
+      "type_scale": {
+        "display": "clamp(38px, 5vw, 68px) / 1.02 / -0.02em",
+        "h1": "clamp(28px, 3.4vw, 42px) / 1.12 / -0.015em",
+        "h2": "22px / 1.25 / -0.01em",
+        "body": "15px / 1.65 / 0em",
+        "caption": "12px / 1.4 / +0.08em",
+        "mono": "12px / 1.4 / tabular-nums"
+      },
+      "motion": {
+        "curve": "cubic-bezier(0.2, 0.7, 0.15, 1)",
+        "hover_ms": 180,
+        "transition_ms": 350,
+        "press_scale": 0.98,
+        "spring": "hero-in 1300ms from blur(11px) + 22s portal orbit"
+      },
+      "contrast_target": "WCAG AAA #F1F0E7 on #0B1713",
+      "breakpoints_px": [
+        375,
+        768,
+        1024,
+        1280,
+        1440
+      ]
+    }
+  },
+  {
+    "id": "plain-press",
+    "name_en": "Plain Press",
+    "name_ar": "المطبعة البسيطة",
+    "categories": [
+      "branding-icons",
+      "websites",
+      "motion-shaders"
+    ],
+    "mode": "light",
+    "tags": [
+      "Trend Book",
+      "Weight 400 Only",
+      "Paper Mono",
+      "3D Scroll Tilt",
+      "Zero Accent"
+    ],
+    "summary_ar": "معرض تحريري مصمم ككتاب اتجاهات مطبوع: ورق وأسود فقط، ووزن خط واحد، وزوايا مربعة، وميلان ثلاثي الأبعاد خفيف مع التمرير.",
+    "summary_en": "An editorial gallery set like a printed trend book: paper and black only, one weight, square corners and a gentle 3D scroll tilt.",
+    "tokens": {
+      "--bg": "#F7F7F2",
+      "--surface": "#FFFFFF",
+      "--ink": "#000000",
+      "--muted": "#55554F",
+      "--line": "#DFDFD6",
+      "--accent": "#000000",
+      "--accent-ink": "#F7F7F2",
+      "--radius-card": "0px",
+      "--radius-btn": "0px",
+      "--font-display": "'Instrument Sans', system-ui, sans-serif",
+      "--font-body": "'Instrument Serif', Georgia, serif",
+      "--ease": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "--shadow": "0 1px 2px rgba(0,0,0,0.06), 0 8px 24px rgba(0,0,0,0.08)"
+    },
+    "preview_type": "logo-icon-grid",
+    "engineering": {
+      "architecture": "brand-icon-kit",
+      "pages": [
+        "ترندات 2026 · 10 Trends",
+        "المعرض · Poster Strip",
+        "الطباعة · Weight 400",
+        "الحركة · 3D Tilt & Audio",
+        "القياسات · Specs"
+      ],
+      "base_grid_px": 4,
+      "container_max_px": 1440,
+      "columns": "Full-bleed horizontal strips (320px mobile / 440px md, 16px gap)",
+      "outer_radius_px": 0,
+      "card_padding_px": 24,
+      "inner_radius_px": 0,
+      "radius_formula": "0px radius, 0 shadow — typography scale & photography carry hierarchy",
+      "min_tap_target_px": 44,
+      "type_scale": {
+        "display": "48px / 48px (1.0) / 400 regular",
+        "h1": "30px / 36px / 400 regular",
+        "h2": "24px / 32px / 400 regular",
+        "body": "16px / 24px / 400 serif",
+        "caption": "14px / 20px / italic on hover",
+        "mono": "12px / 1.4 / tabular-nums"
+      },
+      "motion": {
+        "curve": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "hover_ms": 140,
+        "transition_ms": 340,
+        "press_scale": 0.98,
+        "spring": "open 340ms / close 260ms / 6deg perspective(1000px) scroll tilt + 0.42s click audio"
+      },
+      "contrast_target": "WCAG AAA 19.6:1 (#000000 on #F7F7F2)",
+      "breakpoints_px": [
+        375,
+        768,
+        1024,
+        1280,
+        1440
+      ]
+    }
+  },
+  {
+    "id": "rose-glass",
+    "name_en": "Rose Glass",
+    "name_ar": "الزجاج الوردي",
+    "categories": [
+      "apps",
+      "components"
+    ],
+    "mode": "dark",
+    "tags": [
+      "Mobile",
+      "Glassmorphism",
+      "Floating Pill Nav",
+      "Rose Quartz",
+      "Wellness"
+    ],
+    "summary_ar": "شاشات عافية زجاجية داكنة ببطاقات مصقعة 24px وتنقل عائم على شكل كبسولة ولون كوارتز وردي.",
+    "summary_en": "Dark glass wellness screens with 24px frosted cards, a floating pill navigation and a rose-quartz accent.",
+    "tokens": {
+      "--bg": "#141417",
+      "--surface": "#1F2026",
+      "--ink": "#F6F6F8",
+      "--muted": "#9CA0AB",
+      "--line": "#2F313A",
+      "--accent": "#F0A6CA",
+      "--accent-ink": "#2A0F1E",
+      "--radius-card": "24px",
+      "--radius-btn": "999px",
+      "--font-display": "'Urbanist', system-ui, sans-serif",
+      "--font-body": "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+      "--ease": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "--shadow": "0 0 0 1px rgba(255,255,255,0.06), 0 12px 32px rgba(0,0,0,0.45)"
+    },
+    "preview_type": "mobile-card",
+    "engineering": {
+      "architecture": "mobile-app",
+      "pages": [
+        "التطبيق · Serene Home",
+        "الذكاء · NEXORA AI",
+        "المالية · CLEVER KPIs",
+        "الصحة · Symptom Chips",
+        "القياسات · iOS Specs"
+      ],
+      "base_grid_px": 8,
+      "container_max_px": 393,
+      "columns": "iPhone 393pt viewport · 16px edge padding · floating pill nav",
+      "outer_radius_px": 24,
+      "card_padding_px": 16,
+      "inner_radius_px": 14,
+      "radius_formula": "R_card 24px · Floating glass nav 216x50 (R 14px) · Pill CTA 999px",
+      "min_tap_target_px": 44,
+      "type_scale": {
+        "display": "36px / 1.08 / -0.025em",
+        "h1": "26px / 1.18 / -0.02em",
+        "h2": "19px / 1.25 / -0.01em",
+        "body": "15px / 1.5 / 0em",
+        "caption": "12px / 1.35 / +0.01em",
+        "mono": "34px / 1.05 / bold KPI tabular-nums"
+      },
+      "motion": {
+        "curve": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "hover_ms": 140,
+        "transition_ms": 670,
+        "press_scale": 0.96,
+        "spring": "2.5s showcase cadence · 670ms ease-in-out carousel slide"
+      },
+      "contrast_target": "WCAG AA >= 4.5:1 + status pills (Taken/Missed/Upcoming)",
+      "breakpoints_px": [
+        375,
+        393,
+        430,
+        768,
+        1024
+      ]
+    }
+  },
+  {
+    "id": "warm-obsidian",
+    "name_en": "Warm Obsidian",
+    "name_ar": "السبج الدافئ",
+    "categories": [
+      "apps",
+      "dashboards",
+      "branding-icons"
+    ],
+    "mode": "dark",
+    "tags": [
+      "Brand Flagship",
+      "Case Wall",
+      "Jade Accent",
+      "Warm Obsidian",
+      "Reel Motion"
+    ],
+    "summary_ar": "واجهة علامة رئيسية داكنة دافئة: أسطح بلون السبج ولون يشمي وزوايا متداخلة من 20 إلى 12px وجدار أعمال متحرك.",
+    "summary_en": "A warm-dark brand flagship: obsidian surfaces, a jade accent, concentric 20 to 12px radii and reel-like case walls.",
+    "tokens": {
+      "--bg": "#1C1815",
+      "--surface": "#26211D",
+      "--ink": "#F8F5F0",
+      "--muted": "#A89F96",
+      "--line": "#3A322C",
+      "--accent": "#3FB68B",
+      "--accent-ink": "#04150E",
+      "--radius-card": "20px",
+      "--radius-btn": "999px",
+      "--font-display": "'Bricolage Grotesque', system-ui, sans-serif",
+      "--font-body": "'Geist', system-ui, sans-serif",
+      "--ease": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "--shadow": "0 0 0 1px rgba(255,255,255,0.06), 0 12px 32px rgba(0,0,0,0.45)"
+    },
+    "preview_type": "mobile-card",
+    "engineering": {
+      "architecture": "mobile-app",
+      "pages": [
+        "الرئيسية · Home",
+        "الاستكشاف · Explore",
+        "التحليلات · Analytics",
+        "الدفع · Checkout",
+        "الإعدادات والقياسات · Specs"
+      ],
+      "base_grid_px": 8,
+      "container_max_px": 430,
+      "columns": "4-col mobile / 12-col bento (16px gutter)",
+      "outer_radius_px": 20,
+      "card_padding_px": 16,
+      "inner_radius_px": 12,
+      "radius_formula": "R_inner (12px) = max(4px, R_outer (20px) - 8px)",
+      "min_tap_target_px": 44,
+      "type_scale": {
+        "display": "clamp(32px, 4.5vw, 54px) / 1.06 / -0.03em",
+        "h1": "clamp(24px, 3vw, 34px) / 1.15 / -0.02em",
+        "h2": "20px / 1.25 / -0.015em",
+        "body": "15px / 1.55 / 0em",
+        "caption": "12px / 1.4 / +0.01em",
+        "mono": "12px / 1.4 / tabular-nums"
+      },
+      "motion": {
+        "curve": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "hover_ms": 140,
+        "transition_ms": 240,
+        "press_scale": 0.96,
+        "spring": "stiffness: 400, damping: 32"
+      },
+      "contrast_target": "WCAG AA >= 4.5:1 warm ivory on obsidian",
+      "breakpoints_px": [
+        375,
+        430,
+        768,
+        1024,
+        1440
+      ]
+    }
+  },
+  {
+    "id": "catalog-mono",
+    "name_en": "Catalog Mono",
+    "name_ar": "الكتالوج الأحادي",
+    "categories": [
+      "websites",
+      "components"
+    ],
+    "mode": "light",
+    "tags": [
+      "Marketplace",
+      "Weight 400-600",
+      "4:3 Product Cards",
+      "Neutral",
+      "Skeleton Fade"
+    ],
+    "summary_ar": "سوق محايد بالأبيض والأسود: بطاقات منتجات 4:3 وأزرار 46px وأوزان خط من 400 إلى 600 فقط وتلاشي هياكل التحميل.",
+    "summary_en": "A neutral black-and-white marketplace: 4:3 product cards, 46px buttons, weights 400 to 600 only and skeleton fades.",
+    "tokens": {
+      "--bg": "#FFFFFF",
+      "--surface": "#F4F4F4",
+      "--ink": "#0A0A0A",
+      "--muted": "#5E5E5E",
+      "--line": "#E6E6E6",
+      "--accent": "#1E1E1E",
+      "--accent-ink": "#FFFFFF",
+      "--radius-card": "12px",
+      "--radius-btn": "10px",
+      "--font-display": "'Work Sans', system-ui, sans-serif",
+      "--font-body": "'Work Sans', system-ui, sans-serif",
+      "--ease": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "--shadow": "0 1px 2px rgba(10,10,10,0.06), 0 8px 24px rgba(10,10,10,0.08)"
+    },
+    "preview_type": "hero-card",
+    "engineering": {
+      "architecture": "multi-page-web",
+      "pages": [
+        "الكتالوج · Catalog",
+        "المنتج · UI Kit Detail",
+        "المكوّنات · Components",
+        "الأسعار · Pro Access",
+        "القياسات · Specs"
+      ],
+      "base_grid_px": 8,
+      "container_max_px": 1224,
+      "columns": "4:3 product cards · 10-12px card radius · 46px buttons",
+      "outer_radius_px": 12,
+      "card_padding_px": 16,
+      "inner_radius_px": 8,
+      "radius_formula": "Cards 10-12px · Buttons 10px · Pricing cards 18px · Footer 24px",
+      "min_tap_target_px": 46,
+      "type_scale": {
+        "display": "clamp(40px, 5vw, 64px) / 1.05 / 600 semibold",
+        "h1": "32px / 1.15 / 600",
+        "h2": "26px / 1.2 / 600",
+        "body": "16px / 1.55 / 400",
+        "caption": "14px / 1.4 / #999999",
+        "mono": "13px / 1.4 / tabular-nums"
+      },
+      "motion": {
+        "curve": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "hover_ms": 140,
+        "transition_ms": 220,
+        "press_scale": 0.97,
+        "spring": "skeleton fade + blur-to-sharp hero + carousel progress ring"
+      },
+      "contrast_target": "WCAG AAA #000000 on #FFFFFF + semantic #CAFC00 / #2F6BF5 / Gold Pro",
+      "breakpoints_px": [
+        375,
+        816,
+        1024,
+        1224,
+        1440
+      ]
+    }
+  },
+  {
+    "id": "italic-agency",
+    "name_en": "Italic Agency",
+    "name_ar": "وكالة الخط المائل",
+    "categories": [
+      "websites",
+      "branding-icons"
+    ],
+    "mode": "light",
+    "tags": [
+      "Agency",
+      "Italic Serif Headlines",
+      "Brick Red",
+      "Mono Badges",
+      "Case Studies"
+    ],
+    "summary_ar": "ملف أعمال لوكالة بعناوين بخط سيريف مائل داخل السطر وشارات أقسام بخط أحادي المسافة وأزرار 56px ولون أحمر طوبي.",
+    "summary_en": "An agency portfolio with inline italic serif headlines, mono section badges, 56px calls to action and a brick-red accent.",
+    "tokens": {
+      "--bg": "#FFFFFF",
+      "--surface": "#F4F4F5",
+      "--ink": "#0A0B12",
+      "--muted": "#666666",
+      "--line": "#E4E4E8",
+      "--accent": "#B42318",
+      "--accent-ink": "#FFFFFF",
+      "--radius-card": "12px",
+      "--radius-btn": "8px",
+      "--font-display": "'Instrument Serif', Georgia, serif",
+      "--font-body": "'Geist', system-ui, sans-serif",
+      "--ease": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "--shadow": "0 1px 2px rgba(10,11,18,0.06), 0 8px 24px rgba(10,11,18,0.08)"
+    },
+    "preview_type": "hero-card",
+    "engineering": {
+      "architecture": "multi-page-web",
+      "pages": [
+        "الوكالة · Agency Home",
+        "الأعمال · 14 Case Studies",
+        "الخدمات · Services",
+        "الذكاء · AI Practice",
+        "القياسات · Specs"
+      ],
+      "base_grid_px": 8,
+      "container_max_px": 1440,
+      "columns": "12-col desktop (1440px) -> 4-col mobile (393px)",
+      "outer_radius_px": 12,
+      "card_padding_px": 24,
+      "inner_radius_px": 8,
+      "radius_formula": "Buttons 8px (56-58px height) · Chips 22px pill · Section badge 2px left accent",
+      "min_tap_target_px": 44,
+      "type_scale": {
+        "display": "clamp(40px, 5vw, 72px) / 1.05 / Geist + Italic Serif",
+        "h1": "48px / 1.1 / -0.025em",
+        "h2": "32px / 1.2 / -0.02em",
+        "body": "16px / 1.6 / #2C2C35",
+        "caption": "14px / 1.4 / Geist Mono CAPS",
+        "mono": "14px / 1.3 / tabular-nums"
+      },
+      "motion": {
+        "curve": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "hover_ms": 150,
+        "transition_ms": 280,
+        "press_scale": 0.97,
+        "spring": "word-by-word reveal <1s + staggered case grid + fan testimonial stack"
+      },
+      "contrast_target": "WCAG AA+ #02030C ink & #2152DB primary on #FFFFFF/#F4F4F5",
+      "breakpoints_px": [
+        393,
+        741,
+        1112,
+        1280,
+        1440
+      ]
+    }
+  },
+  {
+    "id": "terminal-noir",
+    "name_en": "Terminal Noir",
+    "name_ar": "الطرفية الداكنة",
+    "categories": [
+      "desktop",
+      "websites",
+      "motion-shaders"
+    ],
+    "mode": "dark",
+    "tags": [
+      "Terminal UI",
+      "Monospace Only",
+      "Zero Radius",
+      "Inverse Hover",
+      "Blinking Cursor"
+    ],
+    "summary_ar": "مساحة عمل للمطورين بخط أحادي المسافة فقط: زوايا مربعة وحدود 1px وحالات تمرير معكوسة ومؤشر وامض.",
+    "summary_en": "A developer workspace in pure monospace: square corners, 1px borders, inverse hover states and a blinking cursor.",
+    "tokens": {
+      "--bg": "#0D0D12",
+      "--surface": "#14141B",
+      "--ink": "#EFEFF2",
+      "--muted": "#9A9AA2",
+      "--line": "#33333A",
+      "--accent": "#E8E6DF",
+      "--accent-ink": "#0D0D12",
+      "--radius-card": "0px",
+      "--radius-btn": "0px",
+      "--font-display": "'JetBrains Mono', ui-monospace, monospace",
+      "--font-body": "'JetBrains Mono', ui-monospace, monospace",
+      "--ease": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "--shadow": "0 0 0 1px rgba(255,255,255,0.06), 0 12px 32px rgba(0,0,0,0.45)"
+    },
+    "preview_type": "desktop-shell",
+    "engineering": {
+      "architecture": "desktop-software",
+      "pages": [
+        "الطرفية · > ls resources/",
+        "الحركة · 20 Motion Rules",
+        "المبادئ · 38 UI Rules",
+        "المحرّر · Amoeba IDE",
+        "القياسات · Terminal Specs"
+      ],
+      "base_grid_px": 4,
+      "container_max_px": 820,
+      "columns": "Single 820px terminal column · 16vh 8vw 8vh padding · 1px borders",
+      "outer_radius_px": 0,
+      "card_padding_px": 16,
+      "inner_radius_px": 0,
+      "radius_formula": "Strict 0px terminal geometry · 1px border · inverse bg/fg hover",
+      "min_tap_target_px": 40,
+      "type_scale": {
+        "display": "24px / 1.2 / monospace",
+        "h1": "18px / 1.3 / monospace",
+        "h2": "14px / 1.4 / monospace",
+        "body": "13px / 1.55 / monospace",
+        "caption": "11px / 1.4 / #6A6A6A dim",
+        "mono": "12px / 1.4 / steps(1) 1.06s cursor"
+      },
+      "motion": {
+        "curve": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "hover_ms": 120,
+        "transition_ms": 200,
+        "press_scale": 0.98,
+        "spring": "enter (.16,1,.3,1) · exit (.7,0,.84,0) · move (.65,0,.35,1) · close = 1/2 open"
+      },
+      "contrast_target": "WCAG AAA 17.8:1 (#F2F2F5 on #0D0D12)",
+      "breakpoints_px": [
+        375,
+        520,
+        820,
+        1280,
+        1440
+      ]
+    }
+  },
+  {
+    "id": "clear-forms",
+    "name_en": "Clear Forms",
+    "name_ar": "نماذج واضحة",
+    "categories": [
+      "components",
+      "dashboards",
+      "apps"
+    ],
+    "mode": "light",
+    "tags": [
+      "Usability",
+      "12px Spatial Base",
+      "60px Inputs",
+      "WCAG 4.5:1+",
+      "Before/After Patterns"
+    ],
+    "summary_ar": "نماذج ولوحات تحكم عالية الاستخدامية: قاعدة مسافات 12px وحقول إدخال 60px بعناوين داخلية وتباين لا يقل عن 4.5:1.",
+    "summary_en": "High-usability forms and dashboards: a 12px spatial base, 60px inside-label inputs and contrast that never drops below 4.5:1.",
+    "tokens": {
+      "--bg": "#F5F6F7",
+      "--surface": "#FFFFFF",
+      "--ink": "#111827",
+      "--muted": "#5A6270",
+      "--line": "#E2E6EC",
+      "--accent": "#0B7285",
+      "--accent-ink": "#FFFFFF",
+      "--radius-card": "16px",
+      "--radius-btn": "999px",
+      "--font-display": "'Source Sans 3', system-ui, sans-serif",
+      "--font-body": "'Source Sans 3', system-ui, sans-serif",
+      "--ease": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "--shadow": "0 1px 2px rgba(17,24,39,0.06), 0 8px 24px rgba(17,24,39,0.08)"
+    },
+    "preview_type": "components-grid",
+    "engineering": {
+      "architecture": "component-system",
+      "pages": [
+        "النماذج · 60px Forms",
+        "الأزرار · Contrast ≥4.5:1",
+        "التنقل · 3-5 Chunking",
+        "المقارنة · Before vs After",
+        "القياسات · 12px Math"
+      ],
+      "base_grid_px": 12,
+      "container_max_px": 1280,
+      "columns": "12px modular grid (divisors 1,2,3,4,6,12) · 18px card padding",
+      "outer_radius_px": 16,
+      "card_padding_px": 18,
+      "inner_radius_px": 8,
+      "radius_formula": "R_inner = R_outer - Padding · Inputs 60px · Chips 36px · Toast 42px",
+      "min_tap_target_px": 44,
+      "type_scale": {
+        "display": "clamp(28px, 3.6vw, 44px) / 1.12 / -0.02em",
+        "h1": "28px / 1.2 / 700",
+        "h2": "22px / 1.28 / 600 (section header)",
+        "body": "16px / 1.55 / 400 (input labels 16px)",
+        "caption": "13px / 1.4 / #5C6470",
+        "mono": "12px / 1.4 / tabular-nums"
+      },
+      "motion": {
+        "curve": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "hover_ms": 140,
+        "transition_ms": 200,
+        "press_scale": 0.97,
+        "spring": "KLM-optimized minimal interaction latency · zero decorative bounce"
+      },
+      "contrast_target": "WCAG AA >= 4.5:1 on all CTAs (#0066DD = 5.4:1 on white)",
+      "breakpoints_px": [
+        360,
+        768,
+        1024,
+        1280,
+        1440
+      ]
+    }
+  },
+  {
+    "id": "olive-checkout",
+    "name_en": "Olive Checkout",
+    "name_ar": "دفع الزيتون",
+    "categories": [
+      "apps",
+      "websites"
+    ],
+    "mode": "light",
+    "tags": [
+      "Product Page",
+      "Conversion",
+      "Olive",
+      "Bundle Cards",
+      "Trust Bar"
+    ],
+    "summary_ar": "صفحات منتجات تركّز على التحويل: خلفية تجارية دافئة وشريط ثقة وبطاقات باقات من ثلاث فئات وزر إضافة للسلة بعرض كامل بلون الزيتون.",
+    "summary_en": "Conversion-focused product pages: warm commerce paper, a trust bar, three-tier bundle cards and a full-width olive add-to-cart.",
+    "tokens": {
+      "--bg": "#FAF9F6",
+      "--surface": "#FFFFFF",
+      "--ink": "#151A14",
+      "--muted": "#5C6359",
+      "--line": "#E5E3DC",
+      "--accent": "#556B2F",
+      "--accent-ink": "#FFFFFF",
+      "--radius-card": "14px",
+      "--radius-btn": "8px",
+      "--font-display": "'Literata', Georgia, serif",
+      "--font-body": "'Inter', system-ui, sans-serif",
+      "--ease": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "--shadow": "0 1px 2px rgba(21,26,20,0.06), 0 8px 24px rgba(21,26,20,0.08)"
+    },
+    "preview_type": "mobile-card",
+    "engineering": {
+      "architecture": "mobile-app",
+      "pages": [
+        "المنتج · Hero PDP",
+        "الباقات · 3-Tier Bundles",
+        "المراجعات · Social Proof",
+        "السلة · Upsell Checkout",
+        "القياسات · CRO Specs"
+      ],
+      "base_grid_px": 8,
+      "container_max_px": 390,
+      "columns": "390pt mobile commerce PDP · full-width 48px Add to Cart",
+      "outer_radius_px": 14,
+      "card_padding_px": 16,
+      "inner_radius_px": 8,
+      "radius_formula": "Add-to-Cart CTA 8px (46-49px height) · Save pill 999px · Bundle card 14px",
+      "min_tap_target_px": 46,
+      "type_scale": {
+        "display": "34px / 1.08 / editorial serif",
+        "h1": "26px / 1.15 / -0.015em",
+        "h2": "19px / 1.25 / 600",
+        "body": "15px / 1.55 / 400",
+        "caption": "12px / 1.35 / trust badges & ratings",
+        "mono": "16px / 1.2 / price + strikethrough tabular-nums"
+      },
+      "motion": {
+        "curve": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "hover_ms": 140,
+        "transition_ms": 220,
+        "press_scale": 0.97,
+        "spring": "instant bundle price swap + sticky cart drawer"
+      },
+      "contrast_target": "WCAG AAA 11.4:1 (#FFFFFF on #2D4027 Olive CTA)",
+      "breakpoints_px": [
+        375,
+        390,
+        430,
+        768,
+        1280
+      ]
+    }
+  }
+]

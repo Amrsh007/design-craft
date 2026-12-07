@@ -1,0 +1,51 @@
+# 02 — Color Systems, OKLCH, Dark Mode & Typography
+
+## 1. Color Hierarchy (`60 / 30 / 10`) & Blur Test
+- **60% Dominant Neutral:** Canvas/page background (`0–25%` saturation).
+- **30% Secondary Surface:** Cards, sidebars, elevated containers (`25–60%` saturation or stepped neutral).
+- **10% Single Accent:** Primary CTA and active state ONLY (`60–100%` saturation).
+- **Hard Cap:** Maximum **3 accent-colored elements** per screen. If an element is colored but NOT clickable, strip its color.
+- **Blur Test:** Blur the entire screen heavily — you should see 3 calm flat zones, never scattered colored confetti.
+- **Tinted Neutrals:** Mix `~4%` of the brand hue into grays (`#18181B` → tinted slate/warm stone) instead of dead `#808080` or pure `#000000` / `#FFFFFF`.
+
+## 2. Semantic Roles & Status Colors (WCAG)
+- **Text Contrast:** `≥ 4.5:1` for body (`≥ 7:1` AAA); `≥ 3:1` for large text (`≥ 24px` or `18.66px bold`), UI borders, icons, and focus rings.
+- **Lightest Safe Gray on White:** `#767676` (`4.54:1`); prefer `#6B6B6B` or darker for comfort. Avoid `#B0B0B0` / `#808080` for readable copy.
+- **Never Rely on Color Alone (WCAG 1.4.1):** Status = **Color + Icon + Clear Label** (~8% of men have red-green color blindness).
+- **Avoid Pure Primaries:**
+  - Never `#FF0000` for errors → use calibrated crimson/coral (`#DC2626`, `#E5484D`, `#C81E1E`).
+  - Never `#00FF00` for success → use deep emerald/green (`#15803D`, `#16A34A`, `#22C55E` on dark).
+  - Never `#FFFF00` for warning with white text → use amber (`#D97706` / `#B45309`) or dark ink `#161513` on warm yellow (`#FED480`).
+  - Never `#0000FF` for links → use refined blue (`#2563EB`, `#2E5BFF`, `#0060FC`).
+- **Domain Sensitivity:** In medical/health apps, avoid alarming bright red for elevated metrics — use soft blush tint (`#FFEDEB`) with calm dark text.
+- **Dual Brand Shades:** Keep a lighter tint for surface fills (`#E6DDFF`) and a darker shade for readable text (`#6440E0` at `6.27:1` on white).
+
+## 3. Dark Mode Engineering
+- **Canvas:** `#0B0D10` to `#121212` (pure `#000000` only for deliberate OLED/minimalist aesthetics).
+- **Elevation via Surface Lightness + Hairlines:** Step surfaces (`#0F0F12 → #18181D → #222229`) with `1px` borders at `rgba(255,255,255, 0.08)` instead of heavy black drop shadows.
+- **Desaturate Accents:** Reduce chroma by `20–30%` in dark mode so colors don't vibrate against dark surfaces.
+- **Text Opacity Tiers:** Primary `87%` (off-white `#F2F2F0` / `#E5E7EB`, not blinding `#FFFFFF`), Secondary `60%`, Muted/Disabled `38%`.
+
+## 4. Mud-Free Gradients (`OKLCH`)
+- Interpolate in `oklch` (`linear-gradient(in oklch, ...)`) so midpoints stay vibrant instead of turning muddy gray.
+- Keep hue shift `≤ 60°` for calm surfaces and add `2–3%` subtle film grain/noise to eliminate color banding.
+
+## 5. Modular Typography System
+- **Scale Ratios (Base `16px`):**
+  - `1.125` (Major Second): Dense dashboards / desktop tools (`13–14px` UI labels)
+  - `1.200` (Minor Third): Mobile apps (`17pt` iOS body)
+  - `1.250` (Major Third): Standard web (`16 / 20 / 25 / 31 / 39px`)
+  - `1.333` (Perfect Fourth): Editorial / marketing / hero sites
+- **Font Families & Roles:** Max **1–2 families** with strict roles (e.g., Display/Editorial Serif + Clean Sans, or Geometric Sans + Mono for metadata/numbers). Load with `display=swap`.
+- **Context Rule for System Fonts & Inter:**
+  - *Native iOS/Android & Dense SaaS Tools:* The platform system font (`system-ui`) or `Inter` is ideal when paired with strict type scale and tracking.
+  - *Marketing, Landing Pages, Brand Sites:* Pick a characterful typeface matching the brand from open-licensed families (e.g., `Instrument Sans`, `Archivo + Instrument Serif`, `Fraunces`, `Sora`, `Outfit`, `Bricolage Grotesque`, `Plus Jakarta Sans`).
+- **Line Height & Tracking:**
+  - Headings: `line-height: 1.05–1.2`, negative tracking (`-0.02em` to `-0.05em`), `text-wrap: balance`.
+  - Body: `line-height: 1.45–1.6` (Arabic: `1.65–1.8`), `max-width: 65ch` (`45–75` chars desktop, `35–45` mobile).
+  - Uppercase Eyebrows/Kickers (1–3 words max): `10–12px`, `letter-spacing: +0.08em to +0.20em` (Latin only; NEVER uppercase/track Arabic).
+- **Shadows (Layered Elevation):** Replace single heavy `25%` black shadows with 2–3 layered shadows (tight contact + soft ambient, optionally tinted with surface/brand hue):
+  ```css
+  box-shadow: 0 1px 2px rgba(10,10,13,.06), 0 8px 24px -8px rgba(10,10,13,.12);
+  ```
+  Only apply shadows to elements that genuinely float above other layers.

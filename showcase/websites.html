@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-ar="المواقع وصفحات الهبوط — هندسة التصميم" data-en="Websites — Design Craft">Websites — Design Craft</title>
+  <style>
+:root {
+  --bg: #F6F6F4;
+  --surface: #FDFDFC;
+  --surface-2: #EFEFE9;
+  --ink: #18181A;
+  --muted: #5C5D62;
+  --faint: #84868D;
+  --line: #E4E4DE;
+  --line-strong: #CECEC6;
+  --accent: #1F7A6D;
+  --accent-text: #17675B;
+  --accent-ink: #FFFFFF;
+  --cta-bg: #1E1F22;
+  --cta-bg-hover: #2E3035;
+  --cta-ink: #FDFDFC;
+  --code-bg: #121316;
+  --code-ink: #ECEEE9;
+  --lb-ink: #F4F4F1;
+  --modal-bg: rgba(14, 14, 16, 0.86);
+  --radius-outer: 12px;
+  --radius-inner: 8px;
+  --radius-btn: 8px;
+  --shadow-float: 0 24px 64px -16px rgba(14, 14, 16, 0.34);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --font-ui: 'Inter', 'IBM Plex Sans Arabic', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Georgia', 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace;
+}
+[data-theme="dark"] {
+  --bg: #0E0E10;
+  --surface: #141417;
+  --surface-2: #1C1C20;
+  --ink: #EFEFEB;
+  --muted: #9A9AA0;
+  --faint: #6E6F76;
+  --line: #25252A;
+  --line-strong: #37373F;
+  --accent: #4FC3B0;
+  --accent-text: #6FD3C2;
+  --accent-ink: #0B0D10;
+  --cta-bg: #EFEFEB;
+  --cta-bg-hover: #FFFFFF;
+  --cta-ink: #0E0E10;
+  --shadow-float: 0 28px 80px rgba(0, 0, 0, 0.72);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { color-scheme: light dark; }
+body {
+  margin: 0;
+  font-family: var(--font-ui);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.num { font-variant-numeric: tabular-nums; }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.ico { width: 15px; height: 15px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+.wrap {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(18px, 3vw, 40px);
+}
+main.wrap {
+  border-inline: 1px dashed var(--line);
+  min-height: calc(100vh - 112px);
+  padding-bottom: 56px;
+}
+@media (max-width: 720px) { main.wrap { border-inline: 0; } }
+
+header.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; min-height: 58px; flex-wrap: wrap; padding-block: 6px;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 10px;
+  text-decoration: none; color: var(--ink);
+  font-weight: 600; font-size: 14px; letter-spacing: -0.015em;
+}
+.brand-mark {
+  width: 24px; height: 24px; border-radius: 6px;
+  background: var(--cta-bg); color: var(--cta-ink);
+  display: grid; place-items: center;
+  font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;
+}
+.brand-sub {
+  font-family: var(--font-mono); font-size: 11px; color: var(--faint);
+  font-weight: 500; padding-inline-start: 8px; border-inline-start: 1px solid var(--line);
+}
+@media (max-width: 640px) { .brand-sub { display: none; } }
+.controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 40px; padding: 0 14px; border-radius: var(--radius-btn);
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  font: 500 13px/1 var(--font-ui); cursor: pointer; text-decoration: none;
+  transition: transform 140ms var(--ease), background 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease);
+}
+.btn:active { transform: scale(0.97); }
+.btn-primary {
+  background: var(--cta-bg); color: var(--cta-ink); border-color: var(--cta-bg);
+  font-weight: 500;
+}
+.btn-ghost {
+  background: transparent; border-color: transparent; color: var(--muted);
+  padding-inline: 10px;
+}
+
+nav.cat-bar {
+  display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none;
+  border-top: 1px solid var(--line); margin-top: 2px;
+}
+nav.cat-bar::-webkit-scrollbar { display: none; }
+.cat-pill {
+  position: relative; flex: none; display: inline-flex; align-items: center; gap: 6px;
+  min-height: 42px; padding: 0 13px;
+  color: var(--muted); text-decoration: none;
+  font-size: 13px; font-weight: 500; letter-spacing: -0.01em;
+  border-bottom: 2px solid transparent;
+  transition: color 150ms var(--ease), border-color 150ms var(--ease);
+}
+.cat-pill.active { color: var(--ink); border-bottom-color: var(--ink); font-weight: 600; }
+.nav-sep { width: 1px; align-self: center; height: 16px; background: var(--line); margin-inline: 6px; flex: none; }
+
+.hero {
+  padding-block: 36px 28px;
+  border-bottom: 1px solid var(--line);
+  display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr);
+  gap: 28px; align-items: end;
+}
+@media (max-width: 900px) { .hero { grid-template-columns: 1fr; padding-block: 24px 20px; } }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.04em;
+  color: var(--muted); margin-bottom: 12px;
+}
+.eyebrow-dot { width: 6px; height: 6px; border-radius: 999px; background: var(--accent); }
+.hero h1 {
+  margin: 0 0 12px;
+  font-size: clamp(28px, 3.8vw, 46px);
+  font-weight: 500; line-height: 1.1; letter-spacing: -0.038em;
+}
+.sel-frame {
+  position: relative; display: inline-block; padding: 0 6px;
+  border: 1px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+}
+.sel-frame::before, .sel-frame::after {
+  content: ""; position: absolute; width: 6px; height: 6px;
+  background: var(--surface); border: 1.5px solid var(--accent);
+}
+.sel-frame::before { top: -4px; inset-inline-start: -4px; }
+.sel-frame::after { bottom: -4px; inset-inline-end: -4px; }
+.hero p { margin: 0; color: var(--muted); max-width: 60ch; font-size: 15px; line-height: 1.65; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 20px; }
+
+.stat-strip {
+  display: flex; flex-direction: column;
+  border: 1px solid var(--line); border-radius: var(--radius-outer);
+  background: var(--surface); overflow: hidden;
+}
+.stat-chip {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  padding: 11px 16px; border-bottom: 1px solid var(--line);
+  font-size: 12.5px; color: var(--muted);
+}
+.stat-chip:last-child { border-bottom: 0; }
+.stat-chip strong {
+  font-family: var(--font-mono); font-size: 14px; font-weight: 600;
+  color: var(--ink); font-variant-numeric: tabular-nums;
+}
+
+.filter-row {
+  display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+  margin-block: 24px 14px;
+}
+.search-input {
+  flex: 1 1 280px; min-height: 44px; padding: 0 14px; border-radius: var(--radius-inner);
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  font: 400 14px/1 var(--font-ui);
+}
+
+.section-title {
+  margin: 36px 0 18px; padding-top: 20px; border-top: 1px solid var(--line);
+  font-size: 18px; font-weight: 500; letter-spacing: -0.02em;
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+.section-title span.count {
+  font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+}
+
+.systems-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 20px; }
+@media (max-width: 520px) { .systems-grid { grid-template-columns: 1fr; } }
+.sys-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-outer);
+  overflow: hidden; display: flex; flex-direction: column;
+  transition: border-color 160ms var(--ease);
+}
+.live-frame-wrap {
+  position: relative; width: 100%; aspect-ratio: 16 / 10;
+  overflow: hidden; background: var(--surface-2); border-bottom: 1px solid var(--line);
+  cursor: pointer;
+}
+.live-frame-wrap iframe {
+  position: absolute; top: 0; left: 0;
+  width: 1200px; height: 750px; border: 0;
+  transform-origin: top left; transform: scale(0.36);
+  pointer-events: none;
+}
+.frame-overlay-badge {
+  position: absolute; inset-block-end: 10px; inset-inline-end: 10px; z-index: 3;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong);
+  padding: 5px 10px; border-radius: 6px; font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+  opacity: 0; transition: opacity 160ms var(--ease);
+}
+.sys-body { padding: 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.sys-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.sys-meta h3 { margin: 0 0 4px; font-size: 15.5px; font-weight: 600; line-height: 1.3; letter-spacing: -0.015em; }
+.sys-meta p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
+.sys-pages-tag { font-family: var(--font-mono); font-size: 11px; color: var(--faint); flex: none; }
+.eng-line {
+  font-family: var(--font-mono); font-size: 11px; color: var(--muted);
+  padding-block: 7px; border-block: 1px solid var(--line);
+}
+.swatches { display: flex; gap: 6px; flex-wrap: wrap; }
+.swatch {
+  display: inline-flex; align-items: center; gap: 5px; padding: 3px 7px; border-radius: 5px;
+  border: 1px solid var(--line); background: var(--bg); font-family: var(--font-mono);
+  font-size: 11px; color: var(--ink); cursor: pointer;
+}
+.swatch i { width: 10px; height: 10px; border-radius: 2px; border: 1px solid rgba(128,128,128,0.3); display: inline-block; }
+.card-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; padding-top: 4px; align-items: center; }
+.card-actions .btn-primary { flex: 1 1 130px; min-height: 36px; font-size: 12.5px; }
+.card-actions .btn:not(.btn-primary) { min-height: 36px; padding: 0 10px; font-size: 12px; color: var(--muted); }
+
+.gal-title {
+  font-size: 13.5px; font-weight: 500; line-height: 1.35; margin: 0;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.gal-sub {
+  font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px;
+}
+.tag { font-family: var(--font-mono); font-size: 11px; color: var(--faint); flex: none; background: transparent; padding: 0; }
+.pager { display: flex; gap: 8px; align-items: center; justify-content: center; margin-top: 28px; flex-wrap: wrap; }
+
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 99; background: var(--modal-bg); backdrop-filter: blur(8px);
+  display: none; place-items: center; padding: 16px;
+}
+.modal-backdrop.open { display: grid; }
+.demo-modal-box {
+  width: min(97vw, 1400px); height: min(94vh, 960px);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  overflow: hidden; display: flex; flex-direction: column;
+  box-shadow: var(--shadow-float);
+}
+.demo-modal-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--surface); flex-wrap: wrap;
+}
+.demo-modal-frame { flex: 1; width: 100%; border: 0; background: var(--bg); }
+.toast {
+  position: fixed; inset-block-end: 20px; inset-inline-end: 20px; z-index: 110;
+  background: var(--cta-bg); color: var(--cta-ink); padding: 10px 16px; border-radius: 8px;
+  font-size: 13px; font-weight: 500; box-shadow: var(--shadow-float);
+  opacity: 0; transform: translateY(8px);
+  pointer-events: none; transition: opacity 160ms var(--ease), transform 160ms var(--ease);
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+footer.foot {
+  padding-block: 24px; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 12.5px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { border-color: var(--line-strong); color: var(--ink); }
+  .btn-primary:hover { background: var(--cta-bg-hover); border-color: var(--cta-bg-hover); color: var(--cta-ink); }
+  .btn-ghost:hover { background: var(--surface-2); color: var(--ink); }
+  .cat-pill:hover { color: var(--ink); }
+  .ledger-row:hover { background: var(--surface-2); }
+  .sys-card:hover { border-color: var(--line-strong); }
+  .sys-card:hover .frame-overlay-badge { opacity: 1; }
+  .swatch:hover { border-color: var(--line-strong); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">DC</span>
+        <span data-ar="هندسة التصميم" data-en="Design Craft">Design Craft</span>
+        <span class="brand-sub" data-ar="35 نظاماً · مفتوح المصدر" data-en="35 SYSTEMS · OPEN SOURCE">35 SYSTEMS · OPEN SOURCE</span>
+      </a>
+      <div class="controls">
+        <button type="button" class="btn btn-ghost" onclick="toggleLang()" data-ar="English" data-en="العربية">العربية</button>
+        <button type="button" class="btn" onclick="toggleTheme()" aria-label="Toggle theme"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg></button>
+        <a class="btn btn-primary" href="generator.html" data-ar="المولّد" data-en="Generator">Generator</a>
+      </div>
+    </div>
+    <div class="wrap">
+      <nav class="cat-bar" aria-label="Design categories"><a class="cat-pill" href="index.html" data-ar="نظرة عامة" data-en="Overview">Overview</a>
+<a class="cat-pill" href="apps.html" data-ar="تطبيقات الجوال" data-en="Mobile Apps">Mobile Apps</a>
+<a class="cat-pill active" href="websites.html" data-ar="المواقع وصفحات الهبوط" data-en="Websites">Websites</a>
+<a class="cat-pill" href="dashboards.html" data-ar="لوحات التحكم والأنظمة السحابية" data-en="Dashboards &amp; SaaS">Dashboards &amp; SaaS</a>
+<a class="cat-pill" href="desktop.html" data-ar="برامج سطح المكتب" data-en="Desktop Software">Desktop Software</a>
+<a class="cat-pill" href="components.html" data-ar="مكوّنات الواجهة" data-en="UI Components">UI Components</a>
+<a class="cat-pill" href="branding-icons.html" data-ar="الهوية والأيقونات" data-en="Icons &amp; Brand">Icons &amp; Brand</a>
+<a class="cat-pill" href="motion-shaders.html" data-ar="الموشن والحركة" data-en="Motion &amp; Shaders">Motion &amp; Shaders</a>
+<span class="nav-sep" aria-hidden="true"></span>
+<a class="cat-pill" href="generator.html" data-ar="المولّد" data-en="Generator">Generator</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <div class="eyebrow"><span class="eyebrow-dot"></span><span data-ar="مهارة هندسة التصميم · 35 نظاماً · 175 صفحة تفاعلية" data-en="DESIGN ENGINEERING AGENT SKILL · 35 SYSTEMS · 175 LIVE PAGES">DESIGN ENGINEERING AGENT SKILL · 35 SYSTEMS · 175 LIVE PAGES</span></div>
+        <h1><span data-ar="المواقع وصفحات الهبوط" data-en="Websites">Websites</span></h1>
+        <p data-ar="مواقع كاملة متعددة الصفحات بهياكل أصلية مع تصدير فوري لمتغيرات الأنماط ورموز التصميم وإعدادات تايلويند." data-en="Full multi-page website architectures with original layouts and instant CSS, design-token JSON and Tailwind export.">Full multi-page website architectures with original layouts and instant CSS, design-token JSON and Tailwind export.</p>
+        
+      </div>
+      <div class="stat-strip">
+        <div class="stat-chip"><span data-ar="تصاميم متعددة الصفحات" data-en="Multi-Page Systems">Multi-Page Systems</span><strong data-ar="20 × 5 (100 صفحة)" data-en="20 × 5 = 100p">20 × 5 = 100p</strong></div>
+        <div class="stat-chip"><span data-ar="فاتح · داكن" data-en="Light · Dark">Light · Dark</span><strong>14 · 6</strong></div>
+        <div class="stat-chip"><span data-ar="تباين النصوص" data-en="Text Contrast">Text Contrast</span><strong>WCAG AA</strong></div>
+        </div>
+    </section>
+    
+        <div class="filter-row">
+          <input id="searchBox" class="search-input" type="search" placeholder="Search 20 multi-page design systems (e.g., mobile, SaaS, terminal, editorial, glass, dark)..." data-ph-ar="ابحث في 20 نظام تصميم متعدد الصفحات (مثلاً: جوال، داكن، لوحة، تحريري، زجاجي)..." data-ph-en="Search 20 multi-page design systems (e.g., mobile, SaaS, terminal, editorial, glass, dark)..." oninput="filterSystems()">
+          <select id="modeFilter" class="btn" onchange="filterSystems()" aria-label="Filter by theme mode">
+            <option value="all" data-ar="كل الأنماط" data-en="All Modes">All Modes</option>
+            <option value="light" data-ar="النمط الفاتح" data-en="Light Mode">Light Mode</option>
+            <option value="dark" data-ar="النمط الداكن" data-en="Dark Mode">Dark Mode</option>
+          </select>
+        </div>
+
+        <h2 class="section-title">
+          <span data-ar="أنظمة التصميم الكاملة متعددة الصفحات (5 صفحات لكل نظام + درج القياسات + تصدير)" data-en="Complete Multi-Page Interactive Design Systems (5 Pages Each + Spec Drawer + Export)">Complete Multi-Page Interactive Design Systems (5 Pages Each + Spec Drawer + Export)</span>
+          <span class="count" id="sysCountLbl">20 systems · 100 live pages</span>
+        </h2>
+        <section class="systems-grid">
+    <article class="sys-card" data-sys-search="Ember Paper ورق الجمر Editorial Mobile Apps Vermilion Accent Warm Paper Calm light apps websites branding-icons" data-sys-mode="light">
+      <div class="live-frame-wrap" onclick="openFullDemo(&quot;demos/ember-paper.html&quot;, &quot;ورق الجمر&quot;, &quot;Ember Paper&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
+        <iframe src="demos/ember-paper.html?embed=1" loading="lazy" tabindex="-1" title="Ember Paper"></iframe>
+        <span class="frame-overlay-badge" data-ar="معاينة 5 صفحات" data-en="Inspect 5 Pages">Inspect 5 Pages</span>
+      </div>
+      <div class="sys-body">
+        <div class="sys-meta">
+          <div class="sys-head">
+            <h3 data-ar="ورق الجمر" data-en="Ember Paper">Ember Paper</h3>
+            <span class="sys-pages-tag" data-ar="5 صفحات · فاتح" data-en="5P · light">5P · light</span>
+          </div>
+          <p data-ar="خلفية ورقية دافئة وحبر فحمي ولون تمييز قرمزي واحد، مع خط Manrope متماسك وأهداف لمس بحجم 44px." data-en="Warm paper canvas, charcoal ink and a single vermilion accent, with tight Manrope type and 44px tap targets.">Warm paper canvas, charcoal ink and a single vermilion accent, with tight Manrope type and 44px tap targets.</p>
+        </div>
+        <div class="eng-line" data-ar="الشبكة 8 بكسل · الزوايا 16←8 بكسل · اللمس ≥44 بكسل · 140 م.ث" data-en="Grid 8px · R 16→8px · Tap ≥44px · 140ms">Grid 8px · R 16→8px · Tap ≥44px · 140ms</div>
+        <div class="swatches"><button type="button" class="swatch" onclick="copyText(&quot;#FCFBF8&quot;, &quot;تم نسخ اللون #FCFBF8&quot;, &quot;Copied #FCFBF8&quot;)"><i data-swatch-bg="#FCFBF8"></i>#FCFBF8</button><button type="button" class="swatch" onclick="copyText(&quot;#F4F1EC&quot;, &quot;تم نسخ اللون #F4F1EC&quot;, &quot;Copied #F4F1EC&quot;)"><i data-swatch-bg="#F4F1EC"></i>#F4F1EC</button><button type="button" class="swatch" onclick="copyText(&quot;#17140F&quot;, &quot;تم نسخ اللون #17140F&quot;, &quot;Copied #17140F&quot;)"><i data-swatch-bg="#17140F"></i>#17140F</button><button type="button" class="swatch" onclick="copyText(&quot;#C8472A&quot;, &quot;تم نسخ اللون #C8472A&quot;, &quot;Copied #C8472A&quot;)"><i data-swatch-bg="#C8472A"></i>#C8472A</button></div>
+        <div class="card-actions">
+          <button type="button" class="btn btn-primary" onclick="openFullDemo(&quot;demos/ember-paper.html&quot;, &quot;ورق الجمر&quot;, &quot;Ember Paper&quot;)" data-ar="فتح الـ 5 صفحات" data-en="Open 5 Pages">Open 5 Pages</button>
+          <a class="btn btn-ghost" href="demos/ember-paper.html" target="_blank" rel="noopener" data-ar="تبويب" data-en="Tab">Tab</a>
+          <button type="button" class="btn btn-ghost" onclick="copyText(&quot;/* Ember Paper \u2014 design-craft tokens */\n:root {\n  --bg: #FCFBF8;\n  --surface: #F4F1EC;\n  --ink: #17140F;\n  --muted: #69635A;\n  --line: #E2DDD4;\n  --accent: #C8472A;\n  --accent-ink: #FFFFFF;\n  --radius-card: 16px;\n  --radius-btn: 999px;\n  --font-display: &#x27;Manrope&#x27;, system-ui, sans-serif;\n  --font-body: &#x27;Manrope&#x27;, system-ui, sans-serif;\n  --ease: cubic-bezier(0.22, 1, 0.36, 1);\n  --shadow: 0 1px 2px rgba(23,20,15,0.06), 0 8px 24px rgba(23,20,15,0.08);\n}&quot;, &quot;تم نسخ رموز الأنماط!&quot;, &quot;CSS Tokens copied!&quot;)" data-ar="الأنماط" data-en="CSS">CSS</button>
+          <button type="button" class="btn btn-ghost" onclick="downloadJsonObj({&quot;system&quot;: &quot;ember-paper&quot;, &quot;tokens&quot;: {&quot;--bg&quot;: &quot;#FCFBF8&quot;, &quot;--surface&quot;: &quot;#F4F1EC&quot;, &quot;--ink&quot;: &quot;#17140F&quot;, &quot;--muted&quot;: &quot;#69635A&quot;, &quot;--line&quot;: &quot;#E2DDD4&quot;, &quot;--accent&quot;: &quot;#C8472A&quot;, &quot;--accent-ink&quot;: &quot;#FFFFFF&quot;, &quot;--radius-card&quot;: &quot;16px&quot;, &quot;--radius-btn&quot;: &quot;999px&quot;, &quot;--font-display&quot;: &quot;&#x27;Manrope&#x27;, system-ui, sans-serif&quot;, &quot;--font-body&quot;: &quot;&#x27;Manrope&#x27;, system-ui, sans-serif&quot;, &quot;--ease&quot;: &quot;cubic-bezier(0.22, 1, 0.36, 1)&quot;, &quot;--shadow&quot;: &quot;0 1px 2px rgba(23,20,15,0.06), 0 8px 24px rgba(23,20,15,0.08)&quot;}, &quot;engineering&quot;: {&quot;architecture&quot;: &quot;mobile-app&quot;, &quot;pages&quot;: [&quot;الرئيسية · Home&quot;, &quot;الاستكشاف · Explore&quot;, &quot;التحليلات · Analytics&quot;, &quot;الدفع · Checkout&quot;, &quot;الإعدادات والقياسات · Specs&quot;], &quot;base_grid_px&quot;: 8, &quot;container_max_px&quot;: 430, &quot;columns&quot;: &quot;4-col mobile (16px gutter)&quot;, &quot;outer_radius_px&quot;: 16, &quot;card_padding_px&quot;: 16, &quot;inner_radius_px&quot;: 8, &quot;radius_formula&quot;: &quot;R_inner (8px) = max(4px, R_outer (16px) - inset)&quot;, &quot;min_tap_target_px&quot;: 44, &quot;type_scale&quot;: {&quot;display&quot;: &quot;clamp(32px, 4.5vw, 56px) / 1.06 / -0.03em&quot;, &quot;h1&quot;: &quot;clamp(24px, 3vw, 36px) / 1.15 / -0.02em&quot;, &quot;h2&quot;: &quot;20px / 1.25 / -0.015em&quot;, &quot;body&quot;: &quot;15px / 1.55 / 0em&quot;, &quot;caption&quot;: &quot;12px / 1.4 / +0.01em&quot;, &quot;mono&quot;: &quot;12px / 1.4 / tabular-nums&quot;}, &quot;motion&quot;: {&quot;curve&quot;: &quot;cubic-bezier(0.22, 1, 0.36, 1)&quot;, &quot;hover_ms&quot;: 140, &quot;transition_ms&quot;: 220, &quot;press_scale&quot;: 0.96, &quot;spring&quot;: &quot;stiffness: 380, damping: 32, mass: 1&quot;}, &quot;contrast_target&quot;: &quot;WCAG AA ≥ 4.5:1 body / ≥ 3:1 UI borders&quot;, &quot;breakpoints_px&quot;: [375, 768, 1024, 1280, 1440]}}, &quot;ember-paper.tokens.json&quot;)" data-ar="الرموز" data-en="JSON">JSON</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="sys-card" data-sys-search="Prism Bento بينتو المنشور Agency Bento Grid AI Product Large Radius Indigo Signal light websites dashboards branding-icons" data-sys-mode="light">
+      <div class="live-frame-wrap" onclick="openFullDemo(&quot;demos/prism-bento.html&quot;, &quot;بينتو المنشور&quot;, &quot;Prism Bento&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
+        <iframe src="demos/prism-bento.html?embed=1" loading="lazy" tabindex="-1" title="Prism Bento"></iframe>
+        <span class="frame-overlay-badge" data-ar="معاينة 5 صفحات" data-en="Inspect 5 Pages">Inspect 5 Pages</span>
+      </div>
+      <div class="sys-body">
+        <div class="sys-meta">
+          <div class="sys-head">
+            <h3 data-ar="بينتو المنشور" data-en="Prism Bento">Prism Bento</h3>
+            <span class="sys-pages-tag" data-ar="5 صفحات · فاتح" data-en="5P · light">5P · light</span>
+          </div>
+          <p data-ar="تخطيطات بينتو بيضاء واسعة بزوايا 28px ولون إشارة نيلي واحد وعناوين Sora واثقة." data-en="Airy white bento layouts with generous 28px corners, one indigo signal colour and confident Sora headlines.">Airy white bento layouts with generous 28px corners, one indigo signal colour and confident Sora headlines.</p>
+        </div>
+        <div class="eng-line" data-ar="الشبكة 8 بكسل · الزوايا 28←20 بكسل · اللمس ≥44 بكسل · 140 م.ث" data-en="Grid 8px · R 28→20px · Tap ≥44px · 140ms">Grid 8px · R 28→20px · Tap ≥44px · 140ms</div>
+        <div class="swatches"><button type="button" class="swatch" onclick="copyText(&quot;#FFFFFF&quot;, &quot;تم نسخ اللون #FFFFFF&quot;, &quot;Copied #FFFFFF&quot;)"><i data-swatch-bg="#FFFFFF"></i>#FFFFFF</button><button type="button" class="swatch" onclick="copyText(&quot;#F6F6FA&quot;, &quot;تم نسخ اللون #F6F6FA&quot;, &quot;Copied #F6F6FA&quot;)"><i data-swatch-bg="#F6F6FA"></i>#F6F6FA</button><button type="button" class="swatch" onclick="copyText(&quot;#121218&quot;, &quot;تم نسخ اللون #121218&quot;, &quot;Copied #121218&quot;)"><i data-swatch-bg="#121218"></i>#121218</button><button type="button" class="swatch" onclick="copyText(&quot;#5B3FD6&quot;, &quot;تم نسخ اللون #5B3FD6&quot;, &quot;Copied #5B3FD6&quot;)"><i data-swatch-bg="#5B3FD6"></i>#5B3FD6</button></div>
+        <div class="card-actions">
+          <button type="button" class="btn btn-primary" onclick="openFullDemo(&quot;demos/prism-bento.html&quot;, &quot;بينتو المنشور&quot;, &quot;Prism Bento&quot;)" data-ar="فتح الـ 5 صفحات" data-en="Open 5 Pages">Open 5 Pages</button>
+          <a class="btn btn-ghost" href="demos/prism-bento.html" target="_blank" rel="noopener" data-ar="تبويب" data-en="Tab">Tab</a>
+          <button type="button" class="btn btn-ghost" onclick="copyText(&quot;/* Prism Bento \u2014 design-craft tokens */\n:root {\n  --bg: #FFFFFF;\n  --surface: #F6F6FA;\n  --ink: #121218;\n  --muted: #62626D;\n  --line: #E9E9F1;\n  --accent: #5B3FD6;\n  --accent-ink: #FFFFFF;\n  --radius-card: 28px;\n  --radius-btn: 999px;\n  --font-display: &#x27;Sora&#x27;, system-ui, sans-serif;\n  --font-body: &#x27;Inter&#x27;, system-ui, sans-serif;\n  --ease: cubic-bezier(0.16, 1, 0.3, 1);\n  --shadow: 0 1px 2px rgba(18,18,24,0.06), 0 8px 24px rgba(18,18,24,0.08);\n}&quot;, &quot;تم نسخ رموز الأنماط!&quot;, &quot;CSS Tokens copied!&quot;)" data-ar="الأنماط" data-en="CSS">CSS</button>
+          <button type="button" class="btn btn-ghost" onclick="downloadJsonObj({&quot;system&quot;: &quot;prism-bento&quot;, &quot;tokens&quot;: {&quot;--bg&quot;: &quot;#FFFFFF&quot;, &quot;--surface&quot;: &quot;#F6F6FA&quot;, &quot;--ink&quot;: &quot;#121218&quot;, &quot;--muted&quot;: &quot;#62626D&quot;, &quot;--line&quot;: &quot;#E9E9F1&quot;, &quot;--accent&quot;: &quot;#5B3FD6&quot;, &quot;--accent-ink&quot;: &quot;#FFFFFF&quot;, &quot;--radius-card&quot;: &quot;28px&quot;, &quot;--radius-btn&quot;: &quot;999px&quot;, &quot;--font-display&quot;: &quot;&#x27;Sora&#x27;, system-ui, sans-serif&quot;, &quot;--font-body&quot;: &quot;&#x27;Inter&#x27;, system-ui, sans-serif&quot;, &quot;--ease&quot;: &quot;cubic-bezier(0.16, 1, 0.3, 1)&quot;, &quot;--shadow&quot;: &quot;0 1px 2px rgba(18,18,24,0.06), 0 8px 24px rgba(18,18,24,0.08)&quot;}, &quot;engineering&quot;: {&quot;architecture&quot;: &quot;multi-page-web&quot;, &quot;pages&quot;: [&quot;الرئيسية · Home&quot;, &quot;المميزات · Features&quot;, &quot;الأعمال · Case Study&quot;, &quot;الأسعار · Pricing&quot;, &quot;الدليل الهندسي · Specs&quot;], &quot;base_grid_px&quot;: 8, &quot;container_max_px&quot;: 1240, &quot;columns&quot;: &quot;12-col (24px gutter)&quot;, &quot;outer_radius_px&quot;: 28, &quot;card_padding_px&quot;: 24, &quot;inner_radius_px&quot;: 20, &quot;radius_formula&quot;: &quot;R_inner (20px) = max(4px, R_outer (28px) - inset)&quot;, &quot;min_tap_target_px&quot;: 44, &quot;type_scale&quot;: {&quot;display&quot;: &quot;clamp(32px, 4.5vw, 56px) / 1.06 / -0.03em&quot;, &quot;h1&quot;: &quot;clamp(24px, 3vw, 36px) / 1.15 / -0.02em&quot;, &quot;h2&quot;: &quot;20px / 1.25 / -0.015em&quot;, &quot;body&quot;: &quot;15px / 1.55 / 0em&quot;, &quot;caption&quot;: &quot;12px / 1.4 / +0.01em&quot;, &quot;mono&quot;: &quot;12px / 1.4 / tabular-nums&quot;}, &quot;motion&quot;: {&quot;curve&quot;: &quot;cubic-bezier(0.16, 1, 0.3, 1)&quot;, &quot;hover_ms&quot;: 140, &quot;transition_ms&quot;: 220, &quot;press_scale&quot;: 0.96, &quot;spring&quot;: &quot;stiffness: 380, damping: 32, mass: 1&quot;}, &quot;contrast_target&quot;: &quot;WCAG AA ≥ 4.5:1 body / ≥ 3:1 UI borders&quot;, &quot;breakpoints_px&quot;: [375, 768, 1024, 1280, 1440]}}, &quot;prism-bento.tokens.json&quot;)" data-ar="الرموز" data-en="JSON">JSON</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="sys-card" data-sys-search="Quiet Ledger الدفتر الهادئ Fintech SaaS Warm Paper Dot-Matrix KPI No Bounce light dashboards apps websites" data-sys-mode="light">
+      <div class="live-frame-wrap" onclick="openFullDemo(&quot;demos/quiet-ledger.html&quot;, &quot;الدفتر الهادئ&quot;, &quot;Quiet Ledger&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
+        <iframe src="demos/quiet-ledger.html?embed=1" loading="lazy" tabindex="-1" title="Quiet Ledger"></iframe>
+        <span class="frame-overlay-badge" data-ar="معاينة 5 صفحات" data-en="Inspect 5 Pages">Inspect 5 Pages</span>
+      </div>
+      <div class="sys-body">
+        <div class="sys-meta">
+          <div class="sys-head">
+            <h3 data-ar="الدفتر الهادئ" data-en="Quiet Ledger">Quiet Ledger</h3>
+            <span class="sys-pages-tag" data-ar="5 صفحات · فاتح" data-en="5P · light">5P · light</span>
+          </div>
+          <p data-ar="لوحات فوترة ومالية هادئة على ورق دافئ، مع أزرار بالأزرق الحبري ومؤشرات بنمط النقاط وحركة تستقر بلا ارتداد." data-en="Calm billing and finance dashboards on warm paper, ink-blue actions, dot-matrix KPIs and motion that settles without bounce.">Calm billing and finance dashboards on warm paper, ink-blue actions, dot-matrix KPIs and motion that settles without bounce.</p>
+        </div>
+        <div class="eng-line" data-ar="الشبكة 8 بكسل · الزوايا 24←16 بكسل · اللمس ≥44 بكسل · 140 م.ث" data-en="Grid 8px · R 24→16px · Tap ≥44px · 140ms">Grid 8px · R 24→16px · Tap ≥44px · 140ms</div>
+        <div class="swatches"><button type="button" class="swatch" onclick="copyText(&quot;#F3F1EC&quot;, &quot;تم نسخ اللون #F3F1EC&quot;, &quot;Copied #F3F1EC&quot;)"><i data-swatch-bg="#F3F1EC"></i>#F3F1EC</button><button type="button" class="swatch" onclick="copyText(&quot;#FFFFFF&quot;, &quot;تم نسخ اللون #FFFFFF&quot;, &quot;Copied #FFFFFF&quot;)"><i data-swatch-bg="#FFFFFF"></i>#FFFFFF</button><button type="button" class="swatch" onclick="copyText(&quot;#1A1A1E&quot;, &quot;تم نسخ اللون #1A1A1E&quot;, &quot;Copied #1A1A1E&quot;)"><i data-swatch-bg="#1A1A1E"></i>#1A1A1E</button><button type="button" class="swatch" onclick="copyText(&quot;#2F5D8A&quot;, &quot;تم نسخ اللون #2F5D8A&quot;, &quot;Copied #2F5D8A&quot;)"><i data-swatch-bg="#2F5D8A"></i>#2F5D8A</button></div>
+        <div class="card-actions">
+          <button type="button" class="btn btn-primary" onclick="openFullDemo(&quot;demos/quiet-ledger.html&quot;, &quot;الدفتر الهادئ&quot;, &quot;Quiet Ledger&quot;)" data-ar="فتح الـ 5 صفحات" data-en="Open 5 Pages">Open 5 Pages</button>
+          <a class="btn btn-ghost" href="demos/quiet-ledger.html" target="_blank" rel="noopener" data-ar="تبويب" data-en="Tab">Tab</a>
+          <button type="button" class="btn btn-ghost" onclick="copyText(&quot;/* Quiet Ledger \u2014 design-craft tokens */\n:root {\n  --bg: #F3F1EC;\n  --surface: #FFFFFF;\n  --ink: #1A1A1E;\n  --muted: #64636B;\n  --line: #E3E0D9;\n  --accent: #2F5D8A;\n  --accent-ink: #FFFFFF;\n  --radius-card: 22px;\n  --radius-btn: 999px;\n  --font-display: &#x27;Schibsted Grotesk&#x27;, system-ui, sans-serif;\n  --font-body: &#x27;Inter&#x27;, system-ui, sans-serif;\n  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);\n  --shadow: 0 1px 2px rgba(26,26,30,0.06), 0 8px 24px rgba(26,26,30,0.08);\n}&quot;, &quot;تم نسخ رموز الأنماط!&quot;, &quot;CSS Tokens copied!&quot;)" data-ar="الأنماط" data-en="CSS">CSS</button>
+          <button type="button" class="btn btn-ghost" onclick="downloadJsonObj({&quot;system&quot;: &quot;quiet-ledger&quot;, &quot;tokens&quot;: {&quot;--bg&quot;: &quot;#F3F1EC&quot;, &quot;--surface&quot;: &quot;#FFFFFF&quot;, &quot;--ink&quot;: &quot;#1A1A1E&quot;, &quot;--muted&quot;: &quot;#64636B&quot;, &quot;--line&quot;: &quot;#E3E0D9&quot;, &quot;--accent&quot;: &quot;#2F5D8A&quot;, &quot;--accent-ink&quot;: &quot;#FFFFFF&quot;, &quot;--radius-card&quot;: &quot;22px&quot;, &quot;--radius-btn&quot;: &quot;999px&quot;, &quot;--font-display&quot;: &quot;&#x27;Schibsted Grotesk&#x27;, system-ui, sans-serif&quot;, &quot;--font-body&quot;: &quot;&#x27;Inter&#x27;, system-ui, sans-serif&quot;, &quot;--ease&quot;: &quot;cubic-bezier(0.2, 0.7, 0.2, 1)&quot;, &quot;--shadow&quot;: &quot;0 1px 2px rgba(26,26,30,0.06), 0 8px 24px rgba(26,26,30,0.08)&quot;}, &quot;engineering&quot;: {&quot;architecture&quot;: &quot;saas-dashboard&quot;, &quot;pages&quot;: [&quot;النظرة العامة · Overview&quot;, &quot;التحليلات · Analytics&quot;, &quot;المشاريع · Projects&quot;, &quot;الفوترة · Billing&quot;, &quot;المكوّنات والقياسات · Specs&quot;], &quot;base_grid_px&quot;: 8, &quot;container_max_px&quot;: 1440, &quot;columns&quot;: &quot;12-col (24px gutter)&quot;, &quot;outer_radius_px&quot;: 24, &quot;card_padding_px&quot;: 24, &quot;inner_radius_px&quot;: 16, &quot;radius_formula&quot;: &quot;R_inner (16px) = max(4px, R_outer (24px) - inset)&quot;, &quot;min_tap_target_px&quot;: 44, &quot;type_scale&quot;: {&quot;display&quot;: &quot;clamp(32px, 4.5vw, 56px) / 1.06 / -0.03em&quot;, &quot;h1&quot;: &quot;clamp(24px, 3vw, 36px) / 1.15 / -0.02em&quot;, &quot;h2&quot;: &quot;20px / 1.25 / -0.015em&quot;, &quot;body&quot;: &quot;15px / 1.55 / 0em&quot;, &quot;caption&quot;: &quot;12px / 1.4 / +0.01em&quot;, &quot;mono&quot;: &quot;12px / 1.4 / tabular-nums&quot;}, &quot;motion&quot;: {&quot;curve&quot;: &quot;cubic-bezier(0.2, 0.7, 0.2, 1)&quot;, &quot;hover_ms&quot;: 140, &quot;transition_ms&quot;: 220, &quot;press_scale&quot;: 0.96, &quot;spring&quot;: &quot;stiffness: 380, damping: 32, mass: 1&quot;}, &quot;contrast_target&quot;: &quot;WCAG AA ≥ 4.5:1 body / ≥ 3:1 UI borders&quot;, &quot;breakpoints_px&quot;: [375, 768, 1024, 1280, 1440]}}, &quot;quiet-ledger.tokens.json&quot;)" data-ar="الرموز" data-en="JSON">JSON</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="sys-card" data-sys-search="Orbit Launch إطلاق المدار Startup Launch Site Pine Green Motion Dark Room light websites motion-shaders" data-sys-mode="light">
+      <div class="live-frame-wrap" onclick="openFullDemo(&quot;demos/orbit-launch.html&quot;, &quot;إطلاق المدار&quot;, &quot;Orbit Launch&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
+        <iframe src="demos/orbit-launch.html?embed=1" loading="lazy" tabindex="-1" title="Orbit Launch"></iframe>
+        <span class="frame-overlay-badge" data-ar="معاينة 5 صفحات" data-en="Inspect 5 Pages">Inspect 5 Pages</span>
+      </div>
+      <div class="sys-body">
+        <div class="sys-meta">
+          <div class="sys-head">
+            <h3 data-ar="إطلاق المدار" data-en="Orbit Launch">Orbit Launch</h3>
+            <span class="sys-pages-tag" data-ar="5 صفحات · فاتح" data-en="5P · light">5P · light</span>
+          </div>
+          <p data-ar="موقع إطلاق يعتمد على الحركة: أقسام فاتحة واضحة وغرفة عرض داكنة واحدة وزر إجراء بالأخضر الصنوبري." data-en="A motion-forward launch site: crisp light sections, one dark showcase room and a pine-green call to action.">A motion-forward launch site: crisp light sections, one dark showcase room and a pine-green call to action.</p>
+        </div>
+        <div class="eng-line" data-ar="الشبكة 8 بكسل · الزوايا 24←16 بكسل · اللمس ≥44 بكسل · 140 م.ث" data-en="Grid 8px · R 24→16px · Tap ≥44px · 140ms">Grid 8px · R 24→16px · Tap ≥44px · 140ms</div>
+        <div class="swatches"><button type="button" class="swatch" onclick="copyText(&quot;#F4F4F6&quot;, &quot;تم نسخ اللون #F4F4F6&quot;, &quot;Copied #F4F4F6&quot;)"><i data-swatch-bg="#F4F4F6"></i>#F4F4F6</button><button type="button" class="swatch" onclick="copyText(&quot;#FFFFFF&quot;, &quot;تم نسخ اللون #FFFFFF&quot;, &quot;Copied #FFFFFF&quot;)"><i data-swatch-bg="#FFFFFF"></i>#FFFFFF</button><button type="button" class="swatch" onclick="copyText(&quot;#0B0B0F&quot;, &quot;تم نسخ اللون #0B0B0F&quot;, &quot;Copied #0B0B0F&quot;)"><i data-swatch-bg="#0B0B0F"></i>#0B0B0F</button><button type="button" class="swatch" onclick="copyText(&quot;#0E7C66&quot;, &quot;تم نسخ اللون #0E7C66&quot;, &quot;Copied #0E7C66&quot;)"><i data-swatch-bg="#0E7C66"></i>#0E7C66</button></div>
+        <div class="card-actions">
+          <button type="button" class="btn btn-primary" onclick="openFullDemo(&quot;demos/orbit-launch.html&quot;, &quot;إطلاق المدار&quot;, &quot;Orbit Launch&quot;)" data-ar="فتح الـ 5 صفحات" data-en="Open 5 Pages">Open 5 Pages</button>
+          <a class="btn btn-ghost" href="demos/orbit-launch.html" target="_blank" rel="noopener" data-ar="تبويب" data-en="Tab">Tab</a>
+          <button type="button" class="btn btn-ghost" onclick="copyText(&quot;/* Orbit Launch \u2014 design-craft tokens */\n:root {\n  --bg: #F4F4F6;\n  --surface: #FFFFFF;\n  --ink: #0B0B0F;\n  --muted: #56565F;\n  --line: #E2E2E8;\n  --accent: #0E7C66;\n  --accent-ink: #FFFFFF;\n  --radius-card: 24px;\n  --radius-btn: 999px;\n  --font-display: &#x27;Instrument Sans&#x27;, system-ui, sans-serif;\n  --font-body: &#x27;Instrument Sans&#x27;, system-ui, sans-serif;\n  --ease: cubic-bezier(0.65, 0, 0.35, 1);\n  --shadow: 0 1px 2px rgba(11,11,15,0.06), 0 8px 24px rgba(11,11,15,0.08);\n}&quot;, &quot;تم نسخ رموز الأنماط!&quot;, &quot;CSS Tokens copied!&quot;)" data-ar="الأنماط" data-en="CSS">CSS</button>
+          <button type="button" class="btn btn-ghost" onclick="downloadJsonObj({&quot;system&quot;: &quot;orbit-launch&quot;, &quot;tokens&quot;: {&quot;--bg&quot;: &quot;#F4F4F6&quot;, &quot;--surface&quot;: &quot;#FFFFFF&quot;, &quot;--ink&quot;: &quot;#0B0B0F&quot;, &quot;--muted&quot;: &quot;#56565F&quot;, &quot;--line&quot;: &quot;#E2E2E8&quot;, &quot;--accent&quot;: &quot;#0E7C66&quot;, &quot;--accent-ink&quot;: &quot;#FFFFFF&quot;, &quot;--radius-card&quot;: &quot;24px&quot;, &quot;--radius-btn&quot;: &quot;999px&quot;, &quot;--font-display&quot;: &quot;&#x27;Instrument Sans&#x27;, system-ui, sans-serif&quot;, &quot;--font-body&quot;: &quot;&#x27;Instrument Sans&#x27;, system-ui, sans-serif&quot;, &quot;--ease&quot;: &quot;cubic-bezier(0.65, 0, 0.35, 1)&quot;, &quot;--shadow&quot;: &quot;0 1px 2px rgba(11,11,15,0.06), 0 8px 24px rgba(11,11,15,0.08)&quot;}, &quot;engineering&quot;: {&quot;architecture&quot;: &quot;multi-page-web&quot;, &quot;pages&quot;: [&quot;الرئيسية · Home&quot;, &quot;المميزات · Features&quot;, &quot;الأعمال · Case Study&quot;, &quot;الأسعار · Pricing&quot;, &quot;الدليل الهندسي · Specs&quot;], &quot;base_grid_px&quot;: 8, &quot;container_max_px&quot;: 1240, &quot;columns&quot;: &quot;12-col (24px gutter)&quot;, &quot;outer_radius_px&quot;: 24, &quot;card_padding_px&quot;: 24, &quot;inner_radius_px&quot;: 16, &quot;radius_formula&quot;: &quot;R_inner (16px) = max(4px, R_outer (24px) - inset)&quot;, &quot;min_tap_target_px&quot;: 44, &quot;type_scale&quot;: {&quot;display&quot;: &quot;clamp(32px, 4.5vw, 56px) / 1.06 / -0.03em&quot;, &quot;h1&quot;: &quot;clamp(24px, 3vw, 36px) / 1.15 / -0.02em&quot;, &quot;h2&quot;: &quot;20px / 1.25 / -0.015em&quot;, &quot;body&quot;: &quot;15px / 1.55 / 0em&quot;, &quot;caption&quot;: &quot;12px / 1.4 / +0.01em&quot;, &quot;mono&quot;: &quot;12px / 1.4 / tabular-nums&quot;}, &quot;motion&quot;: {&quot;curve&quot;: &quot;cubic-bezier(0.65, 0, 0.35, 1)&quot;, &quot;hover_ms&quot;: 140, &quot;transition_ms&quot;: 220, &quot;press_scale&quot;: 0.96, &quot;spring&quot;: &quot;stiffness: 380, damping: 32, mass: 1&quot;}, &quot;contrast_target&quot;: &quot;WCAG AA ≥ 4.5:1 body / ≥ 3:1 UI borders&quot;, &quot;breakpoints_px&quot;: [375, 768, 1024, 1280, 1440]}}, &quot;orbit-launch.tokens.json&quot;)" data-ar="الرموز" data-en="JSON">JSON</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="sys-card" data-sys-search="Crimson Cart سلة القرمز E-commerce Real Estate Crimson Big Radius Scroll Reveal light websites apps" data-sys-mode="light">
+      <div class="live-frame-wrap" onclick="openFullDemo(&quot;demos/crimson-cart.html&quot;, &quot;سلة القرمز&quot;, &quot;Crimson Cart&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
+        <iframe src="demos/crimson-cart.html?embed=1" loading="lazy" tabindex="-1" title="Crimson Cart"></iframe>
+        <span class="frame-overlay-badge" data-ar="معاينة 5 صفحات" data-en="Inspect 5 Pages">Inspect 5 Pages</span>
+      </div>
+      <div class="sys-body">
+        <div class="sys-meta">
+          <div class="sys-head">
+            <h3 data-ar="سلة القرمز" data-en="Crimson Cart">Crimson Cart</h3>
+            <span class="sys-pages-tag" data-ar="5 صفحات · فاتح" data-en="5P · light">5P · light</span>
+          </div>
+          <p data-ar="صفحات تجارة جريئة بكتل مستديرة كبيرة ولون قرمزي واثق وظهور تدريجي مع التمرير." data-en="Bold commerce pages with oversized rounded blocks, a confident crimson accent and scroll-driven reveals.">Bold commerce pages with oversized rounded blocks, a confident crimson accent and scroll-driven reveals.</p>
+        </div>
+        <div class="eng-line" data-ar="الشبكة 8 بكسل · الزوايا 32←24 بكسل · اللمس ≥44 بكسل · 140 م.ث" data-en="Grid 8px · R 32→24px · Tap ≥44px · 140ms">Grid 8px · R 32→24px · Tap ≥44px · 140ms</div>
+        <div class="swatches"><button type="button" class="swatch" onclick="copyText(&quot;#FFFFFF&quot;, &quot;تم نسخ اللون #FFFFFF&quot;, &quot;Copied #FFFFFF&quot;)"><i data-swatch-bg="#FFFFFF"></i>#FFFFFF</button><button type="button" class="swatch" onclick="copyText(&quot;#F6F6F7&quot;, &quot;تم نسخ اللون #F6F6F7&quot;, &quot;Copied #F6F6F7&quot;)"><i data-swatch-bg="#F6F6F7"></i>#F6F6F7</button><button type="button" class="swatch" onclick="copyText(&quot;#111113&quot;, &quot;تم نسخ اللون #111113&quot;, &quot;Copied #111113&quot;)"><i data-swatch-bg="#111113"></i>#111113</button><button type="button" class="swatch" onclick="copyText(&quot;#C81E3A&quot;, &quot;تم نسخ اللون #C81E3A&quot;, &quot;Copied #C81E3A&quot;)"><i data-swatch-bg="#C81E3A"></i>#C81E3A</button></div>
+        <div class="card-actions">
+          <button type="button" class="btn btn-primary" onclick="openFullDemo(&quot;demos/crimson-cart.html&quot;, &quot;سلة القرمز&quot;, &quot;Crimson Cart&quot;)" data-ar="فتح الـ 5 صفحات" data-en="Open 5 Pages">Open 5 Pages</button>
+          <a class="btn btn-ghost" href="demos/crimson-cart.html" target="_blank" rel="noopener" data-ar="تبويب" data-en="Tab">Tab</a>
+          <button type="button" class="btn btn-ghost" onclick="copyText(&quot;/* Crimson Cart \u2014 design-craft tokens */\n:root {\n  --bg: #FFFFFF;\n  --surface: #F6F6F7;\n  --ink: #111113;\n  --muted: #66666E;\n  --line: #EBEBEE;\n  --accent: #C81E3A;\n  --accent-ink: #FFFFFF;\n  --radius-card: 32px;\n  --radius-btn: 26px;\n  --font-display: &#x27;Bricolage Grotesque&#x27;, system-ui, sans-serif;\n  --font-body: &#x27;Inter&#x27;, system-ui, sans-serif;\n  --ease: cubic-bezier(0.16, 1, 0.3, 1);\n  --shadow: 0 1px 2px rgba(17,17,19,0.06), 0 8px 24px rgba(17,17,19,0.08);\n}&quot;, &quot;تم نسخ رموز الأنماط!&quot;, &quot;CSS Tokens copied!&quot;)" data-ar="الأنماط" data-en="CSS">CSS</button>
+          <button type="button" class="btn btn-ghost" onclick="downloadJsonObj({&quot;system&quot;: &quot;crimson-cart&quot;, &quot;tokens&quot;: {&quot;--bg&quot;: &quot;#FFFFFF&quot;, &quot;--surface&quot;: &quot;#F6F6F7&quot;, &quot;--ink&quot;: &quot;#111113&quot;, &quot;--muted&quot;: &quot;#66666E&quot;, &quot;--line&quot;: &quot;#EBEBEE&quot;, &quot;--accent&quot;: &quot;#C81E3A&quot;, &quot;--accent-ink&quot;: &quot;#FFFFFF&quot;, &quot;--radius-card&quot;: &quot;32px&quot;, &quot;--radius-btn&quot;: &quot;26px&quot;, &quot;--font-display&quot;: &quot;&#x27;Bricolage Grotesque&#x27;, system-ui, sans-serif&quot;, &quot;--font-body&quot;: &quot;&#x27;Inter&#x27;, system-ui, sans-serif&quot;, &quot;--ease&quot;: &quot;cubic-bezier(0.16, 1, 0.3, 1)&quot;, &quot;--shadow&quot;: &quot;0 1px 2px rgba(17,17,19,0.06), 0 8px 24px rgba(17,17,19,0.08)&quot;}, &quot;engineering&quot;: {&quot;architecture&quot;: &quot;multi-page-web&quot;, &quot;pages&quot;: [&quot;الرئيسية · Home&quot;, &quot;المميزات · Features&quot;, &quot;الأعمال · Case Study&quot;, &quot;الأسعار · Pricing&quot;, &quot;الدليل الهندسي · Specs&quot;], &quot;base_grid_px&quot;: 8, &quot;container_max_px&quot;: 1240, &quot;columns&quot;: &quot;12-col (24px gutter)&quot;, &quot;outer_radius_px&quot;: 32, &quot;card_padding_px&quot;: 24, &quot;inner_radius_px&quot;: 24, &quot;radius_formula&quot;: &quot;R_inner (24px) = max(4px, R_outer (32px) - inset)&quot;, &quot;min_tap_target_px&quot;: 44, &quot;type_scale&quot;: {&quot;display&quot;: &quot;clamp(32px, 4.5vw, 56px) / 1.06 / -0.03em&quot;, &quot;h1&quot;: &quot;clamp(24px, 3vw, 36px) / 1.15 / -0.02em&quot;, &quot;h2&quot;: &quot;20px / 1.25 / -0.015em&quot;, &quot;body&quot;: &quot;15px / 1.55 / 0em&quot;, &quot;caption&quot;: &quot;12px / 1.4 / +0.01em&quot;, &quot;mono&quot;: &quot;12px / 1.4 / tabular-nums&quot;}, &quot;motion&quot;: {&quot;curve&quot;: &quot;cubic-bezier(0.16, 1, 0.3, 1)&quot;, &quot;hover_ms&quot;: 140, &quot;transition_ms&quot;: 220, &quot;press_scale&quot;: 0.96, &quot;spring&quot;: &quot;stiffness: 380, damping: 32, mass: 1&quot;}, &quot;contrast_target&quot;: &quot;WCAG AA ≥ 4.5:1 body / ≥ 3:1 UI borders&quot;, &quot;breakpoints_px&quot;: [375, 768, 1024, 1280, 1440]}}, &quot;crimson-cart.tokens.json&quot;)" data-ar="الرموز" data-en="JSON">JSON</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="sys-card" data-sys-search="Rust &amp; Paper صدأ وورق Indie Neo-Brutal Warm Paper Rust Editorial light websites branding-icons" data-sys-mode="light">
+      <div class="live-frame-wrap" onclick="openFullDemo(&quot;demos/rust-and-paper.html&quot;, &quot;صدأ وورق&quot;, &quot;Rust &amp; Paper&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
+        <iframe src="demos/rust-and-paper.html?embed=1" loading="lazy" tabindex="-1" title="Rust &amp; Paper"></iframe>
+        <span class="frame-overlay-badge" data-ar="معاينة 5 صفحات" data-en="Inspect 5 Pages">Inspect 5 Pages</span>
+      </div>
+      <div class="sys-body">
+        <div class="sys-meta">
+          <div class="sys-head">
+            <h3 data-ar="صدأ وورق" data-en="Rust &amp; Paper">Rust &amp; Paper</h3>
+            <span class="sys-pages-tag" data-ar="5 صفحات · فاتح" data-en="5P · light">5P · light</span>
+          </div>
+          <p data-ar="ورق دافئ بأسلوب نيو-بروتال: حدود حبر 2px وظلال صلبة مزاحة ولمسات صدئية وثنائي خطوط Archivo وNewsreader." data-en="Neo-brutal warm paper: 2px ink borders, solid offset shadows, rust accents and an Archivo + Newsreader pairing.">Neo-brutal warm paper: 2px ink borders, solid offset shadows, rust accents and an Archivo + Newsreader pairing.</p>
+        </div>
+        <div class="eng-line" data-ar="الشبكة 8 بكسل · الزوايا 14←10 بكسل · اللمس ≥44 بكسل · 140 م.ث" data-en="Grid 8px · R 14→10px · Tap ≥44px · 140ms">Grid 8px · R 14→10px · Tap ≥44px · 140ms</div>
+        <div class="swatches"><button type="button" class="swatch" onclick="copyText(&quot;#F1ECE2&quot;, &quot;تم نسخ اللون #F1ECE2&quot;, &quot;Copied #F1ECE2&quot;)"><i data-swatch-bg="#F1ECE2"></i>#F1ECE2</button><button type="button" class="swatch" onclick="copyText(&quot;#FFFFFF&quot;, &quot;تم نسخ اللون #FFFFFF&quot;, &quot;Copied #FFFFFF&quot;)"><i data-swatch-bg="#FFFFFF"></i>#FFFFFF</button><button type="button" class="swatch" onclick="copyText(&quot;#1C1A17&quot;, &quot;تم نسخ اللون #1C1A17&quot;, &quot;Copied #1C1A17&quot;)"><i data-swatch-bg="#1C1A17"></i>#1C1A17</button><button type="button" class="swatch" onclick="copyText(&quot;#9A3412&quot;, &quot;تم نسخ اللون #9A3412&quot;, &quot;Copied #9A3412&quot;)"><i data-swatch-bg="#9A3412"></i>#9A3412</button></div>
+        <div class="card-actions">
+          <button type="button" class="btn btn-primary" onclick="openFullDemo(&quot;demos/rust-and-paper.html&quot;, &quot;صدأ وورق&quot;, &quot;Rust &amp; Paper&quot;)" data-ar="فتح الـ 5 صفحات" data-en="Open 5 Pages">Open 5 Pages</button>
+          <a class="btn btn-ghost" href="demos/rust-and-paper.html" target="_blank" rel="noopener" data-ar="تبويب" data-en="Tab">Tab</a>
+          <button type="button" class="btn btn-ghost" onclick="copyText(&quot;/* Rust &amp; Paper \u2014 design-craft tokens */\n:root {\n  --bg: #F1ECE2;\n  --surface: #FFFFFF;\n  --ink: #1C1A17;\n  --muted: #575148;\n  --line: #1C1A17;\n  --accent: #9A3412;\n  --accent-ink: #FFF7ED;\n  --radius-card: 14px;\n  --radius-btn: 7px;\n  --font-display: &#x27;Archivo&#x27;, system-ui, sans-serif;\n  --font-body: &#x27;Newsreader&#x27;, Georgia, serif;\n  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);\n  --shadow: 0 1px 2px rgba(28,26,23,0.06), 0 8px 24px rgba(28,26,23,0.08);\n}&quot;, &quot;تم نسخ رموز الأنماط!&quot;, &quot;CSS Tokens copied!&quot;)" data-ar="الأنماط" data-en="CSS">CSS</button>
+          <button type="button" class="btn btn-ghost" onclick="downloadJsonObj({&quot;system&quot;: &quot;rust-and-paper&quot;, &quot;tokens&quot;: {&quot;--bg&quot;: &quot;#F1ECE2&quot;, &quot;--surface&quot;: &quot;#FFFFFF&quot;, &quot;--ink&quot;: &quot;#1C1A17&quot;, &quot;--muted&quot;: &quot;#575148&quot;, &quot;--line&quot;: &quot;#1C1A17&quot;, &quot;--accent&quot;: &quot;#9A3412&quot;, &quot;--accent-ink&quot;: &quot;#FFF7ED&quot;, &quot;--radius-card&quot;: &quot;14px&quot;, &quot;--radius-btn&quot;: &quot;7px&quot;, &quot;--font-display&quot;: &quot;&#x27;Archivo&#x27;, system-ui, sans-serif&quot;, &quot;--font-body&quot;: &quot;&#x27;Newsreader&#x27;, Georgia, serif&quot;, &quot;--ease&quot;: &quot;cubic-bezier(0.2, 0.8, 0.2, 1)&quot;, &quot;--shadow&quot;: &quot;0 1px 2px rgba(28,26,23,0.06), 0 8px 24px rgba(28,26,23,0.08)&quot;}, &quot;engineering&quot;: {&quot;architecture&quot;: &quot;multi-page-web&quot;, &quot;pages&quot;: [&quot;الرئيسية · Home&quot;, &quot;المميزات · Features&quot;, &quot;الأعمال · Case Study&quot;, &quot;الأسعار · Pricing&quot;, &quot;الدليل الهندسي · Specs&quot;], &quot;base_grid_px&quot;: 8, &quot;container_max_px&quot;: 1240, &quot;columns&quot;: &quot;12-col (24px gutter)&quot;, &quot;outer_radius_px&quot;: 14, &quot;card_padding_px&quot;: 16, &quot;inner_radius_px&quot;: 10, &quot;radius_formula&quot;: &quot;R_inner (10px) = max(4px, R_outer (14px) - inset)&quot;, &quot;min_tap_target_px&quot;: 44, &quot;type_scale&quot;: {&quot;display&quot;: &quot;clamp(32px, 4.5vw, 56px) / 1.06 / -0.03em&quot;, &quot;h1&quot;: &quot;clamp(24px, 3vw, 36px) / 1.15 / -0.02em&quot;, &quot;h2&quot;: &quot;20px / 1.25 / -0.015em&quot;, &quot;body&quot;: &quot;15px / 1.55 / 0em&quot;, &quot;caption&quot;: &quot;12px / 1.4 / +0.01em&quot;, &quot;mono&quot;: &quot;12px / 1.4 / tabular-nums&quot;}, &quot;motion&quot;: {&quot;curve&quot;: &quot;cubic-bezier(0.2, 0.8, 0.2, 1)&quot;, &quot;hover_ms&quot;: 140, &quot;transition_ms&quot;: 220, &quot;press_scale&quot;: 0.96, &quot;spring&quot;: &quot;stiffness: 380, damping: 32, mass: 1&quot;}, &quot;contrast_target&quot;: &quot;WCAG AA ≥ 4.5:1 body / ≥ 3:1 UI borders&quot;, &quot;breakpoints_px&quot;: [375, 768, 1024, 1280, 1440]}}, &quot;rust-and-paper.tokens.json&quot;)" data-ar="الرموز" data-en="JSON">JSON</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="sys-card" data-sys-search="Obsidian Flare وهج السبج Dark Luxury ERP Fluid Sidebar Coral Flare Cinematic dark dashboards websites desktop" data-sys-mode="dark">
+      <div class="live-frame-wrap" onclick="openFullDemo(&quot;demos/obsidian-flare.html&quot;, &quot;وهج السبج&quot;, &quot;Obsidian Flare&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
+        <iframe src="demos/obsidian-flare.html?embed=1" loading="lazy" tabindex="-1" title="Obsidian Flare"></iframe>
+        <span class="frame-overlay-badge" data-ar="معاينة 5 صفحات" data-en="Inspect 5 Pages">Inspect 5 Pages</span>
+      </div>
+      <div class="sys-body">
+        <div class="sys-meta">
+          <div class="sys-head">
+            <h3 data-ar="وهج السبج" data-en="Obsidian Flare">Obsidian Flare</h3>
+            <span class="sys-pages-tag" data-ar="5 صفحات · داكن" data-en="5P · dark">5P · dark</span>
+          </div>
+          <p data-ar="لوحات تحكم داكنة سينمائية: ألواح زجاجية شبه سوداء وشريط جانبي انسيابي ووهج مرجاني واحد للحالات الحية." data-en="Cinematic dark dashboards: near-black glass panels, a fluid sidebar and a single coral flare for live states.">Cinematic dark dashboards: near-black glass panels, a fluid sidebar and a single coral flare for live states.</p>
+        </div>
+        <div class="eng-line" data-ar="الشبكة 8 بكسل · الزوايا 24←16 بكسل · اللمس ≥44 بكسل · 140 م.ث" data-en="Grid 8px · R 24→16px · Tap ≥44px · 140ms">Grid 8px · R 24→16px · Tap ≥44px · 140ms</div>
+        <div class="swatches"><button type="button" class="swatch" onclick="copyText(&quot;#060606&quot;, &quot;تم نسخ اللون #060606&quot;, &quot;Copied #060606&quot;)"><i data-swatch-bg="#060606"></i>#060606</button><button type="button" class="swatch" onclick="copyText(&quot;#0F1011&quot;, &quot;تم نسخ اللون #0F1011&quot;, &quot;Copied #0F1011&quot;)"><i data-swatch-bg="#0F1011"></i>#0F1011</button><button type="button" class="swatch" onclick="copyText(&quot;#F2F2F0&quot;, &quot;تم نسخ اللون #F2F2F0&quot;, &quot;Copied #F2F2F0&quot;)"><i data-swatch-bg="#F2F2F0"></i>#F2F2F0</button><button type="button" class="swatch" onclick="copyText(&quot;#FF6B4A&quot;, &quot;تم نسخ اللون #FF6B4A&quot;, &quot;Copied #FF6B4A&quot;)"><i data-swatch-bg="#FF6B4A"></i>#FF6B4A</button></div>
+        <div class="card-actions">
+          <button type="button" class="btn btn-primary" onclick="openFullDemo(&quot;demos/obsidian-flare.html&quot;, &quot;وهج السبج&quot;, &quot;Obsidian Flare&quot;)" data-ar="فتح الـ 5 صفحات" data-en="Open 5 Pages">Open 5 Pages</button>
+          <a class="btn btn-ghost" href="demos/obsidian-flare.html" target="_blank" rel="noopener" data-ar="تبويب" data-en="Tab">Tab</a>
+          <button type="button" class="btn btn-ghost" onclick="copyText(&quot;/* Obsidian Flare \u2014 design-craft tokens */\n:root {\n  --bg: #060606;\n  --surface: #0F1011;\n  --ink: #F2F2F0;\n  --muted: #8F8F8F;\n  --line: #232323;\n  --accent: #FF6B4A;\n  --accent-ink: #120604;\n  --radius-card: 24px;\n  --radius-btn: 999px;\n  --font-display: &#x27;Inter Tight&#x27;, system-ui, sans-serif;\n  --font-body: &#x27;Inter&#x27;, system-ui, sans-serif;\n  --ease: cubic-bezier(0.76, 0, 0.24, 1);\n  --shadow: 0 0 0 1px rgba(255,255,255,0.06), 0 12px 32px rgba(0,0,0,0.45);\n}&quot;, &quot;تم نسخ رموز الأنماط!&quot;, &quot;CSS Tokens copied!&quot;)" data-ar="الأنماط" data-en="CSS">CSS</button>
+          <button type="button" class="btn btn-ghost" onclick="downloadJsonObj({&quot;system&quot;: &quot;obsidian-flare&quot;, &quot;tokens&quot;: {&quot;--bg&quot;: &quot;#060606&quot;, &quot;--surface&quot;: &quot;#0F1011&quot;, &quot;--ink&quot;: &quot;#F2F2F0&quot;, &quot;--muted&quot;: &quot;#8F8F8F&quot;, &quot;--line&quot;: &quot;#232323&quot;, &quot;--accent&quot;: &quot;#FF6B4A&quot;, &quot;--accent-ink&quot;: &quot;#120604&quot;, &quot;--radius-card&quot;: &quot;24px&quot;, &quot;--radius-btn&quot;: &quot;999px&quot;, &quot;--font-display&quot;: &quot;&#x27;Inter Tight&#x27;, system-ui, sans-serif&quot;, &quot;--font-body&quot;: &quot;&#x27;Inter&#x27;, system-ui, sans-serif&quot;, &quot;--ease&quot;: &quot;cubic-bezier(0.76, 0, 0.24, 1)&quot;, &quot;--shadow&quot;: &quot;0 0 0 1px rgba(255,255,255,0.06), 0 12px 32px rgba(0,0,0,0.45)&quot;}, &quot;engineering&quot;: {&quot;architecture&quot;: &quot;saas-dashboard&quot;, &quot;pages&quot;: [&quot;النظرة العامة · Overview&quot;, &quot;التحليلات · Analytics&quot;, &quot;المشاريع · Projects&quot;, &quot;الفوترة · Billing&quot;, &quot;المكوّنات والقياسات · Specs&quot;], &quot;base_grid_px&quot;: 8, &quot;container_max_px&quot;: 1440, &quot;columns&quot;: &quot;12-col (24px gutter)&quot;, &quot;outer_radius_px&quot;: 24, &quot;card_padding_px&quot;: 24, &quot;inner_radius_px&quot;: 16, &quot;radius_formula&quot;: &quot;R_inner (16px) = max(4px, R_outer (24px) - inset)&quot;, &quot;min_tap_target_px&quot;: 44, &quot;type_scale&quot;: {&quot;display&quot;: &quot;clamp(32px, 4.5vw, 56px) / 1.06 / -0.03em&quot;, &quot;h1&quot;: &quot;clamp(24px, 3vw, 36px) / 1.15 / -0.02em&quot;, &quot;h2&quot;: &quot;20px / 1.25 / -0.015em&quot;, &quot;body&quot;: &quot;15px / 1.55 / 0em&quot;, &quot;caption&quot;: &quot;12px / 1.4 / +0.01em&quot;, &quot;mono&quot;: &quot;12px / 1.4 / tabular-nums&quot;}, &quot;motion&quot;: {&quot;curve&quot;: &quot;cubic-bezier(0.76, 0, 0.24, 1)&quot;, &quot;hover_ms&quot;: 140, &quot;transition_ms&quot;: 220, &quot;press_scale&quot;: 0.96, &quot;spring&quot;: &quot;stiffness: 380, damping: 32, mass: 1&quot;}, &quot;contrast_target&quot;: &quot;WCAG AA ≥ 4.5:1 body / ≥ 3:1 UI borders&quot;, &quot;breakpoints_px&quot;: [375, 768, 1024, 1280, 1440]}}, &quot;obsidian-flare.tokens.json&quot;)" data-ar="الرموز" data-en="JSON">JSON</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="sys-card" data-sys-search="Deep Ink Shader ظلال الحبر العميق Shaders WebGL Copper Ink Display + Mono Creative Coding dark motion-shaders websites desktop" data-sys-mode="dark">
+      <div class="live-frame-wrap" onclick="openFullDemo(&quot;demos/deep-ink-shader.html&quot;, &quot;ظلال الحبر العميق&quot;, &quot;Deep Ink Shader&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
+        <iframe src="demos/deep-ink-shader.html?embed=1" loading="lazy" tabindex="-1" title="Deep Ink Shader"></iframe>
+        <span class="frame-overlay-badge" data-ar="معاينة 5 صفحات" data-en="Inspect 5 Pages">Inspect 5 Pages</span>
+      </div>
+      <div class="sys-body">
+        <div class="sys-meta">
+          <div class="sys-head">
+            <h3 data-ar="ظلال الحبر العميق" data-en="Deep Ink Shader">Deep Ink Shader</h3>
+            <span class="sys-pages-tag" data-ar="5 صفحات · داكن" data-en="5P · dark">5P · dark</span>
+          </div>
+          <p data-ar="لوحات برمجة إبداعية على حبر عميق مع إبرازات نحاسية وخط عرض Unbounded وقراءات بخط أحادي المسافة." data-en="Creative-coding canvases on deep ink, copper highlights, Unbounded display type and monospace readouts.">Creative-coding canvases on deep ink, copper highlights, Unbounded display type and monospace readouts.</p>
+        </div>
+        <div class="eng-line" data-ar="الشبكة 8 بكسل · الزوايا 16←8 بكسل · اللمس ≥44 بكسل · 140 م.ث" data-en="Grid 8px · R 16→8px · Tap ≥44px · 140ms">Grid 8px · R 16→8px · Tap ≥44px · 140ms</div>
+        <div class="swatches"><button type="button" class="swatch" onclick="copyText(&quot;#060504&quot;, &quot;تم نسخ اللون #060504&quot;, &quot;Copied #060504&quot;)"><i data-swatch-bg="#060504"></i>#060504</button><button type="button" class="swatch" onclick="copyText(&quot;#0F0C0A&quot;, &quot;تم نسخ اللون #0F0C0A&quot;, &quot;Copied #0F0C0A&quot;)"><i data-swatch-bg="#0F0C0A"></i>#0F0C0A</button><button type="button" class="swatch" onclick="copyText(&quot;#F3ECE3&quot;, &quot;تم نسخ اللون #F3ECE3&quot;, &quot;Copied #F3ECE3&quot;)"><i data-swatch-bg="#F3ECE3"></i>#F3ECE3</button><button type="button" class="swatch" onclick="copyText(&quot;#D98E5A&quot;, &quot;تم نسخ اللون #D98E5A&quot;, &quot;Copied #D98E5A&quot;)"><i data-swatch-bg="#D98E5A"></i>#D98E5A</button></div>
+        <div class="card-actions">
+          <button type="button" class="btn btn-primary" onclick="openFullDemo(&quot;demos/deep-ink-shader.html&quot;, &quot;ظلال الحبر العميق&quot;, &quot;Deep Ink Shader&quot;)" data-ar="فتح الـ 5 صفحات" data-en="Open 5 Pages">Open 5 Pages</button>
+          <a class="btn btn-ghost" href="demos/deep-ink-shader.html" target="_blank" rel="noopener" data-ar="تبويب" data-en="Tab">Tab</a>
+          <button type="button" class="btn btn-ghost" onclick="copyText(&quot;/* Deep Ink Shader \u2014 design-craft tokens */\n:root {\n  --bg: #060504;\n  --surface: #0F0C0A;\n  --ink: #F3ECE3;\n  --muted: #A89E92;\n  --line: rgba(217,142,90,0.20);\n  --accent: #D98E5A;\n  --accent-ink: #1A0E06;\n  --radius-card: 16px;\n  --radius-btn: 4px;\n  --font-display: &#x27;Unbounded&#x27;, system-ui, sans-serif;\n  --font-body: &#x27;JetBrains Mono&#x27;, ui-monospace, monospace;\n  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);\n  --shadow: 0 0 0 1px rgba(255,255,255,0.06), 0 12px 32px rgba(0,0,0,0.45);\n}&quot;, &quot;تم نسخ رموز الأنماط!&quot;, &quot;CSS Tokens copied!&quot;)" data-ar="الأنماط" data-en="CSS">CSS</button>
+          <button type="button" class="btn btn-ghost" onclick="downloadJsonObj({&quot;system&quot;: &quot;deep-ink-shader&quot;, &quot;tokens&quot;: {&quot;--bg&quot;: &quot;#060504&quot;, &quot;--surface&quot;: &quot;#0F0C0A&quot;, &quot;--ink&quot;: &quot;#F3ECE3&quot;, &quot;--muted&quot;: &quot;#A89E92&quot;, &quot;--line&quot;: &quot;rgba(217,142,90,0.20)&quot;, &quot;--accent&quot;: &quot;#D98E5A&quot;, &quot;--accent-ink&quot;: &quot;#1A0E06&quot;, &quot;--radius-card&quot;: &quot;16px&quot;, &quot;--radius-btn&quot;: &quot;4px&quot;, &quot;--font-display&quot;: &quot;&#x27;Unbounded&#x27;, system-ui, sans-serif&quot;, &quot;--font-body&quot;: &quot;&#x27;JetBrains Mono&#x27;, ui-monospace, monospace&quot;, &quot;--ease&quot;: &quot;cubic-bezier(0.2, 0.7, 0.1, 1)&quot;, &quot;--shadow&quot;: &quot;0 0 0 1px rgba(255,255,255,0.06), 0 12px 32px rgba(0,0,0,0.45)&quot;}, &quot;engineering&quot;: {&quot;architecture&quot;: &quot;multi-page-web&quot;, &quot;pages&quot;: [&quot;الرئيسية · Home&quot;, &quot;المميزات · Features&quot;, &quot;الأعمال · Case Study&quot;, &quot;الأسعار · Pricing&quot;, &quot;الدليل الهندسي · Specs&quot;], &quot;base_grid_px&quot;: 8, &quot;container_max_px&quot;: 1240, &quot;columns&quot;: &quot;12-col (24px gutter)&quot;, &quot;outer_radius_px&quot;: 16, &quot;card_padding_px&quot;: 16, &quot;inner_radius_px&quot;: 8, &quot;radius_formula&quot;: &quot;R_inner (8px) = max(4px, R_outer (16px) - inset)&quot;, &quot;min_tap_target_px&quot;: 44, &quot;type_scale&quot;: {&quot;display&quot;: &quot;clamp(32px, 4.5vw, 56px) / 1.06 / -0.03em&quot;, &quot;h1&quot;: &quot;clamp(24px, 3vw, 36px) / 1.15 / -0.02em&quot;, &quot;h2&quot;: &quot;20px / 1.25 / -0.015em&quot;, &quot;body&quot;: &quot;15px / 1.55 / 0em&quot;, &quot;caption&quot;: &quot;12px / 1.4 / +0.01em&quot;, &quot;mono&quot;: &quot;12px / 1.4 / tabular-nums&quot;}, &quot;motion&quot;: {&quot;curve&quot;: &quot;cubic-bezier(0.2, 0.7, 0.1, 1)&quot;, &quot;hover_ms&quot;: 140, &quot;transition_ms&quot;: 220, &quot;press_scale&quot;: 0.96, &quot;spring&quot;: &quot;stiffness: 380, damping: 32, mass: 1&quot;}, &quot;contrast_target&quot;: &quot;WCAG AA ≥ 4.5:1 body / ≥ 3:1 UI borders&quot;, &quot;breakpoints_px&quot;: [375, 768, 1024, 1280, 1440]}}, &quot;deep-ink-shader.tokens.json&quot;)" data-ar="الرموز" data-en="JSON">JSON</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="sys-card" data-sys-search="Swiss Rulebook دفتر القواعد السويسري Swiss Grid Documentation Monospace Labels 4px Radius Signal Red light components websites desktop" data-sys-mode="light">
+      <div class="live-frame-wrap" onclick="openFullDemo(&quot;demos/swiss-rulebook.html&quot;, &quot;دفتر القواعد السويسري&quot;, &quot;Swiss Rulebook&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
+        <iframe src="demos/swiss-rulebook.html?embed=1" loading="lazy" tabindex="-1" title="Swiss Rulebook"></iframe>
+        <span class="frame-overlay-badge" data-ar="معاينة 5 صفحات" data-en="Inspect 5 Pages">Inspect 5 Pages</span>
+      </div>
+      <div class="sys-body">
+        <div class="sys-meta">
+          <div class="sys-head">
+            <h3 data-ar="دفتر القواعد السويسري" data-en="Swiss Rulebook">Swiss Rulebook</h3>
+            <span class="sys-pages-tag" data-ar="5 صفحات · فاتح" data-en="5P · light">5P · light</span>
+          </div>
+          <p data-ar="نظام توثيق سويسري صارم: زوايا 4px وقواعد مرقّمة وعناوين بخط أحادي المسافة ولون أحمر إشاري واحد." data-en="A strict Swiss documentation system: 4px corners, numbered rules, monospace labels and a single signal red.">A strict Swiss documentation system: 4px corners, numbered rules, monospace labels and a single signal red.</p>
+        </div>
+        <div class="eng-line" data-ar="الشبكة 4 بكسل · الزوايا 4←4 بكسل · اللمس ≥44 بكسل · 80 م.ث" data-en="Grid 4px · R 4→4px · Tap ≥44px · 80ms">Grid 4px · R 4→4px · Tap ≥44px · 80ms</div>
+        <div class="swatches"><button type="button" class="swatch" onclick="copyText(&quot;#FFFFFF&quot;, &quot;تم نسخ اللون #FFFFFF&quot;, &quot;Copied #FFFFFF&quot;)"><i data-swatch-bg="#FFFFFF"></i>#FFFFFF</button><button type="button" class="swatch" onclick="copyText(&quot;#F8F8F8&quot;, &quot;تم نسخ اللون #F8F8F8&quot;, &quot;Copied #F8F8F8&quot;)"><i data-swatch-bg="#F8F8F8"></i>#F8F8F8</button><button type="button" class="swatch" onclick="copyText(&quot;#1F1F24&quot;, &quot;تم نسخ اللون #1F1F24&quot;, &quot;Copied #1F1F24&quot;)"><i data-swatch-bg="#1F1F24"></i>#1F1F24</button><button type="button" class="swatch" onclick="copyText(&quot;#C8231B&quot;, &quot;تم نسخ اللون #C8231B&quot;, &quot;Copied #C8231B&quot;)"><i data-swatch-bg="#C8231B"></i>#C8231B</button></div>
+        <div class="card-actions">
+          <button type="button" class="btn btn-primary" onclick="openFullDemo(&quot;demos/swiss-rulebook.html&quot;, &quot;دفتر القواعد السويسري&quot;, &quot;Swiss Rulebook&quot;)" data-ar="فتح الـ 5 صفحات" data-en="Open 5 Pages">Open 5 Pages</button>
+          <a class="btn btn-ghost" href="demos/swiss-rulebook.html" target="_blank" rel="noopener" data-ar="تبويب" data-en="Tab">Tab</a>
+          <button type="button" class="btn btn-ghost" onclick="copyText(&quot;/* Swiss Rulebook \u2014 design-craft tokens */\n:root {\n  --bg: #FFFFFF;\n  --surface: #F8F8F8;\n  --ink: #1F1F24;\n  --muted: #64646E;\n  --line: #DEDEDE;\n  --accent: #C8231B;\n  --accent-ink: #FFFFFF;\n  --radius-card: 4px;\n  --radius-btn: 4px;\n  --font-display: &#x27;Public Sans&#x27;, system-ui, sans-serif;\n  --font-body: &#x27;IBM Plex Mono&#x27;, ui-monospace, monospace;\n  --ease: cubic-bezier(0.4, 0, 0.2, 1);\n  --shadow: 0 1px 2px rgba(31,31,36,0.06), 0 8px 24px rgba(31,31,36,0.08);\n}&quot;, &quot;تم نسخ رموز الأنماط!&quot;, &quot;CSS Tokens copied!&quot;)" data-ar="الأنماط" data-en="CSS">CSS</button>
+          <button type="button" class="btn btn-ghost" onclick="downloadJsonObj({&quot;system&quot;: &quot;swiss-rulebook&quot;, &quot;tokens&quot;: {&quot;--bg&quot;: &quot;#FFFFFF&quot;, &quot;--surface&quot;: &quot;#F8F8F8&quot;, &quot;--ink&quot;: &quot;#1F1F24&quot;, &quot;--muted&quot;: &quot;#64646E&quot;, &quot;--line&quot;: &quot;#DEDEDE&quot;, &quot;--accent&quot;: &quot;#C8231B&quot;, &quot;--accent-ink&quot;: &quot;#FFFFFF&quot;, &quot;--radius-card&quot;: &quot;4px&quot;, &quot;--radius-btn&quot;: &quot;4px&quot;, &quot;--font-display&quot;: &quot;&#x27;Public Sans&#x27;, system-ui, sans-serif&quot;, &quot;--font-body&quot;: &quot;&#x27;IBM Plex Mono&#x27;, ui-monospace, monospace&quot;, &quot;--ease&quot;: &quot;cubic-bezier(0.4, 0, 0.2, 1)&quot;, &quot;--shadow&quot;: &quot;0 1px 2px rgba(31,31,36,0.06), 0 8px 24px rgba(31,31,36,0.08)&quot;}, &quot;engineering&quot;: {&quot;architecture&quot;: &quot;desktop-software&quot;, &quot;pages&quot;: [&quot;مساحة العمل · Workspace&quot;, &quot;المهام · Issues&quot;, &quot;المستندات · Docs&quot;, &quot;لوحة الأوامر · ⌘K&quot;, &quot;القياسات والرموز · Specs&quot;], &quot;base_grid_px&quot;: 4, &quot;container_max_px&quot;: 1440, &quot;columns&quot;: &quot;12-col Swiss (16px gutter)&quot;, &quot;outer_radius_px&quot;: 4, &quot;card_padding_px&quot;: 16, &quot;inner_radius_px&quot;: 4, &quot;radius_formula&quot;: &quot;R_inner (4px) = max(4px, R_outer (4px) - inset)&quot;, &quot;min_tap_target_px&quot;: 44, &quot;type_scale&quot;: {&quot;display&quot;: &quot;clamp(32px, 4.5vw, 56px) / 1.06 / -0.03em&quot;, &quot;h1&quot;: &quot;clamp(24px, 3vw, 36px) / 1.15 / -0.02em&quot;, &quot;h2&quot;: &quot;20px / 1.25 / -0.015em&quot;, &quot;body&quot;: &quot;13px / 1.45 / 0em&quot;, &quot;caption&quot;: &quot;12px / 1.4 / +0.01em&quot;, &quot;mono&quot;: &quot;12px / 1.4 / tabular-nums&quot;}, &quot;motion&quot;: {&quot;curve&quot;: &quot;cubic-bezier(0.4, 0, 0.2, 1)&quot;, &quot;hover_ms&quot;: 80, &quot;transition_ms&quot;: 220, &quot;press_scale&quot;: 0.96, &quot;spring&quot;: &quot;stiffness: 380, damping: 32, mass: 1&quot;}, &quot;contrast_target&quot;: &quot;WCAG AA ≥ 4.5:1 body / ≥ 3:1 UI borders&quot;, &quot;breakpoints_px&quot;: [375, 768, 1024, 1280, 1440]}}, &quot;swiss-rulebook.tokens.json&quot;)" data-ar="الرموز" data-en="JSON">JSON</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="sys-card" data-sys-search="Zero Chroma بلا ألوان Deep Tech Monochrome Dot Matrix Zero Color B2B light websites dashboards desktop" data-sys-mode="light">
+      <div class="live-frame-wrap" onclick="openFullDemo(&quot;demos/zero-chroma.html&quot;, &quot;بلا ألوان&quot;, &quot;Zero Chroma&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
+        <iframe src="demos/zero-chroma.html?embed=1" loading="lazy" tabindex="-1" title="Zero Chroma"></iframe>
+        <span class="frame-overlay-badge" data-ar="معاينة 5 صفحات" data-en="Inspect 5 Pages">Inspect 5 Pages</span>
+      </div>
+      <div class="sys-body">
+        <div class="sys-meta">
+          <div class="sys-head">
+            <h3 data-ar="بلا ألوان" data-en="Zero Chroma">Zero Chroma</h3>
+            <span class="sys-pages-tag" data-ar="5 صفحات · فاتح" data-en="5P · light">5P · light</span>
+          </div>
+          <p data-ar="أبيض وأسود خالص للتقنيات العميقة وتحليلات الشركات: رسوم بنمط النقاط وعناوين بدرجتين وبلا أي لون." data-en="Pure black and white for deep-tech and B2B analytics: dot-matrix graphics, two-tone headlines and no colour at all.">Pure black and white for deep-tech and B2B analytics: dot-matrix graphics, two-tone headlines and no colour at all.</p>
+        </div>
+        <div class="eng-line" data-ar="الشبكة 4 بكسل · الزوايا 20←12 بكسل · اللمس ≥44 بكسل · 80 م.ث" data-en="Grid 4px · R 20→12px · Tap ≥44px · 80ms">Grid 4px · R 20→12px · Tap ≥44px · 80ms</div>
+        <div class="swatches"><button type="button" class="swatch" onclick="copyText(&quot;#FFFFFF&quot;, &quot;تم نسخ اللون #FFFFFF&quot;, &quot;Copied #FFFFFF&quot;)"><i data-swatch-bg="#FFFFFF"></i>#FFFFFF</button><button type="button" class="swatch" onclick="copyText(&quot;#F5F5F5&quot;, &quot;تم نسخ اللون #F5F5F5&quot;, &quot;Copied #F5F5F5&quot;)"><i data-swatch-bg="#F5F5F5"></i>#F5F5F5</button><button type="button" class="swatch" onclick="copyText(&quot;#0A0A0A&quot;, &quot;تم نسخ اللون #0A0A0A&quot;, &quot;Copied #0A0A0A&quot;)"><i data-swatch-bg="#0A0A0A"></i>#0A0A0A</button><button type="button" class="swatch" onclick="copyText(&quot;#111111&quot;, &quot;تم نسخ اللون #111111&quot;, &quot;Copied #111111&quot;)"><i data-swatch-bg="#111111"></i>#111111</button></div>
+        <div class="card-actions">
+          <button type="button" class="btn btn-primary" onclick="openFullDemo(&quot;demos/zero-chroma.html&quot;, &quot;بلا ألوان&quot;, &quot;Zero Chroma&quot;)" data-ar="فتح الـ 5 صفحات" data-en="Open 5 Pages">Open 5 Pages</button>
+          <a class="btn btn-ghost" href="demos/zero-chroma.html" target="_blank" rel="noopener" data-ar="تبويب" data-en="Tab">Tab</a>
+          <button type="button" class="btn btn-ghost" onclick="copyText(&quot;/* Zero Chroma \u2014 design-craft tokens */\n:root {\n  --bg: #FFFFFF;\n  --surface: #F5F5F5;\n  --ink: #0A0A0A;\n  --muted: #6E6E6E;\n  --line: #E5E5E5;\n  --accent: #111111;\n  --accent-ink: #FFFFFF;\n  --radius-card: 20px;\n  --radius-btn: 10px;\n  --font-display: &#x27;Space Grotesk&#x27;, system-ui, sans-serif;\n  --font-body: &#x27;Space Mono&#x27;, ui-monospace, monospace;\n  --ease: cubic-bezier(0.16, 1, 0.3, 1);\n  --shadow: 0 1px 2px rgba(10,10,10,0.06), 0 8px 24px rgba(10,10,10,0.08);\n}&quot;, &quot;تم نسخ رموز الأنماط!&quot;, &quot;CSS Tokens copied!&quot;)" data-ar="الأنماط" data-en="CSS">CSS</button>
+          <button type="button" class="btn btn-ghost" onclick="downloadJsonObj({&quot;system&quot;: &quot;zero-chroma&quot;, &quot;tokens&quot;: {&quot;--bg&quot;: &quot;#FFFFFF&quot;, &quot;--surface&quot;: &quot;#F5F5F5&quot;, &quot;--ink&quot;: &quot;#0A0A0A&quot;, &quot;--muted&quot;: &quot;#6E6E6E&quot;, &quot;--line&quot;: &quot;#E5E5E5&quot;, &quot;--accent&quot;: &quot;#111111&quot;, &quot;--accent-ink&quot;: &quot;#FFFFFF&quot;, &quot;--radius-card&quot;: &quot;20px&quot;, &quot;--radius-btn&quot;: &quot;10px&quot;, &quot;--font-display&quot;: &quot;&#x27;Space Grotesk&#x27;, system-ui, sans-serif&quot;, &quot;--font-body&quot;: &quot;&#x27;Space Mono&#x27;, ui-monospace, monospace&quot;, &quot;--ease&quot;: &quot;cubic-bezier(0.16, 1, 0.3, 1)&quot;, &quot;--shadow&quot;: &quot;0 1px 2px rgba(10,10,10,0.06), 0 8px 24px rgba(10,10,10,0.08)&quot;}, &quot;engineering&quot;: {&quot;architecture&quot;: &quot;desktop-software&quot;, &quot;pages&quot;: [&quot;مساحة العمل · Workspace&quot;, &quot;المهام · Issues&quot;, &quot;المستندات · Docs&quot;, &quot;لوحة الأوامر · ⌘K&quot;, &quot;القياسات والرموز · Specs&quot;], &quot;base_grid_px&quot;: 4, &quot;container_max_px&quot;: 1440, &quot;columns&quot;: &quot;12-col Swiss (16px gutter)&quot;, &quot;outer_radius_px&quot;: 20, &quot;card_padding_px&quot;: 24, &quot;inner_radius_px&quot;: 12, &quot;radius_formula&quot;: &quot;R_inner (12px) = max(4px, R_outer (20px) - inset)&quot;, &quot;min_tap_target_px&quot;: 44, &quot;type_scale&quot;: {&quot;display&quot;: &quot;clamp(32px, 4.5vw, 56px) / 1.06 / -0.03em&quot;, &quot;h1&quot;: &quot;clamp(24px, 3vw, 36px) / 1.15 / -0.02em&quot;, &quot;h2&quot;: &quot;20px / 1.25 / -0.015em&quot;, &quot;body&quot;: &quot;13px / 1.45 / 0em&quot;, &quot;caption&quot;: &quot;12px / 1.4 / +0.01em&quot;, &quot;mono&quot;: &quot;12px / 1.4 / tabular-nums&quot;}, &quot;motion&quot;: {&quot;curve&quot;: &quot;cubic-bezier(0.16, 1, 0.3, 1)&quot;, &quot;hover_ms&quot;: 80, &quot;transition_ms&quot;: 220, &quot;press_scale&quot;: 0.96, &quot;spring&quot;: &quot;stiffness: 380, damping: 32, mass: 1&quot;}, &quot;contrast_target&quot;: &quot;WCAG AA ≥ 4.5:1 body / ≥ 3:1 UI borders&quot;, &quot;breakpoints_px&quot;: [375, 768, 1024, 1280, 1440]}}, &quot;zero-chroma.tokens.json&quot;)" data-ar="الرموز" data-en="JSON">JSON</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="sys-card" data-sys-search="Midnight Launch إطلاق منتصف الليل Dark Flagship Product Launch Bento Grid Hairline 8% Mono KPI dark websites dashboards motion-shaders" data-sys-mode="dark">
+      <div class="live-frame-wrap" onclick="openFullDemo(&quot;demos/midnight-launch.html&quot;, &quot;إطلاق منتصف الليل&quot;, &quot;Midnight Launch&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
+        <iframe src="demos/midnight-launch.html?embed=1" loading="lazy" tabindex="-1" title="Midnight Launch"></iframe>
+        <span class="frame-overlay-badge" data-ar="معاينة 5 صفحات" data-en="Inspect 5 Pages">Inspect 5 Pages</span>
+      </div>
+      <div class="sys-body">
+        <div class="sys-meta">
+          <div class="sys-head">
+            <h3 data-ar="إطلاق منتصف الليل" data-en="Midnight Launch">Midnight Launch</h3>
+            <span class="sys-pages-tag" data-ar="5 صفحات · داكن" data-en="5P · dark">5P · dark</span>
+          </div>
+          <p data-ar="صفحة إطلاق رئيسية داكنة: شبكات بينتو وخطوط شعرية 8% ومؤشرات بخط أحادي المسافة ولون وردي بقدر محدود." data-en="A dark flagship launch page: bento grids, 8% hairlines, monospace KPIs and a pink accent used sparingly.">A dark flagship launch page: bento grids, 8% hairlines, monospace KPIs and a pink accent used sparingly.</p>
+        </div>
+        <div class="eng-line" data-ar="الشبكة 8 بكسل · الزوايا 24←16 بكسل · اللمس ≥44 بكسل · 140 م.ث" data-en="Grid 8px · R 24→16px · Tap ≥44px · 140ms">Grid 8px · R 24→16px · Tap ≥44px · 140ms</div>
+        <div class="swatches"><button type="button" class="swatch" onclick="copyText(&quot;#090A0D&quot;, &quot;تم نسخ اللون #090A0D&quot;, &quot;Copied #090A0D&quot;)"><i data-swatch-bg="#090A0D"></i>#090A0D</button><button type="button" class="swatch" onclick="copyText(&quot;#12141A&quot;, &quot;تم نسخ اللون #12141A&quot;, &quot;Copied #12141A&quot;)"><i data-swatch-bg="#12141A"></i>#12141A</button><button type="button" class="swatch" onclick="copyText(&quot;#F3F4F6&quot;, &quot;تم نسخ اللون #F3F4F6&quot;, &quot;Copied #F3F4F6&quot;)"><i data-swatch-bg="#F3F4F6"></i>#F3F4F6</button><button type="button" class="swatch" onclick="copyText(&quot;#F472B6&quot;, &quot;تم نسخ اللون #F472B6&quot;, &quot;Copied #F472B6&quot;)"><i data-swatch-bg="#F472B6"></i>#F472B6</button></div>
+        <div class="card-actions">
+          <button type="button" class="btn btn-primary" onclick="openFullDemo(&quot;demos/midnight-launch.html&quot;, &quot;إطلاق منتصف الليل&quot;, &quot;Midnight Launch&quot;)" data-ar="فتح الـ 5 صفحات" data-en="Open 5 Pages">Open 5 Pages</button>
+          <a class="btn btn-ghost" href="demos/midnight-launch.html" target="_blank" rel="noopener" data-ar="تبويب" data-en="Tab">Tab</a>
+          <button type="button" class="btn btn-ghost" onclick="copyText(&quot;/* Midnight Launch \u2014 design-craft tokens */\n:root {\n  --bg: #090A0D;\n  --surface: #12141A;\n  --ink: #F3F4F6;\n  --muted: #8B91A0;\n  --line: rgba(255,255,255,0.09);\n  --accent: #F472B6;\n  --accent-ink: #1F0614;\n  --radius-card: 24px;\n  --radius-btn: 999px;\n  --font-display: &#x27;Albert Sans&#x27;, system-ui, sans-serif;\n  --font-body: &#x27;Albert Sans&#x27;, system-ui, sans-serif;\n  --ease: cubic-bezier(0.16, 1, 0.3, 1);\n  --shadow: 0 0 0 1px rgba(255,255,255,0.06), 0 12px 32px rgba(0,0,0,0.45);\n}&quot;, &quot;تم نسخ رموز الأنماط!&quot;, &quot;CSS Tokens copied!&quot;)" data-ar="الأنماط" data-en="CSS">CSS</button>
+          <button type="button" class="btn btn-ghost" onclick="downloadJsonObj({&quot;system&quot;: &quot;midnight-launch&quot;, &quot;tokens&quot;: {&quot;--bg&quot;: &quot;#090A0D&quot;, &quot;--surface&quot;: &quot;#12141A&quot;, &quot;--ink&quot;: &quot;#F3F4F6&quot;, &quot;--muted&quot;: &quot;#8B91A0&quot;, &quot;--line&quot;: &quot;rgba(255,255,255,0.09)&quot;, &quot;--accent&quot;: &quot;#F472B6&quot;, &quot;--accent-ink&quot;: &quot;#1F0614&quot;, &quot;--radius-card&quot;: &quot;24px&quot;, &quot;--radius-btn&quot;: &quot;999px&quot;, &quot;--font-display&quot;: &quot;&#x27;Albert Sans&#x27;, system-ui, sans-serif&quot;, &quot;--font-body&quot;: &quot;&#x27;Albert Sans&#x27;, system-ui, sans-serif&quot;, &quot;--ease&quot;: &quot;cubic-bezier(0.16, 1, 0.3, 1)&quot;, &quot;--shadow&quot;: &quot;0 0 0 1px rgba(255,255,255,0.06), 0 12px 32px rgba(0,0,0,0.45)&quot;}, &quot;engineering&quot;: {&quot;architecture&quot;: &quot;multi-page-web&quot;, &quot;pages&quot;: [&quot;الرئيسية · Home&quot;, &quot;المميزات · Features&quot;, &quot;الأعمال · Case Study&quot;, &quot;الأسعار · Pricing&quot;, &quot;الدليل الهندسي · Specs&quot;], &quot;base_grid_px&quot;: 8, &quot;container_max_px&quot;: 1240, &quot;columns&quot;: &quot;12-col (24px gutter)&quot;, &quot;outer_radius_px&quot;: 24, &quot;card_padding_px&quot;: 24, &quot;inner_radius_px&quot;: 16, &quot;radius_formula&quot;: &quot;R_inner (16px) = max(4px, R_outer (24px) - inset)&quot;, &quot;min_tap_target_px&quot;: 44, &quot;type_scale&quot;: {&quot;display&quot;: &quot;clamp(32px, 4.5vw, 56px) / 1.06 / -0.03em&quot;, &quot;h1&quot;: &quot;clamp(24px, 3vw, 36px) / 1.15 / -0.02em&quot;, &quot;h2&quot;: &quot;20px / 1.25 / -0.015em&quot;, &quot;body&quot;: &quot;15px / 1.55 / 0em&quot;, &quot;caption&quot;: &quot;12px / 1.4 / +0.01em&quot;, &quot;mono&quot;: &quot;12px / 1.4 / tabular-nums&quot;}, &quot;motion&quot;: {&quot;curve&quot;: &quot;cubic-bezier(0.16, 1, 0.3, 1)&quot;, &quot;hover_ms&quot;: 140, &quot;transition_ms&quot;: 220, &quot;press_scale&quot;: 0.96, &quot;spring&quot;: &quot;stiffness: 380, damping: 32, mass: 1&quot;}, &quot;contrast_target&quot;: &quot;WCAG AA ≥ 4.5:1 body / ≥ 3:1 UI borders&quot;, &quot;breakpoints_px&quot;: [375, 768, 1024, 1280, 1440]}}, &quot;midnight-launch.tokens.json&quot;)" data-ar="الرموز" data-en="JSON">JSON</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="sys-card" data-sys-search="Arabic RTL Sovereign Fintech النظام العربي RTL للبنوك الرقمية والمنصات المالية Arabic RTL Fintech Emerald Signal Logical CSS Tabular Numbers dark apps dashboards websites" data-sys-mode="dark">
+      <div class="live-frame-wrap" onclick="openFullDemo(&quot;demos/arabic-rtl-fintech.html&quot;, &quot;النظام العربي RTL للبنوك الرقمية والمنصات المالية&quot;, &quot;Arabic RTL Sovereign Fintech&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
+        <iframe src="demos/arabic-rtl-fintech.html?embed=1" loading="lazy" tabindex="-1" title="Arabic RTL Sovereign Fintech"></iframe>
+        <span class="frame-overlay-badge" data-ar="معاينة 5 صفحات" data-en="Inspect 5 Pages">Inspect 5 Pages</span>
+      </div>
+      <div class="sys-body">
+        <div class="sys-meta">
+          <div class="sys-head">
+            <h3 data-ar="النظام العربي RTL للبنوك الرقمية والمنصات المالية" data-en="Arabic RTL Sovereign Fintech">Arabic RTL Sovereign Fintech</h3>
+            <span class="sys-pages-tag" data-ar="5 صفحات · داكن" data-en="5P · dark">5P · dark</span>
+          </div>
+          <p data-ar="نظام عربي أصيل بـ dir=rtl وخصائص CSS منطقية (margin-inline / padding-inline)، أرقام محاذية بـ tabular-nums وتباين WCAG AAA داكن." data-en="Native Arabic RTL financial system built with logical CSS properties, tabular-nums precision, calm emerald/gold signals, and AAA dark contrast.">Native Arabic RTL financial system built with logical CSS properties, tabular-nums precision, calm emerald/gold signals, and AAA dark contrast.</p>
+        </div>
+        <div class="eng-line" data-ar="الشبكة 8 بكسل · الزوايا 20←12 بكسل · اللمس ≥44 بكسل · 140 م.ث" data-en="Grid 8px · R 20→12px · Tap ≥44px · 140ms">Grid 8px · R 20→12px · Tap ≥44px · 140ms</div>
+        <div class="swatches"><button type="button" class="swatch" onclick="copyText(&quot;#070B0E&quot;, &quot;تم نسخ اللون #070B0E&quot;, &quot;Copied #070B0E&quot;)"><i data-swatch-bg="#070B0E"></i>#070B0E</button><button type="button" class="swatch" onclick="copyText(&quot;#10171D&quot;, &quot;تم نسخ اللون #10171D&quot;, &quot;Copied #10171D&quot;)"><i data-swatch-bg="#10171D"></i>#10171D</button><button type="button" class="swatch" onclick="copyText(&quot;#F1F5F9&quot;, &quot;تم نسخ اللون #F1F5F9&quot;, &quot;Copied #F1F5F9&quot;)"><i data-swatch-bg="#F1F5F9"></i>#F1F5F9</button><button type="button" class="swatch" onclick="copyText(&quot;#10B981&quot;, &quot;تم نسخ اللون #10B981&quot;, &quot;Copied #10B981&quot;)"><i data-swatch-bg="#10B981"></i>#10B981</button></div>
+        <div class="card-actions">
+          <button type="button" class="btn btn-primary" onclick="openFullDemo(&quot;demos/arabic-rtl-fintech.html&quot;, &quot;النظام العربي RTL للبنوك الرقمية والمنصات المالية&quot;, &quot;Arabic RTL Sovereign Fintech&quot;)" data-ar="فتح الـ 5 صفحات" data-en="Open 5 Pages">Open 5 Pages</button>
+          <a class="btn btn-ghost" href="demos/arabic-rtl-fintech.html" target="_blank" rel="noopener" data-ar="تبويب" data-en="Tab">Tab</a>
+          <button type="button" class="btn btn-ghost" onclick="copyText(&quot;/* Arabic RTL Sovereign Fintech \u2014 design-craft tokens */\n:root {\n  --bg: #070B0E;\n  --surface: #10171D;\n  --ink: #F1F5F9;\n  --muted: #8DA0B2;\n  --line: rgba(255,255,255,0.10);\n  --accent: #10B981;\n  --accent-ink: #041610;\n  --radius-card: 20px;\n  --radius-btn: 12px;\n  --font-display: &#x27;IBM Plex Sans Arabic&#x27;, &#x27;Tajawal&#x27;, system-ui, sans-serif;\n  --font-body: &#x27;IBM Plex Sans Arabic&#x27;, &#x27;Tajawal&#x27;, system-ui, sans-serif;\n  --ease: cubic-bezier(0.22, 1, 0.36, 1);\n  --shadow: 0 14px 36px rgba(0,0,0,0.42);\n}&quot;, &quot;تم نسخ رموز الأنماط!&quot;, &quot;CSS Tokens copied!&quot;)" data-ar="الأنماط" data-en="CSS">CSS</button>
+          <button type="button" class="btn btn-ghost" onclick="downloadJsonObj({&quot;system&quot;: &quot;arabic-rtl-fintech&quot;, &quot;tokens&quot;: {&quot;--bg&quot;: &quot;#070B0E&quot;, &quot;--surface&quot;: &quot;#10171D&quot;, &quot;--ink&quot;: &quot;#F1F5F9&quot;, &quot;--muted&quot;: &quot;#8DA0B2&quot;, &quot;--line&quot;: &quot;rgba(255,255,255,0.10)&quot;, &quot;--accent&quot;: &quot;#10B981&quot;, &quot;--accent-ink&quot;: &quot;#041610&quot;, &quot;--radius-card&quot;: &quot;20px&quot;, &quot;--radius-btn&quot;: &quot;12px&quot;, &quot;--font-display&quot;: &quot;&#x27;IBM Plex Sans Arabic&#x27;, &#x27;Tajawal&#x27;, system-ui, sans-serif&quot;, &quot;--font-body&quot;: &quot;&#x27;IBM Plex Sans Arabic&#x27;, &#x27;Tajawal&#x27;, system-ui, sans-serif&quot;, &quot;--ease&quot;: &quot;cubic-bezier(0.22, 1, 0.36, 1)&quot;, &quot;--shadow&quot;: &quot;0 14px 36px rgba(0,0,0,0.42)&quot;}, &quot;engineering&quot;: {&quot;architecture&quot;: &quot;saas-dashboard&quot;, &quot;pages&quot;: [&quot;النظرة العامة · Overview&quot;, &quot;التحليلات · Analytics&quot;, &quot;المشاريع · Projects&quot;, &quot;الفوترة · Billing&quot;, &quot;المكوّنات والقياسات · Specs&quot;], &quot;base_grid_px&quot;: 8, &quot;container_max_px&quot;: 1440, &quot;columns&quot;: &quot;12-col (24px gutter)&quot;, &quot;outer_radius_px&quot;: 20, &quot;card_padding_px&quot;: 24, &quot;inner_radius_px&quot;: 12, &quot;radius_formula&quot;: &quot;R_inner (12px) = max(4px, R_outer (20px) - inset)&quot;, &quot;min_tap_target_px&quot;: 44, &quot;type_scale&quot;: {&quot;display&quot;: &quot;clamp(32px, 4.5vw, 56px) / 1.06 / -0.03em&quot;, &quot;h1&quot;: &quot;clamp(24px, 3vw, 36px) / 1.15 / -0.02em&quot;, &quot;h2&quot;: &quot;20px / 1.25 / -0.015em&quot;, &quot;body&quot;: &quot;15px / 1.55 / 0em&quot;, &quot;caption&quot;: &quot;12px / 1.4 / +0.01em&quot;, &quot;mono&quot;: &quot;12px / 1.4 / tabular-nums&quot;}, &quot;motion&quot;: {&quot;curve&quot;: &quot;cubic-bezier(0.22, 1, 0.36, 1)&quot;, &quot;hover_ms&quot;: 140, &quot;transition_ms&quot;: 220, &quot;press_scale&quot;: 0.96, &quot;spring&quot;: &quot;stiffness: 380, damping: 32, mass: 1&quot;}, &quot;contrast_target&quot;: &quot;WCAG AA ≥ 4.5:1 body / ≥ 3:1 UI borders&quot;, &quot;breakpoints_px&quot;: [375, 768, 1024, 1280, 1440]}}, &quot;arabic-rtl-fintech.tokens.json&quot;)" data-ar="الرموز" data-en="JSON">JSON</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="sys-card" data-sys-search="Rail Grid شبكة القضبان Cobalt Product Hub 1024px Grid Tool Directory Minimal light websites desktop components" data-sys-mode="light">
+      <div class="live-frame-wrap" onclick="openFullDemo(&quot;demos/rail-grid.html&quot;, &quot;شبكة القضبان&quot;, &quot;Rail Grid&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
+        <iframe src="demos/rail-grid.html?embed=1" loading="lazy" tabindex="-1" title="Rail Grid"></iframe>
+        <span class="frame-overlay-badge" data-ar="معاينة 5 صفحات" data-en="Inspect 5 Pages">Inspect 5 Pages</span>
+      </div>
+      <div class="sys-body">
+        <div class="sys-meta">
+          <div class="sys-head">
+            <h3 data-ar="شبكة القضبان" data-en="Rail Grid">Rail Grid</h3>
+            <span class="sys-pages-tag" data-ar="5 صفحات · فاتح" data-en="5P · light">5P · light</span>
+          </div>
+          <p data-ar="مركز منتجات بسيط على شبكة قضبان متقطعة بعرض 1024px وزوايا صغيرة 6-12px وروابط كوبالت وظهور متتابع مع التمرير." data-en="A minimal product hub on a 1024px dashed rail grid, small 6-12px radii, cobalt links and staggered scroll reveals.">A minimal product hub on a 1024px dashed rail grid, small 6-12px radii, cobalt links and staggered scroll reveals.</p>
+        </div>
+        <div class="eng-line" data-ar="الشبكة 8 بكسل · الزوايا 12←6 بكسل · اللمس ≥40 بكسل · 150 م.ث" data-en="Grid 8px · R 12→6px · Tap ≥40px · 150ms">Grid 8px · R 12→6px · Tap ≥40px · 150ms</div>
+        <div class="swatches"><button type="button" class="swatch" onclick="copyText(&quot;#F6F6F4&quot;, &quot;تم نسخ اللون #F6F6F4&quot;, &quot;Copied #F6F6F4&quot;)"><i data-swatch-bg="#F6F6F4"></i>#F6F6F4</button><button type="button" class="swatch" onclick="copyText(&quot;#FDFDFC&quot;, &quot;تم نسخ اللون #FDFDFC&quot;, &quot;Copied #FDFDFC&quot;)"><i data-swatch-bg="#FDFDFC"></i>#FDFDFC</button><button type="button" class="swatch" onclick="copyText(&quot;#212223&quot;, &quot;تم نسخ اللون #212223&quot;, &quot;Copied #212223&quot;)"><i data-swatch-bg="#212223"></i>#212223</button><button type="button" class="swatch" onclick="copyText(&quot;#1D4ED8&quot;, &quot;تم نسخ اللون #1D4ED8&quot;, &quot;Copied #1D4ED8&quot;)"><i data-swatch-bg="#1D4ED8"></i>#1D4ED8</button></div>
+        <div class="card-actions">
+          <button type="button" class="btn btn-primary" onclick="openFullDemo(&quot;demos/rail-grid.html&quot;, &quot;شبكة القضبان&quot;, &quot;Rail Grid&quot;)" data-ar="فتح الـ 5 صفحات" data-en="Open 5 Pages">Open 5 Pages</button>
+          <a class="btn btn-ghost" href="demos/rail-grid.html" target="_blank" rel="noopener" data-ar="تبويب" data-en="Tab">Tab</a>
+          <button type="button" class="btn btn-ghost" onclick="copyText(&quot;/* Rail Grid \u2014 design-craft tokens */\n:root {\n  --bg: #F6F6F4;\n  --surface: #FDFDFC;\n  --ink: #212223;\n  --muted: #585858;\n  --line: #E9E9E4;\n  --accent: #1D4ED8;\n  --accent-ink: #FFFFFF;\n  --radius-card: 12px;\n  --radius-btn: 8px;\n  --font-display: &#x27;Inter&#x27;, system-ui, sans-serif;\n  --font-body: &#x27;Inter&#x27;, system-ui, sans-serif;\n  --ease: cubic-bezier(0.16, 1, 0.3, 1);\n  --shadow: 0 1px 2px rgba(33,34,35,0.06), 0 8px 24px rgba(33,34,35,0.08);\n}&quot;, &quot;تم نسخ رموز الأنماط!&quot;, &quot;CSS Tokens copied!&quot;)" data-ar="الأنماط" data-en="CSS">CSS</button>
+          <button type="button" class="btn btn-ghost" onclick="downloadJsonObj({&quot;system&quot;: &quot;rail-grid&quot;, &quot;tokens&quot;: {&quot;--bg&quot;: &quot;#F6F6F4&quot;, &quot;--surface&quot;: &quot;#FDFDFC&quot;, &quot;--ink&quot;: &quot;#212223&quot;, &quot;--muted&quot;: &quot;#585858&quot;, &quot;--line&quot;: &quot;#E9E9E4&quot;, &quot;--accent&quot;: &quot;#1D4ED8&quot;, &quot;--accent-ink&quot;: &quot;#FFFFFF&quot;, &quot;--radius-card&quot;: &quot;12px&quot;, &quot;--radius-btn&quot;: &quot;8px&quot;, &quot;--font-display&quot;: &quot;&#x27;Inter&#x27;, system-ui, sans-serif&quot;, &quot;--font-body&quot;: &quot;&#x27;Inter&#x27;, system-ui, sans-serif&quot;, &quot;--ease&quot;: &quot;cubic-bezier(0.16, 1, 0.3, 1)&quot;, &quot;--shadow&quot;: &quot;0 1px 2px rgba(33,34,35,0.06), 0 8px 24px rgba(33,34,35,0.08)&quot;}, &quot;engineering&quot;: {&quot;architecture&quot;: &quot;desktop-software&quot;, &quot;pages&quot;: [&quot;مساحة العمل · Workspace&quot;, &quot;مفاهيم AI · Concepts&quot;, &quot;دراسات الحالة · Case Studies&quot;, &quot;المكتبة · AI Guide&quot;, &quot;القياسات · Specs&quot;], &quot;base_grid_px&quot;: 8, &quot;container_max_px&quot;: 1024, &quot;columns&quot;: &quot;12-col with 40px side rails &amp; 1px dashed borders&quot;, &quot;outer_radius_px&quot;: 12, &quot;card_padding_px&quot;: 16, &quot;inner_radius_px&quot;: 6, &quot;radius_formula&quot;: &quot;sm 6px · md 8px · lg 12px · pill 999px&quot;, &quot;min_tap_target_px&quot;: 40, &quot;type_scale&quot;: {&quot;display&quot;: &quot;clamp(38px, 4.6vw, 58px) / 1.04 / -0.05em&quot;, &quot;h1&quot;: &quot;clamp(32px, 3.8vw, 44px) / 1.12 / -0.04em&quot;, &quot;h2&quot;: &quot;24px / 1.25 / -0.025em&quot;, &quot;body&quot;: &quot;16px / 1.72 / 0em&quot;, &quot;caption&quot;: &quot;12px / 1.4 / +0.07em&quot;, &quot;mono&quot;: &quot;13px / 1.4 / tabular-nums&quot;}, &quot;motion&quot;: {&quot;curve&quot;: &quot;cubic-bezier(0.16, 1, 0.3, 1)&quot;, &quot;hover_ms&quot;: 150, &quot;transition_ms&quot;: 220, &quot;press_scale&quot;: 0.97, &quot;spring&quot;: &quot;scroll-reveal 700ms + 40ms stagger&quot;}, &quot;contrast_target&quot;: &quot;WCAG AA &gt;= 4.5:1 (blue-text #0D7FD0)&quot;, &quot;breakpoints_px&quot;: [375, 768, 920, 1024, 1440]}}, &quot;rail-grid.tokens.json&quot;)" data-ar="الرموز" data-en="JSON">JSON</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="sys-card" data-sys-search="Meadow Grid شبكة المرج Energy SaaS Forest Ink Sunflower Data Viz Warm Paper light dashboards websites" data-sys-mode="light">
+      <div class="live-frame-wrap" onclick="openFullDemo(&quot;demos/meadow-grid.html&quot;, &quot;شبكة المرج&quot;, &quot;Meadow Grid&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
+        <iframe src="demos/meadow-grid.html?embed=1" loading="lazy" tabindex="-1" title="Meadow Grid"></iframe>
+        <span class="frame-overlay-badge" data-ar="معاينة 5 صفحات" data-en="Inspect 5 Pages">Inspect 5 Pages</span>
+      </div>
+      <div class="sys-body">
+        <div class="sys-meta">
+          <div class="sys-head">
+            <h3 data-ar="شبكة المرج" data-en="Meadow Grid">Meadow Grid</h3>
+            <span class="sys-pages-tag" data-ar="5 صفحات · فاتح" data-en="5P · light">5P · light</span>
+          </div>
+          <p data-ar="تحليلات طاقة ومناخ على ورق دافئ: حبر أخضر غابي وخمس درجات دلالية للمصادر ولون تركيز بلون دوّار الشمس." data-en="Energy and climate analytics on warm paper: forest-green ink, five semantic source hues and a sunflower focus colour.">Energy and climate analytics on warm paper: forest-green ink, five semantic source hues and a sunflower focus colour.</p>
+        </div>
+        <div class="eng-line" data-ar="الشبكة 8 بكسل · الزوايا 14←8 بكسل · اللمس ≥44 بكسل · 140 م.ث" data-en="Grid 8px · R 14→8px · Tap ≥44px · 140ms">Grid 8px · R 14→8px · Tap ≥44px · 140ms</div>
+        <div class="swatches"><button type="button" class="swatch" onclick="copyText(&quot;#FBFAF3&quot;, &quot;تم نسخ اللون #FBFAF3&quot;, &quot;Copied #FBFAF3&quot;)"><i data-swatch-bg="#FBFAF3"></i>#FBFAF3</button><button type="button" class="swatch" onclick="copyText(&quot;#F4F2E8&quot;, &quot;تم نسخ اللون #F4F2E8&quot;, &quot;Copied #F4F2E8&quot;)"><i data-swatch-bg="#F4F2E8"></i>#F4F2E8</button><button type="button" class="swatch" onclick="copyText(&quot;#0F2A1E&quot;, &quot;تم نسخ اللون #0F2A1E&quot;, &quot;Copied #0F2A1E&quot;)"><i data-swatch-bg="#0F2A1E"></i>#0F2A1E</button><button type="button" class="swatch" onclick="copyText(&quot;#F2C230&quot;, &quot;تم نسخ اللون #F2C230&quot;, &quot;Copied #F2C230&quot;)"><i data-swatch-bg="#F2C230"></i>#F2C230</button></div>
+        <div class="card-actions">
+          <button type="button" class="btn btn-primary" onclick="openFullDemo(&quot;demos/meadow-grid.html&quot;, &quot;شبكة المرج&quot;, &quot;Meadow Grid&quot;)" data-ar="فتح الـ 5 صفحات" data-en="Open 5 Pages">Open 5 Pages</button>
+          <a class="btn btn-ghost" href="demos/meadow-grid.html" target="_blank" rel="noopener" data-ar="تبويب" data-en="Tab">Tab</a>
+          <button type="button" class="btn btn-ghost" onclick="copyText(&quot;/* Meadow Grid \u2014 design-craft tokens */\n:root {\n  --bg: #FBFAF3;\n  --surface: #F4F2E8;\n  --ink: #0F2A1E;\n  --muted: #3F6155;\n  --line: #E0DCC9;\n  --accent: #F2C230;\n  --accent-ink: #1F1A04;\n  --radius-card: 14px;\n  --radius-btn: 8px;\n  --font-display: &#x27;Albert Sans&#x27;, system-ui, sans-serif;\n  --font-body: &#x27;Work Sans&#x27;, system-ui, sans-serif;\n  --ease: cubic-bezier(0.16, 1, 0.3, 1);\n  --shadow: 0 1px 2px rgba(15,42,30,0.06), 0 8px 24px rgba(15,42,30,0.08);\n}&quot;, &quot;تم نسخ رموز الأنماط!&quot;, &quot;CSS Tokens copied!&quot;)" data-ar="الأنماط" data-en="CSS">CSS</button>
+          <button type="button" class="btn btn-ghost" onclick="downloadJsonObj({&quot;system&quot;: &quot;meadow-grid&quot;, &quot;tokens&quot;: {&quot;--bg&quot;: &quot;#FBFAF3&quot;, &quot;--surface&quot;: &quot;#F4F2E8&quot;, &quot;--ink&quot;: &quot;#0F2A1E&quot;, &quot;--muted&quot;: &quot;#3F6155&quot;, &quot;--line&quot;: &quot;#E0DCC9&quot;, &quot;--accent&quot;: &quot;#F2C230&quot;, &quot;--accent-ink&quot;: &quot;#1F1A04&quot;, &quot;--radius-card&quot;: &quot;14px&quot;, &quot;--radius-btn&quot;: &quot;8px&quot;, &quot;--font-display&quot;: &quot;&#x27;Albert Sans&#x27;, system-ui, sans-serif&quot;, &quot;--font-body&quot;: &quot;&#x27;Work Sans&#x27;, system-ui, sans-serif&quot;, &quot;--ease&quot;: &quot;cubic-bezier(0.16, 1, 0.3, 1)&quot;, &quot;--shadow&quot;: &quot;0 1px 2px rgba(15,42,30,0.06), 0 8px 24px rgba(15,42,30,0.08)&quot;}, &quot;engineering&quot;: {&quot;architecture&quot;: &quot;saas-dashboard&quot;, &quot;pages&quot;: [&quot;اللوحة · Grid Overview&quot;, &quot;الطاقة · Solar &amp; HVAC&quot;, &quot;الذروة · Peak Shaving&quot;, &quot;الفواتير · Savings ROI&quot;, &quot;القياسات · Specs&quot;], &quot;base_grid_px&quot;: 8, &quot;container_max_px&quot;: 1200, &quot;columns&quot;: &quot;12-col data grid (16px gutter)&quot;, &quot;outer_radius_px&quot;: 14, &quot;card_padding_px&quot;: 20, &quot;inner_radius_px&quot;: 8, &quot;radius_formula&quot;: &quot;R_inner (8px) = max(4px, R_outer (14px) - 6px)&quot;, &quot;min_tap_target_px&quot;: 44, &quot;type_scale&quot;: {&quot;display&quot;: &quot;clamp(44px, 7.4vw, 108px) / 0.98 / -0.03em&quot;, &quot;h1&quot;: &quot;clamp(28px, 3.6vw, 44px) / 1.1 / -0.025em&quot;, &quot;h2&quot;: &quot;20px / 1.25 / -0.015em&quot;, &quot;body&quot;: &quot;15px / 1.55 / 0em&quot;, &quot;caption&quot;: &quot;11px / 1.4 / +0.13em&quot;, &quot;mono&quot;: &quot;12px / 1.4 / Roboto Mono tabular-nums&quot;}, &quot;motion&quot;: {&quot;curve&quot;: &quot;cubic-bezier(0.16, 1, 0.3, 1)&quot;, &quot;hover_ms&quot;: 140, &quot;transition_ms&quot;: 350, &quot;press_scale&quot;: 0.97, &quot;spring&quot;: &quot;gdFade 350ms + gdPulse 2400ms volt glow&quot;}, &quot;contrast_target&quot;: &quot;WCAG AAA forest ink #06251B on #FBFAF3 &amp; #C3F53C&quot;, &quot;breakpoints_px&quot;: [375, 768, 1024, 1200, 1440]}}, &quot;meadow-grid.tokens.json&quot;)" data-ar="الرموز" data-en="JSON">JSON</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="sys-card" data-sys-search="Pine Voyage رحلة الصنوبر Zero Radius Pine Black Brass Editorial Serif Slow Reveal dark websites motion-shaders" data-sys-mode="dark">
+      <div class="live-frame-wrap" onclick="openFullDemo(&quot;demos/pine-voyage.html&quot;, &quot;رحلة الصنوبر&quot;, &quot;Pine Voyage&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
+        <iframe src="demos/pine-voyage.html?embed=1" loading="lazy" tabindex="-1" title="Pine Voyage"></iframe>
+        <span class="frame-overlay-badge" data-ar="معاينة 5 صفحات" data-en="Inspect 5 Pages">Inspect 5 Pages</span>
+      </div>
+      <div class="sys-body">
+        <div class="sys-meta">
+          <div class="sys-head">
+            <h3 data-ar="رحلة الصنوبر" data-en="Pine Voyage">Pine Voyage</h3>
+            <span class="sys-pages-tag" data-ar="5 صفحات · داكن" data-en="5P · dark">5P · dark</span>
+          </div>
+          <p data-ar="حملات سفر تحريرية داكنة: خلفية صنوبرية سوداء وزوايا مربعة صارمة ولمسات نحاسية وظهور بطيء ضبابي للواجهة." data-en="Dark editorial travel campaigns: pine-black canvas, strict square corners, brass accents and slow blurred hero reveals.">Dark editorial travel campaigns: pine-black canvas, strict square corners, brass accents and slow blurred hero reveals.</p>
+        </div>
+        <div class="eng-line" data-ar="الشبكة 8 بكسل · الزوايا 0←0 بكسل · اللمس ≥44 بكسل · 180 م.ث" data-en="Grid 8px · R 0→0px · Tap ≥44px · 180ms">Grid 8px · R 0→0px · Tap ≥44px · 180ms</div>
+        <div class="swatches"><button type="button" class="swatch" onclick="copyText(&quot;#0B1713&quot;, &quot;تم نسخ اللون #0B1713&quot;, &quot;Copied #0B1713&quot;)"><i data-swatch-bg="#0B1713"></i>#0B1713</button><button type="button" class="swatch" onclick="copyText(&quot;#16281F&quot;, &quot;تم نسخ اللون #16281F&quot;, &quot;Copied #16281F&quot;)"><i data-swatch-bg="#16281F"></i>#16281F</button><button type="button" class="swatch" onclick="copyText(&quot;#F1F0E7&quot;, &quot;تم نسخ اللون #F1F0E7&quot;, &quot;Copied #F1F0E7&quot;)"><i data-swatch-bg="#F1F0E7"></i>#F1F0E7</button><button type="button" class="swatch" onclick="copyText(&quot;#D9A441&quot;, &quot;تم نسخ اللون #D9A441&quot;, &quot;Copied #D9A441&quot;)"><i data-swatch-bg="#D9A441"></i>#D9A441</button></div>
+        <div class="card-actions">
+          <button type="button" class="btn btn-primary" onclick="openFullDemo(&quot;demos/pine-voyage.html&quot;, &quot;رحلة الصنوبر&quot;, &quot;Pine Voyage&quot;)" data-ar="فتح الـ 5 صفحات" data-en="Open 5 Pages">Open 5 Pages</button>
+          <a class="btn btn-ghost" href="demos/pine-voyage.html" target="_blank" rel="noopener" data-ar="تبويب" data-en="Tab">Tab</a>
+          <button type="button" class="btn btn-ghost" onclick="copyText(&quot;/* Pine Voyage \u2014 design-craft tokens */\n:root {\n  --bg: #0B1713;\n  --surface: #16281F;\n  --ink: #F1F0E7;\n  --muted: #B4C0B0;\n  --line: #263B30;\n  --accent: #D9A441;\n  --accent-ink: #0B1713;\n  --radius-card: 0px;\n  --radius-btn: 0px;\n  --font-display: &#x27;Newsreader&#x27;, Georgia, serif;\n  --font-body: &#x27;DM Sans&#x27;, system-ui, sans-serif;\n  --ease: cubic-bezier(0.2, 0.7, 0.15, 1);\n  --shadow: 0 0 0 1px rgba(255,255,255,0.06), 0 12px 32px rgba(0,0,0,0.45);\n}&quot;, &quot;تم نسخ رموز الأنماط!&quot;, &quot;CSS Tokens copied!&quot;)" data-ar="الأنماط" data-en="CSS">CSS</button>
+          <button type="button" class="btn btn-ghost" onclick="downloadJsonObj({&quot;system&quot;: &quot;pine-voyage&quot;, &quot;tokens&quot;: {&quot;--bg&quot;: &quot;#0B1713&quot;, &quot;--surface&quot;: &quot;#16281F&quot;, &quot;--ink&quot;: &quot;#F1F0E7&quot;, &quot;--muted&quot;: &quot;#B4C0B0&quot;, &quot;--line&quot;: &quot;#263B30&quot;, &quot;--accent&quot;: &quot;#D9A441&quot;, &quot;--accent-ink&quot;: &quot;#0B1713&quot;, &quot;--radius-card&quot;: &quot;0px&quot;, &quot;--radius-btn&quot;: &quot;0px&quot;, &quot;--font-display&quot;: &quot;&#x27;Newsreader&#x27;, Georgia, serif&quot;, &quot;--font-body&quot;: &quot;&#x27;DM Sans&#x27;, system-ui, sans-serif&quot;, &quot;--ease&quot;: &quot;cubic-bezier(0.2, 0.7, 0.15, 1)&quot;, &quot;--shadow&quot;: &quot;0 0 0 1px rgba(255,255,255,0.06), 0 12px 32px rgba(0,0,0,0.45)&quot;}, &quot;engineering&quot;: {&quot;architecture&quot;: &quot;multi-page-web&quot;, &quot;pages&quot;: [&quot;الواجهة · Hero Portal&quot;, &quot;الوجهات · Destinations&quot;, &quot;المسارات · Itineraries&quot;, &quot;العضوية · Passes&quot;, &quot;القياسات · Specs&quot;], &quot;base_grid_px&quot;: 8, &quot;container_max_px&quot;: 1280, &quot;columns&quot;: &quot;12-col architectural grid (0px radius)&quot;, &quot;outer_radius_px&quot;: 0, &quot;card_padding_px&quot;: 24, &quot;inner_radius_px&quot;: 0, &quot;radius_formula&quot;: &quot;Strict 0px architectural corners across cards &amp; CTAs&quot;, &quot;min_tap_target_px&quot;: 44, &quot;type_scale&quot;: {&quot;display&quot;: &quot;clamp(38px, 5vw, 68px) / 1.02 / -0.02em&quot;, &quot;h1&quot;: &quot;clamp(28px, 3.4vw, 42px) / 1.12 / -0.015em&quot;, &quot;h2&quot;: &quot;22px / 1.25 / -0.01em&quot;, &quot;body&quot;: &quot;15px / 1.65 / 0em&quot;, &quot;caption&quot;: &quot;12px / 1.4 / +0.08em&quot;, &quot;mono&quot;: &quot;12px / 1.4 / tabular-nums&quot;}, &quot;motion&quot;: {&quot;curve&quot;: &quot;cubic-bezier(0.2, 0.7, 0.15, 1)&quot;, &quot;hover_ms&quot;: 180, &quot;transition_ms&quot;: 350, &quot;press_scale&quot;: 0.98, &quot;spring&quot;: &quot;hero-in 1300ms from blur(11px) + 22s portal orbit&quot;}, &quot;contrast_target&quot;: &quot;WCAG AAA #F1F0E7 on #0B1713&quot;, &quot;breakpoints_px&quot;: [375, 768, 1024, 1280, 1440]}}, &quot;pine-voyage.tokens.json&quot;)" data-ar="الرموز" data-en="JSON">JSON</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="sys-card" data-sys-search="Plain Press المطبعة البسيطة Trend Book Weight 400 Only Paper Mono 3D Scroll Tilt Zero Accent light branding-icons websites motion-shaders" data-sys-mode="light">
+      <div class="live-frame-wrap" onclick="openFullDemo(&quot;demos/plain-press.html&quot;, &quot;المطبعة البسيطة&quot;, &quot;Plain Press&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
+        <iframe src="demos/plain-press.html?embed=1" loading="lazy" tabindex="-1" title="Plain Press"></iframe>
+        <span class="frame-overlay-badge" data-ar="معاينة 5 صفحات" data-en="Inspect 5 Pages">Inspect 5 Pages</span>
+      </div>
+      <div class="sys-body">
+        <div class="sys-meta">
+          <div class="sys-head">
+            <h3 data-ar="المطبعة البسيطة" data-en="Plain Press">Plain Press</h3>
+            <span class="sys-pages-tag" data-ar="5 صفحات · فاتح" data-en="5P · light">5P · light</span>
+          </div>
+          <p data-ar="معرض تحريري مصمم ككتاب اتجاهات مطبوع: ورق وأسود فقط، ووزن خط واحد، وزوايا مربعة، وميلان ثلاثي الأبعاد خفيف مع التمرير." data-en="An editorial gallery set like a printed trend book: paper and black only, one weight, square corners and a gentle 3D scroll tilt.">An editorial gallery set like a printed trend book: paper and black only, one weight, square corners and a gentle 3D scroll tilt.</p>
+        </div>
+        <div class="eng-line" data-ar="الشبكة 4 بكسل · الزوايا 0←0 بكسل · اللمس ≥44 بكسل · 140 م.ث" data-en="Grid 4px · R 0→0px · Tap ≥44px · 140ms">Grid 4px · R 0→0px · Tap ≥44px · 140ms</div>
+        <div class="swatches"><button type="button" class="swatch" onclick="copyText(&quot;#F7F7F2&quot;, &quot;تم نسخ اللون #F7F7F2&quot;, &quot;Copied #F7F7F2&quot;)"><i data-swatch-bg="#F7F7F2"></i>#F7F7F2</button><button type="button" class="swatch" onclick="copyText(&quot;#FFFFFF&quot;, &quot;تم نسخ اللون #FFFFFF&quot;, &quot;Copied #FFFFFF&quot;)"><i data-swatch-bg="#FFFFFF"></i>#FFFFFF</button><button type="button" class="swatch" onclick="copyText(&quot;#000000&quot;, &quot;تم نسخ اللون #000000&quot;, &quot;Copied #000000&quot;)"><i data-swatch-bg="#000000"></i>#000000</button><button type="button" class="swatch" onclick="copyText(&quot;#000000&quot;, &quot;تم نسخ اللون #000000&quot;, &quot;Copied #000000&quot;)"><i data-swatch-bg="#000000"></i>#000000</button></div>
+        <div class="card-actions">
+          <button type="button" class="btn btn-primary" onclick="openFullDemo(&quot;demos/plain-press.html&quot;, &quot;المطبعة البسيطة&quot;, &quot;Plain Press&quot;)" data-ar="فتح الـ 5 صفحات" data-en="Open 5 Pages">Open 5 Pages</button>
+          <a class="btn btn-ghost" href="demos/plain-press.html" target="_blank" rel="noopener" data-ar="تبويب" data-en="Tab">Tab</a>
+          <button type="button" class="btn btn-ghost" onclick="copyText(&quot;/* Plain Press \u2014 design-craft tokens */\n:root {\n  --bg: #F7F7F2;\n  --surface: #FFFFFF;\n  --ink: #000000;\n  --muted: #55554F;\n  --line: #DFDFD6;\n  --accent: #000000;\n  --accent-ink: #F7F7F2;\n  --radius-card: 0px;\n  --radius-btn: 0px;\n  --font-display: &#x27;Instrument Sans&#x27;, system-ui, sans-serif;\n  --font-body: &#x27;Instrument Serif&#x27;, Georgia, serif;\n  --ease: cubic-bezier(0.22, 1, 0.36, 1);\n  --shadow: 0 1px 2px rgba(0,0,0,0.06), 0 8px 24px rgba(0,0,0,0.08);\n}&quot;, &quot;تم نسخ رموز الأنماط!&quot;, &quot;CSS Tokens copied!&quot;)" data-ar="الأنماط" data-en="CSS">CSS</button>
+          <button type="button" class="btn btn-ghost" onclick="downloadJsonObj({&quot;system&quot;: &quot;plain-press&quot;, &quot;tokens&quot;: {&quot;--bg&quot;: &quot;#F7F7F2&quot;, &quot;--surface&quot;: &quot;#FFFFFF&quot;, &quot;--ink&quot;: &quot;#000000&quot;, &quot;--muted&quot;: &quot;#55554F&quot;, &quot;--line&quot;: &quot;#DFDFD6&quot;, &quot;--accent&quot;: &quot;#000000&quot;, &quot;--accent-ink&quot;: &quot;#F7F7F2&quot;, &quot;--radius-card&quot;: &quot;0px&quot;, &quot;--radius-btn&quot;: &quot;0px&quot;, &quot;--font-display&quot;: &quot;&#x27;Instrument Sans&#x27;, system-ui, sans-serif&quot;, &quot;--font-body&quot;: &quot;&#x27;Instrument Serif&#x27;, Georgia, serif&quot;, &quot;--ease&quot;: &quot;cubic-bezier(0.22, 1, 0.36, 1)&quot;, &quot;--shadow&quot;: &quot;0 1px 2px rgba(0,0,0,0.06), 0 8px 24px rgba(0,0,0,0.08)&quot;}, &quot;engineering&quot;: {&quot;architecture&quot;: &quot;brand-icon-kit&quot;, &quot;pages&quot;: [&quot;ترندات 2026 · 10 Trends&quot;, &quot;المعرض · Poster Strip&quot;, &quot;الطباعة · Weight 400&quot;, &quot;الحركة · 3D Tilt &amp; Audio&quot;, &quot;القياسات · Specs&quot;], &quot;base_grid_px&quot;: 4, &quot;container_max_px&quot;: 1440, &quot;columns&quot;: &quot;Full-bleed horizontal strips (320px mobile / 440px md, 16px gap)&quot;, &quot;outer_radius_px&quot;: 0, &quot;card_padding_px&quot;: 24, &quot;inner_radius_px&quot;: 0, &quot;radius_formula&quot;: &quot;0px radius, 0 shadow — typography scale &amp; photography carry hierarchy&quot;, &quot;min_tap_target_px&quot;: 44, &quot;type_scale&quot;: {&quot;display&quot;: &quot;48px / 48px (1.0) / 400 regular&quot;, &quot;h1&quot;: &quot;30px / 36px / 400 regular&quot;, &quot;h2&quot;: &quot;24px / 32px / 400 regular&quot;, &quot;body&quot;: &quot;16px / 24px / 400 serif&quot;, &quot;caption&quot;: &quot;14px / 20px / italic on hover&quot;, &quot;mono&quot;: &quot;12px / 1.4 / tabular-nums&quot;}, &quot;motion&quot;: {&quot;curve&quot;: &quot;cubic-bezier(0.22, 1, 0.36, 1)&quot;, &quot;hover_ms&quot;: 140, &quot;transition_ms&quot;: 340, &quot;press_scale&quot;: 0.98, &quot;spring&quot;: &quot;open 340ms / close 260ms / 6deg perspective(1000px) scroll tilt + 0.42s click audio&quot;}, &quot;contrast_target&quot;: &quot;WCAG AAA 19.6:1 (#000000 on #F7F7F2)&quot;, &quot;breakpoints_px&quot;: [375, 768, 1024, 1280, 1440]}}, &quot;plain-press.tokens.json&quot;)" data-ar="الرموز" data-en="JSON">JSON</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="sys-card" data-sys-search="Catalog Mono الكتالوج الأحادي Marketplace Weight 400-600 4:3 Product Cards Neutral Skeleton Fade light websites components" data-sys-mode="light">
+      <div class="live-frame-wrap" onclick="openFullDemo(&quot;demos/catalog-mono.html&quot;, &quot;الكتالوج الأحادي&quot;, &quot;Catalog Mono&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
+        <iframe src="demos/catalog-mono.html?embed=1" loading="lazy" tabindex="-1" title="Catalog Mono"></iframe>
+        <span class="frame-overlay-badge" data-ar="معاينة 5 صفحات" data-en="Inspect 5 Pages">Inspect 5 Pages</span>
+      </div>
+      <div class="sys-body">
+        <div class="sys-meta">
+          <div class="sys-head">
+            <h3 data-ar="الكتالوج الأحادي" data-en="Catalog Mono">Catalog Mono</h3>
+            <span class="sys-pages-tag" data-ar="5 صفحات · فاتح" data-en="5P · light">5P · light</span>
+          </div>
+          <p data-ar="سوق محايد بالأبيض والأسود: بطاقات منتجات 4:3 وأزرار 46px وأوزان خط من 400 إلى 600 فقط وتلاشي هياكل التحميل." data-en="A neutral black-and-white marketplace: 4:3 product cards, 46px buttons, weights 400 to 600 only and skeleton fades.">A neutral black-and-white marketplace: 4:3 product cards, 46px buttons, weights 400 to 600 only and skeleton fades.</p>
+        </div>
+        <div class="eng-line" data-ar="الشبكة 8 بكسل · الزوايا 12←8 بكسل · اللمس ≥46 بكسل · 140 م.ث" data-en="Grid 8px · R 12→8px · Tap ≥46px · 140ms">Grid 8px · R 12→8px · Tap ≥46px · 140ms</div>
+        <div class="swatches"><button type="button" class="swatch" onclick="copyText(&quot;#FFFFFF&quot;, &quot;تم نسخ اللون #FFFFFF&quot;, &quot;Copied #FFFFFF&quot;)"><i data-swatch-bg="#FFFFFF"></i>#FFFFFF</button><button type="button" class="swatch" onclick="copyText(&quot;#F4F4F4&quot;, &quot;تم نسخ اللون #F4F4F4&quot;, &quot;Copied #F4F4F4&quot;)"><i data-swatch-bg="#F4F4F4"></i>#F4F4F4</button><button type="button" class="swatch" onclick="copyText(&quot;#0A0A0A&quot;, &quot;تم نسخ اللون #0A0A0A&quot;, &quot;Copied #0A0A0A&quot;)"><i data-swatch-bg="#0A0A0A"></i>#0A0A0A</button><button type="button" class="swatch" onclick="copyText(&quot;#1E1E1E&quot;, &quot;تم نسخ اللون #1E1E1E&quot;, &quot;Copied #1E1E1E&quot;)"><i data-swatch-bg="#1E1E1E"></i>#1E1E1E</button></div>
+        <div class="card-actions">
+          <button type="button" class="btn btn-primary" onclick="openFullDemo(&quot;demos/catalog-mono.html&quot;, &quot;الكتالوج الأحادي&quot;, &quot;Catalog Mono&quot;)" data-ar="فتح الـ 5 صفحات" data-en="Open 5 Pages">Open 5 Pages</button>
+          <a class="btn btn-ghost" href="demos/catalog-mono.html" target="_blank" rel="noopener" data-ar="تبويب" data-en="Tab">Tab</a>
+          <button type="button" class="btn btn-ghost" onclick="copyText(&quot;/* Catalog Mono \u2014 design-craft tokens */\n:root {\n  --bg: #FFFFFF;\n  --surface: #F4F4F4;\n  --ink: #0A0A0A;\n  --muted: #5E5E5E;\n  --line: #E6E6E6;\n  --accent: #1E1E1E;\n  --accent-ink: #FFFFFF;\n  --radius-card: 12px;\n  --radius-btn: 10px;\n  --font-display: &#x27;Work Sans&#x27;, system-ui, sans-serif;\n  --font-body: &#x27;Work Sans&#x27;, system-ui, sans-serif;\n  --ease: cubic-bezier(0.16, 1, 0.3, 1);\n  --shadow: 0 1px 2px rgba(10,10,10,0.06), 0 8px 24px rgba(10,10,10,0.08);\n}&quot;, &quot;تم نسخ رموز الأنماط!&quot;, &quot;CSS Tokens copied!&quot;)" data-ar="الأنماط" data-en="CSS">CSS</button>
+          <button type="button" class="btn btn-ghost" onclick="downloadJsonObj({&quot;system&quot;: &quot;catalog-mono&quot;, &quot;tokens&quot;: {&quot;--bg&quot;: &quot;#FFFFFF&quot;, &quot;--surface&quot;: &quot;#F4F4F4&quot;, &quot;--ink&quot;: &quot;#0A0A0A&quot;, &quot;--muted&quot;: &quot;#5E5E5E&quot;, &quot;--line&quot;: &quot;#E6E6E6&quot;, &quot;--accent&quot;: &quot;#1E1E1E&quot;, &quot;--accent-ink&quot;: &quot;#FFFFFF&quot;, &quot;--radius-card&quot;: &quot;12px&quot;, &quot;--radius-btn&quot;: &quot;10px&quot;, &quot;--font-display&quot;: &quot;&#x27;Work Sans&#x27;, system-ui, sans-serif&quot;, &quot;--font-body&quot;: &quot;&#x27;Work Sans&#x27;, system-ui, sans-serif&quot;, &quot;--ease&quot;: &quot;cubic-bezier(0.16, 1, 0.3, 1)&quot;, &quot;--shadow&quot;: &quot;0 1px 2px rgba(10,10,10,0.06), 0 8px 24px rgba(10,10,10,0.08)&quot;}, &quot;engineering&quot;: {&quot;architecture&quot;: &quot;multi-page-web&quot;, &quot;pages&quot;: [&quot;الكتالوج · Catalog&quot;, &quot;المنتج · UI Kit Detail&quot;, &quot;المكوّنات · Components&quot;, &quot;الأسعار · Pro Access&quot;, &quot;القياسات · Specs&quot;], &quot;base_grid_px&quot;: 8, &quot;container_max_px&quot;: 1224, &quot;columns&quot;: &quot;4:3 product cards · 10-12px card radius · 46px buttons&quot;, &quot;outer_radius_px&quot;: 12, &quot;card_padding_px&quot;: 16, &quot;inner_radius_px&quot;: 8, &quot;radius_formula&quot;: &quot;Cards 10-12px · Buttons 10px · Pricing cards 18px · Footer 24px&quot;, &quot;min_tap_target_px&quot;: 46, &quot;type_scale&quot;: {&quot;display&quot;: &quot;clamp(40px, 5vw, 64px) / 1.05 / 600 semibold&quot;, &quot;h1&quot;: &quot;32px / 1.15 / 600&quot;, &quot;h2&quot;: &quot;26px / 1.2 / 600&quot;, &quot;body&quot;: &quot;16px / 1.55 / 400&quot;, &quot;caption&quot;: &quot;14px / 1.4 / #999999&quot;, &quot;mono&quot;: &quot;13px / 1.4 / tabular-nums&quot;}, &quot;motion&quot;: {&quot;curve&quot;: &quot;cubic-bezier(0.16, 1, 0.3, 1)&quot;, &quot;hover_ms&quot;: 140, &quot;transition_ms&quot;: 220, &quot;press_scale&quot;: 0.97, &quot;spring&quot;: &quot;skeleton fade + blur-to-sharp hero + carousel progress ring&quot;}, &quot;contrast_target&quot;: &quot;WCAG AAA #000000 on #FFFFFF + semantic #CAFC00 / #2F6BF5 / Gold Pro&quot;, &quot;breakpoints_px&quot;: [375, 816, 1024, 1224, 1440]}}, &quot;catalog-mono.tokens.json&quot;)" data-ar="الرموز" data-en="JSON">JSON</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="sys-card" data-sys-search="Italic Agency وكالة الخط المائل Agency Italic Serif Headlines Brick Red Mono Badges Case Studies light websites branding-icons" data-sys-mode="light">
+      <div class="live-frame-wrap" onclick="openFullDemo(&quot;demos/italic-agency.html&quot;, &quot;وكالة الخط المائل&quot;, &quot;Italic Agency&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
+        <iframe src="demos/italic-agency.html?embed=1" loading="lazy" tabindex="-1" title="Italic Agency"></iframe>
+        <span class="frame-overlay-badge" data-ar="معاينة 5 صفحات" data-en="Inspect 5 Pages">Inspect 5 Pages</span>
+      </div>
+      <div class="sys-body">
+        <div class="sys-meta">
+          <div class="sys-head">
+            <h3 data-ar="وكالة الخط المائل" data-en="Italic Agency">Italic Agency</h3>
+            <span class="sys-pages-tag" data-ar="5 صفحات · فاتح" data-en="5P · light">5P · light</span>
+          </div>
+          <p data-ar="ملف أعمال لوكالة بعناوين بخط سيريف مائل داخل السطر وشارات أقسام بخط أحادي المسافة وأزرار 56px ولون أحمر طوبي." data-en="An agency portfolio with inline italic serif headlines, mono section badges, 56px calls to action and a brick-red accent.">An agency portfolio with inline italic serif headlines, mono section badges, 56px calls to action and a brick-red accent.</p>
+        </div>
+        <div class="eng-line" data-ar="الشبكة 8 بكسل · الزوايا 12←8 بكسل · اللمس ≥44 بكسل · 150 م.ث" data-en="Grid 8px · R 12→8px · Tap ≥44px · 150ms">Grid 8px · R 12→8px · Tap ≥44px · 150ms</div>
+        <div class="swatches"><button type="button" class="swatch" onclick="copyText(&quot;#FFFFFF&quot;, &quot;تم نسخ اللون #FFFFFF&quot;, &quot;Copied #FFFFFF&quot;)"><i data-swatch-bg="#FFFFFF"></i>#FFFFFF</button><button type="button" class="swatch" onclick="copyText(&quot;#F4F4F5&quot;, &quot;تم نسخ اللون #F4F4F5&quot;, &quot;Copied #F4F4F5&quot;)"><i data-swatch-bg="#F4F4F5"></i>#F4F4F5</button><button type="button" class="swatch" onclick="copyText(&quot;#0A0B12&quot;, &quot;تم نسخ اللون #0A0B12&quot;, &quot;Copied #0A0B12&quot;)"><i data-swatch-bg="#0A0B12"></i>#0A0B12</button><button type="button" class="swatch" onclick="copyText(&quot;#B42318&quot;, &quot;تم نسخ اللون #B42318&quot;, &quot;Copied #B42318&quot;)"><i data-swatch-bg="#B42318"></i>#B42318</button></div>
+        <div class="card-actions">
+          <button type="button" class="btn btn-primary" onclick="openFullDemo(&quot;demos/italic-agency.html&quot;, &quot;وكالة الخط المائل&quot;, &quot;Italic Agency&quot;)" data-ar="فتح الـ 5 صفحات" data-en="Open 5 Pages">Open 5 Pages</button>
+          <a class="btn btn-ghost" href="demos/italic-agency.html" target="_blank" rel="noopener" data-ar="تبويب" data-en="Tab">Tab</a>
+          <button type="button" class="btn btn-ghost" onclick="copyText(&quot;/* Italic Agency \u2014 design-craft tokens */\n:root {\n  --bg: #FFFFFF;\n  --surface: #F4F4F5;\n  --ink: #0A0B12;\n  --muted: #666666;\n  --line: #E4E4E8;\n  --accent: #B42318;\n  --accent-ink: #FFFFFF;\n  --radius-card: 12px;\n  --radius-btn: 8px;\n  --font-display: &#x27;Instrument Serif&#x27;, Georgia, serif;\n  --font-body: &#x27;Geist&#x27;, system-ui, sans-serif;\n  --ease: cubic-bezier(0.22, 1, 0.36, 1);\n  --shadow: 0 1px 2px rgba(10,11,18,0.06), 0 8px 24px rgba(10,11,18,0.08);\n}&quot;, &quot;تم نسخ رموز الأنماط!&quot;, &quot;CSS Tokens copied!&quot;)" data-ar="الأنماط" data-en="CSS">CSS</button>
+          <button type="button" class="btn btn-ghost" onclick="downloadJsonObj({&quot;system&quot;: &quot;italic-agency&quot;, &quot;tokens&quot;: {&quot;--bg&quot;: &quot;#FFFFFF&quot;, &quot;--surface&quot;: &quot;#F4F4F5&quot;, &quot;--ink&quot;: &quot;#0A0B12&quot;, &quot;--muted&quot;: &quot;#666666&quot;, &quot;--line&quot;: &quot;#E4E4E8&quot;, &quot;--accent&quot;: &quot;#B42318&quot;, &quot;--accent-ink&quot;: &quot;#FFFFFF&quot;, &quot;--radius-card&quot;: &quot;12px&quot;, &quot;--radius-btn&quot;: &quot;8px&quot;, &quot;--font-display&quot;: &quot;&#x27;Instrument Serif&#x27;, Georgia, serif&quot;, &quot;--font-body&quot;: &quot;&#x27;Geist&#x27;, system-ui, sans-serif&quot;, &quot;--ease&quot;: &quot;cubic-bezier(0.22, 1, 0.36, 1)&quot;, &quot;--shadow&quot;: &quot;0 1px 2px rgba(10,11,18,0.06), 0 8px 24px rgba(10,11,18,0.08)&quot;}, &quot;engineering&quot;: {&quot;architecture&quot;: &quot;multi-page-web&quot;, &quot;pages&quot;: [&quot;الوكالة · Agency Home&quot;, &quot;الأعمال · 14 Case Studies&quot;, &quot;الخدمات · Services&quot;, &quot;الذكاء · AI Practice&quot;, &quot;القياسات · Specs&quot;], &quot;base_grid_px&quot;: 8, &quot;container_max_px&quot;: 1440, &quot;columns&quot;: &quot;12-col desktop (1440px) -&gt; 4-col mobile (393px)&quot;, &quot;outer_radius_px&quot;: 12, &quot;card_padding_px&quot;: 24, &quot;inner_radius_px&quot;: 8, &quot;radius_formula&quot;: &quot;Buttons 8px (56-58px height) · Chips 22px pill · Section badge 2px left accent&quot;, &quot;min_tap_target_px&quot;: 44, &quot;type_scale&quot;: {&quot;display&quot;: &quot;clamp(40px, 5vw, 72px) / 1.05 / Geist + Italic Serif&quot;, &quot;h1&quot;: &quot;48px / 1.1 / -0.025em&quot;, &quot;h2&quot;: &quot;32px / 1.2 / -0.02em&quot;, &quot;body&quot;: &quot;16px / 1.6 / #2C2C35&quot;, &quot;caption&quot;: &quot;14px / 1.4 / Geist Mono CAPS&quot;, &quot;mono&quot;: &quot;14px / 1.3 / tabular-nums&quot;}, &quot;motion&quot;: {&quot;curve&quot;: &quot;cubic-bezier(0.22, 1, 0.36, 1)&quot;, &quot;hover_ms&quot;: 150, &quot;transition_ms&quot;: 280, &quot;press_scale&quot;: 0.97, &quot;spring&quot;: &quot;word-by-word reveal &lt;1s + staggered case grid + fan testimonial stack&quot;}, &quot;contrast_target&quot;: &quot;WCAG AA+ #02030C ink &amp; #2152DB primary on #FFFFFF/#F4F4F5&quot;, &quot;breakpoints_px&quot;: [393, 741, 1112, 1280, 1440]}}, &quot;italic-agency.tokens.json&quot;)" data-ar="الرموز" data-en="JSON">JSON</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="sys-card" data-sys-search="Terminal Noir الطرفية الداكنة Terminal UI Monospace Only Zero Radius Inverse Hover Blinking Cursor dark desktop websites motion-shaders" data-sys-mode="dark">
+      <div class="live-frame-wrap" onclick="openFullDemo(&quot;demos/terminal-noir.html&quot;, &quot;الطرفية الداكنة&quot;, &quot;Terminal Noir&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
+        <iframe src="demos/terminal-noir.html?embed=1" loading="lazy" tabindex="-1" title="Terminal Noir"></iframe>
+        <span class="frame-overlay-badge" data-ar="معاينة 5 صفحات" data-en="Inspect 5 Pages">Inspect 5 Pages</span>
+      </div>
+      <div class="sys-body">
+        <div class="sys-meta">
+          <div class="sys-head">
+            <h3 data-ar="الطرفية الداكنة" data-en="Terminal Noir">Terminal Noir</h3>
+            <span class="sys-pages-tag" data-ar="5 صفحات · داكن" data-en="5P · dark">5P · dark</span>
+          </div>
+          <p data-ar="مساحة عمل للمطورين بخط أحادي المسافة فقط: زوايا مربعة وحدود 1px وحالات تمرير معكوسة ومؤشر وامض." data-en="A developer workspace in pure monospace: square corners, 1px borders, inverse hover states and a blinking cursor.">A developer workspace in pure monospace: square corners, 1px borders, inverse hover states and a blinking cursor.</p>
+        </div>
+        <div class="eng-line" data-ar="الشبكة 4 بكسل · الزوايا 0←0 بكسل · اللمس ≥40 بكسل · 120 م.ث" data-en="Grid 4px · R 0→0px · Tap ≥40px · 120ms">Grid 4px · R 0→0px · Tap ≥40px · 120ms</div>
+        <div class="swatches"><button type="button" class="swatch" onclick="copyText(&quot;#0D0D12&quot;, &quot;تم نسخ اللون #0D0D12&quot;, &quot;Copied #0D0D12&quot;)"><i data-swatch-bg="#0D0D12"></i>#0D0D12</button><button type="button" class="swatch" onclick="copyText(&quot;#14141B&quot;, &quot;تم نسخ اللون #14141B&quot;, &quot;Copied #14141B&quot;)"><i data-swatch-bg="#14141B"></i>#14141B</button><button type="button" class="swatch" onclick="copyText(&quot;#EFEFF2&quot;, &quot;تم نسخ اللون #EFEFF2&quot;, &quot;Copied #EFEFF2&quot;)"><i data-swatch-bg="#EFEFF2"></i>#EFEFF2</button><button type="button" class="swatch" onclick="copyText(&quot;#E8E6DF&quot;, &quot;تم نسخ اللون #E8E6DF&quot;, &quot;Copied #E8E6DF&quot;)"><i data-swatch-bg="#E8E6DF"></i>#E8E6DF</button></div>
+        <div class="card-actions">
+          <button type="button" class="btn btn-primary" onclick="openFullDemo(&quot;demos/terminal-noir.html&quot;, &quot;الطرفية الداكنة&quot;, &quot;Terminal Noir&quot;)" data-ar="فتح الـ 5 صفحات" data-en="Open 5 Pages">Open 5 Pages</button>
+          <a class="btn btn-ghost" href="demos/terminal-noir.html" target="_blank" rel="noopener" data-ar="تبويب" data-en="Tab">Tab</a>
+          <button type="button" class="btn btn-ghost" onclick="copyText(&quot;/* Terminal Noir \u2014 design-craft tokens */\n:root {\n  --bg: #0D0D12;\n  --surface: #14141B;\n  --ink: #EFEFF2;\n  --muted: #9A9AA2;\n  --line: #33333A;\n  --accent: #E8E6DF;\n  --accent-ink: #0D0D12;\n  --radius-card: 0px;\n  --radius-btn: 0px;\n  --font-display: &#x27;JetBrains Mono&#x27;, ui-monospace, monospace;\n  --font-body: &#x27;JetBrains Mono&#x27;, ui-monospace, monospace;\n  --ease: cubic-bezier(0.16, 1, 0.3, 1);\n  --shadow: 0 0 0 1px rgba(255,255,255,0.06), 0 12px 32px rgba(0,0,0,0.45);\n}&quot;, &quot;تم نسخ رموز الأنماط!&quot;, &quot;CSS Tokens copied!&quot;)" data-ar="الأنماط" data-en="CSS">CSS</button>
+          <button type="button" class="btn btn-ghost" onclick="downloadJsonObj({&quot;system&quot;: &quot;terminal-noir&quot;, &quot;tokens&quot;: {&quot;--bg&quot;: &quot;#0D0D12&quot;, &quot;--surface&quot;: &quot;#14141B&quot;, &quot;--ink&quot;: &quot;#EFEFF2&quot;, &quot;--muted&quot;: &quot;#9A9AA2&quot;, &quot;--line&quot;: &quot;#33333A&quot;, &quot;--accent&quot;: &quot;#E8E6DF&quot;, &quot;--accent-ink&quot;: &quot;#0D0D12&quot;, &quot;--radius-card&quot;: &quot;0px&quot;, &quot;--radius-btn&quot;: &quot;0px&quot;, &quot;--font-display&quot;: &quot;&#x27;JetBrains Mono&#x27;, ui-monospace, monospace&quot;, &quot;--font-body&quot;: &quot;&#x27;JetBrains Mono&#x27;, ui-monospace, monospace&quot;, &quot;--ease&quot;: &quot;cubic-bezier(0.16, 1, 0.3, 1)&quot;, &quot;--shadow&quot;: &quot;0 0 0 1px rgba(255,255,255,0.06), 0 12px 32px rgba(0,0,0,0.45)&quot;}, &quot;engineering&quot;: {&quot;architecture&quot;: &quot;desktop-software&quot;, &quot;pages&quot;: [&quot;الطرفية · &gt; ls resources/&quot;, &quot;الحركة · 20 Motion Rules&quot;, &quot;المبادئ · 38 UI Rules&quot;, &quot;المحرّر · Amoeba IDE&quot;, &quot;القياسات · Terminal Specs&quot;], &quot;base_grid_px&quot;: 4, &quot;container_max_px&quot;: 820, &quot;columns&quot;: &quot;Single 820px terminal column · 16vh 8vw 8vh padding · 1px borders&quot;, &quot;outer_radius_px&quot;: 0, &quot;card_padding_px&quot;: 16, &quot;inner_radius_px&quot;: 0, &quot;radius_formula&quot;: &quot;Strict 0px terminal geometry · 1px border · inverse bg/fg hover&quot;, &quot;min_tap_target_px&quot;: 40, &quot;type_scale&quot;: {&quot;display&quot;: &quot;24px / 1.2 / monospace&quot;, &quot;h1&quot;: &quot;18px / 1.3 / monospace&quot;, &quot;h2&quot;: &quot;14px / 1.4 / monospace&quot;, &quot;body&quot;: &quot;13px / 1.55 / monospace&quot;, &quot;caption&quot;: &quot;11px / 1.4 / #6A6A6A dim&quot;, &quot;mono&quot;: &quot;12px / 1.4 / steps(1) 1.06s cursor&quot;}, &quot;motion&quot;: {&quot;curve&quot;: &quot;cubic-bezier(0.16, 1, 0.3, 1)&quot;, &quot;hover_ms&quot;: 120, &quot;transition_ms&quot;: 200, &quot;press_scale&quot;: 0.98, &quot;spring&quot;: &quot;enter (.16,1,.3,1) · exit (.7,0,.84,0) · move (.65,0,.35,1) · close = 1/2 open&quot;}, &quot;contrast_target&quot;: &quot;WCAG AAA 17.8:1 (#F2F2F5 on #0D0D12)&quot;, &quot;breakpoints_px&quot;: [375, 520, 820, 1280, 1440]}}, &quot;terminal-noir.tokens.json&quot;)" data-ar="الرموز" data-en="JSON">JSON</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="sys-card" data-sys-search="Olive Checkout دفع الزيتون Product Page Conversion Olive Bundle Cards Trust Bar light apps websites" data-sys-mode="light">
+      <div class="live-frame-wrap" onclick="openFullDemo(&quot;demos/olive-checkout.html&quot;, &quot;دفع الزيتون&quot;, &quot;Olive Checkout&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
+        <iframe src="demos/olive-checkout.html?embed=1" loading="lazy" tabindex="-1" title="Olive Checkout"></iframe>
+        <span class="frame-overlay-badge" data-ar="معاينة 5 صفحات" data-en="Inspect 5 Pages">Inspect 5 Pages</span>
+      </div>
+      <div class="sys-body">
+        <div class="sys-meta">
+          <div class="sys-head">
+            <h3 data-ar="دفع الزيتون" data-en="Olive Checkout">Olive Checkout</h3>
+            <span class="sys-pages-tag" data-ar="5 صفحات · فاتح" data-en="5P · light">5P · light</span>
+          </div>
+          <p data-ar="صفحات منتجات تركّز على التحويل: خلفية تجارية دافئة وشريط ثقة وبطاقات باقات من ثلاث فئات وزر إضافة للسلة بعرض كامل بلون الزيتون." data-en="Conversion-focused product pages: warm commerce paper, a trust bar, three-tier bundle cards and a full-width olive add-to-cart.">Conversion-focused product pages: warm commerce paper, a trust bar, three-tier bundle cards and a full-width olive add-to-cart.</p>
+        </div>
+        <div class="eng-line" data-ar="الشبكة 8 بكسل · الزوايا 14←8 بكسل · اللمس ≥46 بكسل · 140 م.ث" data-en="Grid 8px · R 14→8px · Tap ≥46px · 140ms">Grid 8px · R 14→8px · Tap ≥46px · 140ms</div>
+        <div class="swatches"><button type="button" class="swatch" onclick="copyText(&quot;#FAF9F6&quot;, &quot;تم نسخ اللون #FAF9F6&quot;, &quot;Copied #FAF9F6&quot;)"><i data-swatch-bg="#FAF9F6"></i>#FAF9F6</button><button type="button" class="swatch" onclick="copyText(&quot;#FFFFFF&quot;, &quot;تم نسخ اللون #FFFFFF&quot;, &quot;Copied #FFFFFF&quot;)"><i data-swatch-bg="#FFFFFF"></i>#FFFFFF</button><button type="button" class="swatch" onclick="copyText(&quot;#151A14&quot;, &quot;تم نسخ اللون #151A14&quot;, &quot;Copied #151A14&quot;)"><i data-swatch-bg="#151A14"></i>#151A14</button><button type="button" class="swatch" onclick="copyText(&quot;#556B2F&quot;, &quot;تم نسخ اللون #556B2F&quot;, &quot;Copied #556B2F&quot;)"><i data-swatch-bg="#556B2F"></i>#556B2F</button></div>
+        <div class="card-actions">
+          <button type="button" class="btn btn-primary" onclick="openFullDemo(&quot;demos/olive-checkout.html&quot;, &quot;دفع الزيتون&quot;, &quot;Olive Checkout&quot;)" data-ar="فتح الـ 5 صفحات" data-en="Open 5 Pages">Open 5 Pages</button>
+          <a class="btn btn-ghost" href="demos/olive-checkout.html" target="_blank" rel="noopener" data-ar="تبويب" data-en="Tab">Tab</a>
+          <button type="button" class="btn btn-ghost" onclick="copyText(&quot;/* Olive Checkout \u2014 design-craft tokens */\n:root {\n  --bg: #FAF9F6;\n  --surface: #FFFFFF;\n  --ink: #151A14;\n  --muted: #5C6359;\n  --line: #E5E3DC;\n  --accent: #556B2F;\n  --accent-ink: #FFFFFF;\n  --radius-card: 14px;\n  --radius-btn: 8px;\n  --font-display: &#x27;Literata&#x27;, Georgia, serif;\n  --font-body: &#x27;Inter&#x27;, system-ui, sans-serif;\n  --ease: cubic-bezier(0.22, 1, 0.36, 1);\n  --shadow: 0 1px 2px rgba(21,26,20,0.06), 0 8px 24px rgba(21,26,20,0.08);\n}&quot;, &quot;تم نسخ رموز الأنماط!&quot;, &quot;CSS Tokens copied!&quot;)" data-ar="الأنماط" data-en="CSS">CSS</button>
+          <button type="button" class="btn btn-ghost" onclick="downloadJsonObj({&quot;system&quot;: &quot;olive-checkout&quot;, &quot;tokens&quot;: {&quot;--bg&quot;: &quot;#FAF9F6&quot;, &quot;--surface&quot;: &quot;#FFFFFF&quot;, &quot;--ink&quot;: &quot;#151A14&quot;, &quot;--muted&quot;: &quot;#5C6359&quot;, &quot;--line&quot;: &quot;#E5E3DC&quot;, &quot;--accent&quot;: &quot;#556B2F&quot;, &quot;--accent-ink&quot;: &quot;#FFFFFF&quot;, &quot;--radius-card&quot;: &quot;14px&quot;, &quot;--radius-btn&quot;: &quot;8px&quot;, &quot;--font-display&quot;: &quot;&#x27;Literata&#x27;, Georgia, serif&quot;, &quot;--font-body&quot;: &quot;&#x27;Inter&#x27;, system-ui, sans-serif&quot;, &quot;--ease&quot;: &quot;cubic-bezier(0.22, 1, 0.36, 1)&quot;, &quot;--shadow&quot;: &quot;0 1px 2px rgba(21,26,20,0.06), 0 8px 24px rgba(21,26,20,0.08)&quot;}, &quot;engineering&quot;: {&quot;architecture&quot;: &quot;mobile-app&quot;, &quot;pages&quot;: [&quot;المنتج · Hero PDP&quot;, &quot;الباقات · 3-Tier Bundles&quot;, &quot;المراجعات · Social Proof&quot;, &quot;السلة · Upsell Checkout&quot;, &quot;القياسات · CRO Specs&quot;], &quot;base_grid_px&quot;: 8, &quot;container_max_px&quot;: 390, &quot;columns&quot;: &quot;390pt mobile commerce PDP · full-width 48px Add to Cart&quot;, &quot;outer_radius_px&quot;: 14, &quot;card_padding_px&quot;: 16, &quot;inner_radius_px&quot;: 8, &quot;radius_formula&quot;: &quot;Add-to-Cart CTA 8px (46-49px height) · Save pill 999px · Bundle card 14px&quot;, &quot;min_tap_target_px&quot;: 46, &quot;type_scale&quot;: {&quot;display&quot;: &quot;34px / 1.08 / editorial serif&quot;, &quot;h1&quot;: &quot;26px / 1.15 / -0.015em&quot;, &quot;h2&quot;: &quot;19px / 1.25 / 600&quot;, &quot;body&quot;: &quot;15px / 1.55 / 400&quot;, &quot;caption&quot;: &quot;12px / 1.35 / trust badges &amp; ratings&quot;, &quot;mono&quot;: &quot;16px / 1.2 / price + strikethrough tabular-nums&quot;}, &quot;motion&quot;: {&quot;curve&quot;: &quot;cubic-bezier(0.22, 1, 0.36, 1)&quot;, &quot;hover_ms&quot;: 140, &quot;transition_ms&quot;: 220, &quot;press_scale&quot;: 0.97, &quot;spring&quot;: &quot;instant bundle price swap + sticky cart drawer&quot;}, &quot;contrast_target&quot;: &quot;WCAG AAA 11.4:1 (#FFFFFF on #2D4027 Olive CTA)&quot;, &quot;breakpoints_px&quot;: [375, 390, 430, 768, 1280]}}, &quot;olive-checkout.tokens.json&quot;)" data-ar="الرموز" data-en="JSON">JSON</button>
+        </div>
+      </div>
+    </article></section>
+        
+  </main>
+
+  <div class="modal-backdrop" id="demoModal" role="dialog" aria-modal="true" aria-label="Full screen design viewer">
+    <div class="demo-modal-box">
+      <div class="demo-modal-bar">
+        <strong id="demoTitle" style="font-size:14px;font-weight:600" data-ar="معاينة التصميم متعدد الصفحات" data-en="Live Multi-Page Design">Live Multi-Page Design</strong>
+        <div style="display:flex;gap:8px">
+          <a class="btn btn-primary" id="demoOpenTab" href="#" target="_blank" rel="noopener" data-ar="فتح بملء الشاشة" data-en="Open Full Tab">Open Full Tab</a>
+          <button type="button" class="btn" onclick="closeFullDemo()" data-ar="إغلاق" data-en="Close">Close</button>
+        </div>
+      </div>
+      <iframe class="demo-modal-frame" id="demoFrame" src="about:blank" title="Full screen live design"></iframe>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="wrap foot">
+    <span data-ar="design-craft — 35 نظام تصميم أصلي (175 صفحة تفاعلية) · رخصة MIT." data-en="design-craft — 35 original multi-page systems (175 interactive pages) · MIT License.">design-craft — 35 original multi-page systems (175 interactive pages) · MIT License.</span>
+    <span class="mono" data-ar="النسخة المفتوحة" data-en="design-craft">design-craft</span>
+  </footer>
+  <script>
+const toastEl = document.getElementById('toast');
+let toastTimer;
+function isArLang() {
+  return document.documentElement.getAttribute('lang') === 'ar';
+}
+function tBi(ar, en) {
+  return isArLang() ? ar : en;
+}
+function showToast(msg) {
+  if (!toastEl) return;
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+}
+function copyText(txt, labelAr, labelEn) {
+  const msg = labelEn !== undefined ? tBi(labelAr, labelEn) : (labelAr || tBi('تم النسخ!', 'Copied!'));
+  navigator.clipboard?.writeText(txt).then(() => showToast(msg));
+}
+function downloadJsonObj(obj, filename) {
+  const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  showToast(tBi('تم تحميل ' + filename, 'Downloaded ' + filename));
+}
+function _readWinPrefs() {
+  try {
+    if (window.name && window.name.startsWith('DC_PREFS:')) return JSON.parse(window.name.slice(9));
+  } catch (e) {}
+  return {};
+}
+function syncNavLinks(lang, theme) {
+  document.querySelectorAll('a[href]').forEach(a => {
+    const raw = a.getAttribute('href');
+    if (!raw || raw.startsWith('#') || raw.startsWith('http://') || raw.startsWith('https://') || raw.startsWith('mailto:') || a.hasAttribute('download')) return;
+    if (!raw.split('?')[0].split('#')[0].endsWith('.html')) return;
+    const parts = raw.split('#');
+    const pq = parts[0].split('?');
+    const sp = new URLSearchParams(pq[1] || '');
+    sp.set('lang', lang);
+    sp.set('theme', theme);
+    a.setAttribute('href', pq[0] + '?' + sp.toString() + (parts[1] ? '#' + parts[1] : ''));
+  });
+}
+function _savePrefs(lang, theme) {
+  try { localStorage.setItem('dc-lang', lang); localStorage.setItem('dc-theme', theme); } catch (e) {}
+  try { window.name = 'DC_PREFS:' + JSON.stringify({ lang, theme }); } catch (e) {}
+  try {
+    const u = new URL(window.location.href);
+    u.searchParams.set('lang', lang);
+    u.searchParams.set('theme', theme);
+    history.replaceState(null, '', u.toString());
+  } catch (e) {}
+  syncNavLinks(lang, theme);
+}
+function applyLang(lang) {
+  const isAr = lang === 'ar';
+  window.DC_LANG = isAr ? 'ar' : 'en';
+  document.documentElement.setAttribute('dir', isAr ? 'rtl' : 'ltr');
+  document.documentElement.setAttribute('lang', isAr ? 'ar' : 'en');
+  document.querySelectorAll('[data-ar][data-en]').forEach(el => {
+    el.textContent = el.getAttribute(isAr ? 'data-ar' : 'data-en');
+  });
+  document.querySelectorAll('[data-ph-ar][data-ph-en]').forEach(el => {
+    el.setAttribute('placeholder', el.getAttribute(isAr ? 'data-ph-ar' : 'data-ph-en'));
+  });
+  document.querySelectorAll('[data-title-ar][data-title-en]').forEach(el => {
+    el.setAttribute('title', el.getAttribute(isAr ? 'data-title-ar' : 'data-title-en'));
+  });
+  const titleEl = document.querySelector('title[data-ar][data-en]');
+  if (titleEl) document.title = titleEl.getAttribute(isAr ? 'data-ar' : 'data-en');
+  if (typeof window.onDcLangChange === 'function') window.onDcLangChange(window.DC_LANG);
+}
+function toggleTheme() {
+  const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  const lang = document.documentElement.getAttribute('lang') === 'ar' ? 'ar' : 'en';
+  document.documentElement.setAttribute('data-theme', theme);
+  _savePrefs(lang, theme);
+}
+function toggleLang() {
+  const next = document.documentElement.getAttribute('lang') === 'ar' ? 'en' : 'ar';
+  const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  applyLang(next);
+  _savePrefs(next, theme);
+}
+(function initPrefs() {
+  const sp = new URLSearchParams(window.location.search);
+  const wp = _readWinPrefs();
+  let lsLang = null, lsTheme = null;
+  try { lsLang = localStorage.getItem('dc-lang'); lsTheme = localStorage.getItem('dc-theme'); } catch (e) {}
+  const defLang = document.documentElement.getAttribute('lang') === 'ar' ? 'ar' : 'en';
+  const defTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  const lang = sp.get('lang') || wp.lang || lsLang || defLang;
+  const theme = sp.get('theme') || wp.theme || lsTheme || defTheme;
+  document.documentElement.setAttribute('data-theme', theme);
+  applyLang(lang);
+  _savePrefs(lang, theme);
+  document.querySelectorAll('[data-swatch-bg]').forEach(el => {
+    el.style.background = el.getAttribute('data-swatch-bg');
+  });
+})();
+
+function rescaleIframes() {
+  document.querySelectorAll('.live-frame-wrap').forEach(wrap => {
+    const iframe = wrap.querySelector('iframe');
+    if (iframe && wrap.clientWidth > 0) {
+      iframe.style.transform = `scale(${wrap.clientWidth / 1200})`;
+    }
+  });
+}
+window.addEventListener('resize', rescaleIframes);
+window.addEventListener('load', rescaleIframes);
+
+const demoModal = document.getElementById('demoModal');
+const demoFrame = document.getElementById('demoFrame');
+const demoTitle = document.getElementById('demoTitle');
+const demoOpenTab = document.getElementById('demoOpenTab');
+function openFullDemo(url, titleAr, titleEn) {
+  if (!demoModal) return;
+  const lang = isArLang() ? 'ar' : 'en';
+  const sep = url.includes('?') ? '&' : '?';
+  const fullUrl = `${url}${sep}lang=${lang}`;
+  const tAr = titleAr || titleEn || '';
+  const tEn = titleEn || titleAr || '';
+  demoTitle.setAttribute('data-ar', tAr);
+  demoTitle.setAttribute('data-en', tEn);
+  demoTitle.textContent = isArLang() ? tAr : tEn;
+  demoFrame.src = fullUrl;
+  demoOpenTab.href = fullUrl;
+  demoModal.classList.add('open');
+}
+function closeFullDemo() {
+  if (!demoModal) return;
+  demoModal.classList.remove('open');
+  demoFrame.src = 'about:blank';
+}
+document.addEventListener('click', (e) => {
+  if (e.target === demoModal) closeFullDemo();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeFullDemo();
+});
+
+        let lastSysShown = 20;
+        function updateSysCountLabel() {
+          const lbl = document.getElementById('sysCountLbl');
+          if (!lbl) return;
+          lbl.textContent = isArLang()
+            ? `${lastSysShown} نظاماً · ${lastSysShown * 5} صفحة حيّة`
+            : `${lastSysShown} systems · ${lastSysShown * 5} live pages`;
+        }
+        function filterSystems() {
+          const q = (document.getElementById('searchBox')?.value || '').toLowerCase().trim();
+          const mode = document.getElementById('modeFilter')?.value || 'all';
+          let shown = 0;
+          document.querySelectorAll('[data-sys-search]').forEach(card => {
+            const hay = card.getAttribute('data-sys-search').toLowerCase();
+            const cm = card.getAttribute('data-sys-mode') || 'all';
+            const ok = (!q || hay.includes(q)) && (mode === 'all' || cm === mode);
+            card.style.display = ok ? '' : 'none';
+            if (ok) shown++;
+          });
+          lastSysShown = shown;
+          updateSysCountLabel();
+        }
+        window.onDcLangChange = () => updateSysCountLabel();
+        updateSysCountLabel();
+        </script>
+</body>
+</html>

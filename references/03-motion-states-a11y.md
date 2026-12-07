@@ -1,0 +1,54 @@
+# 03 — Motion Physics, Component States, Touch & Accessibility
+
+## 1. Motion Timing & Doherty Threshold
+- **Doherty Threshold:** `< 200ms` feels instant; `200–400ms` feels responsive; `> 400ms` breaks flow and requires explicit progress feedback.
+- **Duration by Interaction & Product Type:**
+  - Micro feedback (press, ripple, icon swap): `< 100ms` (`80–120ms`)
+  - Hover & dense productivity tools: `80–150ms`
+  - Standard enter (dropdown, tooltip, tab slide): `180–260ms ease-out`
+  - Consumer app transitions, modals, drawers: `250–400ms`
+  - Exit animations: `~40%` faster than enter (`120–160ms ease-in`)
+  - List stagger: `30–60ms` per item (cap total stagger so lists don't drag)
+- **Proven Curves & Springs:**
+  - Enter / Arrive: `cubic-bezier(0.16, 1, 0.3, 1)` or `cubic-bezier(0.22, 1, 0.36, 1)`
+  - Switch / Slide / Curtain: `cubic-bezier(0.65, 0, 0.35, 1)` or `cubic-bezier(0.76, 0, 0.24, 1)`
+  - Crisp Spring (default): `stiffness: 380, damping: 34, mass: 0.8`
+  - Tactile Elastic Spring: `stiffness: 500, damping: 18, mass: 0.6` (use sparingly; NEVER random bounce on generic cards)
+  - Button Press Feedback: `:active { transform: scale(0.96); }`
+- **Performance & Accessibility:**
+  - Animate ONLY `transform` and `opacity` (zero layout shift).
+  - Always honor `@media (prefers-reduced-motion: reduce)` — disable decorative motion or collapse to `≤ 160ms` opacity fade.
+
+## 2. Mandatory Screen & Component States
+Every designed screen or interactive component must specify:
+1. **Default / Hover / Active / Focus-Visible:**
+   - Focus ring: `2px solid var(--accent)` + `outline-offset: 2–3px` + `≥ 3:1` contrast (only on `:focus-visible`).
+   - Hover darken `10–15%`, pressed darken `20–30%` + `scale(0.96–0.97)`.
+2. **Loading (Anti-Flicker Rule):**
+   - `< 300ms`: Show nothing (avoid flash).
+   - `300ms – 3s`: Content-aware **Skeleton** (keep visible at least `300–500ms` once shown).
+   - `> 3s`: Determinate progress bar + status text; keep button label (`Saving…`) with inline spinner.
+3. **Empty State:** Never leave a dead blank screen — include clear explanation + primary action CTA.
+4. **Error State:** Explain *what happened* + *how to fix it*; bind via `aria-describedby` + `aria-invalid="true"`; move focus to the first invalid field on submit.
+5. **Offline State:** Explicit banner/state + retry affordance (no silent failures).
+6. **Optimistic UI & Undo (`Design for Regret`):**
+   - For reversible actions (archive, like, delete item), update UI immediately and show an **Undo toast for 5s** instead of nagging `"Are you sure?"` dialogs.
+   - For high-impact destructive actions, use explicit action verbs (`Delete Invoice`, never `OK` / `Yes`) or **Hold-to-confirm (`1–1.5s`)**.
+
+## 3. Critical Interaction Patterns (Non-Obvious Details)
+- **`Don't Disable, Explain`:** Native `disabled` removes buttons from `Tab` order, hides tooltips, and confuses screen readers. Keep the CTA interactive, validate on click, highlight missing fields, and use `aria-busy="true"` during submit. If visual disabled state is required, use `aria-disabled="true"` with explicit fill/text colors (NEVER `opacity: 0.5`).
+- **`Touch Has No Hover`:**
+  - Guard hover-only UI inside `@media (hover: hover) and (pointer: fine)`.
+  - NEVER hide destructive buttons (close `×`, delete) or primary actions behind hover (a hover-only `×` can appear a split second before the click lands and cause accidental closes).
+  - Minimum hit area: **`44×44pt`** (iOS/Web) and **`48×48dp`** (Android) with `≥ 8px` gap between targets — even when the visible icon is `20px`.
+- **Safe Triangle (Submenus):** Allow diagonal pointer movement toward open submenus without instant dismissal.
+- **Scrollable Tabs:** Use edge fade mask (not ugly scrollbar) + mouse arrow buttons that stay `disabled` under cursor at the end (no accidental tab click) + `scroll-padding` so keyboard focus clears the fade.
+- **Component Selection Rules:**
+  - `Switch` = instant effect; `Checkbox` = requires form submit.
+  - `Dropdown` = add search above `~10` items; `48px` row height; `overscroll-behavior: contain`.
+  - `Toast` = max `3` stacked; info `~4s`, warning `~7s`, error stays until dismissed.
+  - `Bottom Sheet` (mobile) = snap points `15% / 50% / 92%`, dismiss drag `> 50%`; becomes `320px–40%` drawer on desktop.
+  - `Tooltip` = `300ms` delay on first hover, `0ms` for adjacent tooltips, `max-width: 300px`.
+  - `OTP` = support 1-paste fill across all inputs, auto-advance, `16px+` font size.
+  - `Autosave` = debounce `~800ms` after typing stops.
+  - `Scroll Restoration` = Back navigation must return the user to their exact previous scroll offset.

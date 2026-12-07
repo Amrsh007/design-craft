@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title data-ar="ليل المدّ — تصميم تفاعلي متعدد الصفحات" data-en="Tidewater Night — Multi-Page Interactive Design">Tidewater Night — Multi-Page Interactive Design</title>
+  <style>
+    :root {
+      --bg: #0A1424;
+      --surface: #16202F;
+      --ink: #F2F6FA;
+      --muted: #98A6BB;
+      --line: #26324A;
+      --accent: #6FC2B0;
+      --accent-ink: #07211C;
+      --r-card: 24px;
+      --r-inner: 16px;
+      --r-btn: 999px;
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --shadow: 0 0 0 1px rgba(255,255,255,0.06), 0 12px 32px rgba(0,0,0,0.45);
+      --badge-bg: color-mix(in srgb, var(--accent) 14%, transparent);
+      --soft-tint: color-mix(in srgb, var(--ink) 5%, transparent);
+      --hud-bg: color-mix(in srgb, var(--surface) 92%, transparent);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .num { font-variant-numeric: tabular-nums; }
+    .mono { font-family: ui-monospace, 'JetBrains Mono', 'IBM Plex Mono', monospace; }
+    .demo-bar {
+      position: sticky; top: 0; z-index: 90;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 20px;
+      background: var(--hud-bg);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(18px);
+    }
+    body.embed-mode .demo-bar { display: none; }
+    .demo-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 13px; }
+    .demo-dot { width: 10px; height: 10px; border-radius: 999px; background: var(--accent); flex-shrink: 0; }
+    .page-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .page-tab {
+      min-height: 36px; padding: 0 13px; border-radius: 999px;
+      border: 1px solid var(--line); background: transparent; color: var(--muted);
+      font: 600 12px/1 var(--font-body); cursor: pointer;
+      transition: background 140ms var(--ease), color 140ms var(--ease), border-color 140ms var(--ease);
+    }
+    .page-tab.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    .demo-tools { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .tool-btn {
+      min-height: 36px; padding: 0 12px; border-radius: 8px;
+      border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      font: 600 12px/1 var(--font-body); cursor: pointer;
+      transition: border-color 140ms var(--ease), transform 140ms var(--ease);
+    }
+    .tool-btn:active { transform: scale(0.96); }
+    .page-view { display: none; }
+    .page-view.active { display: block; animation: dcFade 220ms var(--ease); }
+    @keyframes dcFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .btn-main {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 44px; padding: 0 22px; border-radius: var(--r-btn);
+      background: var(--accent); color: var(--accent-ink); border: 1px solid transparent;
+      font: 600 14px/1 var(--font-body); cursor: pointer; text-decoration: none;
+      transition: transform 160ms var(--ease), filter 160ms var(--ease);
+    }
+    .btn-main:active { transform: scale(0.96); }
+    .btn-ghost {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 44px; padding: 0 18px; border-radius: var(--r-btn);
+      background: var(--surface); color: var(--ink); border: 1px solid var(--line);
+      font: 600 14px/1 var(--font-body); cursor: pointer; text-decoration: none;
+      transition: transform 160ms var(--ease), border-color 160ms var(--ease);
+    }
+    .btn-ghost:active { transform: scale(0.96); }
+    .btn-disabled { opacity: 0.48; cursor: not-allowed; pointer-events: none; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-card);
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+    .sub-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: var(--r-inner);
+      padding: 16px;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 12px; border-radius: 999px;
+      background: var(--badge-bg); color: var(--ink);
+      font-size: 12px; font-weight: 600;
+    }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 28px 24px 64px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+    .field {
+      width: 100%; min-height: 44px; padding: 10px 14px;
+      border-radius: var(--r-inner); border: 1px solid var(--line);
+      background: var(--bg); color: var(--ink); font: 500 14px/1.4 var(--font-body);
+    }
+    table.dc-tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+    table.dc-tbl th, table.dc-tbl td { padding: 12px 10px; border-bottom: 1px solid var(--line); text-align: start; }
+    table.dc-tbl th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    .spec-drawer {
+      position: fixed; inset-block: 0; inset-inline-end: 0; width: min(460px, 95vw);
+      background: var(--surface); border-inline-start: 1px solid var(--line);
+      box-shadow: var(--shadow); z-index: 120; padding: 20px;
+      overflow-y: auto; transform: translateX(105%);
+      transition: transform 240ms var(--ease);
+    }
+    [dir="rtl"] .spec-drawer { transform: translateX(-105%); }
+    .spec-drawer.open { transform: translateX(0); }
+    .swatch-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 12px; }
+    .swatch-chip { width: 22px; height: 22px; border-radius: 6px; border: 1px solid var(--line); flex-shrink: 0; }
+    .spec-kv { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 12px; }
+    .spec-kv span:first-child { color: var(--muted); }
+    .toast-bar {
+      position: fixed; bottom: 20px; inset-inline-end: 20px; z-index: 150;
+      padding: 10px 16px; border-radius: 10px; background: var(--ink); color: var(--bg);
+      font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none;
+      transition: opacity 180ms var(--ease);
+    }
+    .toast-bar.show { opacity: 1; }
+    @media (hover: hover) and (pointer: fine) {
+      .btn-main:hover { filter: brightness(1.07); transform: translateY(-1px); }
+      .btn-ghost:hover { border-color: var(--accent); }
+      .page-tab:hover:not(.active) { color: var(--ink); border-color: var(--accent); }
+      .tool-btn:hover { border-color: var(--accent); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+    </style>
+</head>
+<body>
+  <header class="demo-bar">
+    <div class="demo-brand">
+      <span class="demo-dot"></span>
+      <span data-ar="ليل المدّ" data-en="Tidewater Night">Tidewater Night</span>
+      <span class="pill" style="font-size:11px" data-ar="5 صفحات" data-en="5 Pages">5 Pages</span>
+    </div>
+    <nav class="page-tabs" aria-label="Multi-page switcher"><button type="button" class="page-tab active" data-page="0" data-ar="الرئيسية" data-en="Home" onclick="goPage(0)">Home</button><button type="button" class="page-tab" data-page="1" data-ar="الاستكشاف" data-en="Explore" onclick="goPage(1)">Explore</button><button type="button" class="page-tab" data-page="2" data-ar="التحليلات" data-en="Analytics" onclick="goPage(2)">Analytics</button><button type="button" class="page-tab" data-page="3" data-ar="الدفع" data-en="Checkout" onclick="goPage(3)">Checkout</button><button type="button" class="page-tab" data-page="4" data-ar="الإعدادات والقياسات" data-en="Specs" onclick="goPage(4)">Specs</button></nav>
+    <div class="demo-tools">
+      <button type="button" class="tool-btn" onclick="toggleLang()" data-ar="English" data-en="العربية">العربية</button>
+      <button type="button" class="tool-btn" onclick="toggleDrawer()" data-ar="القياسات" data-en="Specs">Specs</button>
+      <button type="button" class="tool-btn" onclick="exportW3CJson()" data-ar="تصدير الرموز" data-en="Tokens JSON">Tokens JSON</button>
+    </div>
+  </header>
+
+  <section class="page-view active" id="dc-page-0">
+    <div class="wrap">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,380px));gap:24px;justify-content:center">
+        <section class="card" style="border-radius:36px;padding:18px;display:flex;flex-direction:column;min-height:660px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+            <div><div data-ar="صباح الخير" data-en="Good morning" style="font-size:12px;color:var(--muted)">Good morning</div><strong style="font-family:var(--font-display);font-size:18px" data-ar="ليل" data-en="Tidewater">Tidewater</strong></div>
+            <div style="width:38px;height:38px;border-radius:999px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:700" data-ar="عم" data-en="AM">AM</div>
+          </div>
+          
+        <div class="card" style="margin-bottom:14px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+            <span data-ar="الرصيد المتاح" data-en="Available Balance" style="font-size:12px;color:var(--muted)">Available Balance</span>
+            <span class="pill num">+14.2%</span>
+          </div>
+          <div class="num" style="font-family:var(--font-display);font-size:36px;font-weight:800;letter-spacing:-0.03em">$28,490.50</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px">
+            <button type="button" class="btn-main" onclick="goPage(3)" data-ar="تحويل" data-en="Transfer">Transfer</button>
+            <button type="button" class="btn-ghost" onclick="goPage(2)" data-ar="التحليلات" data-en="Analytics">Analytics</button>
+          </div>
+        </div>
+          <div class="sub-card" style="flex:1">
+            <div style="display:flex;justify-content:space-between;margin-bottom:10px"><strong data-ar="النشاط الأخير" data-en="Recent Activity" style="font-size:14px">Recent Activity</strong><button type="button" class="tool-btn" style="min-height:28px" onclick="goPage(1)" data-ar="استكشاف" data-en="Explore">Explore</button></div>
+            <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)"><div><div data-ar="محمصة القهوة المختصة" data-en="Specialty Roastery" style="font-weight:600;font-size:13px">Specialty Roastery</div><div data-ar="اليوم · 09:14" data-en="Today · 09:14" style="font-size:11px;color:var(--muted)">Today · 09:14</div></div><strong class="num">-$6.50</strong></div>
+            <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)"><div><div data-ar="تسوية دفعة عميل" data-en="Client Settlement" style="font-weight:600;font-size:13px">Client Settlement</div><div data-ar="أمس · حوالة بنكية" data-en="Yesterday · Wire" style="font-size:11px;color:var(--muted)">Yesterday · Wire</div></div><strong class="num" style="color:var(--accent)">+$3,200.00</strong></div>
+            <div style="display:flex;justify-content:space-between;padding:10px 0"><div><div data-ar="حساب السحابة" data-en="Cloud Compute" style="font-weight:600;font-size:13px">Cloud Compute</div><div data-ar="29 نوفمبر · تلقائي" data-en="Nov 29 · Auto" style="font-size:11px;color:var(--muted)">Nov 29 · Auto</div></div><strong class="num">-$24.00</strong></div>
+          </div>
+          <nav style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:14px;padding-top:10px;border-top:1px solid var(--line);font-size:11px;font-weight:700;text-align:center">
+            <span style="color:var(--accent);cursor:pointer" onclick="goPage(0)" data-ar="الرئيسية" data-en="Home">Home</span>
+            <span style="color:var(--muted);cursor:pointer" onclick="goPage(1)" data-ar="الاستكشاف" data-en="Explore">Explore</span>
+            <span style="color:var(--muted);cursor:pointer" onclick="goPage(2)" data-ar="الرؤى" data-en="Insights">Insights</span>
+            <span style="color:var(--muted);cursor:pointer" onclick="goPage(3)" data-ar="الدفع" data-en="Checkout">Checkout</span>
+          </nav>
+        </section>
+
+        <section class="card" style="border-radius:36px;padding:18px;display:flex;flex-direction:column;min-height:660px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+            <strong data-ar="رؤى مباشرة" data-en="Live Insights" style="font-family:var(--font-display);font-size:18px">Live Insights</strong>
+            <span data-ar="نوفمبر 2026" data-en="Nov 2026" class="pill">Nov 2026</span>
+          </div>
+          <div class="sub-card" style="margin-bottom:14px">
+            <div data-ar="الإيقاع الأسبوعي" data-en="Weekly Rhythm" style="font-size:12px;color:var(--muted);margin-bottom:12px">Weekly Rhythm</div>
+            <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:130px">
+              <div style="height:44%;background:var(--line);border-radius:8px"></div>
+              <div style="height:68%;background:var(--line);border-radius:8px"></div>
+              <div style="height:56%;background:var(--line);border-radius:8px"></div>
+              <div style="height:92%;background:var(--accent);border-radius:8px"></div>
+              <div style="height:74%;background:var(--line);border-radius:8px"></div>
+              <div style="height:84%;background:var(--line);border-radius:8px"></div>
+              <div style="height:60%;background:var(--line);border-radius:8px"></div>
+            </div>
+          </div>
+          <div class="sub-card" style="margin-bottom:14px;flex:1">
+            <strong data-ar="الأهداف السريعة" data-en="Quick Goals" style="font-size:14px">Quick Goals</strong>
+            <div style="margin-top:12px">
+              <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px"><span data-ar="احتياطي الطوارئ" data-en="Emergency Reserve">Emergency Reserve</span><strong class="num">82%</strong></div>
+              <div style="height:8px;border-radius:999px;background:var(--line);overflow:hidden"><div style="width:82%;height:100%;background:var(--accent)"></div></div>
+            </div>
+            <div style="margin-top:14px">
+              <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px"><span data-ar="ترقية المعدات" data-en="Equipment Upgrade">Equipment Upgrade</span><strong class="num">54%</strong></div>
+              <div style="height:8px;border-radius:999px;background:var(--line);overflow:hidden"><div style="width:54%;height:100%;background:var(--ink)"></div></div>
+            </div>
+          </div>
+          <button type="button" class="btn-main" style="width:100%" onclick="goPage(3)" data-ar="فتح شاشة الدفع" data-en="Open Checkout Screen">Open Checkout Screen</button>
+        </section>
+      </div>
+    </div>
+    </section><section class="page-view" id="dc-page-1">
+    <div class="wrap">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px;margin-bottom:20px">
+        <div><span data-ar="الصفحة 2 · الاستكشاف والعروض" data-en="Page 2 · Explore &amp; Discovery" class="pill">Page 2 · Explore &amp; Discovery</span><h1 style="font-family:var(--font-display);margin:8px 0 4px" data-ar="كتالوج وعروض ليل المدّ" data-en="Tidewater Catalog &amp; Offers">Tidewater Catalog &amp; Offers</h1></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><span data-ar="الكل" data-en="All Items" class="pill">All Items</span><span data-ar="الأعلى تقييماً" data-en="Top Rated" class="pill">Top Rated</span><span data-ar="توصيل سريع" data-en="Fast Delivery" class="pill">Fast Delivery</span></div>
+      </div>
+      <div class="grid-3">
+        <article class="card"><span data-ar="مميز" data-en="Featured" class="pill">Featured</span><h3 data-ar="محصول مختص أحادي المصدر" data-en="Single-Origin Reserve" style="margin:12px 0 6px">Single-Origin Reserve</h3><p data-ar="حبوب محمصة بدقة بإيحاءات الياسمين وتوازن عطري عالٍ." data-en="Washed Ethiopian beans with jasmine aroma and calibrated roast profile." style="margin:0 0 16px;color:var(--muted);font-size:13px">Washed Ethiopian beans with jasmine aroma and calibrated roast profile.</p><div style="display:flex;justify-content:space-between;align-items:center"><strong class="num" style="font-size:18px">$18.50</strong><button type="button" class="btn-main" style="min-height:38px;padding:0 16px" onclick="goPage(3)" data-ar="اختيار" data-en="Select">Select</button></div></article>
+        <article class="card"><span data-ar="الأكثر طلباً" data-en="Popular" class="pill">Popular</span><h3 data-ar="طقم تقطير خزفي مطفي" data-en="Ceramic Pour-Over Kit" style="margin:12px 0 6px">Ceramic Pour-Over Kit</h3><p data-ar="قمع معماري بثبات حراري ممتاز وتصميم أضلاع دقيقة للترشيح." data-en="Matte architectural dripper with thermal stability and precision filter rib geometry." style="margin:0 0 16px;color:var(--muted);font-size:13px">Matte architectural dripper with thermal stability and precision filter rib geometry.</p><div style="display:flex;justify-content:space-between;align-items:center"><strong class="num" style="font-size:18px">$46.00</strong><button type="button" class="btn-main" style="min-height:38px;padding:0 16px" onclick="goPage(3)" data-ar="اختيار" data-en="Select">Select</button></div></article>
+        <article class="card"><span data-ar="جديد" data-en="New" class="pill">New</span><h3 data-ar="ميزان رقمي فائق الدقة" data-en="Precision Digital Scale" style="margin:12px 0 6px">Precision Digital Scale</h3><p data-ar="قراءة بصرية بدقة 0.1 غرام مع مؤقت مدمج ومقاومة للماء." data-en="0.1g optical readout, built-in bloom timer, and USB-C sealed waterproof deck." style="margin:0 0 16px;color:var(--muted);font-size:13px">0.1g optical readout, built-in bloom timer, and USB-C sealed waterproof deck.</p><div style="display:flex;justify-content:space-between;align-items:center"><strong class="num" style="font-size:18px">$74.00</strong><button type="button" class="btn-main" style="min-height:38px;padding:0 16px" onclick="goPage(3)" data-ar="اختيار" data-en="Select">Select</button></div></article>
+      </div>
+    </div>
+    </section><section class="page-view" id="dc-page-2">
+    <div class="wrap">
+      <span data-ar="الصفحة 3 · التحليلات والقياس" data-en="Page 3 · Analytics &amp; Telemetry" class="pill">Page 3 · Analytics &amp; Telemetry</span>
+      <h1 data-ar="تفصيل الأداء والعادات الشهرية" data-en="Performance &amp; Habits Breakdown" style="font-family:var(--font-display);margin:10px 0 18px">Performance &amp; Habits Breakdown</h1>
+      <div class="grid-4" style="margin-bottom:18px">
+        <div class="card"><div data-ar="الحجم الشهري" data-en="Monthly Volume" style="font-size:12px;color:var(--muted)">Monthly Volume</div><div class="num" style="font-size:28px;font-weight:800;margin-top:6px">$14,820</div></div>
+        <div class="card"><div data-ar="نسبة الإنجاز" data-en="Completion Rate" style="font-size:12px;color:var(--muted)">Completion Rate</div><div class="num" style="font-size:28px;font-weight:800;margin-top:6px;color:var(--accent)">94.6%</div></div>
+        <div class="card"><div data-ar="متوسط الاستجابة" data-en="Avg Response" style="font-size:12px;color:var(--muted)">Avg Response</div><div class="num" style="font-size:28px;font-weight:800;margin-top:6px" data-ar="140 م.ث" data-en="140 ms">140 ms</div></div>
+        <div class="card"><div data-ar="سلسلة الالتزام" data-en="Active Streak" style="font-size:12px;color:var(--muted)">Active Streak</div><div class="num" style="font-size:28px;font-weight:800;margin-top:6px" data-ar="28 يوماً" data-en="28 days">28 days</div></div>
+      </div>
+      <div class="card">
+        <h3 data-ar="توزيع الفئات" data-en="Category Distribution" style="margin:0 0 14px">Category Distribution</h3>
+        <table class="dc-tbl">
+          <thead><tr><th><span data-ar="الفئة" data-en="Category">Category</span></th><th><span data-ar="الجلسات" data-en="Sessions">Sessions</span></th><th><span data-ar="الحصة" data-en="Share">Share</span></th><th><span data-ar="الاتجاه" data-en="Trend">Trend</span></th></tr></thead>
+          <tbody>
+            <tr><td><strong data-ar="التحويلات الأساسية" data-en="Core Transfers">Core Transfers</strong></td><td class="num">412</td><td class="num">48%</td><td class="num" style="color:var(--accent)">+12.4%</td></tr>
+            <tr><td><strong data-ar="الفواتير المجدولة" data-en="Scheduled Bills">Scheduled Bills</strong></td><td class="num">238</td><td class="num">28%</td><td class="num">+4.1%</td></tr>
+            <tr><td><strong data-ar="خزائن الادخار" data-en="Savings Vaults">Savings Vaults</strong></td><td class="num">196</td><td class="num">24%</td><td class="num" style="color:var(--accent)">+18.9%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    </section><section class="page-view" id="dc-page-3">
+    <div class="wrap">
+      <div style="max-width:520px;margin:0 auto">
+        <div class="card">
+          <span data-ar="الصفحة 4 · الدفع والتأكيد" data-en="Page 4 · Checkout &amp; Confirmation" class="pill">Page 4 · Checkout &amp; Confirmation</span>
+          <h2 data-ar="تأكيد الطلب الفوري" data-en="Confirm Instant Order" style="font-family:var(--font-display);margin:12px 0 6px">Confirm Instant Order</h2>
+          <p data-ar="جميع الأزرار تلتزم بحد أدنى 44 بكسل للمس مع أرقام أسعار مجدولة وواضحة." data-en="All interactive targets meet 44px minimum height with clear tabular pricing." style="margin:0 0 18px;color:var(--muted);font-size:13px">All interactive targets meet 44px minimum height with clear tabular pricing.</p>
+          <div class="sub-card" style="margin-bottom:14px">
+            <div style="display:flex;justify-content:space-between;padding:6px 0"><span data-ar="محصول مختص أحادي المصدر × 2" data-en="Single-Origin Reserve × 2">Single-Origin Reserve × 2</span><strong class="num">$37.00</strong></div>
+            <div style="display:flex;justify-content:space-between;padding:6px 0"><span data-ar="توصيل سريع" data-en="Express Courier">Express Courier</span><strong class="num">$4.50</strong></div>
+            <div style="display:flex;justify-content:space-between;padding:10px 0 0;margin-top:8px;border-top:1px solid var(--line);font-size:16px"><strong data-ar="الإجمالي المستحق" data-en="Total Due">Total Due</strong><strong class="num" style="color:var(--accent)">$41.50</strong></div>
+          </div>
+          <label data-ar="عنوان التوصيل" data-en="Delivery Address" style="display:block;font-size:12px;font-weight:600;margin-bottom:6px">Delivery Address</label>
+          <input class="field" id="addrInput" value="42 Al Olaya St, Suite 12" data-val-ar="شارع العليا 42، مكتب 12" data-val-en="42 Al Olaya St, Suite 12" style="margin-bottom:14px" />
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <button type="button" class="btn-main" onclick="showToast(tBi('تم تأكيد الطلب #DC-4092 بنجاح!', 'Order #DC-4092 confirmed successfully!'))" data-ar="ادفع $41.50" data-en="Pay $41.50">Pay $41.50</button>
+            <button type="button" class="btn-ghost" onclick="goPage(0)" data-ar="العودة للرئيسية" data-en="Back Home">Back Home</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    </section><section class="page-view" id="dc-page-4">
+    <div class="wrap">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:24px">
+        <div>
+          <span data-ar="الصفحة 5 · المواصفات الهندسية وحزمة التصدير" data-en="Page 5 · Engineering Spec &amp; Import Kit" class="pill">Page 5 · Engineering Spec &amp; Import Kit</span>
+          <h1 style="font-family:var(--font-display);font-size:clamp(24px,3vw,38px);margin:10px 0 6px;letter-spacing:-0.025em" data-ar="المواصفات الهندسية الكاملة · ليل المدّ" data-en="Complete Engineering Specs · Tidewater Night">Complete Engineering Specs · Tidewater Night</h1>
+          <p style="margin:0;color:var(--muted);max-width:66ch" data-ar="تطبيق مالية شخصية بلون مياه الليل: بطاقات داكنة مصقعة ولون زجاج بحري وأرقام بخط Fraunces لهدوء لحظات المال." data-en="A night-water personal finance app: frosted dark cards, a sea-glass accent and Fraunces serif numerals for calm money moments.">A night-water personal finance app: frosted dark cards, a sea-glass accent and Fraunces serif numerals for calm money moments.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <button type="button" class="btn-main" onclick="exportCSS()" data-ar="نسخ رموز الأنماط" data-en="Copy CSS :root">Copy CSS :root</button>
+          <button type="button" class="btn-ghost" onclick="exportW3CJson()" data-ar="تحميل رموز التصميم" data-en="Download Tokens JSON">Download Tokens JSON</button>
+          <button type="button" class="btn-ghost" onclick="exportTailwind()" data-ar="نسخ إعدادات تايلويند" data-en="Copy Tailwind Config">Copy Tailwind Config</button>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:18px">
+        <div class="card">
+          <h2 data-ar="1. هندسة الأبعاد والزوايا البصرية" data-en="1. Geometry &amp; Optical Math" style="margin:0 0 12px;font-size:17px">1. Geometry &amp; Optical Math</h2>
+          <div class="spec-kv"><span data-ar="وحدة الشبكة الأساسية" data-en="Base Spatial Grid">Base Spatial Grid</span><strong class="mono">8px</strong></div>
+          <div class="spec-kv"><span data-ar="أقصى عرض للحاوية" data-en="Container Max Width">Container Max Width</span><strong class="mono">430px</strong></div>
+          <div class="spec-kv"><span data-ar="توزيع الأعمدة" data-en="Grid Columns">Grid Columns</span><strong class="mono">4-col mobile (16px gutter)</strong></div>
+          <div class="spec-kv"><span data-ar="انحناء البطاقة الخارجي" data-en="Outer Card Radius">Outer Card Radius</span><strong class="mono">24px</strong></div>
+          <div class="spec-kv"><span data-ar="الحشوة الداخلية للبطاقة" data-en="Card Padding">Card Padding</span><strong class="mono">24px</strong></div>
+          <div class="spec-kv"><span data-ar="انحناء العنصر الداخلي" data-en="Inner Nested Radius">Inner Nested Radius</span><strong class="mono">16px</strong></div>
+          <div class="spec-kv"><span data-ar="معادلة التمركز البصري" data-en="Concentric Formula">Concentric Formula</span><strong class="mono" dir="ltr">R_inner (16px) = max(4px, R_outer (24px) - inset)</strong></div>
+          <div class="spec-kv"><span data-ar="الحد الأدنى لمساحة اللمس" data-en="Min Tap Target (iOS/Android)">Min Tap Target (iOS/Android)</span><strong class="mono">44px × 44px</strong></div>
+          <div class="spec-kv"><span data-ar="نقاط التوقف المتجاوبة" data-en="Breakpoints (px)">Breakpoints (px)</span><strong class="mono">375, 768, 1024, 1280, 1440</strong></div>
+        </div>
+
+        <div class="card">
+          <h2 data-ar="2. نظام الألوان والتباين" data-en="2. Color Tokens &amp; Contrast" style="margin:0 0 12px;font-size:17px">2. Color Tokens &amp; Contrast</h2>
+          <div class="swatch-row"><div style="display:flex;align-items:center;gap:10px"><span class="swatch-chip" style="background:var(--bg)"></span><code class="mono">--bg</code></div><code class="mono">#0A1424</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:10px"><span class="swatch-chip" style="background:var(--surface)"></span><code class="mono">--surface</code></div><code class="mono">#16202F</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:10px"><span class="swatch-chip" style="background:var(--ink)"></span><code class="mono">--ink</code></div><code class="mono">#F2F6FA</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:10px"><span class="swatch-chip" style="background:var(--muted)"></span><code class="mono">--muted</code></div><code class="mono">#98A6BB</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:10px"><span class="swatch-chip" style="background:var(--line)"></span><code class="mono">--line</code></div><code class="mono">#26324A</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:10px"><span class="swatch-chip" style="background:var(--accent)"></span><code class="mono">--accent</code></div><code class="mono">#6FC2B0</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:10px"><span class="swatch-chip" style="background:var(--accent-ink)"></span><code class="mono">--accent-ink</code></div><code class="mono">#07211C</code></div>
+          <div class="spec-kv" style="margin-top:8px"><span data-ar="معيار التباين البصري" data-en="Contrast Compliance">Contrast Compliance</span><strong>WCAG AA ≥ 4.5:1 body / ≥ 3:1 UI borders</strong></div>
+          <div class="spec-kv"><span data-ar="ظل الارتفاع" data-en="Shadow Elevation">Shadow Elevation</span><code class="mono" style="font-size:11px" dir="ltr">0 0 0 1px rgba(255,255,255,0.06), 0 12px 32px rgba(0,0,0,0.45)</code></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2 data-ar="3. السلم الطباعي والخطوط" data-en="3. Typography Scale" style="margin:0 0 12px;font-size:17px">3. Typography Scale</h2>
+          <div class="spec-kv"><span data-ar="خط العناوين" data-en="Display Family">Display Family</span><strong class="mono" style="font-size:11px" dir="ltr">&#x27;Fraunces&#x27;, Georgia, serif</strong></div>
+          <div class="spec-kv"><span data-ar="خط النصوص" data-en="Body Family">Body Family</span><strong class="mono" style="font-size:11px" dir="ltr">&#x27;Inter&#x27;, system-ui, sans-serif</strong></div>
+          <table class="dc-tbl" style="margin-top:10px">
+            <thead><tr><th><span data-ar="الدور" data-en="Role">Role</span></th><th><span data-ar="الحجم / ارتفاع السطر / التباعد" data-en="Size / Line-Height / Tracking">Size / Line-Height / Tracking</span></th></tr></thead>
+            <tbody><tr><td><strong>DISPLAY</strong></td><td class="mono" dir="ltr">clamp(32px, 4.5vw, 56px) / 1.06 / -0.03em</td></tr><tr><td><strong>H1</strong></td><td class="mono" dir="ltr">clamp(24px, 3vw, 36px) / 1.15 / -0.02em</td></tr><tr><td><strong>H2</strong></td><td class="mono" dir="ltr">20px / 1.25 / -0.015em</td></tr><tr><td><strong>BODY</strong></td><td class="mono" dir="ltr">15px / 1.55 / 0em</td></tr><tr><td><strong>CAPTION</strong></td><td class="mono" dir="ltr">12px / 1.4 / +0.01em</td></tr><tr><td><strong>MONO</strong></td><td class="mono" dir="ltr">12px / 1.4 / tabular-nums</td></tr></tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h2 data-ar="4. فيزياء الحركة والتفاعل" data-en="4. Motion &amp; Interaction" style="margin:0 0 12px;font-size:17px">4. Motion &amp; Interaction</h2>
+          <div class="spec-kv"><span data-ar="منحنى التسارع الأساسي" data-en="Primary Easing Curve">Primary Easing Curve</span><strong class="mono" dir="ltr">cubic-bezier(0.22, 1, 0.36, 1)</strong></div>
+          <div class="spec-kv"><span data-ar="فيزياء النابض" data-en="Spring Physics">Spring Physics</span><strong class="mono" dir="ltr">stiffness: 380, damping: 32, mass: 1</strong></div>
+          <div class="spec-kv"><span data-ar="زمن استجابة التمرير" data-en="Hover Response">Hover Response</span><strong class="mono">140ms</strong></div>
+          <div class="spec-kv"><span data-ar="زمن انتقال الصفحات" data-en="Route / Sheet Transition">Route / Sheet Transition</span><strong class="mono">220ms</strong></div>
+          <div class="spec-kv"><span data-ar="مقياس الضغط الفوري" data-en="Active Press Scale">Active Press Scale</span><strong class="mono" dir="ltr">scale(0.96)</strong></div>
+          <div class="spec-kv"><span data-ar="حماية أجهزة اللمس" data-en="Hover Media Guard">Hover Media Guard</span><strong class="mono" dir="ltr">@media (hover: hover) and (pointer: fine)</strong></div>
+          <div class="spec-kv"><span data-ar="حماية تقليل الحركة" data-en="Reduced Motion Guard">Reduced Motion Guard</span><strong class="mono" dir="ltr">@media (prefers-reduced-motion: reduce)</strong></div>
+          <div style="margin-top:14px;display:flex;gap:10px;align-items:center">
+            <button type="button" class="btn-main" onclick="triggerMotionSample()" data-ar="اختبار الحركة الآن" data-en="Test Motion Now">Test Motion Now</button>
+            <div id="motionBox" style="width:42px;height:42px;border-radius:var(--r-inner);background:var(--accent);transition:transform 360ms var(--ease)"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    </section>
+
+  <aside class="spec-drawer" id="specDrawer" aria-label="Engineering Specifications">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <strong data-ar="القياسات والمواصفات الهندسية" data-en="Engineering Specifications">Engineering Specifications</strong>
+      <button type="button" class="tool-btn" onclick="toggleDrawer()" data-ar="إغلاق" data-en="Close">Close</button>
+    </div>
+    <div class="spec-kv"><span data-ar="الشبكة الأساسية" data-en="Grid Base">Grid Base</span><strong class="mono">8px</strong></div>
+    <div class="spec-kv"><span data-ar="الانحناء الخارجي" data-en="Outer Radius">Outer Radius</span><strong class="mono">24px</strong></div>
+    <div class="spec-kv"><span data-ar="الانحناء الداخلي" data-en="Inner Radius">Inner Radius</span><strong class="mono">16px</strong></div>
+    <div class="spec-kv"><span data-ar="معادلة التداخل" data-en="Formula">Formula</span><strong class="mono" dir="ltr">R_inner (16px) = max(4px, R_outer (24px) - inset)</strong></div>
+    <div class="spec-kv"><span data-ar="أدنى هدف لمس" data-en="Min Tap Target">Min Tap Target</span><strong class="mono">44px</strong></div>
+    <div class="spec-kv"><span data-ar="منحنى الحركة" data-en="Motion Curve">Motion Curve</span><strong class="mono" dir="ltr">cubic-bezier(0.22, 1, 0.36, 1)</strong></div>
+    <div class="spec-kv"><span data-ar="النابض" data-en="Spring">Spring</span><strong class="mono" dir="ltr">stiffness: 380, damping: 32, mass: 1</strong></div>
+    <h4 data-ar="رموز الألوان" data-en="Color Tokens" style="margin:16px 0 8px;font-size:13px">Color Tokens</h4>
+    <div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--bg)"></span><code class="mono">--bg</code></div><code class="mono">#0A1424</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--surface)"></span><code class="mono">--surface</code></div><code class="mono">#16202F</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--ink)"></span><code class="mono">--ink</code></div><code class="mono">#F2F6FA</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--muted)"></span><code class="mono">--muted</code></div><code class="mono">#98A6BB</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--line)"></span><code class="mono">--line</code></div><code class="mono">#26324A</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--accent)"></span><code class="mono">--accent</code></div><code class="mono">#6FC2B0</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--accent-ink)"></span><code class="mono">--accent-ink</code></div><code class="mono">#07211C</code></div>
+    <div style="display:grid;gap:8px;margin-top:16px">
+      <button type="button" class="btn-main" onclick="exportCSS()" data-ar="نسخ رموز الأنماط" data-en="Copy CSS :root">Copy CSS :root</button>
+      <button type="button" class="btn-ghost" onclick="exportW3CJson()" data-ar="تحميل رموز التصميم" data-en="Download Tokens JSON">Download Tokens JSON</button>
+      <button type="button" class="btn-ghost" onclick="exportTailwind()" data-ar="نسخ إعدادات تايلويند" data-en="Copy Tailwind Theme">Copy Tailwind Theme</button>
+    </div>
+  </aside>
+
+  <div class="toast-bar" id="toastBar" role="status" aria-live="polite"></div>
+
+  <script>
+    const DC_ID = "tidewater-night";
+    const DC_TOKENS = {"--bg": "#0A1424", "--surface": "#16202F", "--ink": "#F2F6FA", "--muted": "#98A6BB", "--line": "#26324A", "--accent": "#6FC2B0", "--accent-ink": "#07211C", "--radius-card": "24px", "--radius-btn": "999px", "--font-display": "'Fraunces', Georgia, serif", "--font-body": "'Inter', system-ui, sans-serif", "--ease": "cubic-bezier(0.22, 1, 0.36, 1)", "--shadow": "0 0 0 1px rgba(255,255,255,0.06), 0 12px 32px rgba(0,0,0,0.45)"};
+    const DC_ENG = {"architecture": "mobile-app", "pages": ["الرئيسية · Home", "الاستكشاف · Explore", "التحليلات · Analytics", "الدفع · Checkout", "الإعدادات والقياسات · Specs"], "base_grid_px": 8, "container_max_px": 430, "columns": "4-col mobile (16px gutter)", "outer_radius_px": 24, "card_padding_px": 24, "inner_radius_px": 16, "radius_formula": "R_inner (16px) = max(4px, R_outer (24px) - inset)", "min_tap_target_px": 44, "type_scale": {"display": "clamp(32px, 4.5vw, 56px) / 1.06 / -0.03em", "h1": "clamp(24px, 3vw, 36px) / 1.15 / -0.02em", "h2": "20px / 1.25 / -0.015em", "body": "15px / 1.55 / 0em", "caption": "12px / 1.4 / +0.01em", "mono": "12px / 1.4 / tabular-nums"}, "motion": {"curve": "cubic-bezier(0.22, 1, 0.36, 1)", "hover_ms": 140, "transition_ms": 220, "press_scale": 0.96, "spring": "stiffness: 380, damping: 32, mass: 1"}, "contrast_target": "WCAG AA ≥ 4.5:1 body / ≥ 3:1 UI borders", "breakpoints_px": [375, 768, 1024, 1280, 1440]};
+    function isArLang() { return document.documentElement.getAttribute("lang") === "ar"; }
+    function tBi(ar, en) { return isArLang() ? ar : en; }
+    function applyDemoLang(lang) {
+      const isAr = lang === "ar";
+      document.documentElement.setAttribute("lang", isAr ? "ar" : "en");
+      document.documentElement.setAttribute("dir", isAr ? "rtl" : "ltr");
+      document.querySelectorAll("[data-ar][data-en]").forEach(el => {
+        el.textContent = el.getAttribute(isAr ? "data-ar" : "data-en");
+      });
+      document.querySelectorAll("input[data-val-ar][data-val-en]").forEach(el => {
+        el.value = el.getAttribute(isAr ? "data-val-ar" : "data-val-en");
+      });
+      const titleEl = document.querySelector("title[data-ar][data-en]");
+      if (titleEl) document.title = titleEl.getAttribute(isAr ? "data-ar" : "data-en");
+    }
+    function toggleLang() {
+      const next = isArLang() ? "en" : "ar";
+      applyDemoLang(next);
+      try { localStorage.setItem("dc-lang", next); } catch (e) {}
+      showToast(next === "ar" ? "تم التبديل إلى اللغة العربية" : "Switched to English");
+    }
+    (function initDemoPrefs() {
+      const sp = new URLSearchParams(location.search);
+      if (sp.get("embed") === "1") document.body.classList.add("embed-mode");
+      let wpLang = null, lsLang = null;
+      try { if (window.name && window.name.startsWith("DC_PREFS:")) wpLang = JSON.parse(window.name.slice(9)).lang; } catch (e) {}
+      try { lsLang = localStorage.getItem("dc-lang"); } catch (e) {}
+      const defLang = document.documentElement.getAttribute("lang") === "ar" ? "ar" : "en";
+      const lang = sp.get("lang") || wpLang || lsLang || defLang;
+      applyDemoLang(lang);
+    })();
+    function goPage(idx) {
+      document.querySelectorAll(".page-view").forEach((el, i) => el.classList.toggle("active", i === idx));
+      document.querySelectorAll(".demo-bar .page-tab").forEach((btn, i) => btn.classList.toggle("active", i === idx));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function toggleDrawer() {
+      document.getElementById("specDrawer").classList.toggle("open");
+    }
+    let motionFlip = false;
+    function triggerMotionSample() {
+      const box = document.getElementById("motionBox");
+      if (!box) return;
+      motionFlip = !motionFlip;
+      const dx = isArLang() ? -84 : 84;
+      box.style.transform = motionFlip ? `translateX(${dx}px) scale(1.06)` : "translateX(0) scale(1)";
+    }
+    function showToast(msg) {
+      const t = document.getElementById("toastBar");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window._dcToast);
+      window._dcToast = setTimeout(() => t.classList.remove("show"), 2200);
+    }
+    function exportCSS() {
+      const css = ":root {\n" + Object.entries(DC_TOKENS).map(([k,v]) => `  ${k}: ${v};`).join("\n") + "\n}";
+      navigator.clipboard?.writeText(css);
+      showToast(tBi("تم نسخ رموز الأنماط!", "CSS :root tokens copied!"));
+    }
+    function exportTailwind() {
+      const tw = JSON.stringify({
+        theme: {
+          extend: {
+            colors: { bg: DC_TOKENS["--bg"], surface: DC_TOKENS["--surface"], ink: DC_TOKENS["--ink"], muted: DC_TOKENS["--muted"], accent: DC_TOKENS["--accent"] },
+            borderRadius: { card: DC_TOKENS["--radius-card"], btn: DC_TOKENS["--radius-btn"] }
+          }
+        }
+      }, null, 2);
+      navigator.clipboard?.writeText(tw);
+      showToast(tBi("تم نسخ إعدادات تايلويند!", "Tailwind config copied!"));
+    }
+    function exportW3CJson() {
+      const w3c = { system: DC_ID, tokens: DC_TOKENS, engineering: DC_ENG };
+      const blob = new Blob([JSON.stringify(w3c, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = DC_ID + ".tokens.json";
+      a.click();
+      showToast(tBi("تم تحميل " + DC_ID + ".tokens.json", "Downloaded " + DC_ID + ".tokens.json"));
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<div align="center">
+
+# Design Craft (`design-craft`)
+
+**A UI/UX design engineering skill for AI agents, with 35 original multi-page design systems (175 live pages), a redesign board generator and a deterministic UI auditor.**
+
+[**Live Showcase**](https://amrsh007.github.io/design-craft/) · [English](#why-design-craft) · [Screenshots](#visual-showcase) · [Installation](#installation) · [العربية](#arabic)
+
+`35 systems` · `175 live pages` · `332-word core` · `English LTR + Arabic RTL` · `MIT License`
+
+<br />
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/showcase-hero-dark.png" />
+  <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/showcase-hero-light.png" />
+  <img src="docs/screenshots/showcase-hero-light.png" alt="The design-craft Style Library in light and dark themes" width="100%" />
+</picture>
+
+<sub><em>The <code>design-craft</code> Style Library, built with the skill's own rules. <a href="https://amrsh007.github.io/design-craft/">Open the live showcase</a> or <code>showcase/index.html</code> locally.</em></sub>
+
+</div>
+
+---
+
+> **Original work.** Every design system, token set, demo page, screenshot and script in this repository was written for `design-craft`. Fonts named in the systems are open-licensed families or the platform's own system font, and no external images, videos or media are used.
+
+---
+
+## Visual Showcase
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/screenshots/generator.png" alt="Multi-Page Design Generator and Token Exporter" width="100%" />
+      <br />
+      <strong>Multi-Page Design Generator &amp; Token Exporter</strong><br />
+      <sub>Build a 4-page navigable starter from any of the 35 systems and export it as HTML, CSS <code>:root</code> tokens, a Tailwind config or design-token JSON.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/screenshots/demo-mobile-app.png" alt="Sky Pulse, a multi-page mobile app system" width="100%" />
+      <br />
+      <strong>Multi-Page Mobile App Systems (5 Live Screens)</strong><br />
+      <sub>Home, Explore, Analytics, Checkout and Specs, with 44px tap targets, one accent colour, concentric radii and WCAG AA contrast.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="docs/screenshots/demo-arabic-rtl.png" alt="Arabic RTL fintech multi-page system" width="100%" />
+      <br />
+      <strong>First-Class Arabic RTL &amp; English LTR</strong><br />
+      <sub>Every page switches fully between Arabic and English, with logical CSS (<code>margin-inline</code>, <code>inset-inline</code>), a live spec drawer and tabular numerals.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <img src="docs/screenshots/showcase-hero-dark.png" alt="The Style Library in dark mode" width="100%" />
+      <br />
+      <strong>Light &amp; Dark by Tokens</strong><br />
+      <sub>Each system ships semantic tokens for its mode; the hub pages and demos switch themes without a single raw colour outside <code>:root</code>.</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## How It Works
+
+```mermaid
+flowchart LR
+    U[User UI Request] --> G{SKILL.md Gate<br/>332 words}
+    G -->|Trivial CSS / Copy Edit| S[Fast Skip<br/>0 Extra Files Read]
+    G -->|New UI or Full Redesign| D[Load Domain Rules +<br/>Optical Math & Tokens]
+    D --> B[Generate HTML Direction Board<br/>scripts/generate_design_board.py]
+    B --> I[Build Multi-Page UI<br/>RTL/LTR · Light/Dark · States]
+    I --> V[Deterministic Audit Gate<br/>scripts/validate_ui.py]
+    V -->|0 Hex Leaks · 0 AI Slop| R[Production-Ready Output]
+```
+
+---
+
+## Why `design-craft`?
+
+Most AI design skills are one long prompt of style opinions. `design-craft` keeps a small core in context and loads its detailed rules only when a task needs them, then checks the result with a script:
+
+| Capability | Typical prompt-only skill | `design-craft` |
+|---|---|---|
+| **Core context cost** | 1,500–4,000+ words every turn | **`332`-word** core + **`36`-word** activation gate + an explicit skip rule |
+| **Live interactive systems** | Text descriptions only | **35 multi-page HTML systems (`175` live pages)** |
+| **Concrete rules** | Adjectives ("clean", "modern") | Concentric radii, 4/8pt grids, 60/30/10 palettes, motion timings, tap targets, WCAG contrast |
+| **Pre-code exploration** | Jumps straight into one UI | **HTML redesign direction board** ranked against the product brief |
+| **Deterministic verification** | None | **`scripts/validate_ui.py`** catches raw hex leaks, emoji icons, missing focus/motion/hover guards |
+| **Bilingual RTL/LTR** | English only or broken RTL | **English LTR and Arabic RTL** on every page and demo |
+| **Exports** | Copy-paste snippets | **CSS `:root`, design-token JSON, Tailwind config, multi-page HTML** |
+
+---
+
+## Installation
+
+`design-craft` is model-agnostic: any agent that can read files uses `SKILL.md` and loads `references/` on demand, and any chat model can run it from a system prompt.
+
+| Platform | Setup |
+|---|---|
+| **Agent skills CLI** | `npx skills add Amrsh007/design-craft` |
+| **Antigravity** | Copy this folder to `~/.gemini/config/skills/design-craft` |
+| **Claude Code** | Copy this folder to `~/.claude/skills/design-craft` |
+| **OpenAI Codex** | Copy this folder to `~/.codex/skills/design-craft` |
+| **Cursor** | Copy `platforms/cursor-rule.mdc` to `.cursor/rules/design-craft.mdc` |
+| **ChatGPT / Gemini** | Paste `platforms/system-prompt-en.md` or `platforms/system-prompt-ar.md` into the custom instructions |
+| **Any other agent or model** | Point it at `SKILL.md` in this folder, or paste a system prompt from `platforms/` |
+
+---
+
+## Quick CLI Commands
+
+```bash
+# 1) Generate an HTML redesign direction board
+#    (--brief ranks the 35 systems for the product; --styles pins exact system IDs)
+python scripts/generate_design_board.py --title "Sample Wallet" --brief "Arabic personal finance wallet" --category apps --lang en --out board.html
+
+# 2) Audit any generated HTML/CSS file against the design-craft guardrails
+python scripts/validate_ui.py --ui board.html
+
+# 3) Audit the skill, the showcase pages and all 35 demos
+python scripts/validate_ui.py --all
+
+# 4) Rebuild the showcase (8 category pages, the generator and the 35 demos)
+python scripts/build_showcase.py
+```
+
+---
+
+<details>
+<summary><strong>Repository Structure</strong></summary>
+
+```text
+design-craft/
+├── SKILL.md                             # 332-word core + 36-word activation description
+├── docs/screenshots/                    # Screenshots of the showcase and demos
+├── references/
+│   ├── 01-geometry-optical-math.md      # Concentric radii, 4/8pt grids, optical offsets, RTL
+│   ├── 02-color-type-darkmode.md        # 60/30/10, tinted neutrals, OKLCH, WCAG, typography
+│   ├── 03-motion-states-a11y.md         # Curves, springs, full state matrix, touch & a11y
+│   ├── 04-de-ai-audit-checklist.md      # AI-slop telltales, P0–P2 audit, stress tests
+│   ├── 05-domains-apps-web-desktop-icons.md
+│   ├── 06-style-systems-index.md        # Index of the 35 original style systems
+│   └── catalog-data.json                # Tokens and engineering specs of the 35 systems
+├── showcase/                            # Static HTML showcase, generated
+│   ├── index.html + 7 category pages    # The Style Library
+│   ├── generator.html                   # 4-page design generator & token exporter
+│   └── demos/*.html                     # 35 multi-page interactive systems (175 live pages)
+├── scripts/
+│   ├── build_showcase.py                # Builds showcase/ from catalog-data.json
+│   ├── full_demos.py                    # Writes the 35 demos
+│   ├── generate_design_board.py         # Redesign direction boards
+│   └── validate_ui.py                   # Skill + UI auditor
+├── templates/                           # Bilingual deliverable templates (EN + AR)
+├── platforms/                           # Cursor rule + tool-less ChatGPT/Gemini system prompts
+└── .github/workflows/pages.yml          # Deploys showcase/ to GitHub Pages on every push to main
+```
+
+</details>
+
+---
+
+<div id="arabic" dir="rtl">
+
+## نبذة بالعربية (`design-craft`)
+
+مهارة لهندسة تصميم الواجهات تعمل مع أي نموذج أو وكيل ذكاء اصطناعي: وكلاء البرمجة (`Antigravity`, `Claude Code`, `Codex`, `Cursor` وغيرها) ومنصات الدردشة (`ChatGPT`, `Gemini` وغيرها)، وكل ما فيها عمل أصلي مكتوب لها (**رخصة MIT**).
+
+**المعرض المباشر:** [https://amrsh007.github.io/design-craft/](https://amrsh007.github.io/design-craft/)
+
+- **نواة خفيفة (`SKILL.md`):** `332` كلمة فقط، تتفعّل تلقائياً لمهام التصميم الكامل وإعادة التصميم وتتخطّى التعديلات الصغيرة، مع دعم كامل للعربية (`RTL`) والإنجليزية (`LTR`).
+- **35 نظام تصميم أصلي متعدد الصفحات (`175` صفحة تفاعلية):** تطبيقات الجوال والمواقع ولوحات التحكم وبرامج سطح المكتب والمكوّنات والهويات والأيقونات والحركة، مع تصدير فوري لمتغيرات `CSS` ورموز التصميم `JSON` وإعدادات `Tailwind`.
+- **أدوات حتمية:** مولّد لوحات مقارنة لإعادة التصميم (`scripts/generate_design_board.py`) وسكربت فحص للواجهات (`scripts/validate_ui.py`) يكشف الألوان الخام خارج `:root` وأيقونات الإيموجي وغياب حالات التركيز وتقليل الحركة.
+
+</div>
+
+---
+
+## License
+
+[MIT](./LICENSE)
