@@ -6,7 +6,9 @@ Builds the design-craft showcase:
   - Multi-Page Design Generator & Exporter (`generator.html`: HTML, CSS, Tailwind config, design-token JSON)
   - Arabic / English switching across all pages, controls, options and demos
 
-Everything is generated from `references/catalog-data.json`; no external images, fonts or media are used.
+Everything is generated from `references/catalog-data.json`; no external images or media are used.
+The open-licensed fonts each system names load from the Google Fonts CDN (`display=swap`, see
+`font_links.py`); offline, pages fall back to the system fonts in each stack.
 
 Usage:
   python build_showcase.py
@@ -20,6 +22,7 @@ from pathlib import Path
 SCRIPT_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPT_DIR))
 import full_demos  # noqa: E402
+from font_links import font_href, font_link_tags  # noqa: E402
 
 SKILL_ROOT = SCRIPT_DIR.parent
 REFS = SKILL_ROOT / "references"
@@ -188,7 +191,7 @@ header.topbar {
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  min-height: 40px; padding: 0 14px; border-radius: var(--radius-btn);
+  min-height: 44px; padding: 0 14px; border-radius: var(--radius-btn);
   border: 1px solid var(--line); background: var(--surface); color: var(--ink);
   font: 500 13px/1 var(--font-ui); cursor: pointer; text-decoration: none;
   transition: transform 140ms var(--ease), background 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease);
@@ -210,7 +213,7 @@ nav.cat-bar {
 nav.cat-bar::-webkit-scrollbar { display: none; }
 .cat-pill {
   position: relative; flex: none; display: inline-flex; align-items: center; gap: 6px;
-  min-height: 42px; padding: 0 13px;
+  min-height: 44px; padding: 0 13px;
   color: var(--muted); text-decoration: none;
   font-size: 13px; font-weight: 500; letter-spacing: -0.01em;
   border-bottom: 2px solid transparent;
@@ -327,8 +330,8 @@ nav.cat-bar::-webkit-scrollbar { display: none; }
 }
 .swatch i { width: 10px; height: 10px; border-radius: 2px; border: 1px solid rgba(128,128,128,0.3); display: inline-block; }
 .card-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; padding-top: 4px; align-items: center; }
-.card-actions .btn-primary { flex: 1 1 130px; min-height: 36px; font-size: 12.5px; }
-.card-actions .btn:not(.btn-primary) { min-height: 36px; padding: 0 10px; font-size: 12px; color: var(--muted); }
+.card-actions .btn-primary { flex: 1 1 130px; min-height: 44px; font-size: 12.5px; }
+.card-actions .btn:not(.btn-primary) { min-height: 44px; padding: 0 10px; font-size: 12px; color: var(--muted); }
 
 .gal-title {
   font-size: 13.5px; font-weight: 500; line-height: 1.35; margin: 0;
@@ -616,6 +619,10 @@ def render_system_card(sys_obj: dict) -> str:
     </article>"""
 
 
+# The hub chrome's --font-ui (Latin + Arabic faces) and --font-mono.
+HUB_FONT_LINKS = font_link_tags("'Inter'", "'IBM Plex Sans Arabic'", "'JetBrains Mono'")
+
+
 def page_shell(title_ar: str, title_en: str, desc_ar: str, desc_en: str, active_slug: str, stats_html: str, body_html: str, meta: dict, extra_head: str = "", extra_js: str = "") -> str:
     hero_h1 = (
         '<span data-ar="مكتبة " data-en="The ">The </span><span class="sel-frame" data-ar="هندسة التصميم" data-en="design-craft">design-craft</span><span data-ar=" للأنماط الأصلية" data-en=" Style Library"> Style Library</span>'
@@ -638,7 +645,7 @@ def page_shell(title_ar: str, title_en: str, desc_ar: str, desc_en: str, active_
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title data-ar="{html.escape(title_ar)} — هندسة التصميم" data-en="{html.escape(title_en)} — Design Craft">{html.escape(title_en)} — Design Craft</title>
-  <style>{SHARED_CSS}{extra_head}</style>
+{HUB_FONT_LINKS}  <style>{SHARED_CSS}{extra_head}</style>
 </head>
 <body>
   <header class="topbar">
@@ -771,7 +778,7 @@ def build_generator_page(systems: list, meta: dict):
     .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-outer); padding: 18px; display: flex; flex-direction: column; gap: 12px; }
     .field { display: flex; flex-direction: column; gap: 5px; }
     .field label { font-size: 12px; font-weight: 500; color: var(--muted); }
-    .field input, .field select { min-height: 40px; padding: 0 12px; border-radius: var(--radius-inner); border: 1px solid var(--line); background: var(--bg); color: var(--ink); font-size: 13.5px; }
+    .field input, .field select { min-height: 44px; padding: 0 12px; border-radius: var(--radius-inner); border: 1px solid var(--line); background: var(--bg); color: var(--ink); font-size: 13.5px; }
     .field input[type="color"] { padding: 4px; cursor: pointer; }
     .preview-iframe-shell { border-radius: var(--radius-outer); border: 1px solid var(--line); overflow: hidden; background: var(--surface); }
     .preview-iframe-shell iframe { width: 100%; height: 680px; border: 0; display: block; }
@@ -850,7 +857,7 @@ def build_generator_page(systems: list, meta: dict):
     """
 
     gen_js = f"""
-    const SYSTEMS = {json.dumps(systems, ensure_ascii=False)};
+    const SYSTEMS = {json.dumps([dict(s, font_href=font_href(s['tokens']['--font-display'], s['tokens']['--font-body'])) for s in systems], ensure_ascii=False)};
     let userEditedTitle = false;
     function getSys(id) {{ return SYSTEMS.find(s => s.id === id) || SYSTEMS[0]; }}
     function syncFromStyle() {{
@@ -924,7 +931,7 @@ def build_generator_page(systems: list, meta: dict):
         <div class="card mono sm" style="white-space:pre-wrap" dir="ltr">${{css}}</div>
         <div class="card sm" style="margin-top:14px">${{specSummary}}</div>
       </div></section>`;
-      return `<!DOCTYPE html><html lang="${{isAr?'ar':'en'}}" dir="${{dir}}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${{title}}</title><style>${{css}}\\n*{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);line-height:1.55}}.bar{{position:sticky;top:0;display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:12px 20px;background:var(--surface);border-bottom:1px solid var(--line)}}.ptab{{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font-weight:600;cursor:pointer}}.ptab.on{{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}}.wrap{{max-width:1080px;margin:0 auto;padding:28px 20px}}.pv{{display:none}}.pv.on{{display:block}}.hero-card,.card{{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-card);padding:24px;box-shadow:var(--shadow)}}.hero-card{{margin-bottom:18px}}.g3{{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}}.row{{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}}.bmain{{min-height:44px;padding:0 20px;border-radius:var(--radius-btn);border:0;background:var(--accent);color:var(--accent-ink);font-weight:700;cursor:pointer}}.bghost{{min-height:44px;padding:0 18px;border-radius:var(--radius-btn);border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:600;cursor:pointer}}.pill{{display:inline-block;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--accent) 14%,transparent);font-size:12px;font-weight:700}}.big{{font-size:32px;font-weight:800;margin:8px 0}}.mut{{color:var(--muted)}}.acc{{color:var(--accent)}}.sm{{font-size:12.5px}}.num{{font-variant-numeric:tabular-nums}}.mono{{font-family:ui-monospace,monospace}}:focus-visible{{outline:2px solid var(--accent);outline-offset:2px}}@media(hover:hover) and (pointer:fine){{.bmain:hover{{filter:brightness(1.06)}}.bghost:hover{{border-color:var(--accent)}}}}@media(prefers-reduced-motion:reduce){{*{{transition:none!important;animation:none!important}}}}</style></head><body><header class="bar"><strong>${{title}}</strong><div style="display:flex;gap:6px;flex-wrap:wrap">${{navBtns}}</div></header>${{p1}}${{p2}}${{p3}}${{p4}}<script>function gp(i){{document.querySelectorAll('.pv').forEach((e,k)=>e.classList.toggle('on',k===i));document.querySelectorAll('.ptab').forEach((e,k)=>e.classList.toggle('on',k===i));}}<\\/script></body></html>`;
+      return `<!DOCTYPE html><html lang="${{isAr?'ar':'en'}}" dir="${{dir}}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${{title}}</title>${{s.font_href ? `<link rel="stylesheet" href="${{s.font_href}}">` : ''}}<style>${{css}}\\n*{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);line-height:1.55}}.bar{{position:sticky;top:0;display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:12px 20px;background:var(--surface);border-bottom:1px solid var(--line)}}.ptab{{min-height:44px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font-weight:600;cursor:pointer}}.ptab.on{{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}}.wrap{{max-width:1080px;margin:0 auto;padding:28px 20px}}.pv{{display:none}}.pv.on{{display:block}}.hero-card,.card{{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-card);padding:24px;box-shadow:var(--shadow)}}.hero-card{{margin-bottom:18px}}.g3{{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}}.row{{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}}.bmain{{min-height:44px;padding:0 20px;border-radius:var(--radius-btn);border:0;background:var(--accent);color:var(--accent-ink);font-weight:700;cursor:pointer}}.bghost{{min-height:44px;padding:0 18px;border-radius:var(--radius-btn);border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:600;cursor:pointer}}.pill{{display:inline-block;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--accent) 14%,transparent);font-size:12px;font-weight:700}}.big{{font-size:32px;font-weight:800;margin:8px 0}}.mut{{color:var(--muted)}}.acc{{color:var(--accent)}}.sm{{font-size:12.5px}}.num{{font-variant-numeric:tabular-nums}}.mono{{font-family:ui-monospace,monospace}}:focus-visible{{outline:2px solid var(--accent);outline-offset:2px}}@media(hover:hover) and (pointer:fine){{.bmain:hover{{filter:brightness(1.06)}}.bghost:hover{{border-color:var(--accent)}}}}@media(prefers-reduced-motion:reduce){{*{{transition:none!important;animation:none!important}}}}</style></head><body><header class="bar"><strong>${{title}}</strong><div style="display:flex;gap:6px;flex-wrap:wrap">${{navBtns}}</div></header>${{p1}}${{p2}}${{p3}}${{p4}}<script>function gp(i){{document.querySelectorAll('.pv').forEach((e,k)=>e.classList.toggle('on',k===i));document.querySelectorAll('.ptab').forEach((e,k)=>e.classList.toggle('on',k===i));}}<\\/script></body></html>`;
     }}
     function renderGen() {{
       const s = getSys(document.getElementById('gStyle').value);

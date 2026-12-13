@@ -22,7 +22,7 @@
 
 ---
 
-> **Original work.** Every design system, token set, demo page, screenshot and script in this repository was written for `design-craft`. Fonts named in the systems are open-licensed families or the platform's own system font, and no external images, videos or media are used.
+> **Original work.** Every design system, token set, demo page, screenshot and script in this repository was written for `design-craft`. Fonts named in the systems are open-licensed families or the platform's own system font. The open-licensed ones load from the Google Fonts CDN with `display=swap`, so offline pages fall back to the system fonts in each stack. No external images, videos or media are used.
 
 ---
 
@@ -86,7 +86,7 @@ Most AI design skills are one long prompt of style opinions. `design-craft` keep
 | **Live interactive systems** | Text descriptions only | **35 multi-page HTML systems (`175` live pages)** |
 | **Concrete rules** | Adjectives ("clean", "modern") | Concentric radii, 4/8pt grids, 60/30/10 palettes, motion timings, tap targets, WCAG contrast |
 | **Pre-code exploration** | Jumps straight into one UI | **HTML redesign direction board** ranked against the product brief |
-| **Deterministic verification** | None | **`scripts/validate_ui.py`** catches raw hex leaks, emoji icons, missing focus/motion/hover guards |
+| **Deterministic verification** | None | **`scripts/validate_ui.py`** catches raw hex leaks, emoji icons, missing focus/motion/hover guards, WCAG contrast failures in the colour tokens and tap targets under 44px |
 | **Bilingual RTL/LTR** | English only or broken RTL | **English LTR and Arabic RTL** on every page and demo |
 | **Exports** | Copy-paste snippets | **CSS `:root`, design-token JSON, Tailwind config, multi-page HTML** |
 
@@ -150,6 +150,7 @@ design-craft/
 │   ├── build_showcase.py                # Builds showcase/ from catalog-data.json
 │   ├── full_demos.py                    # Writes the 35 demos
 │   ├── generate_design_board.py         # Redesign direction boards
+│   ├── font_links.py                    # Google Fonts links for the generated pages
 │   └── validate_ui.py                   # Skill + UI auditor
 ├── templates/                           # Bilingual deliverable templates (EN + AR)
 ├── platforms/                           # Cursor rule + tool-less ChatGPT/Gemini system prompts
@@ -170,7 +171,7 @@ design-craft/
 
 - **نواة خفيفة (`SKILL.md`):** `332` كلمة فقط، تتفعّل تلقائياً لمهام التصميم الكامل وإعادة التصميم وتتخطّى التعديلات الصغيرة، مع دعم كامل للعربية (`RTL`) والإنجليزية (`LTR`).
 - **35 نظام تصميم أصلي متعدد الصفحات (`175` صفحة تفاعلية):** تطبيقات الجوال والمواقع ولوحات التحكم وبرامج سطح المكتب والمكوّنات والهويات والأيقونات والحركة، مع تصدير فوري لمتغيرات `CSS` ورموز التصميم `JSON` وإعدادات `Tailwind`.
-- **أدوات حتمية:** مولّد لوحات مقارنة لإعادة التصميم (`scripts/generate_design_board.py`) وسكربت فحص للواجهات (`scripts/validate_ui.py`) يكشف الألوان الخام خارج `:root` وأيقونات الإيموجي وغياب حالات التركيز وتقليل الحركة.
+- **أدوات حتمية:** مولّد لوحات مقارنة لإعادة التصميم (`scripts/generate_design_board.py`) وسكربت فحص للواجهات (`scripts/validate_ui.py`) يكشف الألوان الخام خارج `:root` وأيقونات الإيموجي وغياب حالات التركيز وتقليل الحركة، ويقيس تباين ألوان الـ tokens حسب WCAG وأهداف اللمس الأصغر من 44px.
 
 </div>
 

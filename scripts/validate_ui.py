@@ -6,6 +6,9 @@ Usage:
   python validate_ui.py --skill                      # Validate skill engineering standards
   python validate_ui.py --ui path/to/file.html       # Audit an HTML/CSS UI file against design-craft rules
   python validate_ui.py --all                        # Validate skill + showcase pages + showcase/demos
+
+The UI audit also measures WCAG 2 contrast for the :root colour tokens (and every
+[data-theme=...] override) and the declared heights of buttons, links, tabs and fields.
 """
 
 import argparse
@@ -32,6 +35,223 @@ PURPLE_BLUE_GRAD_RE = re.compile(
     re.I,
 )
 RAW_HEX_RE = re.compile(r"#[0-9a-fA-F]{3,8}\b")
+
+# ---------------------------------------------------------------------------------------------
+# Colour contrast (WCAG 2 relative luminance)
+# ---------------------------------------------------------------------------------------------
+NAMED_COLORS = {"white": (255, 255, 255), "black": (0, 0, 0)}
+HEX_COLOR_RE = re.compile(r"^#([0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$")
+RGB_FN_RE = re.compile(r"^rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)(?:\s*[,/]\s*([\d.]+%?))?\s*\)$", re.I)
+VAR_FN_RE = re.compile(r"^var\(\s*(--[\w-]+)\s*(?:,\s*(.+))?\)$")
+
+# (foreground token, background token, minimum ratio, what the pair is used for). A pair is only
+# checked when the file defines both tokens, so every file answers for the tokens it declares.
+TEXT_CONTRAST_PAIRS = [
+    ("--ink", "--bg", 4.5, "body text"),
+    ("--ink", "--surface", 4.5, "body text on cards"),
+    ("--ink", "--surface-2", 4.5, "body text on raised cards"),
+    ("--muted", "--bg", 4.5, "secondary text"),
+    ("--muted", "--surface", 4.5, "secondary text on cards"),
+    ("--accent-text", "--bg", 4.5, "accent text"),
+    ("--accent-text", "--surface", 4.5, "accent text on cards"),
+    ("--accent-ink", "--accent", 4.5, "label on accent buttons"),
+    ("--cta-ink", "--cta-bg", 4.5, "label on the primary CTA"),
+    ("--code-ink", "--code-bg", 4.5, "code text"),
+]
+UI_CONTRAST_MIN = 3.0  # focus rings, UI borders and icons (WCAG 1.4.11)
+
+
+def parse_color(value: str, tokens: dict, depth: int = 0):
+    """Return (r, g, b, alpha) for hex, rgb()/rgba(), white/black and var() chains, else None.
+
+    color-mix(), oklch() and gradients are skipped rather than guessed.
+    """
+    value = (value or "").strip().rstrip(";").strip()
+    if depth > 8 or not value:
+        return None
+    m = VAR_FN_RE.match(value)
+    if m:
+        name, fallback = m.group(1), m.group(2)
+        if name in tokens:
+            return parse_color(tokens[name], tokens, depth + 1)
+        return parse_color(fallback, tokens, depth + 1) if fallback else None
+    if value.lower() in NAMED_COLORS:
+        return (*NAMED_COLORS[value.lower()], 1.0)
+    if HEX_COLOR_RE.match(value):
+        h = value[1:]
+        if len(h) in (3, 4):
+            h = "".join(ch * 2 for ch in h)
+        r, g, b = (int(h[i:i + 2], 16) for i in (0, 2, 4))
+        return (r, g, b, int(h[6:8], 16) / 255 if len(h) == 8 else 1.0)
+    m = RGB_FN_RE.match(value)
+    if m:
+        r, g, b = (float(m.group(i)) for i in (1, 2, 3))
+        a = m.group(4)
+        alpha = 1.0 if a is None else (float(a[:-1]) / 100 if a.endswith("%") else float(a))
+        return (r, g, b, alpha)
+    return None
+
+
+def _flatten(fg, bg):
+    """Composite a translucent colour over an opaque one."""
+    a = fg[3]
+    return (fg[0] * a + bg[0] * (1 - a), fg[1] * a + bg[1] * (1 - a), fg[2] * a + bg[2] * (1 - a), 1.0)
+
+
+def relative_luminance(rgb) -> float:
+    def channel(c):
+        c = c / 255
+        return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+    r, g, b = (channel(c) for c in rgb[:3])
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def contrast_ratio(fg, bg) -> float:
+    hi, lo = sorted((relative_luminance(fg), relative_luminance(bg)), reverse=True)
+    return (hi + 0.05) / (lo + 0.05)
+
+
+def _token_block(css: str, selector_re: str) -> dict:
+    tokens = {}
+    for body in re.findall(selector_re + r"\s*\{([^{}]*)\}", css, re.S):
+        for name, val in re.findall(r"(--[\w-]+)\s*:\s*([^;]+);?", body):
+            tokens[name] = val.strip()
+    return tokens
+
+
+def _pair_ratio(tokens: dict, fg_name: str, bg_name: str):
+    fg, bg = parse_color(tokens.get(fg_name), tokens), parse_color(tokens.get(bg_name), tokens)
+    if fg is None or bg is None:
+        return None
+    page = parse_color(tokens.get("--bg"), tokens) or (255, 255, 255, 1.0)
+    if page[3] < 1:
+        page = _flatten(page, (255, 255, 255, 1.0))
+    if bg[3] < 1:
+        bg = _flatten(bg, page)
+    if fg[3] < 1:
+        fg = _flatten(fg, bg)
+    return contrast_ratio(fg, bg)
+
+
+def focus_ring_token(css: str):
+    """The custom property a :focus-visible outline paints with, e.g. --accent or --focus-ring."""
+    for body in re.findall(r":focus-visible[^{}]*\{([^{}]*)\}", css):
+        m = re.search(r"outline(?:-color)?\s*:[^;]*var\(\s*(--[\w-]+)", body)
+        if m:
+            return m.group(1)
+    return None
+
+
+def check_contrast(css: str) -> list[dict]:
+    """Contrast of the :root token pairs, once per theme ([data-theme=...] overrides :root)."""
+    root = _token_block(css, r"(?<![\w-]):root")
+    if not root:
+        return []
+    themes = [("", root)]
+    for theme in sorted(set(re.findall(r"\[data-theme=[\"']?([\w-]+)[\"']?\]\s*\{", css))):
+        override = _token_block(css, r"\[data-theme=[\"']?" + re.escape(theme) + r"[\"']?\]")
+        themes.append((f" [{theme}]", {**root, **override}))
+
+    ring = focus_ring_token(css)
+    fails, warns, checked = [], [], 0
+    for theme, tokens in themes:
+        for fg_name, bg_name, minimum, role in TEXT_CONTRAST_PAIRS:
+            ratio = _pair_ratio(tokens, fg_name, bg_name) if fg_name in tokens and bg_name in tokens else None
+            if ratio is None:
+                continue
+            checked += 1
+            if ratio < minimum:
+                fails.append(f"{fg_name} on {bg_name}{theme} = {ratio:.2f}:1 ({role}, needs {minimum}:1)")
+        # Focus ring / accent UI against the page background needs 3:1.
+        ui_name = ring if ring in tokens else "--accent"
+        if ui_name in tokens and "--bg" in tokens:
+            ratio = _pair_ratio(tokens, ui_name, "--bg")
+            if ratio is not None:
+                checked += 1
+                if ratio < UI_CONTRAST_MIN:
+                    role = "focus ring" if ui_name == ring else "accent UI / focus ring"
+                    msg = f"{ui_name} on --bg{theme} = {ratio:.2f}:1 ({role}, needs {UI_CONTRAST_MIN}:1)"
+                    # A light accent can still be a fine button fill; only a focus ring must pass.
+                    (fails if ui_name == ring else warns).append(msg)
+
+    if not checked:
+        return [{"level": "WARN", "check": "Colour contrast", "detail": "No measurable :root colour token pairs (--ink/--bg, --accent-ink/--accent, ...)"}]
+    if fails:
+        return [{"level": "FAIL", "check": "Colour contrast", "detail": "; ".join(fails[:4]) + (f" (+{len(fails) - 4} more)" if len(fails) > 4 else "")}]
+    if warns:
+        return [{"level": "WARN", "check": "Colour contrast", "detail": "; ".join(warns[:4])}]
+    return [{"level": "PASS", "check": "Colour contrast", "detail": f"{checked} token pairs meet WCAG AA (4.5:1 text, 3:1 UI)"}]
+
+
+# ---------------------------------------------------------------------------------------------
+# Tap targets
+# ---------------------------------------------------------------------------------------------
+TAP_TARGET_MIN = 44   # design-craft rule (iOS/Web 44pt)
+TAP_TARGET_FLOOR = 24  # WCAG 2.2 AA 2.5.8 absolute minimum
+INTERACTIVE_TAG_RE = re.compile(r"^(button|a|input|select|summary|textarea)(?![\w-])", re.I)
+INTERACTIVE_WORDS = {"btn", "button", "tab", "chip", "toggle", "cta", "pill"}
+SIZE_DECL_RE = re.compile(r"(?<![\w-])(min-height|height|min-width|width)\s*:\s*(\d+(?:\.\d+)?)px\s*(?:!important\s*)?(?=;|$)", re.I)
+MARKUP_TAG_RE = re.compile(r"<([a-zA-Z][\w-]*)\b([^<>]*)>")
+
+
+def _markup_classes(markup: str) -> tuple[set, set]:
+    """(classes used on interactive elements, every class used) in the page markup and templates."""
+    interactive, seen = set(), set()
+    for tag, attrs in MARKUP_TAG_RE.findall(markup):
+        m = re.search(r"class\s*=\s*[\"']([^\"']+)[\"']", attrs)
+        if not m:
+            continue
+        classes = set(m.group(1).split())
+        seen |= classes
+        if tag.lower() in ("button", "a", "input", "select", "summary", "textarea") or re.search(r"role\s*=\s*[\"']?(button|tab|link)", attrs):
+            interactive |= classes
+    return interactive, seen
+
+
+def _is_interactive(selector: str, interactive_cls: set, seen_cls: set) -> bool:
+    last = re.split(r"[\s>+~]+", selector.strip())[-1]
+    if "::" in last:  # pseudo-elements are decoration, not hit areas
+        return False
+    if re.search(r"type=[\"']?(checkbox|radio|range|hidden|color)", last, re.I):
+        return False  # native controls take their hit area from the wrapping <label> or row
+    bare = re.sub(r":[\w-]+(\([^)]*\))?", "", last)
+    if INTERACTIVE_TAG_RE.match(bare) or re.search(r"role=[\"']?(button|tab|link)", bare):
+        return True
+    for cls in re.findall(r"\.([\w-]+)", bare):
+        if cls in interactive_cls:
+            return True
+        if cls not in seen_cls and INTERACTIVE_WORDS & set(re.split(r"[-_]", cls.lower())):
+            return True  # class built at runtime: judge it by its name
+    return False
+
+
+def check_tap_targets(css: str, markup: str) -> list[dict]:
+    """Declared heights (and icon-button widths) of buttons, links, tabs and fields vs 44px."""
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    interactive_cls, seen_cls = _markup_classes(markup)
+    small = {}
+    for selector_text, body in re.findall(r"([^{}]+)\{([^{}]*)\}", css):
+        if selector_text.strip().startswith("@"):
+            continue
+        sizes = {prop.lower(): float(px) for prop, px in SIZE_DECL_RE.findall(body)}
+        height = sizes.get("min-height", sizes.get("height"))
+        if height is None:
+            continue
+        width = sizes.get("min-width", sizes.get("width"))
+        smallest = min(height, width) if width is not None else height
+        if smallest >= TAP_TARGET_MIN:
+            continue
+        for sel in selector_text.split(","):
+            if _is_interactive(sel, interactive_cls, seen_cls):
+                small[sel.strip()] = min(smallest, small.get(sel.strip(), smallest))
+
+    if not small:
+        return [{"level": "PASS", "check": "Tap targets", "detail": f"No interactive selector declares a size under {TAP_TARGET_MIN}px"}]
+    listed = ", ".join(f"{sel} {px:g}px" for sel, px in sorted(small.items(), key=lambda kv: kv[1])[:5])
+    more = f" (+{len(small) - 5} more)" if len(small) > 5 else ""
+    if min(small.values()) < TAP_TARGET_FLOOR:
+        return [{"level": "FAIL", "check": "Tap targets", "detail": f"Below the {TAP_TARGET_FLOOR}px WCAG floor: {listed}{more}"}]
+    return [{"level": "WARN", "check": "Tap targets", "detail": f"Under {TAP_TARGET_MIN}px: {listed}{more}"}]
 
 
 def validate_skill() -> list[dict]:
@@ -164,6 +384,15 @@ def audit_ui_file(path: Path) -> list[dict]:
         issues.append({"level": "WARN", "check": "De-AI emoji icons", "detail": f"{len(emoji)} emoji found ({sample}); use one vector icon set"})
     else:
         issues.append({"level": "PASS", "check": "De-AI emoji icons", "detail": "No emoji used as icons"})
+
+    # 11-12. Measured accessibility: WCAG contrast of the colour tokens, and tap-target sizes.
+    if path.suffix.lower() == ".css":
+        css_all, markup = content, ""
+    else:
+        css_all = "\n".join(style_blocks)
+        markup = re.sub(r"<style[^>]*>.*?</style>", "", content, flags=re.S | re.I)
+    issues.extend(check_contrast(css_all))
+    issues.extend(check_tap_targets(css_all, markup))
 
     return issues
 

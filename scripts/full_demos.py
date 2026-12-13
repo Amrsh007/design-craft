@@ -10,6 +10,9 @@ import html
 import json
 from pathlib import Path
 
+from font_links import font_link_tags
+from validate_ui import contrast_ratio, parse_color
+
 
 def _bi(ar: str, en: str, tag: str = "span", cls: str = "", style: str = "", extra: str = "") -> str:
     attrs = [f'data-ar="{html.escape(ar)}"', f'data-en="{html.escape(en)}"']
@@ -29,6 +32,14 @@ def _split_page_label(raw: str) -> tuple[str, str]:
     return raw.strip(), raw.strip()
 
 
+def _focus_ring(t: dict) -> str:
+    """The accent draws the focus ring unless it is under 3:1 on the page; then the ink does."""
+    accent, bg = parse_color(t["--accent"], t), parse_color(t["--bg"], t)
+    if accent and bg and contrast_ratio(accent, bg) < 3.0:
+        return "var(--ink)"
+    return "var(--accent)"
+
+
 def _base_css(sys_obj: dict) -> str:
     t = sys_obj["tokens"]
     eng = sys_obj.get("engineering", {})
@@ -45,6 +56,7 @@ def _base_css(sys_obj: dict) -> str:
       --line: {t['--line']};
       --accent: {t['--accent']};
       --accent-ink: {t['--accent-ink']};
+      --focus-ring: {_focus_ring(t)};
       --r-card: {rad}px;
       --r-inner: {inner}px;
       --r-btn: {t['--radius-btn']};
@@ -66,7 +78,7 @@ def _base_css(sys_obj: dict) -> str:
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }}
-    :focus-visible {{ outline: 2px solid var(--accent); outline-offset: 2px; }}
+    :focus-visible {{ outline: 2px solid var(--focus-ring); outline-offset: 2px; }}
     .num {{ font-variant-numeric: tabular-nums; }}
     .mono {{ font-family: ui-monospace, 'JetBrains Mono', 'IBM Plex Mono', monospace; }}
     .demo-bar {{
@@ -82,7 +94,7 @@ def _base_css(sys_obj: dict) -> str:
     .demo-dot {{ width: 10px; height: 10px; border-radius: 999px; background: var(--accent); flex-shrink: 0; }}
     .page-tabs {{ display: flex; flex-wrap: wrap; gap: 6px; }}
     .page-tab {{
-      min-height: 36px; padding: 0 13px; border-radius: 999px;
+      min-height: 44px; padding: 0 13px; border-radius: 999px;
       border: 1px solid var(--line); background: transparent; color: var(--muted);
       font: 600 12px/1 var(--font-body); cursor: pointer;
       transition: background 140ms var(--ease), color 140ms var(--ease), border-color 140ms var(--ease);
@@ -90,7 +102,7 @@ def _base_css(sys_obj: dict) -> str:
     .page-tab.active {{ background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }}
     .demo-tools {{ display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }}
     .tool-btn {{
-      min-height: 36px; padding: 0 12px; border-radius: 8px;
+      min-height: 44px; padding: 0 12px; border-radius: 8px;
       border: 1px solid var(--line); background: var(--surface); color: var(--ink);
       font: 600 12px/1 var(--font-body); cursor: pointer;
       transition: border-color 140ms var(--ease), transform 140ms var(--ease);
@@ -731,7 +743,7 @@ def render_demo_html(sys_obj: dict) -> str:
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title data-ar="{sys_name_ar} — تصميم تفاعلي متعدد الصفحات" data-en="{sys_name_en} — Multi-Page Interactive Design">{sys_name_en} — Multi-Page Interactive Design</title>
-  <style>{_base_css(sys_obj)}</style>
+{font_link_tags(sys_obj["tokens"]["--font-display"], sys_obj["tokens"]["--font-body"])}  <style>{_base_css(sys_obj)}</style>
 </head>
 <body>
   <header class="demo-bar">
