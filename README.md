@@ -130,7 +130,7 @@ python3 scripts/export_design_md.py --style ember-paper --out DESIGN.md
 npx @google/design.md lint DESIGN.md
 ```
 
-When the skill is installed elsewhere, run the scripts from its folder, e.g. `python3 ~/.claude/skills/design-craft/scripts/validate_ui.py --all` (on Windows use `py`). Python 3.9 or newer, standard library only.
+When the skill is installed elsewhere, run the scripts from its folder, e.g. `python3 ~/.claude/skills/design-craft/scripts/validate_ui.py --all` (on Windows use `py`). Python 3.10 or newer, standard library only.
 
 ---
 
