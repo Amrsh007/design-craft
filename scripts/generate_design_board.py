@@ -3,7 +3,7 @@
 Automatic Redesign / Design Direction Board Generator for `design-craft`.
 
 When a user asks to redesign an app, website, dashboard, desktop software, or icon,
-agents invoke this script to generate a self-contained HTML comparison board with live
+agents invoke this script to generate a single-file HTML comparison board with live
 mockups and copyable CSS Design Tokens. The directions are ranked for the product: systems
 in the requested category first, then by how many words of --title and --brief they match
 (tags, names, summaries, mode), with a light and a dark direction mixed in unless the brief
@@ -20,6 +20,8 @@ import json
 import re
 import sys
 from pathlib import Path
+
+from font_links import font_link_tags
 
 SKILL_ROOT = Path(__file__).resolve().parent.parent
 REFS = SKILL_ROOT / "references"
@@ -158,13 +160,16 @@ def main():
     heading = f"لوحة مقارنة إعادة التصميم: {args.title}" if args.lang == "ar" else f"Redesign Direction Board: {args.title}"
     sub = f"الفئة: {args.category} — اختر الاتجاه البصري المفضّل لتطبيقه بالكامل." if args.lang == "ar" else f"Category: {args.category} — pick your preferred visual direction to apply across Home + Busiest Screen."
 
+    # Load each direction's display and body faces so the live previews render in their real type.
+    font_stacks_links = font_link_tags(*(s["tokens"][k] for s in picks for k in ("--font-display", "--font-body")))
+
     doc = f"""<!DOCTYPE html>
 <html lang="{args.lang}" dir="{dir_attr}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{html.escape(heading)}</title>
-  <style>
+{font_stacks_links}  <style>
     :root {{ --bg:#F5F4F0; --surface:#FFFFFF; --ink:#141518; --muted:#5E626C; --line:rgba(20,21,24,.12); --accent:#2452E6; --badge-bg:#EAEAF2; --code-bg:#10131A; --code-ink:#E8ECF4; --btn-ink:#FFFFFF; }}
     * {{ box-sizing:border-box; }}
     body {{ margin:0; font-family:'Segoe UI','Inter',system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; padding:clamp(16px,3vw,40px); }}

@@ -16,13 +16,13 @@ description: UI/UX design engineering for apps, websites, desktop software, dash
 
 ## 5-Step Design Workflow
 1. **Frame:** State target user, single primary action, and worst-case state.
-2. **Explore Visually:** On redesigns or style selection, generate a categorized HTML comparison board from the local library (`scripts/generate_design_board.py`) or browse `showcase/index.html`.
+2. **Explore Visually:** On redesigns or style selection only, generate a categorized HTML comparison board (4 directions by default) from the local library (`scripts/generate_design_board.py`) or browse `showcase/index.html`.
 3. **Lock Tokens:** Define semantic CSS tokens first (`60/30/10` tinted palette, modular type scale, `4/8pt` spacing, concentric radii, motion curves). Never scatter raw hex values.
 4. **Build Core + Stress:** Design **Home + Busiest Screen** with all states (`hover`, `active`, `focus-visible`, `loading`, `empty`, `error`, `offline`, `dark`, `responsive`, `RTL`).
 5. **Audit:** Run the De-AI checklist and deterministic check (`scripts/validate_ui.py`).
 
 ## Environment Modes
-- **Tool-enabled (any agent with file & shell tools):** Always deliver the requested code/spec first, generate local HTML boards via `scripts/`, and verify with `validate_ui.py`.
+- **Tool-enabled (any agent with file & shell tools):** Always deliver the requested code/spec first, generate an HTML board via `scripts/` only when step 2 applies, and verify with `validate_ui.py`.
 - **Tool-less (any chat model):** Start directly with the ready deliverable and self-contained HTML/CSS preview.
 
 ## Progressive Disclosure (Load Only When Needed)

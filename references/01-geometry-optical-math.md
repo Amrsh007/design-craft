@@ -1,9 +1,9 @@
 # 01 — UI Geometry, Optical Math, Grids & RTL
 
 ## 1. Concentric Border Radius (Nested Corners)
-Inner and outer corners must share the same center to avoid pinched or bloated diagonal gaps.
-- **Standard Formula:** `inner-radius = outer-radius - padding - border-width`
-- **Large-Padding Exception:** When `padding > outer-radius / 2`, do NOT keep subtracting down to `0px`. Clamp at `outer-radius / 2` minimum, then scale independently:
+Inner and outer corners should share the same center to avoid pinched or bloated diagonal gaps. Keep them concentric whenever the padding allows it.
+- **Standard Formula (concentric):** `inner-radius = outer-radius - padding - border-width`
+- **Large-Padding Exception (deliberately not concentric):** When `padding + border-width > outer-radius / 2`, the formula pushes the inner radius toward `0px`, and a near-square panel inside a soft card reads as a mistake. Here the rule breaks concentricity on purpose: the inner radius stays at `outer-radius / 2` so both corners still read as rounded. The `max()` below applies the concentric formula while it gives at least that, and the optical floor after:
   ```css
   .card { --r: 16px; --p: 6px; --b: 1px; border-radius: var(--r); padding: var(--p); border: var(--b) solid var(--line); }
   .card > .inner { border-radius: max(calc(var(--r) - var(--p) - var(--b)), calc(var(--r) / 2)); }
