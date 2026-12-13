@@ -16,8 +16,10 @@
   - Tactile Elastic Spring: `stiffness: 500, damping: 18, mass: 0.6` (use sparingly; NEVER random bounce on generic cards)
   - Button Press Feedback: `:active { transform: scale(0.96); }`
 - **Performance & Accessibility:**
-  - Animate ONLY `transform` and `opacity` (zero layout shift).
+  - Animate ONLY `transform` and `opacity` (zero layout shift). Never write `transition: all`: list the properties (`transition: transform 220ms, opacity 220ms`) so a later colour or size change can't start an unplanned animation.
   - Always honor `@media (prefers-reduced-motion: reduce)` — disable decorative motion or collapse to `≤ 160ms` opacity fade.
+  - Treat Low Power Mode the same way on iOS (`ProcessInfo.processInfo.isLowPowerModeEnabled`): pause looping or ambient motion and keep only state-change feedback. In Flutter, `MediaQuery.of(context).disableAnimations` reports the OS reduce-motion setting.
+  - **Changing numbers roll, they don't jump:** prices, counters and totals animate digit by digit (SwiftUI `.contentTransition(.numericText())`; on the web a short per-digit `translateY` + `opacity` swap) with `tabular-nums` so the width stays fixed.
 
 ## 2. Mandatory Screen & Component States
 Every designed screen or interactive component must specify:

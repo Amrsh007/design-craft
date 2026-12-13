@@ -290,6 +290,14 @@ def validate_skill() -> list[dict]:
         else:
             issues.append({"level": "PASS", "check": f"Contains '{phrase}'", "detail": "Present"})
 
+    if desc_m:
+        leak_markers = ["step 1", "then run", "references/", "scripts/", ".py"]
+        leaks = [lm for lm in leak_markers if lm in desc_m.group(1).lower()]
+        if leaks:
+            issues.append({"level": "FAIL", "check": "description has no workflow leaks", "detail": f"Found {leaks}"})
+        else:
+            issues.append({"level": "PASS", "check": "description has no workflow leaks", "detail": "Clean"})
+
     # Check referenced files exist
     for rel in re.findall(r"`((?:references|templates|scripts|showcase|platforms)/[^`\s,]+)`", body):
         if not (SKILL_ROOT / rel).exists():
@@ -297,6 +305,46 @@ def validate_skill() -> list[dict]:
         else:
             issues.append({"level": "PASS", "check": f"Link {rel}", "detail": "Exists"})
 
+    return issues
+
+
+# Patterns that must never ship in this public repository.
+HYGIENE_REGEXES = [
+    ("local Windows user path", re.compile(r"[A-Za-z]:\\Users\\", re.IGNORECASE)),
+    ("local macOS user path", re.compile(r"/Users/[A-Za-z0-9._-]+/")),
+    ("OpenAI/Anthropic secret key", re.compile(r"\bsk-(?:proj-|ant-)?[A-Za-z0-9_-]{20,}\b")),
+    ("GitHub token", re.compile(r"\bgh[pousr]_[A-Za-z0-9]{20,}\b")),
+    ("Google API key", re.compile(r"\bAIza[0-9A-Za-z_-]{30,}\b")),
+    ("private Gmail address", re.compile(r"\b[A-Za-z0-9._%+-]+@gmail\.com\b", re.IGNORECASE)),
+]
+FORBIDDEN_EXTENSIONS = {".env", ".pem", ".key", ".p12", ".docx"}
+
+
+def check_hygiene() -> list[dict]:
+    """Scan every text file for local paths, secrets and private addresses."""
+    hits, forbidden = [], []
+    this_file = Path(__file__).resolve()
+    for path in SKILL_ROOT.rglob("*"):
+        if not path.is_file() or ".git" in path.parts or "__pycache__" in path.parts:
+            continue
+        rel = path.relative_to(SKILL_ROOT).as_posix()
+        if path.suffix.lower() in FORBIDDEN_EXTENSIONS:
+            forbidden.append(rel)
+            continue
+        if path.resolve() == this_file:
+            continue
+        try:
+            text = path.read_text(encoding="utf-8")
+        except (UnicodeDecodeError, OSError):
+            continue
+        hits += [f"{rel}: {label}" for label, rx in HYGIENE_REGEXES if rx.search(text)]
+    issues = []
+    if forbidden:
+        issues.append({"level": "FAIL", "check": "No secret or document files", "detail": ", ".join(forbidden)})
+    if hits:
+        issues.append({"level": "FAIL", "check": "Hygiene scan", "detail": "; ".join(hits)})
+    if not forbidden and not hits:
+        issues.append({"level": "PASS", "check": "Hygiene scan", "detail": "No local paths, secrets or private emails"})
     return issues
 
 
@@ -430,7 +478,7 @@ def main():
 
     total_fails = 0
     if args.skill or args.all or (not args.ui):
-        total_fails += print_report("Skill Engineering Audit", validate_skill())
+        total_fails += print_report("Skill Engineering Audit", validate_skill() + check_hygiene())
 
     if args.ui:
         total_fails += print_report(f"UI Audit: {args.ui}", audit_ui_file(Path(args.ui)))

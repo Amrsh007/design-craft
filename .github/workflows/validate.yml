@@ -1,0 +1,36 @@
+name: Validate design-craft
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.13"]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Validate the skill, hygiene, showcase and demos
+        run: python scripts/validate_ui.py --all
+      - name: Export every style system as DESIGN.md
+        run: |
+          mkdir -p /tmp/design-md
+          for id in $(python scripts/export_design_md.py --list | awk '{print $1}'); do
+            python scripts/export_design_md.py --style "$id" --out "/tmp/design-md/$id.md"
+          done
+      - name: Lint the exported DESIGN.md files
+        if: matrix.python-version == '3.13'
+        run: |
+          for f in /tmp/design-md/*.md; do
+            npx --yes @google/design.md@0.5.0 lint "$f" > /dev/null || { echo "Lint failed: $f"; exit 1; }
+          done

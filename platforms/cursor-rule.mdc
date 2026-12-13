@@ -5,7 +5,7 @@ alwaysApply: false
 
 # Design Craft (Cursor Rule)
 
-- **Priority:** `Direct user request > Project rules > This skill`.
+- **Priority:** `Direct user request > Project rules and tokens (DESIGN.md, theme files) > This skill`.
 - **Escape Hatch:** If the user asks for speed or a small isolated edit (dimension/color/margin tweak), skip this rule unless explicitly invoked via `/design-craft`.
 - **Workflow:** When activated for comprehensive design or explicit redesign:
   1. Read `SKILL.md` in your installed `design-craft` directory and ONLY the specific `references/*.md` files (or `references/catalog-data.json` for full system tokens) needed for the task.
