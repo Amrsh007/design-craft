@@ -273,6 +273,10 @@ design-craft/
 
 ---
 
+## Changelog
+
+What changed in each version is in [CHANGELOG.md](./CHANGELOG.md). The current version is 1.4.0.
+
 ## License
 
 [MIT](./LICENSE)
