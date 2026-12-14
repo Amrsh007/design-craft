@@ -1,0 +1,56 @@
+{
+ "id": "equinor",
+ "name": "Equinor",
+ "url": "https://www.equinor.com/",
+ "domain": "equinor.com",
+ "sector": "industry",
+ "subsector": "energy",
+ "country": "NO",
+ "languages": [
+  "en",
+  "no"
+ ],
+ "platform": "web",
+ "patterns": [
+  "data-tables",
+  "dashboard",
+  "technical-specs",
+  "charts"
+ ],
+ "selection": {
+  "rationale_en": "Energy company with the Equinor Design System (EDS) for industrial apps.",
+  "rationale_ar": "شركة طاقة بنظام تصميم EDS لتطبيقاتها الصناعية.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.equinor.com/",
+    "label": "Official site"
+   },
+   {
+    "url": "https://eds.equinor.com",
+    "label": "Design system"
+   }
+  ]
+ },
+ "design_system": {
+  "name": "Equinor Design System",
+  "docs_url": "https://eds.equinor.com",
+  "packages": [
+   "@equinor/eds-tokens"
+  ],
+  "scope": "EDS is mainly used for Equinor's internal and industrial applications.",
+  "confidence": "Verified",
+  "evidence": "npm registry metadata (package exists; homepage field)"
+ },
+ "analysis": {
+  "depth": "measured",
+  "date": "2026-12-14",
+  "measurement": "data/measurements/equinor.json",
+  "unavailable": [
+   "live-page-capture",
+   "imagery",
+   "page-structure"
+  ]
+ },
+ "metadata_confidence": "Inferred"
+}

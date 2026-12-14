@@ -1,0 +1,42 @@
+{
+ "id": "nba",
+ "url": "https://www.nba.com/",
+ "confidence": "Verified",
+ "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
+ "retrieved_at": "2026-12-14 19:00 UTC",
+ "status": "ok",
+ "top_nav": [
+  "All-Star",
+  "NBA Pick'Em",
+  "Games",
+  "Schedule",
+  "Watch",
+  "League Pass",
+  "News",
+  "NBA Cup",
+  "Stats",
+  "Standings",
+  "Teams",
+  "Players"
+ ],
+ "sections": [
+  "Power Rankings: Celtics climb into Top 5",
+  "Starting 5: Spurs rally, Celtics extend win streak",
+  "Porter Jr. pours in 28 in debut to lead Pelicans' win",
+  "Sunday's Top 10: Soul-crushing swats stack up",
+  "Kia MVP Ladder: Wemby, Dončić hold top spots",
+  "Stories",
+  "Headlines",
+  "TRENDING NOW",
+  "Game Recaps",
+  "AROUND THE NBA",
+  "FOLLOW THE NBA",
+  "SOCIAL IMPACT"
+ ],
+ "features": [
+  "video",
+  "footer sitemap"
+ ],
+ "language_options": [],
+ "note": "no retrieved_at in note (time of fetch used); live scores not clearly present; newsletter is a link only"
+}

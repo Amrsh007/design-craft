@@ -1,0 +1,44 @@
+{
+ "id": "pfizer",
+ "name": "Pfizer",
+ "url": "https://www.pfizer.com/",
+ "domain": "pfizer.com",
+ "sector": "health",
+ "subsector": "pharmaceuticals",
+ "country": "US",
+ "languages": [
+  "en"
+ ],
+ "platform": "web",
+ "patterns": [
+  "product-directory",
+  "clinical-trials",
+  "science-storytelling"
+ ],
+ "selection": {
+  "rationale_en": "Pharma site: product information, pipeline and clinical trial pages.",
+  "rationale_ar": "موقع دوائي: معلومات المنتجات وخط الأبحاث وصفحات التجارب السريرية.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.pfizer.com/",
+    "label": "Official site"
+   }
+  ]
+ },
+ "design_system": null,
+ "analysis": {
+  "depth": "page-structure",
+  "date": "2026-12-14",
+  "measurement": null,
+  "unavailable": [
+   "tokens",
+   "components",
+   "motion",
+   "imagery",
+   "live-page-capture"
+  ],
+  "pages": "data/pages/pfizer.json"
+ },
+ "metadata_confidence": "Inferred"
+}

@@ -1,0 +1,46 @@
+{
+ "id": "foster-partners",
+ "name": "Foster + Partners",
+ "url": "https://www.fosterandpartners.com/",
+ "domain": "fosterandpartners.com",
+ "sector": "engineering",
+ "subsector": "architecture",
+ "country": "GB",
+ "languages": [
+  "en"
+ ],
+ "platform": "web",
+ "patterns": [
+  "project-portfolio",
+  "image-gallery",
+  "minimal"
+ ],
+ "selection": {
+  "rationale_en": "Architecture practice: image-led project archive with restrained type.",
+  "rationale_ar": "مكتب عمارة: أرشيف مشاريع تقوده الصور مع خط هادئ.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.fosterandpartners.com/",
+    "label": "Official site"
+   }
+  ]
+ },
+ "design_system": null,
+ "analysis": {
+  "depth": "registry",
+  "date": "2026-12-14",
+  "measurement": null,
+  "unavailable": [
+   "tokens",
+   "components",
+   "motion",
+   "imagery",
+   "live-page-capture",
+   "page-structure"
+  ],
+  "pages": "data/pages/foster-partners.json",
+  "unavailable_reason": "stored copy is a 404 Page not found page"
+ },
+ "metadata_confidence": "Inferred"
+}

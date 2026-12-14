@@ -1,0 +1,57 @@
+{
+ "id": "wikipedia",
+ "name": "Wikipedia",
+ "url": "https://www.wikipedia.org/",
+ "domain": "wikipedia.org",
+ "sector": "education",
+ "subsector": "encyclopedia",
+ "country": "INT",
+ "languages": [
+  "multi",
+  "ar"
+ ],
+ "platform": "web",
+ "patterns": [
+  "long-form-reading",
+  "search",
+  "rtl",
+  "multilingual",
+  "tables"
+ ],
+ "selection": {
+  "rationale_en": "The largest reading interface on the web, in 300+ languages, RTL included; Codex tokens.",
+  "rationale_ar": "أكبر واجهة قراءة على الويب بأكثر من 300 لغة منها العربية؛ رموز Codex.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.wikipedia.org/",
+    "label": "Official site"
+   },
+   {
+    "url": "https://doc.wikimedia.org/codex/",
+    "label": "Design system"
+   }
+  ]
+ },
+ "design_system": {
+  "name": "Codex",
+  "docs_url": "https://doc.wikimedia.org/codex/",
+  "packages": [
+   "@wikimedia/codex-design-tokens"
+  ],
+  "scope": "Wikimedia Codex design tokens.",
+  "confidence": "Verified",
+  "evidence": "npm registry metadata (package exists; homepage field)"
+ },
+ "analysis": {
+  "depth": "measured",
+  "date": "2026-12-14",
+  "measurement": "data/measurements/wikipedia.json",
+  "unavailable": [
+   "live-page-capture",
+   "imagery",
+   "page-structure"
+  ]
+ },
+ "metadata_confidence": "Inferred"
+}

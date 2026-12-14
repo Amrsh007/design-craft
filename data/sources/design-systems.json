@@ -1,0 +1,465 @@
+{
+ "_about": "Which files of each site's published design-system package are measured. Globs are relative to the unpacked package. Only token, theme and settings files are listed, so component CSS does not swamp the palette. Run: python3 scripts/sitedb.py measure",
+ "sites": {
+  "adobe": [
+   {
+    "package": "@adobe/spectrum-tokens",
+    "include": [
+     "package/src/color-palette.json",
+     "package/src/semantic-color-palette.json",
+     "package/src/color-aliases.json",
+     "package/src/typography.json",
+     "package/src/layout.json"
+    ]
+   }
+  ],
+  "astro-uxds": [
+   {
+    "package": "@astrouxds/tokens",
+    "include": [
+     "package/dist/json/base.reference.json",
+     "package/dist/json/base.system.json",
+     "package/dist/json/theme.light.json",
+     "package/dist/json/theme.dark.json"
+    ]
+   }
+  ],
+  "atlassian": [
+   {
+    "package": "@atlaskit/tokens",
+    "include": [
+     "package/dist/esm/artifacts/tokens-raw/atlassian-light.js",
+     "package/dist/esm/artifacts/tokens-raw/atlassian-dark.js",
+     "package/dist/esm/artifacts/tokens-raw/atlassian-typography.js",
+     "package/dist/esm/artifacts/tokens-raw/atlassian-spacing.js",
+     "package/dist/esm/artifacts/tokens-raw/atlassian-shape.js",
+     "package/dist/esm/artifacts/tokens-raw/atlassian-motion.js"
+    ]
+   }
+  ],
+  "bbc": [
+   {
+    "package": "@bbc/gel-foundations",
+    "include": [
+     "package/src/typography.js",
+     "package/src/spacings.js",
+     "package/src/breakpoints.js",
+     "package/src/scripts/latin-and-cyrillic.js"
+    ]
+   }
+  ],
+  "bbc-arabic": [
+   {
+    "package": "@bbc/psammead-styles",
+    "include": [
+     "package/src/colours.js",
+     "package/src/fonts.js",
+     "package/src/font-families.js"
+    ]
+   },
+   {
+    "package": "@bbc/gel-foundations",
+    "include": [
+     "package/src/scripts/arabic.js",
+     "package/src/spacings.js",
+     "package/src/breakpoints.js"
+    ]
+   }
+  ],
+  "ibm": [
+   {
+    "package": "@carbon/styles",
+    "include": [
+     "package/css/styles.css"
+    ]
+   }
+  ],
+  "healthcare-gov": [
+   {
+    "package": "@cmsgov/design-system",
+    "include": [
+     "package/dist/scss/core-tokens.scss",
+     "package/dist/css/core-theme.css"
+    ]
+   }
+  ],
+  "deutsche-bahn": [
+   {
+    "package": "@db-ux/core-foundations",
+    "include": [
+     "package/build/styles/defaults/default-variables.css",
+     "package/build/tailwind/theme/colors.css"
+    ]
+   }
+  ],
+  "va-gov": [
+   {
+    "package": "@department-of-veterans-affairs/css-library",
+    "include": [
+     "package/dist/tokens/css/variables.css"
+    ]
+   }
+  ],
+  "ebay": [
+   {
+    "package": "@ebay/skin",
+    "include": [
+     "package/dist/tokens/evo-core.css",
+     "package/dist/tokens/evo-light.css",
+     "package/dist/tokens/evo-dark.css"
+    ]
+   }
+  ],
+  "european-commission": [
+   {
+    "package": "@ecl/preset-ec",
+    "include": [
+     "package/dist/styles/ecl-ec.css",
+     "package/dist/styles/ecl-ec-color-modes.css"
+    ]
+   }
+  ],
+  "economist": [
+   {
+    "package": "@economist/design-system",
+    "include": [
+     "package/dist/umd/common.json",
+     "package/dist/umd/common.css"
+    ]
+   }
+  ],
+  "elastic": [
+   {
+    "package": "@elastic/eui-theme-borealis",
+    "include": [
+     "package/lib/eui_theme_borealis_light.json",
+     "package/lib/eui_theme_borealis_dark.json"
+    ]
+   }
+  ],
+  "equinor": [
+   {
+    "package": "@equinor/eds-tokens",
+    "include": [
+     "package/build/css/variables.css"
+    ]
+   }
+  ],
+  "esri": [
+   {
+    "package": "@esri/calcite-design-tokens",
+    "include": [
+     "package/dist/css/*.css"
+    ],
+    "exclude": [
+     "package/dist/css/classes.css",
+     "package/dist/css/index.css"
+    ]
+   }
+  ],
+  "ft": [
+   {
+    "package": "@financial-times/o-colors",
+    "include": [
+     "package/src/scss/_palette.scss",
+     "package/src/scss/_variables.scss"
+    ]
+   },
+   {
+    "package": "@financial-times/o-typography",
+    "include": [
+     "package/src/scss/*.scss",
+     "package/src/scss/use-cases/*.scss"
+    ]
+   },
+   {
+    "package": "@financial-times/o-spacing",
+    "include": [
+     "package/src/scss/_variables.scss"
+    ],
+    "scale": [
+     {
+      "match": "o-spacing-sizes",
+      "times": 4,
+      "why": "The package sets $_o-spacing-baseline: 4 and lists sizes as multiples of it."
+     }
+    ]
+   }
+  ],
+  "microsoft": [
+   {
+    "package": "@fluentui/tokens",
+    "include": [
+     "package/lib/global/*.js",
+     "package/lib/alias/*.js"
+    ]
+   }
+  ],
+  "guardian": [
+   {
+    "package": "@guardian/source",
+    "include": [
+     "package/dist/foundations/__generated__/*.js"
+    ]
+   }
+  ],
+  "hashicorp": [
+   {
+    "package": "@hashicorp/design-system-tokens",
+    "include": [
+     "package/dist/products/css/tokens.css"
+    ]
+   }
+  ],
+  "autodesk": [
+   {
+    "package": "@hig/theme-data",
+    "include": [
+     "package/build/esm/lightGrayMediumDensityTheme.js",
+     "package/build/esm/darkGrayMediumDensityTheme.js"
+    ]
+   }
+  ],
+  "instructure-canvas": [
+   {
+    "package": "@instructure/ui-themes",
+    "include": [
+     "package/tokens/canvas/source.json"
+    ]
+   }
+  ],
+  "bentley": [
+   {
+    "package": "@itwin/itwinui-variables",
+    "include": [
+     "package/index.css"
+    ]
+   }
+  ],
+  "khan-academy": [
+   {
+    "package": "@khanacademy/wonder-blocks-tokens",
+    "include": [
+     "package/dist/css/index.css"
+    ]
+   }
+  ],
+  "kiwi": [
+   {
+    "package": "@kiwicom/orbit-design-tokens",
+    "include": [
+     "package/dist/index.js"
+    ]
+   }
+  ],
+  "mapbox": [
+   {
+    "package": "@mapbox/assembly",
+    "include": [
+     "package/src/variables.json",
+     "package/src/preset/colors.js"
+    ]
+   }
+  ],
+  "nasa-jpl": [
+   {
+    "package": "@nasa-jpl/explorer-1",
+    "include": [
+     "package/packages/common/tailwind.colors.ts",
+     "package/packages/common/tailwind.config.ts",
+     "package/packages/common/src/scss/_variables.scss"
+    ]
+   }
+  ],
+  "edx": [
+   {
+    "package": "@openedx/paragon",
+    "include": [
+     "package/styles/css/themes/light/variables.css",
+     "package/styles/css/core/variables.css",
+     "package/styles/css/core/custom-media-breakpoints.css"
+    ]
+   }
+  ],
+  "porsche": [
+   {
+    "package": "@porsche-design-system/components-js",
+    "include": [
+     "package/scss/*.scss",
+     "package/stylesheets/*.css"
+    ]
+   }
+  ],
+  "github": [
+   {
+    "package": "@primer/primitives",
+    "include": [
+     "package/dist/css/functional/themes/light.css",
+     "package/dist/css/functional/themes/dark.css",
+     "package/dist/css/base/*/*.css",
+     "package/dist/css/functional/typography/*.css",
+     "package/dist/css/functional/size/*.css"
+    ]
+   }
+  ],
+  "procore": [
+   {
+    "package": "@procore/core-css",
+    "include": [
+     "package/src/settings/_variables.scss"
+    ]
+   }
+  ],
+  "jpmorgan": [
+   {
+    "package": "@salt-ds/theme",
+    "include": [
+     "package/css/theme.css"
+    ]
+   }
+  ],
+  "seb": [
+   {
+    "package": "@sebgroup/green-core",
+    "include": [
+     "package/tokens/*.js"
+    ]
+   }
+  ],
+  "siemens": [
+   {
+    "package": "@siemens/ix",
+    "include": [
+     "package/dist/siemens-ix/theme/community-light.css",
+     "package/dist/siemens-ix/theme/community-dark.css",
+     "package/dist/siemens-ix/siemens-ix-foundation.css"
+    ]
+   }
+  ],
+  "nature": [
+   {
+    "package": "@springernature/brand-context",
+    "include": [
+     "package/nature/scss/*/*.scss",
+     "package/default/scss/00-tokens/*.scss"
+    ]
+   }
+  ],
+  "swiss-post": [
+   {
+    "package": "@swisspost/design-system-styles",
+    "include": [
+     "package/post-tokens-default.css"
+    ]
+   }
+  ],
+  "telekom": [
+   {
+    "package": "@telekom/scale-components",
+    "include": [
+     "package/dist/scale-components/scale-components.css"
+    ]
+   }
+  ],
+  "wise": [
+   {
+    "package": "@transferwise/neptune-css",
+    "include": [
+     "package/dist/props/neptune-tokens.css"
+    ]
+   }
+  ],
+  "trimble": [
+   {
+    "package": "@trimble-oss/modus-web-components",
+    "include": [
+     "package/dist/modus-web-components/modus-web-components.css"
+    ]
+   }
+  ],
+  "volvo-cars": [
+   {
+    "package": "@volvo-cars/css",
+    "include": [
+     "package/dist/tokens.css"
+    ]
+   }
+  ],
+  "washington-post": [
+   {
+    "package": "@washingtonpost/wpds-ui-kit",
+    "include": [
+     "package/src/theme/wpds.tokens.json",
+     "package/src/theme/hexcodes.tokens.json"
+    ]
+   }
+  ],
+  "wikipedia": [
+   {
+    "package": "@wikimedia/codex-design-tokens",
+    "include": [
+     "package/theme-wikimedia-ui.json",
+     "package/theme-wikimedia-ui-mode-dark.json"
+    ]
+   }
+  ],
+  "pinterest": [
+   {
+    "package": "gestalt-design-tokens",
+    "include": [
+     "package/dist/js/vr-theme/tokens.js",
+     "package/dist/js/vr-theme/tokens_dark.js"
+    ]
+   }
+  ],
+  "gov-uk": [
+   {
+    "package": "govuk-frontend",
+    "include": [
+     "package/dist/govuk/settings/_*.scss"
+    ],
+    "exclude": [
+     "*.import.scss",
+     "*warnings*"
+    ]
+   }
+  ],
+  "nhs": [
+   {
+    "package": "nhsuk-frontend",
+    "include": [
+     "package/dist/nhsuk/core/settings/_*.scss"
+    ],
+    "exclude": [
+     "*deprecated*",
+     "*warnings*"
+    ]
+   }
+  ],
+  "ubuntu": [
+   {
+    "package": "vanilla-framework",
+    "include": [
+     "package/scss/_settings_*.scss"
+    ],
+    "scale": [
+     {
+      "match": "settings-text-[\\w-]*-font-size$",
+      "times": 16,
+      "why": "Vanilla lists text sizes in rem without a unit and adds rem when it compiles."
+     }
+    ]
+   }
+  ],
+  "uae-gov": [
+   {
+    "package": "@aegov/design-system",
+    "include": [
+     "package/src/theme/*.js",
+     "package/src/theme/*.css",
+     "package/dist/plugin.js"
+    ]
+   }
+  ]
+ }
+}

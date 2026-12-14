@@ -1,0 +1,47 @@
+{
+ "id": "stripe",
+ "name": "Stripe",
+ "url": "https://stripe.com/",
+ "domain": "stripe.com",
+ "sector": "finance",
+ "subsector": "payments-infrastructure",
+ "country": "US",
+ "languages": [
+  "en",
+  "multi"
+ ],
+ "platform": "web",
+ "patterns": [
+  "product-hero",
+  "documentation",
+  "code-blocks",
+  "pricing-table",
+  "gradients"
+ ],
+ "selection": {
+  "rationale_en": "Payments platform known for its documentation and product pages.",
+  "rationale_ar": "منصة مدفوعات معروفة بوثائقها وصفحات منتجاتها.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://stripe.com/",
+    "label": "Official site"
+   }
+  ]
+ },
+ "design_system": null,
+ "analysis": {
+  "depth": "page-structure",
+  "date": "2026-12-14",
+  "measurement": null,
+  "unavailable": [
+   "tokens",
+   "components",
+   "motion",
+   "imagery",
+   "live-page-capture"
+  ],
+  "pages": "data/pages/stripe.json"
+ },
+ "metadata_confidence": "Inferred"
+}

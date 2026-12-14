@@ -1,0 +1,46 @@
+{
+ "id": "rijksmuseum",
+ "name": "Rijksmuseum",
+ "url": "https://www.rijksmuseum.nl/",
+ "domain": "rijksmuseum.nl",
+ "sector": "culture",
+ "subsector": "museum",
+ "country": "NL",
+ "languages": [
+  "nl",
+  "en"
+ ],
+ "platform": "web",
+ "patterns": [
+  "image-gallery",
+  "collection-search",
+  "zoomable-images",
+  "editorial-layout"
+ ],
+ "selection": {
+  "rationale_en": "Collection search and zoomable artworks with generous whitespace.",
+  "rationale_ar": "بحث المقتنيات وأعمال فنية قابلة للتكبير مع مساحات واسعة.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.rijksmuseum.nl/",
+    "label": "Official site"
+   }
+  ]
+ },
+ "design_system": null,
+ "analysis": {
+  "depth": "page-structure",
+  "date": "2026-12-14",
+  "measurement": null,
+  "unavailable": [
+   "tokens",
+   "components",
+   "motion",
+   "imagery",
+   "live-page-capture"
+  ],
+  "pages": "data/pages/rijksmuseum.json"
+ },
+ "metadata_confidence": "Inferred"
+}

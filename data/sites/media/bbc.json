@@ -1,0 +1,56 @@
+{
+ "id": "bbc",
+ "name": "BBC",
+ "url": "https://www.bbc.co.uk/",
+ "domain": "bbc.co.uk",
+ "sector": "media",
+ "subsector": "broadcaster",
+ "country": "GB",
+ "languages": [
+  "en"
+ ],
+ "platform": "web",
+ "patterns": [
+  "editorial-layout",
+  "video-player",
+  "audio-player",
+  "responsive-grid",
+  "accessibility-first"
+ ],
+ "selection": {
+  "rationale_en": "Global Experience Language (GEL): grid, type and spacing for news, sport and iPlayer.",
+  "rationale_ar": "لغة التجربة العالمية GEL: الشبكة والخط والمسافات للأخبار والرياضة وiPlayer.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.bbc.co.uk/",
+    "label": "Official site"
+   },
+   {
+    "url": "https://github.com/bbc/psammead/blob/latest/packages/utilities/gel-foundations/README.md",
+    "label": "Design system"
+   }
+  ]
+ },
+ "design_system": {
+  "name": "BBC GEL foundations",
+  "docs_url": "https://github.com/bbc/psammead/blob/latest/packages/utilities/gel-foundations/README.md",
+  "packages": [
+   "@bbc/gel-foundations"
+  ],
+  "scope": "GEL foundations used by BBC web products.",
+  "confidence": "Verified",
+  "evidence": "npm registry metadata (package exists; homepage field)"
+ },
+ "analysis": {
+  "depth": "measured",
+  "date": "2026-12-14",
+  "measurement": "data/measurements/bbc.json",
+  "unavailable": [
+   "live-page-capture",
+   "imagery",
+   "page-structure"
+  ]
+ },
+ "metadata_confidence": "Inferred"
+}

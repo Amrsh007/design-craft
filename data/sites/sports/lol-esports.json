@@ -1,0 +1,47 @@
+{
+ "id": "lol-esports",
+ "name": "LoL Esports",
+ "url": "https://lolesports.com/",
+ "domain": "lolesports.com",
+ "sector": "sports",
+ "subsector": "esports",
+ "country": "US",
+ "languages": [
+  "en",
+  "multi"
+ ],
+ "platform": "web",
+ "patterns": [
+  "live-stream",
+  "schedule",
+  "standings",
+  "brackets",
+  "dark-ui"
+ ],
+ "selection": {
+  "rationale_en": "Esports schedule, standings and live streams in a dark interface.",
+  "rationale_ar": "جدول الرياضات الإلكترونية والترتيب والبث المباشر بواجهة داكنة.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://lolesports.com/",
+    "label": "Official site"
+   }
+  ]
+ },
+ "design_system": null,
+ "analysis": {
+  "depth": "page-structure",
+  "date": "2026-12-14",
+  "measurement": null,
+  "unavailable": [
+   "tokens",
+   "components",
+   "motion",
+   "imagery",
+   "live-page-capture"
+  ],
+  "pages": "data/pages/lol-esports.json"
+ },
+ "metadata_confidence": "Inferred"
+}

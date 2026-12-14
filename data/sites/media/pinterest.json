@@ -1,0 +1,56 @@
+{
+ "id": "pinterest",
+ "name": "Pinterest",
+ "url": "https://www.pinterest.com/",
+ "domain": "pinterest.com",
+ "sector": "media",
+ "subsector": "visual-discovery",
+ "country": "US",
+ "languages": [
+  "en",
+  "multi"
+ ],
+ "platform": "web",
+ "patterns": [
+  "masonry-grid",
+  "image-gallery",
+  "search",
+  "infinite-scroll"
+ ],
+ "selection": {
+  "rationale_en": "Masonry image grid and discovery search with the Gestalt system.",
+  "rationale_ar": "شبكة صور متداخلة وبحث استكشافي بنظام Gestalt.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.pinterest.com/",
+    "label": "Official site"
+   },
+   {
+    "url": "https://gestalt.pinterest.systems/",
+    "label": "Design system"
+   }
+  ]
+ },
+ "design_system": {
+  "name": "Gestalt",
+  "docs_url": "https://gestalt.pinterest.systems/",
+  "packages": [
+   "gestalt-design-tokens"
+  ],
+  "scope": "Pinterest's Gestalt design system.",
+  "confidence": "Verified",
+  "evidence": "npm registry metadata (package exists; homepage field)"
+ },
+ "analysis": {
+  "depth": "measured",
+  "date": "2026-12-14",
+  "measurement": "data/measurements/pinterest.json",
+  "unavailable": [
+   "live-page-capture",
+   "imagery",
+   "page-structure"
+  ]
+ },
+ "metadata_confidence": "Inferred"
+}

@@ -1,0 +1,46 @@
+{
+ "id": "stellarium-web",
+ "name": "Stellarium Web",
+ "url": "https://stellarium-web.org/",
+ "domain": "stellarium-web.org",
+ "sector": "space",
+ "subsector": "planetarium",
+ "country": "Unavailable",
+ "languages": [
+  "en",
+  "multi"
+ ],
+ "platform": "web",
+ "patterns": [
+  "star-map",
+  "celestial-coordinates",
+  "dark-ui",
+  "time-controls"
+ ],
+ "selection": {
+  "rationale_en": "Browser planetarium: real-time star map with coordinates and time controls.",
+  "rationale_ar": "قبة فلكية في المتصفح: خريطة نجوم حية مع إحداثيات وتحكم بالزمن.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://stellarium-web.org/",
+    "label": "Official site"
+   }
+  ]
+ },
+ "design_system": null,
+ "analysis": {
+  "depth": "page-structure",
+  "date": "2026-12-14",
+  "measurement": null,
+  "unavailable": [
+   "tokens",
+   "components",
+   "motion",
+   "imagery",
+   "live-page-capture"
+  ],
+  "pages": "data/pages/stellarium-web.json"
+ },
+ "metadata_confidence": "Inferred"
+}

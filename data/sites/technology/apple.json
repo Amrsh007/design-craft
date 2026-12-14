@@ -1,0 +1,47 @@
+{
+ "id": "apple",
+ "name": "Apple",
+ "url": "https://www.apple.com/",
+ "domain": "apple.com",
+ "sector": "technology",
+ "subsector": "consumer-electronics",
+ "country": "US",
+ "languages": [
+  "en",
+  "multi",
+  "ar"
+ ],
+ "platform": "web",
+ "patterns": [
+  "product-hero",
+  "scroll-storytelling",
+  "comparison-table",
+  "minimal"
+ ],
+ "selection": {
+  "rationale_en": "Product storytelling, comparison pages and restrained type; also an Arabic storefront.",
+  "rationale_ar": "سرد المنتجات وصفحات المقارنة وخط هادئ؛ مع متجر عربي.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.apple.com/",
+    "label": "Official site"
+   }
+  ]
+ },
+ "design_system": null,
+ "analysis": {
+  "depth": "page-structure",
+  "date": "2026-12-14",
+  "measurement": null,
+  "unavailable": [
+   "tokens",
+   "components",
+   "motion",
+   "imagery",
+   "live-page-capture"
+  ],
+  "pages": "data/pages/apple.json"
+ },
+ "metadata_confidence": "Inferred"
+}

@@ -1,0 +1,57 @@
+{
+ "id": "porsche",
+ "name": "Porsche",
+ "url": "https://www.porsche.com/",
+ "domain": "porsche.com",
+ "sector": "industry",
+ "subsector": "automotive",
+ "country": "DE",
+ "languages": [
+  "de",
+  "en",
+  "multi"
+ ],
+ "platform": "web",
+ "patterns": [
+  "product-configurator",
+  "product-hero",
+  "technical-specs",
+  "dark-ui"
+ ],
+ "selection": {
+  "rationale_en": "Premium automotive product pages and configurator on a published design system.",
+  "rationale_ar": "صفحات منتجات سيارات فاخرة ومُهيّئ مبنية على نظام تصميم منشور.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.porsche.com/",
+    "label": "Official site"
+   },
+   {
+    "url": "https://designsystem.porsche.com",
+    "label": "Design system"
+   }
+  ]
+ },
+ "design_system": {
+  "name": "Porsche Design System",
+  "docs_url": "https://designsystem.porsche.com",
+  "packages": [
+   "@porsche-design-system/components-js"
+  ],
+  "scope": "Porsche Design System for Porsche web applications.",
+  "confidence": "Verified",
+  "evidence": "npm registry metadata (package exists; homepage field)"
+ },
+ "analysis": {
+  "depth": "measured",
+  "date": "2026-12-14",
+  "measurement": "data/measurements/porsche.json",
+  "unavailable": [
+   "live-page-capture",
+   "imagery",
+   "page-structure"
+  ]
+ },
+ "metadata_confidence": "Inferred"
+}

@@ -1,0 +1,45 @@
+{
+ "id": "met-office",
+ "name": "Met Office",
+ "url": "https://www.metoffice.gov.uk/",
+ "domain": "metoffice.gov.uk",
+ "sector": "earth-science",
+ "subsector": "meteorology",
+ "country": "GB",
+ "languages": [
+  "en"
+ ],
+ "platform": "web",
+ "patterns": [
+  "forecasts",
+  "alerts",
+  "interactive-maps",
+  "hourly-charts"
+ ],
+ "selection": {
+  "rationale_en": "UK weather forecasts with hourly tables and warnings.",
+  "rationale_ar": "توقعات الطقس البريطانية مع جداول ساعية وتحذيرات.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.metoffice.gov.uk/",
+    "label": "Official site"
+   }
+  ]
+ },
+ "design_system": null,
+ "analysis": {
+  "depth": "page-structure",
+  "date": "2026-12-14",
+  "measurement": null,
+  "unavailable": [
+   "tokens",
+   "components",
+   "motion",
+   "imagery",
+   "live-page-capture"
+  ],
+  "pages": "data/pages/met-office.json"
+ },
+ "metadata_confidence": "Inferred"
+}

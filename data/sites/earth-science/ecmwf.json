@@ -1,0 +1,44 @@
+{
+ "id": "ecmwf",
+ "name": "ECMWF",
+ "url": "https://www.ecmwf.int/",
+ "domain": "ecmwf.int",
+ "sector": "earth-science",
+ "subsector": "weather-forecasting-research",
+ "country": "INT",
+ "languages": [
+  "en"
+ ],
+ "platform": "web",
+ "patterns": [
+  "charts",
+  "data-portal",
+  "research-papers"
+ ],
+ "selection": {
+  "rationale_en": "Medium-range forecast charts and research for meteorologists.",
+  "rationale_ar": "مخططات التنبؤ متوسط المدى وأبحاث لخبراء الأرصاد.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.ecmwf.int/",
+    "label": "Official site"
+   }
+  ]
+ },
+ "design_system": null,
+ "analysis": {
+  "depth": "page-structure",
+  "date": "2026-12-14",
+  "measurement": null,
+  "unavailable": [
+   "tokens",
+   "components",
+   "motion",
+   "imagery",
+   "live-page-capture"
+  ],
+  "pages": "data/pages/ecmwf.json"
+ },
+ "metadata_confidence": "Inferred"
+}

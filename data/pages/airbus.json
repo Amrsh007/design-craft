@@ -1,0 +1,33 @@
+{
+ "id": "airbus",
+ "url": "https://www.airbus.com/",
+ "confidence": "Verified",
+ "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
+ "retrieved_at": "2026-12-14 16:15 UTC",
+ "status": "ok",
+ "top_nav": [
+  "About us",
+  "Products and services",
+  "Innovation",
+  "Sustainability",
+  "Safety",
+  "Careers"
+ ],
+ "sections": [
+  "Pioneering sustainable aerospace for a safe and united world",
+  "Our purpose in action",
+  "Discover what we achieve on a global scale",
+  "Launch your career at Airbus",
+  "Airbus Faces",
+  "Our latest stories",
+  "Airbus reports Nine-Month (9m) 2026 results",
+  "Let's stay in touch"
+ ],
+ "features": [
+  "search box",
+  "video",
+  "footer sitemap"
+ ],
+ "language_options": [],
+ "note": "stored copy"
+}

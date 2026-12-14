@@ -1,0 +1,61 @@
+{
+ "id": "eso",
+ "url": "https://www.eso.org/",
+ "confidence": "Verified",
+ "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
+ "retrieved_at": "2026-12-14 18:59 UTC",
+ "status": "ok",
+ "top_nav": [
+  "About",
+  "Images",
+  "Videos",
+  "News",
+  "ESOshop",
+  "Telescopes & Instruments",
+  "Discoveries",
+  "Events",
+  "Outreach",
+  "Products",
+  "Business@ESO",
+  "Career Opportunities"
+ ],
+ "sections": [
+  "Highlights",
+  "Our Stories",
+  "Our Telescopes",
+  "Visit Us",
+  "Our use of Cookies",
+  "ESO Cookies Policy"
+ ],
+ "features": [
+  "language selector",
+  "newsletter signup",
+  "cookie banner"
+ ],
+ "language_options": [
+  "International English",
+  "Czechia",
+  "Dansk",
+  "Deutsch",
+  "Deutsch (Belgien)",
+  "Deutsch (Schweiz)",
+  "Deutsch (Österreich)",
+  "English (Australia)",
+  "English (Ireland)",
+  "English (UK)",
+  "Español",
+  "Español (Chile)",
+  "Français",
+  "Français (Belgique)",
+  "Français (Suisse)",
+  "Italiano",
+  "Italiano (Svizzera)",
+  "Nederlands",
+  "Nederlands (België)",
+  "Polski",
+  "Português",
+  "Suomi",
+  "Svenska"
+ ],
+ "note": "no retrieved_at in note (time of fetch used); newsletter is a Subscribe link; videos are links only; Site Map link in header"
+}

@@ -1,0 +1,55 @@
+{
+ "id": "economist",
+ "name": "The Economist",
+ "url": "https://www.economist.com/",
+ "domain": "economist.com",
+ "sector": "media",
+ "subsector": "magazine",
+ "country": "GB",
+ "languages": [
+  "en"
+ ],
+ "platform": "web",
+ "patterns": [
+  "editorial-layout",
+  "long-form-reading",
+  "charts",
+  "data-visualization"
+ ],
+ "selection": {
+  "rationale_en": "Magazine reading experience and chart style with a published design system.",
+  "rationale_ar": "تجربة قراءة مجلة وأسلوب رسوم بيانية مع نظام تصميم منشور.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.economist.com/",
+    "label": "Official site"
+   },
+   {
+    "url": "https://github.com/EconomistDigitalSolutions/design-system#readme",
+    "label": "Design system"
+   }
+  ]
+ },
+ "design_system": {
+  "name": "The Economist design system",
+  "docs_url": "https://github.com/EconomistDigitalSolutions/design-system#readme",
+  "packages": [
+   "@economist/design-system"
+  ],
+  "scope": "The Economist's public design system package.",
+  "confidence": "Verified",
+  "evidence": "npm registry metadata (package exists; homepage field)"
+ },
+ "analysis": {
+  "depth": "measured",
+  "date": "2026-12-14",
+  "measurement": "data/measurements/economist.json",
+  "unavailable": [
+   "live-page-capture",
+   "imagery",
+   "page-structure"
+  ]
+ },
+ "metadata_confidence": "Inferred"
+}

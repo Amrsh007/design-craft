@@ -1,0 +1,47 @@
+{
+ "id": "spacex",
+ "name": "SpaceX",
+ "url": "https://www.spacex.com/",
+ "domain": "spacex.com",
+ "sector": "space",
+ "subsector": "launch-provider",
+ "country": "US",
+ "languages": [
+  "en"
+ ],
+ "platform": "web",
+ "patterns": [
+  "full-bleed-media",
+  "mission-pages",
+  "dark-ui",
+  "minimal"
+ ],
+ "selection": {
+  "rationale_en": "Dark, image-led launch and vehicle pages.",
+  "rationale_ar": "صفحات إطلاق ومركبات داكنة تقودها الصور.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.spacex.com/",
+    "label": "Official site"
+   }
+  ]
+ },
+ "design_system": null,
+ "analysis": {
+  "depth": "registry",
+  "date": "2026-12-14",
+  "measurement": null,
+  "unavailable": [
+   "tokens",
+   "components",
+   "motion",
+   "imagery",
+   "live-page-capture",
+   "page-structure"
+  ],
+  "pages": "data/pages/spacex.json",
+  "unavailable_reason": "stored copy had only page metadata, no navigation, headings or features"
+ },
+ "metadata_confidence": "Inferred"
+}

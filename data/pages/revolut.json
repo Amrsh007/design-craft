@@ -1,0 +1,36 @@
+{
+ "id": "revolut",
+ "url": "https://www.revolut.com/",
+ "confidence": "Verified",
+ "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
+ "retrieved_at": "2026-12-14 05:03 UTC",
+ "status": "ok",
+ "top_nav": [
+  "Personal",
+  "Business",
+  "Kids & Teens",
+  "Company",
+  "Log in",
+  "Sign up"
+ ],
+ "sections": [
+  "Banking & Beyond",
+  "Your salary, reimagined",
+  "Join 80+ million customers worldwide and 13 million in the U",
+  "Get a market-leading rate on your savings",
+  "Elevate your spend",
+  "Go virtual",
+  "Ask, and AIR makes it happen",
+  "Your money's safe space",
+  "Explore 5,000+ stocks and ETFs",
+  "Join the 80+ million using Revolut",
+  "Choose your plan"
+ ],
+ "features": [
+  "sign-in link",
+  "video",
+  "footer sitemap"
+ ],
+ "language_options": [],
+ "note": "stored copy (UK version); savings heading repeated three times, listed once; region label United Kingdom, no language selector"
+}

@@ -1,0 +1,46 @@
+{
+ "id": "webb-telescope",
+ "name": "Webb Space Telescope",
+ "url": "https://webbtelescope.org/",
+ "domain": "webbtelescope.org",
+ "sector": "space",
+ "subsector": "telescope",
+ "country": "US",
+ "languages": [
+  "en"
+ ],
+ "platform": "web",
+ "patterns": [
+  "image-gallery",
+  "science-storytelling",
+  "dark-ui"
+ ],
+ "selection": {
+  "rationale_en": "Webb imagery with explanation layers for the public.",
+  "rationale_ar": "صور تلسكوب ويب مع طبقات شرح للجمهور.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://webbtelescope.org/",
+    "label": "Official site"
+   }
+  ]
+ },
+ "design_system": null,
+ "analysis": {
+  "depth": "registry",
+  "date": "2026-12-14",
+  "measurement": null,
+  "unavailable": [
+   "tokens",
+   "components",
+   "motion",
+   "imagery",
+   "live-page-capture",
+   "page-structure"
+  ],
+  "pages": "data/pages/webb-telescope.json",
+  "unavailable_reason": "WebFetch error ROBOTS_UNREACHABLE (robots.txt could not be read, page not fetched)"
+ },
+ "metadata_confidence": "Inferred"
+}

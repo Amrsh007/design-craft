@@ -1,0 +1,55 @@
+{
+ "id": "edx",
+ "name": "edX",
+ "url": "https://www.edx.org/",
+ "domain": "edx.org",
+ "sector": "education",
+ "subsector": "online-courses",
+ "country": "US",
+ "languages": [
+  "en",
+  "multi"
+ ],
+ "platform": "web",
+ "patterns": [
+  "course-catalog",
+  "learning-player",
+  "filters"
+ ],
+ "selection": {
+  "rationale_en": "University course catalogue; Open edX Paragon design system.",
+  "rationale_ar": "كتالوج مقررات جامعية؛ نظام Paragon من Open edX.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.edx.org/",
+    "label": "Official site"
+   },
+   {
+    "url": "https://github.com/openedx/paragon#readme",
+    "label": "Design system"
+   }
+  ]
+ },
+ "design_system": {
+  "name": "Paragon",
+  "docs_url": "https://github.com/openedx/paragon#readme",
+  "packages": [
+   "@openedx/paragon"
+  ],
+  "scope": "Open edX Paragon design system.",
+  "confidence": "Verified",
+  "evidence": "npm registry metadata (package exists; homepage field)"
+ },
+ "analysis": {
+  "depth": "measured",
+  "date": "2026-12-14",
+  "measurement": "data/measurements/edx.json",
+  "unavailable": [
+   "live-page-capture",
+   "imagery",
+   "page-structure"
+  ]
+ },
+ "metadata_confidence": "Inferred"
+}

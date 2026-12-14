@@ -1,0 +1,56 @@
+{
+ "id": "ebay",
+ "name": "eBay",
+ "url": "https://www.ebay.com/",
+ "domain": "ebay.com",
+ "sector": "commerce",
+ "subsector": "marketplace",
+ "country": "US",
+ "languages": [
+  "en",
+  "multi"
+ ],
+ "platform": "web",
+ "patterns": [
+  "product-grid",
+  "search",
+  "filters",
+  "checkout"
+ ],
+ "selection": {
+  "rationale_en": "Marketplace search, listing and checkout patterns; Skin CSS.",
+  "rationale_ar": "أنماط البحث والعروض والدفع في سوق إلكتروني؛ Skin CSS.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.ebay.com/",
+    "label": "Official site"
+   },
+   {
+    "url": "https://opensource.ebay.com/skin/",
+    "label": "Design system"
+   }
+  ]
+ },
+ "design_system": {
+  "name": "eBay Skin",
+  "docs_url": "https://opensource.ebay.com/skin/",
+  "packages": [
+   "@ebay/skin"
+  ],
+  "scope": "eBay Skin CSS framework.",
+  "confidence": "Verified",
+  "evidence": "npm registry metadata (package exists; homepage field)"
+ },
+ "analysis": {
+  "depth": "measured",
+  "date": "2026-12-14",
+  "measurement": "data/measurements/ebay.json",
+  "unavailable": [
+   "live-page-capture",
+   "imagery",
+   "page-structure"
+  ]
+ },
+ "metadata_confidence": "Inferred"
+}

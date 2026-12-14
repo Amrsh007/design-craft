@@ -1,0 +1,44 @@
+{
+ "id": "fermilab",
+ "name": "Fermilab",
+ "url": "https://www.fnal.gov/",
+ "domain": "fnal.gov",
+ "sector": "science",
+ "subsector": "particle-physics",
+ "country": "US",
+ "languages": [
+  "en"
+ ],
+ "platform": "web",
+ "patterns": [
+  "science-storytelling",
+  "news",
+  "research-programs"
+ ],
+ "selection": {
+  "rationale_en": "US particle physics laboratory site: research programmes and news.",
+  "rationale_ar": "موقع مختبر فيزياء الجسيمات الأمريكي: البرامج البحثية والأخبار.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.fnal.gov/",
+    "label": "Official site"
+   }
+  ]
+ },
+ "design_system": null,
+ "analysis": {
+  "depth": "page-structure",
+  "date": "2026-12-14",
+  "measurement": null,
+  "unavailable": [
+   "tokens",
+   "components",
+   "motion",
+   "imagery",
+   "live-page-capture"
+  ],
+  "pages": "data/pages/fermilab.json"
+ },
+ "metadata_confidence": "Inferred"
+}

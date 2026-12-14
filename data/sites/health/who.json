@@ -1,0 +1,50 @@
+{
+ "id": "who",
+ "name": "World Health Organization",
+ "url": "https://www.who.int/",
+ "domain": "who.int",
+ "sector": "health",
+ "subsector": "international-health",
+ "country": "INT",
+ "languages": [
+  "en",
+  "ar",
+  "fr",
+  "es",
+  "ru",
+  "zh"
+ ],
+ "platform": "web",
+ "patterns": [
+  "data-portal",
+  "fact-sheets",
+  "multilingual",
+  "rtl"
+ ],
+ "selection": {
+  "rationale_en": "Global health fact sheets and data in six languages, Arabic included.",
+  "rationale_ar": "صحائف وقائع وبيانات صحية عالمية بست لغات منها العربية.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.who.int/",
+    "label": "Official site"
+   }
+  ]
+ },
+ "design_system": null,
+ "analysis": {
+  "depth": "page-structure",
+  "date": "2026-12-14",
+  "measurement": null,
+  "unavailable": [
+   "tokens",
+   "components",
+   "motion",
+   "imagery",
+   "live-page-capture"
+  ],
+  "pages": "data/pages/who.json"
+ },
+ "metadata_confidence": "Inferred"
+}

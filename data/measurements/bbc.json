@@ -1,0 +1,154 @@
+{
+ "id": "bbc",
+ "confidence": "Measured",
+ "measured_at": "2026-12-14",
+ "method": "Downloaded the exact package version from the npm registry, checked its sha512 integrity, read the listed token files as text (never run), resolved references and computed every value. Colour roles are read from token names, so they are Inferred.",
+ "sources": [
+  {
+   "package": "@bbc/gel-foundations",
+   "version": "7.0.0",
+   "integrity": "sha512-dnpr98VF8ONcIH7peNLqfK3x9imNmULpbX5bNMYIEggacMJIZneu/8Wu/OPuYkuski5cleIfTgwyiLcM8rd0aA==",
+   "tarball": "https://registry.npmjs.org/@bbc/gel-foundations/-/gel-foundations-7.0.0.tgz",
+   "license": "Apache-2.0",
+   "homepage": "https://github.com/bbc/psammead/blob/latest/packages/utilities/gel-foundations/README.md",
+   "files": [
+    "package/src/breakpoints.js",
+    "package/src/scripts/latin-and-cyrillic.js",
+    "package/src/spacings.js",
+    "package/src/typography.js"
+   ]
+  }
+ ],
+ "counts": {
+  "tokens": 112,
+  "border-width": 0,
+  "breakpoint": 11,
+  "color": 0,
+  "duration": 0,
+  "easing": 0,
+  "font-family": 1,
+  "font-size": 45,
+  "font-weight": 0,
+  "letter-spacing": 0,
+  "line-height": 45,
+  "radius": 0,
+  "shadow": 0,
+  "spacing": 9,
+  "z-index": 0
+ },
+ "color": {
+  "unique": 0,
+  "token_count": 0,
+  "neutrals": 0,
+  "chromatic": 0,
+  "families": {},
+  "temperature": {},
+  "lightness_quartiles": null,
+  "chroma_quartiles": null,
+  "harmony": "achromatic",
+  "harmony_confidence": "Inferred",
+  "roles": {},
+  "role_notes": [],
+  "contrast": {},
+  "semantic_present": [],
+  "dark_theme_tokens": 0,
+  "palette": []
+ },
+ "typography": {
+  "families": [],
+  "arabic_family": null,
+  "mono_family": null,
+  "ui_family": null,
+  "sizes_px": [
+   12.0,
+   13.0,
+   14.0,
+   15.0,
+   16.0,
+   18.0,
+   20.0,
+   22.0,
+   24.0,
+   28.0,
+   32.0,
+   40.0,
+   44.0,
+   50.0,
+   52.0,
+   56.0,
+   60.0,
+   64.0,
+   76.0,
+   78.0,
+   96.0,
+   116.0,
+   140.0
+  ],
+  "size_count": 23,
+  "body_px_nearest_16": 16.0,
+  "scale_ratio": 1.1,
+  "weights": [],
+  "line_heights": [
+   16.0,
+   18.0,
+   20.0,
+   22.0,
+   24.0,
+   26.0,
+   28.0,
+   32.0,
+   36.0,
+   44.0,
+   48.0,
+   54.0,
+   60.0,
+   64.0,
+   72.0,
+   84.0,
+   104.0
+  ],
+  "letter_spacing": []
+ },
+ "spacing": {
+  "values_px": [
+   4.0,
+   8.0,
+   12.0,
+   16.0,
+   24.0,
+   32.0,
+   40.0,
+   48.0,
+   56.0
+  ],
+  "base_px": 4,
+  "on_4px_grid_pct": 100.0
+ },
+ "radius": {
+  "values_px": [],
+  "pill": false
+ },
+ "shadow": {
+  "count": 0,
+  "examples": []
+ },
+ "motion": {
+  "durations_ms": [],
+  "easings": []
+ },
+ "breakpoints_px": [
+  240.0,
+  399.0,
+  400.0,
+  599.0,
+  600.0,
+  1007.0,
+  1008.0,
+  1279.0,
+  1280.0
+ ],
+ "media_query_widths_px": [],
+ "z_index": [],
+ "border_widths_px": [],
+ "signals": {}
+}

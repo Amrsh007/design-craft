@@ -1,0 +1,516 @@
+{
+ "_about": "Design guidance per sector. These rules are design-craft's own guidance (confidence: Inferred), written from the patterns recorded in the site database and general UX practice. Measured figures per sector live in data/reports/sectors.json, built by: python3 scripts/sitedb.py report.",
+ "sectors": {
+  "health": {
+   "goals_en": [
+    "Let people find care, a condition or a service in one or two steps",
+    "Lower anxiety: calm colour, plain words, clear next step"
+   ],
+   "goals_ar": [
+    "الوصول إلى الرعاية أو الحالة أو الخدمة بخطوة أو خطوتين",
+    "تخفيف القلق: ألوان هادئة وكلمات واضحة وخطوة تالية بيّنة"
+   ],
+   "components": [
+    "service-finder",
+    "symptom-guidance",
+    "appointment-booking",
+    "doctor-directory",
+    "step-by-step-forms",
+    "alerts",
+    "condition-library"
+   ],
+   "color": "Low-chroma neutrals with one trustworthy accent (blue or teal); reserve red for real urgency and pair it with an icon and text.",
+   "type": "Body 16 to 19px, generous line height (1.5+), plain sans; never rely on weight alone for warnings.",
+   "density": "regular",
+   "geometry": "soft",
+   "motion": "Minimal; no motion that delays a task. Honour reduced motion.",
+   "accessibility": [
+    "AA contrast at minimum, AAA for body text where possible",
+    "Large tap targets (44px+) for older users",
+    "Error messages that say how to fix the problem"
+   ],
+   "avoid": [
+    "Stock-photo heroes above the task",
+    "Red as a brand colour",
+    "Dense tables on mobile"
+   ],
+   "icon_domains": [
+    "medical",
+    "communication",
+    "navigation"
+   ]
+  },
+  "engineering": {
+   "goals_en": [
+    "Show the work: projects, drawings, data and specs",
+    "Support long expert sessions in tools"
+   ],
+   "goals_ar": [
+    "إظهار العمل: المشاريع والمخططات والبيانات والمواصفات",
+    "دعم جلسات العمل الطويلة في الأدوات"
+   ],
+   "components": [
+    "project-portfolio",
+    "technical-specs",
+    "toolbar-panels",
+    "data-tables",
+    "3d-viewer",
+    "sidebar-navigation",
+    "digital-twin"
+   ],
+   "color": "Neutral greys carry the interface; one functional accent for selection and focus; status colours mapped to safety meanings.",
+   "type": "Compact sans for tools (13 to 14px UI), a mono face for values and units.",
+   "density": "compact",
+   "geometry": "sharp",
+   "motion": "Short (100 to 200ms) and functional; panels slide, nothing bounces.",
+   "accessibility": [
+    "Keyboard shortcuts with visible focus",
+    "Units and tolerances in text, not colour",
+    "Dark theme for long sessions"
+   ],
+   "avoid": [
+    "Decorative gradients over drawings",
+    "Hiding units",
+    "Low-contrast hairlines as the only separators"
+   ],
+   "icon_domains": [
+    "engineering",
+    "industrial",
+    "data-visualization"
+   ]
+  },
+  "sports": {
+   "goals_en": [
+    "Live state first: score, time, standing",
+    "Fast scanning of fixtures and results on a phone"
+   ],
+   "goals_ar": [
+    "الحالة المباشرة أولاً: النتيجة والوقت والترتيب",
+    "تصفح سريع للمباريات والنتائج على الهاتف"
+   ],
+   "components": [
+    "scoreboard-strip",
+    "live-scores",
+    "fixtures-results",
+    "standings",
+    "match-timeline",
+    "athlete-profiles",
+    "video-player"
+   ],
+   "color": "High-energy brand colour on dark or white; team colours appear as small accents, never as text on text.",
+   "type": "Condensed display for numbers and headlines; tabular figures for scores and tables.",
+   "density": "compact",
+   "geometry": "rounded",
+   "motion": "Live updates animate the changed value briefly; no autoplay video with sound.",
+   "accessibility": [
+    "Score changes announced to screen readers",
+    "Do not use team colour alone to tell sides apart"
+   ],
+   "avoid": [
+    "Carousels that hide live scores",
+    "Tiny tables on mobile"
+   ],
+   "icon_domains": [
+    "sports",
+    "media",
+    "data-visualization"
+   ]
+  },
+  "science": {
+   "goals_en": [
+    "Make evidence findable and citable",
+    "Explain complex ideas without dumbing them down"
+   ],
+   "goals_ar": [
+    "جعل الأدلة سهلة الإيجاد والاستشهاد",
+    "شرح الأفكار المعقدة دون تبسيط مخل"
+   ],
+   "components": [
+    "research-papers",
+    "figures",
+    "equations",
+    "data-portal",
+    "search",
+    "filters",
+    "interactive-graphs"
+   ],
+   "color": "Quiet neutrals so figures carry colour; colour-blind-safe data palettes.",
+   "type": "Serif or humanist sans for reading, real math typesetting, mono for code and data.",
+   "density": "regular",
+   "geometry": "sharp",
+   "motion": "Only to explain (step through a process); otherwise still.",
+   "accessibility": [
+    "Alt text and data tables behind charts",
+    "Readable equations (MathML or accessible text)"
+   ],
+   "avoid": [
+    "Rainbow colour maps",
+    "Text set in images"
+   ],
+   "icon_domains": [
+    "science",
+    "physics",
+    "data-visualization"
+   ]
+  },
+  "space": {
+   "goals_en": [
+    "Inspire, then inform: imagery leads to mission data",
+    "Operations tools stay readable in low light"
+   ],
+   "goals_ar": [
+    "الإلهام ثم المعلومة: الصور تقود إلى بيانات المهمة",
+    "أدوات التشغيل تبقى مقروءة في الإضاءة المنخفضة"
+   ],
+   "components": [
+    "mission-pages",
+    "full-bleed-media",
+    "timeline",
+    "star-map",
+    "status-indicators",
+    "live-stream",
+    "data-tables"
+   ],
+   "color": "Dark backgrounds that are not pure black; status colours follow a fixed severity scale.",
+   "type": "Clean geometric or grotesque sans; mono for telemetry.",
+   "density": "regular",
+   "geometry": "soft",
+   "motion": "Slow and calm for storytelling; none on operations dashboards.",
+   "accessibility": [
+    "Captions and transcripts for launch streams",
+    "Severity shown by shape and text as well as colour"
+   ],
+   "avoid": [
+    "Pure #000 with pure #FFF text at small sizes",
+    "Star-field backgrounds behind body text"
+   ],
+   "icon_domains": [
+    "astronomy",
+    "science",
+    "data-visualization"
+   ]
+  },
+  "earth-science": {
+   "goals_en": [
+    "Map first: place, time and layer controls",
+    "Alerts and forecasts readable at a glance"
+   ],
+   "goals_ar": [
+    "الخريطة أولاً: المكان والزمن وطبقات العرض",
+    "تنبيهات وتوقعات تقرأ بنظرة"
+   ],
+   "components": [
+    "interactive-maps",
+    "layer-switcher",
+    "time-controls",
+    "forecasts",
+    "alerts",
+    "earthquake-feeds",
+    "data-portal"
+   ],
+   "color": "Perceptual, colour-blind-safe scales for data; alert colours fixed by severity.",
+   "type": "Sans with tabular figures for readings and times.",
+   "density": "regular",
+   "geometry": "soft",
+   "motion": "Time-lapse with play, pause and scrub; never autoplay loops without control.",
+   "accessibility": [
+    "Legends always visible",
+    "Data available as a table or text forecast"
+   ],
+   "avoid": [
+    "Jet/rainbow colour maps",
+    "Map-only information"
+   ],
+   "icon_domains": [
+    "geology",
+    "navigation",
+    "data-visualization"
+   ]
+  },
+  "media": {
+   "goals_en": [
+    "Hierarchy of stories: lead, second tier, rest",
+    "Long reading with no clutter"
+   ],
+   "goals_ar": [
+    "تسلسل واضح للقصص: الرئيسية ثم الثانوية",
+    "قراءة طويلة دون ازدحام"
+   ],
+   "components": [
+    "editorial-layout",
+    "live-blog",
+    "long-form-reading",
+    "video-player",
+    "audio-player",
+    "section-colour-coding",
+    "paywall"
+   ],
+   "color": "Neutral page, strong brand mark, section colours as small keys.",
+   "type": "Serif headlines or body, measure 60 to 75 characters, clear byline and date.",
+   "density": "regular",
+   "geometry": "sharp",
+   "motion": "Rare; live updates mark new items without moving the page.",
+   "accessibility": [
+    "Captions for video",
+    "Ads and paywalls do not trap focus"
+   ],
+   "avoid": [
+    "Layout shift from late ads",
+    "Autoplay video with sound"
+   ],
+   "icon_domains": [
+    "media",
+    "communication"
+   ]
+  },
+  "finance": {
+   "goals_en": [
+    "Trust and clarity: fees, rates and totals before commitment",
+    "Fast, safe repeat tasks"
+   ],
+   "goals_ar": [
+    "الثقة والوضوح: الرسوم والأسعار والمجاميع قبل الالتزام",
+    "مهام متكررة سريعة وآمنة"
+   ],
+   "components": [
+    "currency-converter",
+    "pricing-transparency",
+    "market-data",
+    "tickers",
+    "data-tables",
+    "step-by-step-forms",
+    "dashboard"
+   ],
+   "color": "Calm neutral base, one brand accent; up and down never shown by red and green alone.",
+   "type": "Tabular figures everywhere money appears; clear hierarchy for totals.",
+   "density": "regular",
+   "geometry": "rounded",
+   "motion": "Confirmations and number changes only.",
+   "accessibility": [
+    "Plain-language fees",
+    "Time-outs announced with an option to extend"
+   ],
+   "avoid": [
+    "Hidden fees",
+    "Dark patterns in consent"
+   ],
+   "icon_domains": [
+    "finance",
+    "security",
+    "data-visualization"
+   ]
+  },
+  "industry": {
+   "goals_en": [
+    "Show products and capability with proof",
+    "Configure, compare, then contact or buy"
+   ],
+   "goals_ar": [
+    "عرض المنتجات والقدرات مع الدليل",
+    "التهيئة والمقارنة ثم التواصل أو الشراء"
+   ],
+   "components": [
+    "product-configurator",
+    "product-hero",
+    "technical-specs",
+    "comparison-table",
+    "service-directory",
+    "shipment-tracking"
+   ],
+   "color": "Brand colour used sparingly against strong neutrals; industrial UIs map status colours to standards.",
+   "type": "Engineered sans; condensed for specs and labels.",
+   "density": "regular",
+   "geometry": "sharp",
+   "motion": "Product reveals on scroll, kept short.",
+   "accessibility": [
+    "Specs as real tables",
+    "Configurator usable by keyboard"
+   ],
+   "avoid": [
+    "Video-only product pages",
+    "Low-contrast thin type over photos"
+   ],
+   "icon_domains": [
+    "industrial",
+    "transportation",
+    "engineering"
+   ]
+  },
+  "technology": {
+   "goals_en": [
+    "Explain what it does in one screen",
+    "Docs and product UI that scale"
+   ],
+   "goals_ar": [
+    "شرح ما يفعله المنتج في شاشة واحدة",
+    "توثيق وواجهات قابلة للتوسع"
+   ],
+   "components": [
+    "documentation",
+    "code-blocks",
+    "search",
+    "sidebar-navigation",
+    "pricing-table",
+    "dashboard",
+    "status-indicators"
+   ],
+   "color": "Neutral system with one brand accent; full light and dark themes.",
+   "type": "System or grotesque sans, mono for code.",
+   "density": "regular",
+   "geometry": "soft",
+   "motion": "Micro-interactions 100 to 250ms.",
+   "accessibility": [
+    "Keyboard-first tools",
+    "Copy buttons labelled"
+   ],
+   "avoid": [
+    "Hero animation that hides what the product does"
+   ],
+   "icon_domains": [
+    "technology",
+    "security",
+    "communication"
+   ]
+  },
+  "education": {
+   "goals_en": [
+    "Find a course or answer quickly",
+    "Keep learners oriented: progress and next step"
+   ],
+   "goals_ar": [
+    "إيجاد المقرر أو الإجابة بسرعة",
+    "إبقاء المتعلم على المسار: التقدم والخطوة التالية"
+   ],
+   "components": [
+    "course-catalog",
+    "learning-player",
+    "progress-tracking",
+    "exercises",
+    "search",
+    "filters"
+   ],
+   "color": "Friendly but not childish; accessible accents for subjects.",
+   "type": "Readable body 16 to 18px; clear headings for structure.",
+   "density": "regular",
+   "geometry": "rounded",
+   "motion": "Encouraging feedback, brief.",
+   "accessibility": [
+    "Captions and transcripts",
+    "Works on low-end phones and slow networks"
+   ],
+   "avoid": [
+    "Gamification that hides content"
+   ],
+   "icon_domains": [
+    "education",
+    "communication"
+   ]
+  },
+  "government": {
+   "goals_en": [
+    "Start the service; one thing per page",
+    "Work for everyone, including assistive tech and slow networks"
+   ],
+   "goals_ar": [
+    "بدء الخدمة؛ أمر واحد في كل صفحة",
+    "العمل للجميع بما في ذلك التقنيات المساعدة والشبكات البطيئة"
+   ],
+   "components": [
+    "step-by-step-forms",
+    "service-finder",
+    "eligibility-checker",
+    "search",
+    "alerts",
+    "bilingual"
+   ],
+   "color": "Restrained palette; strong focus state; colour never the only signal.",
+   "type": "Large, plain sans; short lines.",
+   "density": "airy",
+   "geometry": "sharp",
+   "motion": "None beyond feedback.",
+   "accessibility": [
+    "WCAG 2.2 AA as a legal floor",
+    "Error summary at the top of forms"
+   ],
+   "avoid": [
+    "Marketing language",
+    "Hidden requirements before the start button"
+   ],
+   "icon_domains": [
+    "navigation",
+    "communication",
+    "security"
+   ]
+  },
+  "commerce": {
+   "goals_en": [
+    "Find, compare, buy with confidence",
+    "Clear price, delivery and returns"
+   ],
+   "goals_ar": [
+    "البحث والمقارنة والشراء بثقة",
+    "وضوح السعر والتوصيل والإرجاع"
+   ],
+   "components": [
+    "product-grid",
+    "filters",
+    "checkout",
+    "ratings",
+    "booking",
+    "listings"
+   ],
+   "color": "Neutral canvas so products carry colour; one action colour for buy.",
+   "type": "Clear price hierarchy; tabular figures for prices.",
+   "density": "compact",
+   "geometry": "rounded",
+   "motion": "Add-to-cart feedback only.",
+   "accessibility": [
+    "Filters operable by keyboard",
+    "Price and stock announced"
+   ],
+   "avoid": [
+    "Fake urgency timers",
+    "Pre-ticked add-ons"
+   ],
+   "icon_domains": [
+    "business",
+    "finance",
+    "transportation"
+   ]
+  },
+  "culture": {
+   "goals_en": [
+    "Let the works speak: large images, little chrome",
+    "Plan a visit"
+   ],
+   "goals_ar": [
+    "ترك الأعمال تتكلم: صور كبيرة وواجهة خفيفة",
+    "تخطيط الزيارة"
+   ],
+   "components": [
+    "collection-search",
+    "zoomable-images",
+    "ticketing",
+    "timeline",
+    "image-gallery"
+   ],
+   "color": "Near-white or near-black neutral around artworks.",
+   "type": "Elegant serif or refined sans; generous spacing.",
+   "density": "airy",
+   "geometry": "sharp",
+   "motion": "Slow fades; image zoom under user control.",
+   "accessibility": [
+    "Descriptions for artworks",
+    "Zoom by keyboard"
+   ],
+   "avoid": [
+    "Coloured frames that distort artworks"
+   ],
+   "icon_domains": [
+    "media",
+    "navigation",
+    "education"
+   ]
+  }
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "id": "siemens",
+ "name": "Siemens",
+ "url": "https://www.siemens.com/",
+ "domain": "siemens.com",
+ "sector": "industry",
+ "subsector": "industrial-automation",
+ "country": "DE",
+ "languages": [
+  "en",
+  "de",
+  "multi"
+ ],
+ "platform": "web",
+ "patterns": [
+  "dashboard",
+  "data-tables",
+  "high-density",
+  "dark-ui",
+  "sidebar-navigation"
+ ],
+ "selection": {
+  "rationale_en": "Industrial software UI system (iX) for automation dashboards and HMI-style tools.",
+  "rationale_ar": "نظام واجهات البرمجيات الصناعية iX للوحات الأتمتة وأدوات شبيهة بلوحات التشغيل.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.siemens.com/",
+    "label": "Official site"
+   },
+   {
+    "url": "https://ix.siemens.io",
+    "label": "Design system"
+   }
+  ]
+ },
+ "design_system": {
+  "name": "Siemens Industrial Experience (iX)",
+  "docs_url": "https://ix.siemens.io",
+  "packages": [
+   "@siemens/ix"
+  ],
+  "scope": "iX is Siemens' design system for industrial software products, not the corporate siemens.com marketing site.",
+  "confidence": "Verified",
+  "evidence": "npm registry metadata (package exists; homepage field)"
+ },
+ "analysis": {
+  "depth": "measured",
+  "date": "2026-12-14",
+  "measurement": "data/measurements/siemens.json",
+  "unavailable": [
+   "live-page-capture",
+   "imagery",
+   "page-structure"
+  ]
+ },
+ "metadata_confidence": "Inferred"
+}

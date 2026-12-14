@@ -1,0 +1,47 @@
+{
+ "id": "airbus",
+ "name": "Airbus",
+ "url": "https://www.airbus.com/",
+ "domain": "airbus.com",
+ "sector": "industry",
+ "subsector": "aerospace",
+ "country": "FR",
+ "languages": [
+  "en",
+  "fr",
+  "de",
+  "es"
+ ],
+ "platform": "web",
+ "patterns": [
+  "product-hero",
+  "technical-specs",
+  "editorial-layout"
+ ],
+ "selection": {
+  "rationale_en": "Aircraft families with technical data pages and corporate storytelling.",
+  "rationale_ar": "عائلات الطائرات مع صفحات بيانات فنية وسرد مؤسسي.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.airbus.com/",
+    "label": "Official site"
+   }
+  ]
+ },
+ "design_system": null,
+ "analysis": {
+  "depth": "page-structure",
+  "date": "2026-12-14",
+  "measurement": null,
+  "unavailable": [
+   "tokens",
+   "components",
+   "motion",
+   "imagery",
+   "live-page-capture"
+  ],
+  "pages": "data/pages/airbus.json"
+ },
+ "metadata_confidence": "Inferred"
+}

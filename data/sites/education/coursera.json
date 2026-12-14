@@ -1,0 +1,47 @@
+{
+ "id": "coursera",
+ "name": "Coursera",
+ "url": "https://www.coursera.org/",
+ "domain": "coursera.org",
+ "sector": "education",
+ "subsector": "online-courses",
+ "country": "US",
+ "languages": [
+  "en",
+  "ar",
+  "multi"
+ ],
+ "platform": "web",
+ "patterns": [
+  "course-catalog",
+  "search",
+  "filters",
+  "learning-player"
+ ],
+ "selection": {
+  "rationale_en": "Course search and learning player, with Arabic content.",
+  "rationale_ar": "بحث المقررات ومشغل التعلم مع محتوى عربي.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.coursera.org/",
+    "label": "Official site"
+   }
+  ]
+ },
+ "design_system": null,
+ "analysis": {
+  "depth": "page-structure",
+  "date": "2026-12-14",
+  "measurement": null,
+  "unavailable": [
+   "tokens",
+   "components",
+   "motion",
+   "imagery",
+   "live-page-capture"
+  ],
+  "pages": "data/pages/coursera.json"
+ },
+ "metadata_confidence": "Inferred"
+}

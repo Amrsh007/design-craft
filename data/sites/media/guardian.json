@@ -1,0 +1,56 @@
+{
+ "id": "guardian",
+ "name": "The Guardian",
+ "url": "https://www.theguardian.com/",
+ "domain": "theguardian.com",
+ "sector": "media",
+ "subsector": "news",
+ "country": "GB",
+ "languages": [
+  "en"
+ ],
+ "platform": "web",
+ "patterns": [
+  "editorial-layout",
+  "long-form-reading",
+  "live-blog",
+  "section-colour-coding",
+  "accessibility-first"
+ ],
+ "selection": {
+  "rationale_en": "Section-coded editorial grid with an open, published design system.",
+  "rationale_ar": "شبكة تحريرية مرمّزة بالألوان حسب القسم مع نظام تصميم منشور.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.theguardian.com/",
+    "label": "Official site"
+   },
+   {
+    "url": "https://github.com/guardian/csnx#readme",
+    "label": "Design system"
+   }
+  ]
+ },
+ "design_system": {
+  "name": "Source design system",
+  "docs_url": "https://github.com/guardian/csnx#readme",
+  "packages": [
+   "@guardian/source"
+  ],
+  "scope": "The Guardian's public design system used across theguardian.com.",
+  "confidence": "Verified",
+  "evidence": "npm registry metadata (package exists; homepage field)"
+ },
+ "analysis": {
+  "depth": "measured",
+  "date": "2026-12-14",
+  "measurement": "data/measurements/guardian.json",
+  "unavailable": [
+   "live-page-capture",
+   "imagery",
+   "page-structure"
+  ]
+ },
+ "metadata_confidence": "Inferred"
+}

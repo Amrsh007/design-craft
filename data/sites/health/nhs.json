@@ -1,0 +1,56 @@
+{
+ "id": "nhs",
+ "name": "NHS website",
+ "url": "https://www.nhs.uk/",
+ "domain": "nhs.uk",
+ "sector": "health",
+ "subsector": "public-health-service",
+ "country": "GB",
+ "languages": [
+  "en"
+ ],
+ "platform": "web",
+ "patterns": [
+  "service-finder",
+  "symptom-guidance",
+  "step-by-step-forms",
+  "accessibility-first",
+  "plain-language"
+ ],
+ "selection": {
+  "rationale_en": "Plain-language health information and services with a mature public design system.",
+  "rationale_ar": "معلومات وخدمات صحية بلغة واضحة مع نظام تصميم عام ناضج.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.nhs.uk/",
+    "label": "Official site"
+   },
+   {
+    "url": "https://nhsuk.github.io/nhsuk-frontend/",
+    "label": "Design system"
+   }
+  ]
+ },
+ "design_system": {
+  "name": "NHS.UK frontend",
+  "docs_url": "https://nhsuk.github.io/nhsuk-frontend/",
+  "packages": [
+   "nhsuk-frontend"
+  ],
+  "scope": "The NHS digital service manual frontend used on nhs.uk.",
+  "confidence": "Verified",
+  "evidence": "npm registry metadata (package exists; homepage field)"
+ },
+ "analysis": {
+  "depth": "measured",
+  "date": "2026-12-14",
+  "measurement": "data/measurements/nhs.json",
+  "unavailable": [
+   "live-page-capture",
+   "imagery",
+   "page-structure"
+  ]
+ },
+ "metadata_confidence": "Inferred"
+}

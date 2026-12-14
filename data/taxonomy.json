@@ -1,0 +1,274 @@
+{
+ "_about": "Shared vocabulary for the site database. Sector ids match data/sites/<sector>/. Group letters follow the research brief (A to L).",
+ "sectors": [
+  {
+   "id": "sports",
+   "group": "A",
+   "en": "Sports",
+   "ar": "الرياضة"
+  },
+  {
+   "id": "media",
+   "group": "B",
+   "en": "Media and news",
+   "ar": "الإعلام والأخبار"
+  },
+  {
+   "id": "health",
+   "group": "C",
+   "en": "Health and medicine",
+   "ar": "الصحة والطب"
+  },
+  {
+   "id": "industry",
+   "group": "D",
+   "en": "Industry and manufacturing",
+   "ar": "الصناعة والتصنيع"
+  },
+  {
+   "id": "engineering",
+   "group": "E",
+   "en": "Engineering and architecture",
+   "ar": "الهندسة والعمارة"
+  },
+  {
+   "id": "science",
+   "group": "F",
+   "en": "Science and physics",
+   "ar": "العلوم والفيزياء"
+  },
+  {
+   "id": "earth-science",
+   "group": "G",
+   "en": "Geology and earth sciences",
+   "ar": "الجيولوجيا وعلوم الأرض"
+  },
+  {
+   "id": "space",
+   "group": "H",
+   "en": "Astronomy and space",
+   "ar": "الفلك والفضاء"
+  },
+  {
+   "id": "technology",
+   "group": "I",
+   "en": "Technology and software",
+   "ar": "التقنية والبرمجيات"
+  },
+  {
+   "id": "finance",
+   "group": "J",
+   "en": "Finance and banking",
+   "ar": "المال والمصارف"
+  },
+  {
+   "id": "education",
+   "group": "K",
+   "en": "Education",
+   "ar": "التعليم"
+  },
+  {
+   "id": "government",
+   "group": "L",
+   "en": "Government and public services",
+   "ar": "الحكومة والخدمات العامة"
+  },
+  {
+   "id": "commerce",
+   "group": "L",
+   "en": "Commerce and services",
+   "ar": "التجارة والخدمات"
+  },
+  {
+   "id": "culture",
+   "group": "L",
+   "en": "Culture and heritage",
+   "ar": "الثقافة والتراث"
+  }
+ ],
+ "depths": [
+  {
+   "id": "measured",
+   "en": "Tokens measured from the site's published design-system package",
+   "ar": "رموز مقيسة من حزمة نظام التصميم المنشورة"
+  },
+  {
+   "id": "page-structure",
+   "en": "Home page labels read as text (navigation, sections, features)",
+   "ar": "عناصر الصفحة الرئيسية مقروءة كنص"
+  },
+  {
+   "id": "registry",
+   "en": "Listed with sources only; the page could not be read",
+   "ar": "مسجل مع المصادر فقط؛ تعذرت قراءة الصفحة"
+  }
+ ],
+ "confidence": [
+  {
+   "id": "Verified",
+   "en": "Read directly from the source named in the record",
+   "ar": "مقروء مباشرة من المصدر المذكور"
+  },
+  {
+   "id": "Measured",
+   "en": "Computed from files that were downloaded and checked",
+   "ar": "محسوب من ملفات تم تنزيلها والتحقق منها"
+  },
+  {
+   "id": "Inferred",
+   "en": "A judgement from names or patterns; check before relying on it",
+   "ar": "استنتاج من الأسماء أو الأنماط؛ يُتحقق منه قبل الاعتماد عليه"
+  },
+  {
+   "id": "Unavailable",
+   "en": "Could not be read; the reason is recorded",
+   "ar": "تعذرت قراءته؛ السبب مسجل"
+  }
+ ],
+ "page_types": [
+  "home",
+  "article",
+  "product",
+  "listing",
+  "dashboard",
+  "form",
+  "search-results",
+  "profile",
+  "checkout",
+  "documentation",
+  "map",
+  "data-viewer",
+  "live-event",
+  "landing"
+ ],
+ "geometry": {
+  "sharp": "median radius 0 to 2px",
+  "soft": "median radius 3 to 6px",
+  "rounded": "median radius 7 to 16px",
+  "very-rounded": "median radius above 16px",
+  "pill": "has a full-pill radius token"
+ },
+ "density": {
+  "compact": "spacing base 2px or many values under 8px, body under 15px",
+  "regular": "4px or 8px base, body 15 to 17px",
+  "airy": "body 18px or more, or most spacing values above 24px"
+ },
+ "icon_domains": [
+  {
+   "id": "business",
+   "en": "Business",
+   "ar": "الأعمال"
+  },
+  {
+   "id": "medical",
+   "en": "Medical",
+   "ar": "الطب"
+  },
+  {
+   "id": "engineering",
+   "en": "Engineering",
+   "ar": "الهندسة"
+  },
+  {
+   "id": "science",
+   "en": "Science",
+   "ar": "العلوم"
+  },
+  {
+   "id": "physics",
+   "en": "Physics",
+   "ar": "الفيزياء"
+  },
+  {
+   "id": "astronomy",
+   "en": "Astronomy",
+   "ar": "الفلك"
+  },
+  {
+   "id": "geology",
+   "en": "Geology",
+   "ar": "الجيولوجيا"
+  },
+  {
+   "id": "sports",
+   "en": "Sports",
+   "ar": "الرياضة"
+  },
+  {
+   "id": "finance",
+   "en": "Finance",
+   "ar": "المال"
+  },
+  {
+   "id": "media",
+   "en": "Media",
+   "ar": "الإعلام"
+  },
+  {
+   "id": "education",
+   "en": "Education",
+   "ar": "التعليم"
+  },
+  {
+   "id": "navigation",
+   "en": "Navigation",
+   "ar": "التنقل"
+  },
+  {
+   "id": "communication",
+   "en": "Communication",
+   "ar": "التواصل"
+  },
+  {
+   "id": "data-visualization",
+   "en": "Data visualization",
+   "ar": "عرض البيانات"
+  },
+  {
+   "id": "industrial",
+   "en": "Industrial",
+   "ar": "الصناعة"
+  },
+  {
+   "id": "transportation",
+   "en": "Transportation",
+   "ar": "النقل"
+  },
+  {
+   "id": "technology",
+   "en": "Technology",
+   "ar": "التقنية"
+  },
+  {
+   "id": "security",
+   "en": "Security",
+   "ar": "الأمان"
+  }
+ ],
+ "icon_libraries": [
+  {
+   "id": "lucide",
+   "bundled": true,
+   "license": "ISC",
+   "url": "https://lucide.dev"
+  },
+  {
+   "id": "tabler",
+   "bundled": false,
+   "license": "MIT",
+   "url": "https://tabler.io/icons"
+  },
+  {
+   "id": "phosphor",
+   "bundled": false,
+   "license": "MIT",
+   "url": "https://phosphoricons.com"
+  },
+  {
+   "id": "material-symbols",
+   "bundled": false,
+   "license": "Apache-2.0",
+   "url": "https://fonts.google.com/icons"
+  }
+ ]
+}

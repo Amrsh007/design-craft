@@ -1,0 +1,56 @@
+{
+ "id": "autodesk",
+ "name": "Autodesk",
+ "url": "https://www.autodesk.com/",
+ "domain": "autodesk.com",
+ "sector": "engineering",
+ "subsector": "cad-bim-software",
+ "country": "US",
+ "languages": [
+  "en",
+  "multi"
+ ],
+ "platform": "web",
+ "patterns": [
+  "product-hero",
+  "pricing-table",
+  "dark-ui",
+  "toolbar-panels"
+ ],
+ "selection": {
+  "rationale_en": "CAD/BIM software maker; HIG covers its desktop and web product UI.",
+  "rationale_ar": "صانع برمجيات CAD/BIM؛ دليل HIG يغطي واجهات منتجاته.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.autodesk.com/",
+    "label": "Official site"
+   },
+   {
+    "url": "https://github.com/Autodesk/hig#readme",
+    "label": "Design system"
+   }
+  ]
+ },
+ "design_system": {
+  "name": "Autodesk HIG",
+  "docs_url": "https://github.com/Autodesk/hig#readme",
+  "packages": [
+   "@hig/theme-data"
+  ],
+  "scope": "HIG theme data for Autodesk product interfaces.",
+  "confidence": "Verified",
+  "evidence": "npm registry metadata (package exists; homepage field)"
+ },
+ "analysis": {
+  "depth": "measured",
+  "date": "2026-12-14",
+  "measurement": "data/measurements/autodesk.json",
+  "unavailable": [
+   "live-page-capture",
+   "imagery",
+   "page-structure"
+  ]
+ },
+ "metadata_confidence": "Inferred"
+}

@@ -1,0 +1,45 @@
+{
+ "id": "nasa-earthdata",
+ "name": "NASA Earthdata",
+ "url": "https://www.earthdata.nasa.gov/",
+ "domain": "earthdata.nasa.gov",
+ "sector": "earth-science",
+ "subsector": "remote-sensing",
+ "country": "US",
+ "languages": [
+  "en"
+ ],
+ "platform": "web",
+ "patterns": [
+  "data-portal",
+  "search",
+  "filters",
+  "interactive-maps"
+ ],
+ "selection": {
+  "rationale_en": "Earth observation data discovery with search and filters.",
+  "rationale_ar": "اكتشاف بيانات رصد الأرض مع البحث والتصفية.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.earthdata.nasa.gov/",
+    "label": "Official site"
+   }
+  ]
+ },
+ "design_system": null,
+ "analysis": {
+  "depth": "page-structure",
+  "date": "2026-12-14",
+  "measurement": null,
+  "unavailable": [
+   "tokens",
+   "components",
+   "motion",
+   "imagery",
+   "live-page-capture"
+  ],
+  "pages": "data/pages/nasa-earthdata.json"
+ },
+ "metadata_confidence": "Inferred"
+}

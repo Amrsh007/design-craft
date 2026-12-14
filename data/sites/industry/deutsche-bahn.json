@@ -1,0 +1,56 @@
+{
+ "id": "deutsche-bahn",
+ "name": "Deutsche Bahn",
+ "url": "https://www.bahn.de/",
+ "domain": "bahn.de",
+ "sector": "industry",
+ "subsector": "rail-transport",
+ "country": "DE",
+ "languages": [
+  "de",
+  "en"
+ ],
+ "platform": "web",
+ "patterns": [
+  "journey-planner",
+  "timetables",
+  "ticketing",
+  "step-by-step-forms"
+ ],
+ "selection": {
+  "rationale_en": "Journey planner, timetables and ticket booking for a national railway.",
+  "rationale_ar": "مخطط رحلات وجداول مواعيد وحجز تذاكر لسكك حديد وطنية.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.bahn.de/",
+    "label": "Official site"
+   },
+   {
+    "url": "https://www.npmjs.com/package/@db-ux/core-foundations",
+    "label": "Design system"
+   }
+  ]
+ },
+ "design_system": {
+  "name": "DB UX Design System",
+  "docs_url": "https://www.npmjs.com/package/@db-ux/core-foundations",
+  "packages": [
+   "@db-ux/core-foundations"
+  ],
+  "scope": "DB UX design system foundations.",
+  "confidence": "Verified",
+  "evidence": "npm registry metadata (package exists; homepage field)"
+ },
+ "analysis": {
+  "depth": "measured",
+  "date": "2026-12-14",
+  "measurement": "data/measurements/deutsche-bahn.json",
+  "unavailable": [
+   "live-page-capture",
+   "imagery",
+   "page-structure"
+  ]
+ },
+ "metadata_confidence": "Inferred"
+}

@@ -1,0 +1,45 @@
+{
+ "id": "esa",
+ "name": "European Space Agency",
+ "url": "https://www.esa.int/",
+ "domain": "esa.int",
+ "sector": "space",
+ "subsector": "space-agency",
+ "country": "INT",
+ "languages": [
+  "en",
+  "multi"
+ ],
+ "platform": "web",
+ "patterns": [
+  "mission-pages",
+  "image-gallery",
+  "multilingual"
+ ],
+ "selection": {
+  "rationale_en": "Mission and science content for a multinational agency.",
+  "rationale_ar": "محتوى البعثات والعلوم لوكالة متعددة الجنسيات.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.esa.int/",
+    "label": "Official site"
+   }
+  ]
+ },
+ "design_system": null,
+ "analysis": {
+  "depth": "page-structure",
+  "date": "2026-12-14",
+  "measurement": null,
+  "unavailable": [
+   "tokens",
+   "components",
+   "motion",
+   "imagery",
+   "live-page-capture"
+  ],
+  "pages": "data/pages/esa.json"
+ },
+ "metadata_confidence": "Inferred"
+}

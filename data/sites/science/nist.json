@@ -1,0 +1,44 @@
+{
+ "id": "nist",
+ "name": "NIST",
+ "url": "https://www.nist.gov/",
+ "domain": "nist.gov",
+ "sector": "science",
+ "subsector": "metrology-standards",
+ "country": "US",
+ "languages": [
+  "en"
+ ],
+ "platform": "web",
+ "patterns": [
+  "data-portal",
+  "research-papers",
+  "search"
+ ],
+ "selection": {
+  "rationale_en": "Standards and measurement science, with reference data portals.",
+  "rationale_ar": "علوم القياس والمعايير مع بوابات بيانات مرجعية.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.nist.gov/",
+    "label": "Official site"
+   }
+  ]
+ },
+ "design_system": null,
+ "analysis": {
+  "depth": "page-structure",
+  "date": "2026-12-14",
+  "measurement": null,
+  "unavailable": [
+   "tokens",
+   "components",
+   "motion",
+   "imagery",
+   "live-page-capture"
+  ],
+  "pages": "data/pages/nist.json"
+ },
+ "metadata_confidence": "Inferred"
+}

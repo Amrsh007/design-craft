@@ -1,0 +1,18 @@
+{
+ "id": "abb",
+ "url": "https://new.abb.com/",
+ "confidence": "Verified",
+ "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
+ "retrieved_at": "2026-12-14 11:06 UTC",
+ "status": "ok",
+ "top_nav": [],
+ "sections": [
+  "ENABLING INDUSTRIES TO BE MORE SUSTAINABLE AND RESOURCE-EFFI",
+  "A GLOBAL TECHNOLOGY LEADER IN ELECTRIFICATION AND AUTOMATION",
+  "LATEST NEWS",
+  "LEADING WITH TECHNOLOGY"
+ ],
+ "features": [],
+ "language_options": [],
+ "note": "302 redirect to https://www.abb.com/global/en (same organisation) followed; stored copy; no navigation labels returned"
+}

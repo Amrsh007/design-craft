@@ -1,0 +1,46 @@
+{
+ "id": "espn",
+ "name": "ESPN",
+ "url": "https://www.espn.com/",
+ "domain": "espn.com",
+ "sector": "sports",
+ "subsector": "sports-media",
+ "country": "US",
+ "languages": [
+  "en"
+ ],
+ "platform": "web",
+ "patterns": [
+  "live-scores",
+  "scoreboard-strip",
+  "high-density",
+  "video-player",
+  "editorial-layout"
+ ],
+ "selection": {
+  "rationale_en": "Score strip plus news layout: a reference for very high information density.",
+  "rationale_ar": "شريط نتائج مع تخطيط أخبار: مرجع لكثافة معلومات عالية جداً.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.espn.com/",
+    "label": "Official site"
+   }
+  ]
+ },
+ "design_system": null,
+ "analysis": {
+  "depth": "page-structure",
+  "date": "2026-12-14",
+  "measurement": null,
+  "unavailable": [
+   "tokens",
+   "components",
+   "motion",
+   "imagery",
+   "live-page-capture"
+  ],
+  "pages": "data/pages/espn.json"
+ },
+ "metadata_confidence": "Inferred"
+}

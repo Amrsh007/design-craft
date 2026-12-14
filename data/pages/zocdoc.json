@@ -1,0 +1,36 @@
+{
+ "id": "zocdoc",
+ "url": "https://www.zocdoc.com/",
+ "confidence": "Verified",
+ "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
+ "retrieved_at": "2026-12-14 18:58 UTC",
+ "status": "ok",
+ "top_nav": [
+  "Home",
+  "How it works",
+  "About us",
+  "Press",
+  "Careers",
+  "Help"
+ ],
+ "sections": [
+  "Book local doctors who take your insurance",
+  "Find an in-network doctor from over 10,000 insurance plans",
+  "Top-rated primary care doctors",
+  "Dentists with the shortest wait time",
+  "Common visit reasons",
+  "Let's get you a doc who gets you",
+  "Thousands of providers. One app.",
+  "Are you a practice interested in filling your calendar?",
+  "We’re trusted by top health systems",
+  "Find doctors and dentists by city",
+  "Join us, and help transform healthcare for everyone."
+ ],
+ "features": [
+  "search box",
+  "sign-in link",
+  "footer sitemap"
+ ],
+ "language_options": [],
+ "note": "no retrieved_at in note (time of fetch used); booking only partly present (Book online buttons, no form fields)"
+}

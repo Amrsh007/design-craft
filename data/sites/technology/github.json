@@ -1,0 +1,56 @@
+{
+ "id": "github",
+ "name": "GitHub",
+ "url": "https://github.com/",
+ "domain": "github.com",
+ "sector": "technology",
+ "subsector": "developer-tools",
+ "country": "US",
+ "languages": [
+  "en"
+ ],
+ "platform": "web",
+ "patterns": [
+  "code-blocks",
+  "data-tables",
+  "sidebar-navigation",
+  "dark-ui",
+  "high-density"
+ ],
+ "selection": {
+  "rationale_en": "Developer platform with Primer, a mature multi-theme token system.",
+  "rationale_ar": "منصة مطورين مع Primer، نظام رموز ناضج متعدد السمات.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://github.com/",
+    "label": "Official site"
+   },
+   {
+    "url": "https://primer.style/",
+    "label": "Design system"
+   }
+  ]
+ },
+ "design_system": {
+  "name": "Primer",
+  "docs_url": "https://primer.style/",
+  "packages": [
+   "@primer/primitives"
+  ],
+  "scope": "Primer primitives used across github.com.",
+  "confidence": "Verified",
+  "evidence": "npm registry metadata (package exists; homepage field)"
+ },
+ "analysis": {
+  "depth": "measured",
+  "date": "2026-12-14",
+  "measurement": "data/measurements/github.json",
+  "unavailable": [
+   "live-page-capture",
+   "imagery",
+   "page-structure"
+  ]
+ },
+ "metadata_confidence": "Inferred"
+}

@@ -1,0 +1,27 @@
+{
+ "id": "maersk",
+ "url": "https://www.maersk.com/",
+ "confidence": "Verified",
+ "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
+ "retrieved_at": "2026-12-14 18:58 UTC",
+ "status": "ok",
+ "top_nav": [],
+ "sections": [
+  "Clear borders with confidence",
+  "Middle East Situation",
+  "How to get started",
+  "Ready to book?",
+  "Become a logistics expert",
+  "Be ready for anything to go all the way",
+  "Logistics services and solutions",
+  "The Maersk East-West Network",
+  "Industry sectors",
+  "Latest insights",
+  "Latest news"
+ ],
+ "features": [
+  "search box"
+ ],
+ "language_options": [],
+ "note": "no retrieved_at in note (time of fetch used); no top nav returned, only tabs Transport, Store, Clear & Protect, Logistics Management, Solutions; search is tracking and office search fields; video not confirmed"
+}

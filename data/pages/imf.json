@@ -1,0 +1,30 @@
+{
+ "id": "imf",
+ "url": "https://www.imf.org/",
+ "confidence": "Verified",
+ "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
+ "retrieved_at": null,
+ "status": "ok",
+ "top_nav": [
+  "Watch",
+  "Read More",
+  "Country Focus"
+ ],
+ "sections": [
+  "Press Briefing Transcript: Julie Kozack, Director, Communica",
+  "July 3, 2025",
+  "Islamic Republic of Mauritania: IMF Executive Board Complete",
+  "Press Briefing Transcript: IMF Executive Board Completes Fou",
+  "IMF Executive Board Completes the Second Reviews Under the E",
+  "IMF Executive Board Concludes 2025 Article IV Consultation w",
+  "IMF Executive Board Completes the Fourth Review Under the Ex",
+  "Sri Lanka: Fourth Review Under the Extended Arrangement Unde",
+  "Austria: 2025 Article IV Consultation-Press Release; and Sta",
+  "April 2025",
+  "Regional Economic Outlooks",
+  "June 2025"
+ ],
+ "features": [],
+ "language_options": [],
+ "note": "stored copy, retrieved_at unknown, content appears dated (July 2025); nav labels look like section links, not the real menu; footer links not a confirmed sitemap"
+}

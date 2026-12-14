@@ -1,0 +1,47 @@
+{
+ "id": "strava",
+ "name": "Strava",
+ "url": "https://www.strava.com/",
+ "domain": "strava.com",
+ "sector": "sports",
+ "subsector": "fitness-tracking",
+ "country": "US",
+ "languages": [
+  "en",
+  "multi"
+ ],
+ "platform": "web",
+ "patterns": [
+  "activity-feed",
+  "maps",
+  "charts",
+  "segments",
+  "mobile-first"
+ ],
+ "selection": {
+  "rationale_en": "Activity maps, segment charts and social feed for athletes.",
+  "rationale_ar": "خرائط النشاط ورسوم المقاطع وتغذية اجتماعية للرياضيين.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.strava.com/",
+    "label": "Official site"
+   }
+  ]
+ },
+ "design_system": null,
+ "analysis": {
+  "depth": "page-structure",
+  "date": "2026-12-14",
+  "measurement": null,
+  "unavailable": [
+   "tokens",
+   "components",
+   "motion",
+   "imagery",
+   "live-page-capture"
+  ],
+  "pages": "data/pages/strava.json"
+ },
+ "metadata_confidence": "Inferred"
+}

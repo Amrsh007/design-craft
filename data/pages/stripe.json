@@ -1,0 +1,31 @@
+{
+ "id": "stripe",
+ "url": "https://stripe.com/",
+ "confidence": "Verified",
+ "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
+ "retrieved_at": "2026-12-14 00:11 UTC",
+ "status": "ok",
+ "top_nav": [
+  "Products",
+  "Solutions",
+  "Developers",
+  "Resources",
+  "Pricing",
+  "Sign in"
+ ],
+ "sections": [
+  "Financial infrastructure to grow your revenue.",
+  "Flexible solutions for every business model.",
+  "The backbone of global commerce",
+  "Powering businesses of all sizes.",
+  "Reliable, extensible infrastructure for every stack.",
+  "What's happening"
+ ],
+ "features": [
+  "sign-in link",
+  "newsletter signup",
+  "footer sitemap"
+ ],
+ "language_options": [],
+ "note": "stored copy; footer shows United States(English) text only; video is a YouTube link; static data-visualisation image, not an interactive chart"
+}

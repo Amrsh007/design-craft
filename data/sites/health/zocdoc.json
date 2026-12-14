@@ -1,0 +1,45 @@
+{
+ "id": "zocdoc",
+ "name": "Zocdoc",
+ "url": "https://www.zocdoc.com/",
+ "domain": "zocdoc.com",
+ "sector": "health",
+ "subsector": "appointment-booking",
+ "country": "US",
+ "languages": [
+  "en"
+ ],
+ "platform": "web",
+ "patterns": [
+  "appointment-booking",
+  "search",
+  "filters",
+  "availability-calendar"
+ ],
+ "selection": {
+  "rationale_en": "Doctor search and real-time appointment slot booking.",
+  "rationale_ar": "البحث عن طبيب وحجز مواعيد متاحة لحظياً.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.zocdoc.com/",
+    "label": "Official site"
+   }
+  ]
+ },
+ "design_system": null,
+ "analysis": {
+  "depth": "page-structure",
+  "date": "2026-12-14",
+  "measurement": null,
+  "unavailable": [
+   "tokens",
+   "components",
+   "motion",
+   "imagery",
+   "live-page-capture"
+  ],
+  "pages": "data/pages/zocdoc.json"
+ },
+ "metadata_confidence": "Inferred"
+}

@@ -1,0 +1,48 @@
+{
+ "id": "mayo-clinic",
+ "name": "Mayo Clinic",
+ "url": "https://www.mayoclinic.org/",
+ "domain": "mayoclinic.org",
+ "sector": "health",
+ "subsector": "hospital",
+ "country": "US",
+ "languages": [
+  "en",
+  "es",
+  "ar",
+  "zh"
+ ],
+ "platform": "web",
+ "patterns": [
+  "appointment-booking",
+  "condition-library",
+  "doctor-directory",
+  "multilingual"
+ ],
+ "selection": {
+  "rationale_en": "Hospital site with a large condition library and appointment requests, including an Arabic section.",
+  "rationale_ar": "موقع مستشفى بمكتبة أمراض واسعة وطلب مواعيد مع قسم عربي.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.mayoclinic.org/",
+    "label": "Official site"
+   }
+  ]
+ },
+ "design_system": null,
+ "analysis": {
+  "depth": "page-structure",
+  "date": "2026-12-14",
+  "measurement": null,
+  "unavailable": [
+   "tokens",
+   "components",
+   "motion",
+   "imagery",
+   "live-page-capture"
+  ],
+  "pages": "data/pages/mayo-clinic.json"
+ },
+ "metadata_confidence": "Inferred"
+}

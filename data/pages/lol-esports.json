@@ -1,0 +1,19 @@
+{
+ "id": "lol-esports",
+ "url": "https://lolesports.com/",
+ "confidence": "Verified",
+ "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
+ "retrieved_at": "2026-12-14 06:09 UTC",
+ "status": "ok",
+ "top_nav": [
+  "SCHEDULE",
+  "NEWS"
+ ],
+ "sections": [
+  "NEWS",
+  "Global Power Rankings"
+ ],
+ "features": [],
+ "language_options": [],
+ "note": "stored copy; match scores listed but no live label; schedule shown as a list"
+}

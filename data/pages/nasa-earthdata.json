@@ -1,0 +1,18 @@
+{
+ "id": "nasa-earthdata",
+ "url": "https://www.earthdata.nasa.gov/",
+ "confidence": "Verified",
+ "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
+ "retrieved_at": null,
+ "status": "ok",
+ "top_nav": [],
+ "sections": [
+  "Browse Data by Topic",
+  "New on Earthdata",
+  "Open Science",
+  "Earth Science Data Systems 2025 Fiscal Year Highlights"
+ ],
+ "features": [],
+ "language_options": [],
+ "note": "stored copy, retrieved_at unknown; no navigation labels returned"
+}

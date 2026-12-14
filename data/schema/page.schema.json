@@ -1,0 +1,74 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "design-craft/page",
+ "title": "Home page structure read as text",
+ "type": "object",
+ "required": [
+  "id",
+  "url",
+  "confidence",
+  "method",
+  "status",
+  "top_nav",
+  "sections",
+  "features",
+  "language_options"
+ ],
+ "properties": {
+  "id": {
+   "type": "string"
+  },
+  "url": {
+   "type": "string",
+   "pattern": "^https://"
+  },
+  "confidence": {
+   "enum": [
+    "Verified",
+    "Unavailable"
+   ]
+  },
+  "method": {
+   "type": "string"
+  },
+  "retrieved_at": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "status": {
+   "enum": [
+    "ok",
+    "failed"
+   ]
+  },
+  "top_nav": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "sections": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "features": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "language_options": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "note": {
+   "type": "string"
+  }
+ }
+}

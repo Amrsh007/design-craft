@@ -1,0 +1,56 @@
+{
+ "id": "european-commission",
+ "name": "European Commission",
+ "url": "https://commission.europa.eu/",
+ "domain": "commission.europa.eu",
+ "sector": "government",
+ "subsector": "international-government",
+ "country": "INT",
+ "languages": [
+  "en",
+  "multi"
+ ],
+ "platform": "web",
+ "patterns": [
+  "multilingual",
+  "service-finder",
+  "editorial-layout",
+  "accessibility-first"
+ ],
+ "selection": {
+  "rationale_en": "24-language institutional site on the Europa Component Library.",
+  "rationale_ar": "موقع مؤسسي بـ24 لغة على مكتبة مكونات Europa.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://commission.europa.eu/",
+    "label": "Official site"
+   },
+   {
+    "url": "https://github.com/ec-europa/europa-component-library",
+    "label": "Design system"
+   }
+  ]
+ },
+ "design_system": {
+  "name": "Europa Component Library",
+  "docs_url": "https://github.com/ec-europa/europa-component-library",
+  "packages": [
+   "@ecl/preset-ec"
+  ],
+  "scope": "ECL, EC preset.",
+  "confidence": "Verified",
+  "evidence": "npm registry metadata (package exists; homepage field)"
+ },
+ "analysis": {
+  "depth": "measured",
+  "date": "2026-12-14",
+  "measurement": "data/measurements/european-commission.json",
+  "unavailable": [
+   "live-page-capture",
+   "imagery",
+   "page-structure"
+  ]
+ },
+ "metadata_confidence": "Inferred"
+}

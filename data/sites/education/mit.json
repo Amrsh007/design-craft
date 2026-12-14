@@ -1,0 +1,44 @@
+{
+ "id": "mit",
+ "name": "MIT",
+ "url": "https://www.mit.edu/",
+ "domain": "mit.edu",
+ "sector": "education",
+ "subsector": "university",
+ "country": "US",
+ "languages": [
+  "en"
+ ],
+ "platform": "web",
+ "patterns": [
+  "editorial-layout",
+  "research-news",
+  "directory"
+ ],
+ "selection": {
+  "rationale_en": "University home with research news and directories.",
+  "rationale_ar": "صفحة جامعة مع أخبار الأبحاث والأدلة.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.mit.edu/",
+    "label": "Official site"
+   }
+  ]
+ },
+ "design_system": null,
+ "analysis": {
+  "depth": "page-structure",
+  "date": "2026-12-14",
+  "measurement": null,
+  "unavailable": [
+   "tokens",
+   "components",
+   "motion",
+   "imagery",
+   "live-page-capture"
+  ],
+  "pages": "data/pages/mit.json"
+ },
+ "metadata_confidence": "Inferred"
+}

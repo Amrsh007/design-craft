@@ -1,0 +1,46 @@
+{
+ "id": "premier-league",
+ "url": "https://www.premierleague.com/",
+ "confidence": "Verified",
+ "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
+ "retrieved_at": "2026-12-14 11:15 UTC",
+ "status": "ok",
+ "top_nav": [
+  "Matches",
+  "Table",
+  "Statistics",
+  "Fantasy",
+  "News",
+  "Injuries",
+  "Games & Trivia",
+  "Players",
+  "Clubs",
+  "Video",
+  "The Archive",
+  "More"
+ ],
+ "sections": [
+  "Premier League Home Page",
+  "Matchweek 15",
+  "Watch 2026/27 match highlights",
+  "Games, Quizzes & Polls",
+  "Hall of Fame",
+  "From The Clubs",
+  "Fantasy Premier League",
+  "Award winners",
+  "Suggested video",
+  "Watch The Archive",
+  "More than a Game",
+  "Premier League"
+ ],
+ "features": [
+  "footer sitemap"
+ ],
+ "language_options": [
+  "English",
+  "Español",
+  "ع",
+  "Thai"
+ ],
+ "note": "stored copy; languages are footer links, no separate selector control; video only by headings, no player; sign-in only in page source"
+}

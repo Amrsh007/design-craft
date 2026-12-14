@@ -1,0 +1,39 @@
+{
+ "id": "ecmwf",
+ "url": "https://www.ecmwf.int/",
+ "confidence": "Verified",
+ "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
+ "retrieved_at": "2026-12-13 23:10 UTC",
+ "status": "ok",
+ "top_nav": [
+  "About",
+  "Forecasts",
+  "Computing",
+  "Research",
+  "Learning",
+  "Publications"
+ ],
+ "sections": [
+  "Advancing global NWP through international collaboration",
+  "Forecast charts and data",
+  "Datasets",
+  "Accessing forecasts",
+  "Serving meteorology",
+  "Contributing to European Programmes",
+  "Working with space agencies",
+  "Supporting WMO programmes",
+  "Workshops and education",
+  "About",
+  "Forecasts",
+  "Computing"
+ ],
+ "features": [
+  "search box",
+  "sign-in link",
+  "data table",
+  "chart",
+  "footer sitemap"
+ ],
+ "language_options": [],
+ "note": "stored copy"
+}

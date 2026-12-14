@@ -1,0 +1,34 @@
+{
+ "id": "nasdaq",
+ "url": "https://www.nasdaq.com/",
+ "confidence": "Verified",
+ "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
+ "retrieved_at": "2026-12-14 18:56 UTC",
+ "status": "ok",
+ "top_nav": [
+  "Products",
+  "Markets",
+  "Insights",
+  "About",
+  "Login"
+ ],
+ "sections": [
+  "Nasdaq Indexes",
+  "Technology That Powers the Global Financial System",
+  "Products & Services",
+  "Top Insights from Nasdaq",
+  "Market Calendar",
+  "Trusted to Power the World's Financial System",
+  "Nasdaq Newsroom"
+ ],
+ "features": [
+  "search box",
+  "sign-in link",
+  "video",
+  "data table",
+  "cookie banner",
+  "footer sitemap"
+ ],
+ "language_options": [],
+ "note": "live fetch, no retrieved_at in note (time of fetch used); data tables were empty placeholders (Data is currently not available); newsletter is a link only"
+}

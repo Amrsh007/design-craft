@@ -1,0 +1,55 @@
+{
+ "id": "ubuntu",
+ "name": "Ubuntu",
+ "url": "https://ubuntu.com/",
+ "domain": "ubuntu.com",
+ "sector": "technology",
+ "subsector": "operating-system",
+ "country": "GB",
+ "languages": [
+  "en"
+ ],
+ "platform": "web",
+ "patterns": [
+  "documentation",
+  "product-hero",
+  "pricing-table",
+  "forms"
+ ],
+ "selection": {
+  "rationale_en": "Canonical's Vanilla framework for ubuntu.com and its docs.",
+  "rationale_ar": "إطار Vanilla من Canonical لموقع ubuntu.com ووثائقه.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://ubuntu.com/",
+    "label": "Official site"
+   },
+   {
+    "url": "https://vanillaframework.io/",
+    "label": "Design system"
+   }
+  ]
+ },
+ "design_system": {
+  "name": "Vanilla framework",
+  "docs_url": "https://vanillaframework.io/",
+  "packages": [
+   "vanilla-framework"
+  ],
+  "scope": "Vanilla framework by Canonical.",
+  "confidence": "Verified",
+  "evidence": "npm registry metadata (package exists; homepage field)"
+ },
+ "analysis": {
+  "depth": "measured",
+  "date": "2026-12-14",
+  "measurement": "data/measurements/ubuntu.json",
+  "unavailable": [
+   "live-page-capture",
+   "imagery",
+   "page-structure"
+  ]
+ },
+ "metadata_confidence": "Inferred"
+}

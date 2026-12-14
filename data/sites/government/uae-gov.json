@@ -1,0 +1,56 @@
+{
+ "id": "uae-gov",
+ "name": "UAE Government portal",
+ "url": "https://u.ae/",
+ "domain": "u.ae",
+ "sector": "government",
+ "subsector": "national-government",
+ "country": "AE",
+ "languages": [
+  "ar",
+  "en"
+ ],
+ "platform": "web",
+ "patterns": [
+  "rtl",
+  "bilingual",
+  "service-finder",
+  "step-by-step-forms"
+ ],
+ "selection": {
+  "rationale_en": "Bilingual Arabic/English government portal on the UAE design system.",
+  "rationale_ar": "بوابة حكومية ثنائية اللغة عربي/إنجليزي على نظام التصميم الإماراتي.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://u.ae/",
+    "label": "Official site"
+   },
+   {
+    "url": "https://www.tdra.ae/",
+    "label": "Design system"
+   }
+  ]
+ },
+ "design_system": {
+  "name": "AEGov design system",
+  "docs_url": "https://www.tdra.ae/",
+  "packages": [
+   "@aegov/design-system"
+  ],
+  "scope": "UAE government design system package (TDRA).",
+  "confidence": "Verified",
+  "evidence": "npm registry metadata (package exists; homepage field)"
+ },
+ "analysis": {
+  "depth": "measured",
+  "date": "2026-12-14",
+  "measurement": "data/measurements/uae-gov.json",
+  "unavailable": [
+   "live-page-capture",
+   "imagery",
+   "page-structure"
+  ]
+ },
+ "metadata_confidence": "Inferred"
+}

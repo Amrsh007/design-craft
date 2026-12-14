@@ -1,0 +1,55 @@
+{
+ "id": "bbc-arabic",
+ "name": "BBC News Arabic",
+ "url": "https://www.bbc.com/arabic",
+ "domain": "bbc.com",
+ "sector": "media",
+ "subsector": "news",
+ "country": "GB",
+ "languages": [
+  "ar"
+ ],
+ "platform": "web",
+ "patterns": [
+  "rtl",
+  "editorial-layout",
+  "multiscript-typography",
+  "video-player"
+ ],
+ "selection": {
+  "rationale_en": "Arabic-first news product from BBC World Service, with per-script type settings.",
+  "rationale_ar": "منتج أخبار عربي أولاً من BBC World Service مع إعدادات خط لكل نظام كتابة.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.bbc.com/arabic",
+    "label": "Official site"
+   },
+   {
+    "url": "https://github.com/bbc/psammead/blob/latest/packages/utilities/psammead-styles/README.md",
+    "label": "Design system"
+   }
+  ]
+ },
+ "design_system": {
+  "name": "Psammead styles",
+  "docs_url": "https://github.com/bbc/psammead/blob/latest/packages/utilities/psammead-styles/README.md",
+  "packages": [
+   "@bbc/psammead-styles"
+  ],
+  "scope": "Styles of BBC World Service sites, Arabic included.",
+  "confidence": "Verified",
+  "evidence": "npm registry metadata (package exists; homepage field)"
+ },
+ "analysis": {
+  "depth": "measured",
+  "date": "2026-12-14",
+  "measurement": "data/measurements/bbc-arabic.json",
+  "unavailable": [
+   "live-page-capture",
+   "imagery",
+   "page-structure"
+  ]
+ },
+ "metadata_confidence": "Inferred"
+}

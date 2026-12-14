@@ -1,0 +1,23 @@
+{
+ "id": "stellarium-web",
+ "url": "https://stellarium-web.org/",
+ "confidence": "Verified",
+ "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
+ "retrieved_at": "2026-12-13 23:32 UTC",
+ "status": "ok",
+ "top_nav": [
+  "Products",
+  "About",
+  "Blog",
+  "Support",
+  "Privacy",
+  "Terms"
+ ],
+ "sections": [
+  "StellariumWeb",
+  "Could not show the Online Star Map"
+ ],
+ "features": [],
+ "language_options": [],
+ "note": "302 redirect to https://stellarium.com/sky (same Stellarium project) followed; stored copy; star map did not render (Web Assembly error)"
+}

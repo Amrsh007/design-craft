@@ -1,0 +1,57 @@
+{
+ "id": "kiwi",
+ "name": "Kiwi.com",
+ "url": "https://www.kiwi.com/",
+ "domain": "kiwi.com",
+ "sector": "commerce",
+ "subsector": "travel-booking",
+ "country": "CZ",
+ "languages": [
+  "en",
+  "multi",
+  "ar"
+ ],
+ "platform": "web",
+ "patterns": [
+  "booking",
+  "search",
+  "filters",
+  "itinerary-timeline"
+ ],
+ "selection": {
+  "rationale_en": "Travel search and booking flows on the Orbit design system.",
+  "rationale_ar": "مسارات البحث عن السفر والحجز على نظام Orbit.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.kiwi.com/",
+    "label": "Official site"
+   },
+   {
+    "url": "https://orbit.kiwi/",
+    "label": "Design system"
+   }
+  ]
+ },
+ "design_system": {
+  "name": "Orbit",
+  "docs_url": "https://orbit.kiwi/",
+  "packages": [
+   "@kiwicom/orbit-design-tokens"
+  ],
+  "scope": "Kiwi.com Orbit design tokens.",
+  "confidence": "Verified",
+  "evidence": "npm registry metadata (package exists; homepage field)"
+ },
+ "analysis": {
+  "depth": "measured",
+  "date": "2026-12-14",
+  "measurement": "data/measurements/kiwi.json",
+  "unavailable": [
+   "live-page-capture",
+   "imagery",
+   "page-structure"
+  ]
+ },
+ "metadata_confidence": "Inferred"
+}

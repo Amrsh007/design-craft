@@ -1,0 +1,38 @@
+{
+ "id": "formula1",
+ "url": "https://www.formula1.com/",
+ "confidence": "Verified",
+ "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
+ "retrieved_at": "2026-12-14 16:58 UTC",
+ "status": "ok",
+ "top_nav": [
+  "Schedule",
+  "Results",
+  "Standings",
+  "Drivers",
+  "Teams",
+  "F1 Unlocked"
+ ],
+ "sections": [
+  "F1 Homepage",
+  "MUST WATCH",
+  "EDITOR'S PICKS",
+  "2027 CALENDAR",
+  "2026 Season",
+  "2026 HIGHLIGHTS",
+  "OUR PARTNERS",
+  "Download the Official F1 App",
+  "Quick Links",
+  "Legal & compliance",
+  "Guidelines & preferences",
+  "Support & corporate"
+ ],
+ "features": [
+  "sign-in link",
+  "video",
+  "data table",
+  "footer sitemap"
+ ],
+ "language_options": [],
+ "note": "stored copy; data table is 2026 driver standings; Live Timing is a link only"
+}

@@ -1,0 +1,56 @@
+{
+ "id": "telekom",
+ "name": "Deutsche Telekom",
+ "url": "https://www.telekom.de/",
+ "domain": "telekom.de",
+ "sector": "commerce",
+ "subsector": "telecommunications",
+ "country": "DE",
+ "languages": [
+  "de",
+  "en"
+ ],
+ "platform": "web",
+ "patterns": [
+  "product-grid",
+  "pricing-table",
+  "comparison-table",
+  "forms"
+ ],
+ "selection": {
+  "rationale_en": "Telecom tariffs and comparison with the Scale design system.",
+  "rationale_ar": "باقات الاتصالات والمقارنة بنظام Scale.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.telekom.de/",
+    "label": "Official site"
+   },
+   {
+    "url": "https://github.com/telekom/scale",
+    "label": "Design system"
+   }
+  ]
+ },
+ "design_system": {
+  "name": "Scale",
+  "docs_url": "https://github.com/telekom/scale",
+  "packages": [
+   "@telekom/scale-components"
+  ],
+  "scope": "Deutsche Telekom Scale design system.",
+  "confidence": "Verified",
+  "evidence": "npm registry metadata (package exists; homepage field)"
+ },
+ "analysis": {
+  "depth": "measured",
+  "date": "2026-12-14",
+  "measurement": "data/measurements/telekom.json",
+  "unavailable": [
+   "live-page-capture",
+   "imagery",
+   "page-structure"
+  ]
+ },
+ "metadata_confidence": "Inferred"
+}

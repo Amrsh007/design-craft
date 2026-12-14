@@ -1,0 +1,389 @@
+{
+ "_about": "Exact package versions measured. sitedb.py measure re-downloads these versions and checks the sha512 integrity, so a re-run reproduces the same numbers. Use --update to move to the latest versions.",
+ "packages": {
+  "@adobe/spectrum-tokens": {
+   "version": "15.9.1",
+   "tarball": "https://registry.npmjs.org/@adobe/spectrum-tokens/-/spectrum-tokens-15.9.1.tgz",
+   "integrity": "sha512-Kbvm6X+IoioeO47W9T2SaHJXzEjdcdmyc/zmOzgDFT4cc1LuzJDabE4SEWnF+mFywYjC/PDWSZmQo1xk/hJXRA==",
+   "license": "Apache-2.0",
+   "homepage": "https://github.com/adobe/spectrum-design-data/tree/main/packages/tokens#readme",
+   "fetched": "2026-12-14"
+  },
+  "@aegov/design-system": {
+   "version": "3.0.7",
+   "tarball": "https://registry.npmjs.org/@aegov/design-system/-/design-system-3.0.7.tgz",
+   "integrity": "sha512-96AqtOiCj69SSFjPiN/2AGVJ16/g+wkxiYJzzhVCHSLC+SzDNgCbnTNSqIqY8TwRi8NrLiSiftOYYantB0woew==",
+   "license": "MIT",
+   "homepage": "https://www.tdra.ae/",
+   "fetched": "2026-12-14"
+  },
+  "@astrouxds/tokens": {
+   "version": "1.14.0",
+   "tarball": "https://registry.npmjs.org/@astrouxds/tokens/-/tokens-1.14.0.tgz",
+   "integrity": "sha512-65U0bMyOEzIXPmV/N+K8TaLsoX0CjPM6jkstiZBxCfdSTBZLOrSpO1NHj97cujx8gI7/1ey6qsr+H6xHBuvGaA==",
+   "license": null,
+   "homepage": "https://www.astrouxds.com",
+   "fetched": "2026-12-14"
+  },
+  "@atlaskit/tokens": {
+   "version": "20.15.1",
+   "tarball": "https://registry.npmjs.org/@atlaskit/tokens/-/tokens-20.15.1.tgz",
+   "integrity": "sha512-d0XQlLAdZtLz33iI0Md/EuPqIJ7yGRyA8S3L3GHSwwmALx+/4mqLlj5w8ot6b5oNqwUhBLuzlftBwdmrvx5WQA==",
+   "license": "Apache-2.0",
+   "homepage": "https://atlassian.design/components/tokens",
+   "fetched": "2026-12-14"
+  },
+  "@bbc/gel-foundations": {
+   "version": "7.0.0",
+   "tarball": "https://registry.npmjs.org/@bbc/gel-foundations/-/gel-foundations-7.0.0.tgz",
+   "integrity": "sha512-dnpr98VF8ONcIH7peNLqfK3x9imNmULpbX5bNMYIEggacMJIZneu/8Wu/OPuYkuski5cleIfTgwyiLcM8rd0aA==",
+   "license": "Apache-2.0",
+   "homepage": "https://github.com/bbc/psammead/blob/latest/packages/utilities/gel-foundations/README.md",
+   "fetched": "2026-12-14"
+  },
+  "@bbc/psammead-styles": {
+   "version": "8.1.1",
+   "tarball": "https://registry.npmjs.org/@bbc/psammead-styles/-/psammead-styles-8.1.1.tgz",
+   "integrity": "sha512-N4t3IdAx+Y3rKQ0P5yeDZsG4Roz5qmPW+WJwu/MB2zx7EUCRrDn7FedU0jQ3DwJbQy70C4EeZhLL3VCjTTetrw==",
+   "license": "Apache-2.0",
+   "homepage": "https://github.com/bbc/psammead/blob/latest/packages/utilities/psammead-styles/README.md",
+   "fetched": "2026-12-14"
+  },
+  "@carbon/styles": {
+   "version": "1.121.0",
+   "tarball": "https://registry.npmjs.org/@carbon/styles/-/styles-1.121.0.tgz",
+   "integrity": "sha512-a50z8Zy763zy4VD1+p/vuZVLzXXOyD1+5ipFtCd2eEqrnj7VThsIQyC+RUwMQ414OUYEACPmP1SXgWI2XVwjQw==",
+   "license": "Apache-2.0",
+   "homepage": "https://github.com/carbon-design-system/carbon#readme",
+   "fetched": "2026-12-14"
+  },
+  "@cmsgov/design-system": {
+   "version": "18.2.0",
+   "tarball": "https://registry.npmjs.org/@cmsgov/design-system/-/design-system-18.2.0.tgz",
+   "integrity": "sha512-s7/UxVg2jMg6ruhgarK6kVu2LV2PwLWGreBLFW6m70Fn2t53YcsELMXNR4EK7ypq4yrFI2Rr1iN6F6j+QSMi9w==",
+   "license": "SEE LICENSE IN LICENSE.md",
+   "homepage": "https://github.com/CMSgov/design-system#readme",
+   "fetched": "2026-12-14"
+  },
+  "@db-ux/core-foundations": {
+   "version": "6.7.0",
+   "tarball": "https://registry.npmjs.org/@db-ux/core-foundations/-/core-foundations-6.7.0.tgz",
+   "integrity": "sha512-nCG5qqYjpWYfxyR2klGBB+KTpKMaFSwgiyxDeWSNkmuHwARMl8qIIu0xYriCR6akex5dB1Ac4MP5GWkFjNz4Sw==",
+   "license": "Apache-2.0",
+   "homepage": null,
+   "fetched": "2026-12-14"
+  },
+  "@department-of-veterans-affairs/css-library": {
+   "version": "0.39.3",
+   "tarball": "https://registry.npmjs.org/@department-of-veterans-affairs/css-library/-/css-library-0.39.3.tgz",
+   "integrity": "sha512-XI791kkstDU5k7cL5ZkYHDIkXPaxpbZ1vuW+gEvw1JqWB4l1BcsBkWsmSZjzrtDQH7uePlIU0EYpsQ16cPycSQ==",
+   "license": null,
+   "homepage": null,
+   "fetched": "2026-12-14"
+  },
+  "@ebay/skin": {
+   "version": "19.40.2",
+   "tarball": "https://registry.npmjs.org/@ebay/skin/-/skin-19.40.2.tgz",
+   "integrity": "sha512-4rg0f5426CGfn/lvKQ5nqYbnN4jO8LEgU90gCbUYAy2wcIg/e7UeJSAKocZ3iBTn/ub+9o+VhNq5cFStP8wQgw==",
+   "license": "MIT",
+   "homepage": "https://opensource.ebay.com/skin/",
+   "fetched": "2026-12-14"
+  },
+  "@ecl/preset-ec": {
+   "version": "5.5.0",
+   "tarball": "https://registry.npmjs.org/@ecl/preset-ec/-/preset-ec-5.5.0.tgz",
+   "integrity": "sha512-b5vJuEp/m+jceCn/+a2rXIQvt+N6GIAnqRzZmrm+7V7Z/Fcy2hFLtBA/FK1U2ZZ3AlfpAWdGdZqhQ1wmxd1Psg==",
+   "license": "EUPL-1.2",
+   "homepage": "https://github.com/ec-europa/europa-component-library",
+   "fetched": "2026-12-14"
+  },
+  "@economist/design-system": {
+   "version": "7.42.1",
+   "tarball": "https://registry.npmjs.org/@economist/design-system/-/design-system-7.42.1.tgz",
+   "integrity": "sha512-0Lc4x84D3ivDNtE75kdJ64YkAMe07fcfnRbzldlosYDw5nrXEiU10DjtvS8YGQ4JB8QS74wsTVYZaHWV0uzFmA==",
+   "license": "",
+   "homepage": "https://github.com/EconomistDigitalSolutions/design-system#readme",
+   "fetched": "2026-12-14"
+  },
+  "@elastic/eui-theme-borealis": {
+   "version": "8.4.0",
+   "tarball": "https://registry.npmjs.org/@elastic/eui-theme-borealis/-/eui-theme-borealis-8.4.0.tgz",
+   "integrity": "sha512-6PWQxV0dhZBOvrIikomPBRcrJ0+f7m6GnKyAT/77qMij8m84pNofuz3QERgkMVVfGlAKdzTCn4dy6zUl5uSG4Q==",
+   "license": "SEE LICENSE IN LICENSE.txt",
+   "homepage": "https://github.com/elastic/eui#readme",
+   "fetched": "2026-12-14"
+  },
+  "@equinor/eds-tokens": {
+   "version": "2.3.2",
+   "tarball": "https://registry.npmjs.org/@equinor/eds-tokens/-/eds-tokens-2.3.2.tgz",
+   "integrity": "sha512-XdLnBF0TwjhGAEWRmz2mO4eagiZ7x3uoMzpvr3XE3tUyOA7Oh2UBbDGx4wfmd3DTDPut+gVnyed5w/HcRsR6CQ==",
+   "license": "MIT",
+   "homepage": "https://eds.equinor.com",
+   "fetched": "2026-12-14"
+  },
+  "@esri/calcite-design-tokens": {
+   "version": "4.2.0",
+   "tarball": "https://registry.npmjs.org/@esri/calcite-design-tokens/-/calcite-design-tokens-4.2.0.tgz",
+   "integrity": "sha512-TEdT1ptJ54Fogxr5MjuGQg5YVIjJWzll8hTgz14aSCiDsR02zsLBMDZONzl2UFghwP8f1zAtlRp86rHNnfAHmg==",
+   "license": "SEE LICENSE.md",
+   "homepage": null,
+   "fetched": "2026-12-14"
+  },
+  "@financial-times/o-colors": {
+   "version": "6.7.1",
+   "tarball": "https://registry.npmjs.org/@financial-times/o-colors/-/o-colors-6.7.1.tgz",
+   "integrity": "sha512-MRDKS7hg/JRd4rBxCo1zjt90Bqvk66/r9E/W2HgenJckTsG3MwMU8ttsF3JolHqvfU4HxGiIRGfxl69H5TI8CQ==",
+   "license": "MIT",
+   "homepage": "https://registry.origami.ft.com/components/o-colors",
+   "fetched": "2026-12-14"
+  },
+  "@financial-times/o-spacing": {
+   "version": "3.2.6",
+   "tarball": "https://registry.npmjs.org/@financial-times/o-spacing/-/o-spacing-3.2.6.tgz",
+   "integrity": "sha512-JnstLQ1teEqT3sPg5p2Y17WmBr0O8Ag1XRrkySJ18IlkFql03o/sF+KzbOHEUgBMn91zUz+WEb1pa5Tbhxx2dA==",
+   "license": "MIT",
+   "homepage": "https://registry.origami.ft.com/components/o-spacing",
+   "fetched": "2026-12-14"
+  },
+  "@financial-times/o-typography": {
+   "version": "7.7.2",
+   "tarball": "https://registry.npmjs.org/@financial-times/o-typography/-/o-typography-7.7.2.tgz",
+   "integrity": "sha512-hdEn5pCMlJIBLRR7CVp4IafJ9hCFV+YF1FkbIG1pUxd6CuUIBsTlo8SSlz0OKS+Nj9R4oMHamO10/mWQq9IBag==",
+   "license": "MIT",
+   "homepage": "https://registry.origami.ft.com/components/o-typography",
+   "fetched": "2026-12-14"
+  },
+  "@fluentui/tokens": {
+   "version": "1.0.0-alpha.25",
+   "tarball": "https://registry.npmjs.org/@fluentui/tokens/-/tokens-1.0.0-alpha.25.tgz",
+   "integrity": "sha512-4CiBaJELy/aJV0Gjkw9kZwd4fmUnm5jyvYrTbngHmT31vCMcSZ9gcm1yzJUc5/QtIZ4rEXctXJ4cXE+EQxQxZw==",
+   "license": "MIT",
+   "homepage": "https://github.com/microsoft/fluentui#readme",
+   "fetched": "2026-12-14"
+  },
+  "@guardian/source": {
+   "version": "14.0.0",
+   "tarball": "https://registry.npmjs.org/@guardian/source/-/source-14.0.0.tgz",
+   "integrity": "sha512-B7mrmy2IgxP8CwktFmdjKMAW+x2/PDLQvimHPYL6wN54ezkLmlrv+gFz3hwaA43jugUOgla6sotlmnoMA9Bupw==",
+   "license": "Apache-2.0",
+   "homepage": "https://github.com/guardian/csnx#readme",
+   "fetched": "2026-12-14"
+  },
+  "@hashicorp/design-system-tokens": {
+   "version": "6.0.1",
+   "tarball": "https://registry.npmjs.org/@hashicorp/design-system-tokens/-/design-system-tokens-6.0.1.tgz",
+   "integrity": "sha512-cEj07B3z86h37MIJnAXDG3/M2jOKr7VrvJ94OPZBcrAjNxTwUS4t6v+cLue9Q1H6tcIey7srIIdDHJsWh4g8yQ==",
+   "license": "MPL-2.0",
+   "homepage": null,
+   "fetched": "2026-12-14"
+  },
+  "@hig/theme-data": {
+   "version": "3.4.2",
+   "tarball": "https://registry.npmjs.org/@hig/theme-data/-/theme-data-3.4.2.tgz",
+   "integrity": "sha512-SqP9P6O4100xLA202HFdeU5T2XpXHc3Vqp6TqLDVNw5CKCGwKLPEfD1bWWfd57jSxqFdSNNOAUsdx4L9YcMqfQ==",
+   "license": "Apache-2.0",
+   "homepage": "https://github.com/Autodesk/hig#readme",
+   "fetched": "2026-12-14"
+  },
+  "@instructure/ui-themes": {
+   "version": "11.7.11",
+   "tarball": "https://registry.npmjs.org/@instructure/ui-themes/-/ui-themes-11.7.11.tgz",
+   "integrity": "sha512-+jaofZuLuM+6K1aEpMzvvkyVt1T/W+jEHzjQfwu7GWwqH3lYplVQqGnjf70d+g6hqQeG4hNqAbUyjVf/ShBO7g==",
+   "license": "MIT",
+   "homepage": "https://instructure.github.io/instructure-ui/",
+   "fetched": "2026-12-14"
+  },
+  "@itwin/itwinui-variables": {
+   "version": "3.3.1",
+   "tarball": "https://registry.npmjs.org/@itwin/itwinui-variables/-/itwinui-variables-3.3.1.tgz",
+   "integrity": "sha512-AHV6R2A5RDno7t5nLRSrAZBRBMAcz9BgNUo1sdA5W8h+OM24uat1RvMPCB3BEzmDtWxUdEuteNec/Oec+q9uJA==",
+   "license": "MIT",
+   "homepage": "https://github.com/iTwin/iTwinUI",
+   "fetched": "2026-12-14"
+  },
+  "@khanacademy/wonder-blocks-tokens": {
+   "version": "18.4.0",
+   "tarball": "https://registry.npmjs.org/@khanacademy/wonder-blocks-tokens/-/wonder-blocks-tokens-18.4.0.tgz",
+   "integrity": "sha512-9sPerMX1k8fY6o2JLTPqEADHcZFkgMiCWYdAssYdID9JYIhWWwqPPxEbngqVZ1kH3hPyz139gJFYYtoH2lug+g==",
+   "license": "MIT",
+   "homepage": "https://github.com/Khan/wonder-blocks#readme",
+   "fetched": "2026-12-14"
+  },
+  "@kiwicom/orbit-design-tokens": {
+   "version": "11.0.0",
+   "tarball": "https://registry.npmjs.org/@kiwicom/orbit-design-tokens/-/orbit-design-tokens-11.0.0.tgz",
+   "integrity": "sha512-5GEmg4JacZq9KhECtuyIn4zj74S/DY11X/IU2P+O9B5OB1Z9sHSbyYd1eTPSXZoEumyvf5Hfv2AzyYHAm4/49A==",
+   "license": "MIT",
+   "homepage": null,
+   "fetched": "2026-12-14"
+  },
+  "@mapbox/assembly": {
+   "version": "2.2.2",
+   "tarball": "https://registry.npmjs.org/@mapbox/assembly/-/assembly-2.2.2.tgz",
+   "integrity": "sha512-0eHLTXFs3OVljpoT4HMDOW+VAjFQofqwIDNakIQVoCZSAL3ib5hUHO8BFYPosWO8AkZk2p+7olYrFbL5rn/CCw==",
+   "license": "ISC",
+   "homepage": "https://github.com/mapbox/assembly#readme",
+   "fetched": "2026-12-14"
+  },
+  "@nasa-jpl/explorer-1": {
+   "version": "5.0.1",
+   "tarball": "https://registry.npmjs.org/@nasa-jpl/explorer-1/-/explorer-1-5.0.1.tgz",
+   "integrity": "sha512-pC/RY9OevBRE6X1DxgBhrb2dMUATVfNLD00tQo/xj/k390YLi+L8y7TU+eWxNFzodTjdbBoKteaPfdfGqhX9Ew==",
+   "license": null,
+   "homepage": "https://github.com/nasa-jpl/explorer-1#readme",
+   "fetched": "2026-12-14"
+  },
+  "@openedx/paragon": {
+   "version": "23.25.0",
+   "tarball": "https://registry.npmjs.org/@openedx/paragon/-/paragon-23.25.0.tgz",
+   "integrity": "sha512-oZl8/UFBUTII1fgytgOX6MNqiqAe86CK4KWDOkiy9Si+dGFp4fCAEPlR++/oBYIxDJIdRiaPKHL/TER8bDiCTw==",
+   "license": "Apache-2.0",
+   "homepage": "https://github.com/openedx/paragon#readme",
+   "fetched": "2026-12-14"
+  },
+  "@porsche-design-system/components-js": {
+   "version": "4.12.0",
+   "tarball": "https://registry.npmjs.org/@porsche-design-system/components-js/-/components-js-4.12.0.tgz",
+   "integrity": "sha512-Yvc+/GozsaiNqcpXSrbP2Fb8r/mVXixnQ/+hcMCN4g14j75vMUcEdfkol8rDHD53q9qVyriCRuhzeVsrDa8i5Q==",
+   "license": "SEE LICENSE IN LICENSE",
+   "homepage": "https://designsystem.porsche.com",
+   "fetched": "2026-12-14"
+  },
+  "@primer/primitives": {
+   "version": "11.10.1",
+   "tarball": "https://registry.npmjs.org/@primer/primitives/-/primitives-11.10.1.tgz",
+   "integrity": "sha512-JY18zbxWucJx0xbUlVjYl1fER2jRadMhZPkbHada2fbNicnjdkEWtuoilIPbEYE7qFc+kqWpO8mGoYPyexVbvw==",
+   "license": "MIT",
+   "homepage": "https://github.com/primer/primitives#readme",
+   "fetched": "2026-12-14"
+  },
+  "@procore/core-css": {
+   "version": "10.27.4",
+   "tarball": "https://registry.npmjs.org/@procore/core-css/-/core-css-10.27.4.tgz",
+   "integrity": "sha512-2OgYJnK5IzmYzFrTs0FfMkXxXNtfp442L5ez42h56fCUvxvzvM5wUr778a4ctGCSSRVWvJkvXmNs6RRi1r/Avw==",
+   "license": "SEE LICENSE IN LICENSE",
+   "homepage": "https://github.com/procore/core-css#readme",
+   "fetched": "2026-12-14"
+  },
+  "@salt-ds/theme": {
+   "version": "1.50.0",
+   "tarball": "https://registry.npmjs.org/@salt-ds/theme/-/theme-1.50.0.tgz",
+   "integrity": "sha512-tshoSTFXM9AikMw3vgYuOG9OBpU1PTZ6cpjoj9vPvu2Zu5la8Zu69l3uEn3v3x4Brg8uUIigWMzaFjVsvfUumg==",
+   "license": "Apache-2.0",
+   "homepage": null,
+   "fetched": "2026-12-14"
+  },
+  "@sebgroup/green-core": {
+   "version": "3.36.2",
+   "tarball": "https://registry.npmjs.org/@sebgroup/green-core/-/green-core-3.36.2.tgz",
+   "integrity": "sha512-BksxwJ/Q3bHCfCz7oZSBuZjOtghdEg9z7Z8Aqk1uYEf+Zp42xvSLCk4vTSIagKSzaRdIotzl4ANOZxX/NQh9pQ==",
+   "license": "Apache-2.0",
+   "homepage": "https://storybook.seb.io/latest/core/",
+   "fetched": "2026-12-14"
+  },
+  "@siemens/ix": {
+   "version": "6.1.0",
+   "tarball": "https://registry.npmjs.org/@siemens/ix/-/ix-6.1.0.tgz",
+   "integrity": "sha512-I6rTjvHXL0C9Z2T8zdYr0IxjBLFcy5oaybg30p0J2zZ5sq5gku5bW44nzH0j1ai55c3RG0FpoXFqEcn574OXoA==",
+   "license": "MIT",
+   "homepage": "https://ix.siemens.io",
+   "fetched": "2026-12-14"
+  },
+  "@springernature/brand-context": {
+   "version": "32.0.1",
+   "tarball": "https://registry.npmjs.org/@springernature/brand-context/-/brand-context-32.0.1.tgz",
+   "integrity": "sha512-aWuE9+yPIzxodHhSimYfLLwBnb4gOa1hMNGNkpNFYFRNxAQjNfxWtYCSN5glRuKYF1vh0hiQuyWvf4dO20US/g==",
+   "license": "MIT",
+   "homepage": null,
+   "fetched": "2026-12-14"
+  },
+  "@swisspost/design-system-styles": {
+   "version": "10.11.0",
+   "tarball": "https://registry.npmjs.org/@swisspost/design-system-styles/-/design-system-styles-10.11.0.tgz",
+   "integrity": "sha512-1blWYM3st1uDWCNjzOJUc2qEj4JDImjydFRTugAf80M71lTUScGADVRfR07HrqH2J08zFxV1UZeR8qvmI49R1A==",
+   "license": "Apache-2.0",
+   "homepage": "https://design-system.post.ch",
+   "fetched": "2026-12-14"
+  },
+  "@telekom/scale-components": {
+   "version": "3.0.0-beta.162",
+   "tarball": "https://registry.npmjs.org/@telekom/scale-components/-/scale-components-3.0.0-beta.162.tgz",
+   "integrity": "sha512-Rw5uqLoaaFfhLd2xfjSUkJnDle1xE60D18k9hH5awPhjnN5AmDX1RwKLX+X2hWQ7iVCSKmOJmHFpM8+wCxNcRw==",
+   "license": "MPL-2.0",
+   "homepage": "https://github.com/telekom/scale",
+   "fetched": "2026-12-14"
+  },
+  "@transferwise/neptune-css": {
+   "version": "14.30.1",
+   "tarball": "https://registry.npmjs.org/@transferwise/neptune-css/-/neptune-css-14.30.1.tgz",
+   "integrity": "sha512-UwgaoIKE1IdfshiVqGd+xL6lxCbSw9JDnCzV5JZKYmyKxNQydYlKNwvLKPsqyhQZ4GWE6AGqF7ng60Krbbpw7w==",
+   "license": "MIT",
+   "homepage": "https://transferwise.github.io/neptune-web",
+   "fetched": "2026-12-14"
+  },
+  "@trimble-oss/modus-web-components": {
+   "version": "1.8.2",
+   "tarball": "https://registry.npmjs.org/@trimble-oss/modus-web-components/-/modus-web-components-1.8.2.tgz",
+   "integrity": "sha512-MBbYKuYtWKFDn1TCokZWWjVhjfh8argfFr6/p//in+LGVKq0LpA3vVnFdKqnCj/WHeuhlgdEicuC5loTuLAh0A==",
+   "license": "MIT",
+   "homepage": "https://modus-web-components.trimble.com/",
+   "fetched": "2026-12-14"
+  },
+  "@volvo-cars/css": {
+   "version": "3.5.0",
+   "tarball": "https://registry.npmjs.org/@volvo-cars/css/-/css-3.5.0.tgz",
+   "integrity": "sha512-2E46eTNgi76BHZwVj9h37TYLcCnGvel+CTzMB/41qJW0KuTw9ep2sYXcN2h8ck8XSHmuEgZLARM79LssESMtDQ==",
+   "license": "UNLICENSED",
+   "homepage": null,
+   "fetched": "2026-12-14"
+  },
+  "@washingtonpost/wpds-ui-kit": {
+   "version": "2.15.0",
+   "tarball": "https://registry.npmjs.org/@washingtonpost/wpds-ui-kit/-/wpds-ui-kit-2.15.0.tgz",
+   "integrity": "sha512-oxJ76vjfpcjNAfI/vwBtTyu28olqvXlihP2mhsNQaeZcPTFkCClcfTR6XBYg0gY5ktVRMn0tiHKNWynPzmjalw==",
+   "license": "MIT",
+   "homepage": "https://github.com/washingtonpost/wpds-ui-kit#readme",
+   "fetched": "2026-12-14"
+  },
+  "@wikimedia/codex-design-tokens": {
+   "version": "2.9.0",
+   "tarball": "https://registry.npmjs.org/@wikimedia/codex-design-tokens/-/codex-design-tokens-2.9.0.tgz",
+   "integrity": "sha512-IYllMwXMuh6BA1Nzp0/mC8aL8AQUB4whG26KE5MOUSteKo42AEoMSjpwknDOGVhgKmAw0IwL4pQclbbLiMrJmA==",
+   "license": "GPL-2.0+",
+   "homepage": "https://doc.wikimedia.org/codex/",
+   "fetched": "2026-12-14"
+  },
+  "gestalt-design-tokens": {
+   "version": "177.0.12",
+   "tarball": "https://registry.npmjs.org/gestalt-design-tokens/-/gestalt-design-tokens-177.0.12.tgz",
+   "integrity": "sha512-puE02q7OCsJ2u/dJTX4cHEANDeH1POSEX7hBKF9O+GCQF8eoj4ovkvslzSQbp3pKlX+o65yVSirHR0z69IqG+Q==",
+   "license": "Apache-2.0",
+   "homepage": "https://gestalt.pinterest.systems/",
+   "fetched": "2026-12-14"
+  },
+  "govuk-frontend": {
+   "version": "6.6.0",
+   "tarball": "https://registry.npmjs.org/govuk-frontend/-/govuk-frontend-6.6.0.tgz",
+   "integrity": "sha512-xctkWrQvLnvQt7fyjQ3MGX9S0wz0x0RQuLxCeoXF+s8EjGICG81/DYQGKN5qgO+0KVT12UAaRwUsGY6fulRcRg==",
+   "license": "MIT",
+   "homepage": "https://frontend.design-system.service.gov.uk/",
+   "fetched": "2026-12-14"
+  },
+  "nhsuk-frontend": {
+   "version": "10.7.2",
+   "tarball": "https://registry.npmjs.org/nhsuk-frontend/-/nhsuk-frontend-10.7.2.tgz",
+   "integrity": "sha512-94WIRQJpPNgiAyLQgSu1AOTKh6in1M9UMb4qZ1sAeHM6HRXo3kSNDgVPZPV30+7yZQHcklFyr/IH46Wn5mvVkA==",
+   "license": "MIT",
+   "homepage": "https://nhsuk.github.io/nhsuk-frontend/",
+   "fetched": "2026-12-14"
+  },
+  "vanilla-framework": {
+   "version": "4.62.4",
+   "tarball": "https://registry.npmjs.org/vanilla-framework/-/vanilla-framework-4.62.4.tgz",
+   "integrity": "sha512-1pRab6d+qc+1UOUGaEQ+OZ9dYhKJjj4qLlwj1d26kZtO/najyK1qqqGer68Vf3JnVwLD94AX/sjz8jcqvikjCw==",
+   "license": "LGPL-3.0",
+   "homepage": "https://vanillaframework.io/",
+   "fetched": "2026-12-14"
+  }
+ }
+}

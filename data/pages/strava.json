@@ -1,0 +1,33 @@
+{
+ "id": "strava",
+ "url": "https://www.strava.com/",
+ "confidence": "Verified",
+ "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
+ "retrieved_at": "2026-12-14 19:00 UTC",
+ "status": "ok",
+ "top_nav": [
+  "Activities",
+  "Features",
+  "Maps",
+  "Challenges",
+  "Subscription",
+  "Log In",
+  "Sign Up"
+ ],
+ "sections": [
+  "Community-Powered Motivation",
+  "Join for the tracking, stay for the community.",
+  "Explore our features.",
+  "Ready to give it a shot?",
+  "Feature highlight: Beacon.",
+  "Here's how a Strava subscription takes your experience to th",
+  "Strava Features",
+  "Strava Subscription"
+ ],
+ "features": [
+  "sign-in link",
+  "footer sitemap"
+ ],
+ "language_options": [],
+ "note": "no retrieved_at in note (time of fetch used)"
+}

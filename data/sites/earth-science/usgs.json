@@ -1,0 +1,45 @@
+{
+ "id": "usgs",
+ "name": "USGS",
+ "url": "https://www.usgs.gov/",
+ "domain": "usgs.gov",
+ "sector": "earth-science",
+ "subsector": "geological-survey",
+ "country": "US",
+ "languages": [
+  "en"
+ ],
+ "platform": "web",
+ "patterns": [
+  "interactive-maps",
+  "data-portal",
+  "alerts",
+  "earthquake-feeds"
+ ],
+ "selection": {
+  "rationale_en": "Geological survey: earthquake, water and mapping data.",
+  "rationale_ar": "المسح الجيولوجي: بيانات الزلازل والمياه والخرائط.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.usgs.gov/",
+    "label": "Official site"
+   }
+  ]
+ },
+ "design_system": null,
+ "analysis": {
+  "depth": "page-structure",
+  "date": "2026-12-14",
+  "measurement": null,
+  "unavailable": [
+   "tokens",
+   "components",
+   "motion",
+   "imagery",
+   "live-page-capture"
+  ],
+  "pages": "data/pages/usgs.json"
+ },
+ "metadata_confidence": "Inferred"
+}

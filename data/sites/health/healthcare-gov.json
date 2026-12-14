@@ -1,0 +1,56 @@
+{
+ "id": "healthcare-gov",
+ "name": "HealthCare.gov",
+ "url": "https://www.healthcare.gov/",
+ "domain": "healthcare.gov",
+ "sector": "health",
+ "subsector": "health-insurance-marketplace",
+ "country": "US",
+ "languages": [
+  "en",
+  "es"
+ ],
+ "platform": "web",
+ "patterns": [
+  "plan-comparison",
+  "step-by-step-forms",
+  "eligibility-checker",
+  "accessibility-first"
+ ],
+ "selection": {
+  "rationale_en": "Plan comparison and enrolment flows built on the CMS design system.",
+  "rationale_ar": "مقارنة الخطط ومسارات التسجيل مبنية على نظام تصميم CMS.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.healthcare.gov/",
+    "label": "Official site"
+   },
+   {
+    "url": "https://github.com/CMSgov/design-system#readme",
+    "label": "Design system"
+   }
+  ]
+ },
+ "design_system": {
+  "name": "CMS design system",
+  "docs_url": "https://github.com/CMSgov/design-system#readme",
+  "packages": [
+   "@cmsgov/design-system"
+  ],
+  "scope": "The CMS design system behind HealthCare.gov and Medicare.gov.",
+  "confidence": "Verified",
+  "evidence": "npm registry metadata (package exists; homepage field)"
+ },
+ "analysis": {
+  "depth": "measured",
+  "date": "2026-12-14",
+  "measurement": "data/measurements/healthcare-gov.json",
+  "unavailable": [
+   "live-page-capture",
+   "imagery",
+   "page-structure"
+  ]
+ },
+ "metadata_confidence": "Inferred"
+}

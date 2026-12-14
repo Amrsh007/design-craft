@@ -1,0 +1,39 @@
+{
+ "id": "max-planck",
+ "url": "https://www.mpg.de/",
+ "confidence": "Verified",
+ "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
+ "retrieved_at": "2026-12-14 18:58 UTC",
+ "status": "ok",
+ "top_nav": [
+  "Über uns",
+  "Forschung",
+  "Newsroom",
+  "Karriere",
+  "Innovation"
+ ],
+ "sections": [
+  "Erste Bilder des Nancy-Grace-Roman-Teleskops",
+  "Fotos ferner Welten",
+  "Das Universum im Fokus",
+  "Nancy Grace Roman im Porträt",
+  "Aktuelles aus der Forschung",
+  "Internationales",
+  "Karriere",
+  "Themen-Specials",
+  "Podcasts und Videos",
+  "Veranstaltungen",
+  "Publikationen",
+  "Aktuelles aus den Instituten"
+ ],
+ "features": [
+  "language selector",
+  "data table",
+  "newsletter signup",
+  "footer sitemap"
+ ],
+ "language_options": [
+  "English"
+ ],
+ "note": "no retrieved_at in note (time of fetch used); German page; language selector is a single English link; data table is a calendar grid; videos and podcasts are links only"
+}

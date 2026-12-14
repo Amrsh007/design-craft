@@ -1,0 +1,56 @@
+{
+ "id": "instructure-canvas",
+ "name": "Instructure (Canvas LMS)",
+ "url": "https://www.instructure.com/",
+ "domain": "instructure.com",
+ "sector": "education",
+ "subsector": "learning-management",
+ "country": "US",
+ "languages": [
+  "en",
+  "multi"
+ ],
+ "platform": "web",
+ "patterns": [
+  "dashboard",
+  "course-catalog",
+  "forms",
+  "gradebook-tables"
+ ],
+ "selection": {
+  "rationale_en": "Learning management system used by universities; Instructure UI themes.",
+  "rationale_ar": "نظام إدارة تعلم تستخدمه الجامعات؛ سمات Instructure UI.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.instructure.com/",
+    "label": "Official site"
+   },
+   {
+    "url": "https://instructure.github.io/instructure-ui/",
+    "label": "Design system"
+   }
+  ]
+ },
+ "design_system": {
+  "name": "Instructure UI",
+  "docs_url": "https://instructure.github.io/instructure-ui/",
+  "packages": [
+   "@instructure/ui-themes"
+  ],
+  "scope": "Instructure UI themes for Canvas.",
+  "confidence": "Verified",
+  "evidence": "npm registry metadata (package exists; homepage field)"
+ },
+ "analysis": {
+  "depth": "measured",
+  "date": "2026-12-14",
+  "measurement": "data/measurements/instructure-canvas.json",
+  "unavailable": [
+   "live-page-capture",
+   "imagery",
+   "page-structure"
+  ]
+ },
+ "metadata_confidence": "Inferred"
+}

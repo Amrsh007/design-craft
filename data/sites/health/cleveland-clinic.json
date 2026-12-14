@@ -1,0 +1,45 @@
+{
+ "id": "cleveland-clinic",
+ "name": "Cleveland Clinic",
+ "url": "https://my.clevelandclinic.org/",
+ "domain": "my.clevelandclinic.org",
+ "sector": "health",
+ "subsector": "hospital",
+ "country": "US",
+ "languages": [
+  "en"
+ ],
+ "platform": "web",
+ "patterns": [
+  "condition-library",
+  "doctor-directory",
+  "appointment-booking",
+  "patient-portal-entry"
+ ],
+ "selection": {
+  "rationale_en": "Health library and find-a-doctor flows for a major hospital.",
+  "rationale_ar": "مكتبة صحية ومسارات البحث عن طبيب لمستشفى كبير.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://my.clevelandclinic.org/",
+    "label": "Official site"
+   }
+  ]
+ },
+ "design_system": null,
+ "analysis": {
+  "depth": "page-structure",
+  "date": "2026-12-14",
+  "measurement": null,
+  "unavailable": [
+   "tokens",
+   "components",
+   "motion",
+   "imagery",
+   "live-page-capture"
+  ],
+  "pages": "data/pages/cleveland-clinic.json"
+ },
+ "metadata_confidence": "Inferred"
+}

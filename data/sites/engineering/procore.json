@@ -1,0 +1,56 @@
+{
+ "id": "procore",
+ "name": "Procore",
+ "url": "https://www.procore.com/",
+ "domain": "procore.com",
+ "sector": "engineering",
+ "subsector": "construction-management",
+ "country": "US",
+ "languages": [
+  "en",
+  "multi"
+ ],
+ "platform": "web",
+ "patterns": [
+  "dashboard",
+  "data-tables",
+  "forms",
+  "project-management"
+ ],
+ "selection": {
+  "rationale_en": "Construction project management with a dense table-and-form UI.",
+  "rationale_ar": "إدارة مشاريع البناء بواجهة كثيفة من الجداول والنماذج.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.procore.com/",
+    "label": "Official site"
+   },
+   {
+    "url": "https://github.com/procore/core-css#readme",
+    "label": "Design system"
+   }
+  ]
+ },
+ "design_system": {
+  "name": "Procore Core",
+  "docs_url": "https://github.com/procore/core-css#readme",
+  "packages": [
+   "@procore/core-css"
+  ],
+  "scope": "Procore core CSS.",
+  "confidence": "Verified",
+  "evidence": "npm registry metadata (package exists; homepage field)"
+ },
+ "analysis": {
+  "depth": "measured",
+  "date": "2026-12-14",
+  "measurement": "data/measurements/procore.json",
+  "unavailable": [
+   "live-page-capture",
+   "imagery",
+   "page-structure"
+  ]
+ },
+ "metadata_confidence": "Inferred"
+}

@@ -1,0 +1,45 @@
+{
+ "id": "nobel-prize",
+ "name": "The Nobel Prize",
+ "url": "https://www.nobelprize.org/",
+ "domain": "nobelprize.org",
+ "sector": "science",
+ "subsector": "awards-history",
+ "country": "SE",
+ "languages": [
+  "en"
+ ],
+ "platform": "web",
+ "patterns": [
+  "archive",
+  "profiles",
+  "editorial-layout",
+  "timeline"
+ ],
+ "selection": {
+  "rationale_en": "Laureate archive and prize stories across physics, chemistry and more.",
+  "rationale_ar": "أرشيف الفائزين وقصص الجوائز في الفيزياء والكيمياء وغيرها.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.nobelprize.org/",
+    "label": "Official site"
+   }
+  ]
+ },
+ "design_system": null,
+ "analysis": {
+  "depth": "page-structure",
+  "date": "2026-12-14",
+  "measurement": null,
+  "unavailable": [
+   "tokens",
+   "components",
+   "motion",
+   "imagery",
+   "live-page-capture"
+  ],
+  "pages": "data/pages/nobel-prize.json"
+ },
+ "metadata_confidence": "Inferred"
+}

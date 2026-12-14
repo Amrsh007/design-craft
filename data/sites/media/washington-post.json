@@ -1,0 +1,55 @@
+{
+ "id": "washington-post",
+ "name": "The Washington Post",
+ "url": "https://www.washingtonpost.com/",
+ "domain": "washingtonpost.com",
+ "sector": "media",
+ "subsector": "news",
+ "country": "US",
+ "languages": [
+  "en"
+ ],
+ "platform": "web",
+ "patterns": [
+  "editorial-layout",
+  "long-form-reading",
+  "data-visualization",
+  "live-blog"
+ ],
+ "selection": {
+  "rationale_en": "News typography and layout backed by the WPDS design system.",
+  "rationale_ar": "طباعة وتخطيط إخباري مبني على نظام WPDS.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.washingtonpost.com/",
+    "label": "Official site"
+   },
+   {
+    "url": "https://github.com/washingtonpost/wpds-ui-kit#readme",
+    "label": "Design system"
+   }
+  ]
+ },
+ "design_system": {
+  "name": "WPDS",
+  "docs_url": "https://github.com/washingtonpost/wpds-ui-kit#readme",
+  "packages": [
+   "@washingtonpost/wpds-ui-kit"
+  ],
+  "scope": "The Washington Post Design System.",
+  "confidence": "Verified",
+  "evidence": "npm registry metadata (package exists; homepage field)"
+ },
+ "analysis": {
+  "depth": "measured",
+  "date": "2026-12-14",
+  "measurement": "data/measurements/washington-post.json",
+  "unavailable": [
+   "live-page-capture",
+   "imagery",
+   "page-structure"
+  ]
+ },
+ "metadata_confidence": "Inferred"
+}

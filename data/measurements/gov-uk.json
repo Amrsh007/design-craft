@@ -1,0 +1,1180 @@
+{
+ "id": "gov-uk",
+ "confidence": "Measured",
+ "measured_at": "2026-12-14",
+ "method": "Downloaded the exact package version from the npm registry, checked its sha512 integrity, read the listed token files as text (never run), resolved references and computed every value. Colour roles are read from token names, so they are Inferred.",
+ "sources": [
+  {
+   "package": "govuk-frontend",
+   "version": "6.6.0",
+   "integrity": "sha512-xctkWrQvLnvQt7fyjQ3MGX9S0wz0x0RQuLxCeoXF+s8EjGICG81/DYQGKN5qgO+0KVT12UAaRwUsGY6fulRcRg==",
+   "tarball": "https://registry.npmjs.org/govuk-frontend/-/govuk-frontend-6.6.0.tgz",
+   "license": "MIT",
+   "homepage": "https://frontend.design-system.service.gov.uk/",
+   "files": [
+    "package/dist/govuk/settings/_assets.scss",
+    "package/dist/govuk/settings/_colours-functional.scss",
+    "package/dist/govuk/settings/_colours-legacy-functional.scss",
+    "package/dist/govuk/settings/_colours-organisations.scss",
+    "package/dist/govuk/settings/_colours-palette--internal.scss",
+    "package/dist/govuk/settings/_custom-properties.scss",
+    "package/dist/govuk/settings/_global-styles.scss",
+    "package/dist/govuk/settings/_index.scss",
+    "package/dist/govuk/settings/_links.scss",
+    "package/dist/govuk/settings/_measurements.scss",
+    "package/dist/govuk/settings/_media-queries.scss",
+    "package/dist/govuk/settings/_spacing.scss",
+    "package/dist/govuk/settings/_typography-font.scss",
+    "package/dist/govuk/settings/_typography-responsive.scss"
+   ]
+  }
+ ],
+ "counts": {
+  "tokens": 265,
+  "border-width": 5,
+  "breakpoint": 3,
+  "color": 135,
+  "duration": 0,
+  "easing": 0,
+  "font-family": 2,
+  "font-size": 20,
+  "font-weight": 2,
+  "letter-spacing": 0,
+  "line-height": 19,
+  "radius": 0,
+  "shadow": 0,
+  "spacing": 28,
+  "z-index": 0
+ },
+ "color": {
+  "unique": 101,
+  "token_count": 135,
+  "neutrals": 19,
+  "chromatic": 82,
+  "families": {
+   "neutral": 19,
+   "orange": 17,
+   "teal": 17,
+   "blue": 12,
+   "red": 9,
+   "green": 8,
+   "yellow": 7,
+   "violet": 6,
+   "magenta": 6
+  },
+  "temperature": {
+   "neutral": 19,
+   "cool": 43,
+   "warm": 39
+  },
+  "lightness_quartiles": [
+   0.465,
+   0.578,
+   0.847
+  ],
+  "chroma_quartiles": [
+   0.054,
+   0.101,
+   0.15
+  ],
+  "harmony": "triadic",
+  "harmony_confidence": "Inferred",
+  "roles": {
+   "background": {
+    "hex": "#FFFFFF",
+    "token": "$govuk-body-background-colour",
+    "confidence": "Inferred"
+   },
+   "text": {
+    "hex": "#0B0C0C",
+    "token": "$govuk-text-colour",
+    "confidence": "Inferred"
+   },
+   "border": {
+    "hex": "#0B0C0C",
+    "token": "$govuk-border-colour",
+    "confidence": "Inferred"
+   },
+   "accent": {
+    "hex": "#1D70B8",
+    "token": "$govuk-link-colour",
+    "confidence": "Inferred"
+   },
+   "success": {
+    "hex": "#0F7A52",
+    "token": "$govuk-success-colour",
+    "confidence": "Inferred"
+   },
+   "danger": {
+    "hex": "#CA3535",
+    "token": "$govuk-error-colour",
+    "confidence": "Inferred"
+   }
+  },
+  "role_notes": [],
+  "contrast": {
+   "text_on_background": {
+    "ratio": 19.59,
+    "wcag": "AAA"
+   },
+   "accent_on_background": {
+    "ratio": 5.17,
+    "wcag": "AA"
+   }
+  },
+  "semantic_present": [
+   "danger",
+   "success"
+  ],
+  "dark_theme_tokens": 0,
+  "palette": [
+   {
+    "hex": "#000000",
+    "rgb": [
+     0,
+     0,
+     0
+    ],
+    "hsl": [
+     0,
+     0,
+     0
+    ],
+    "oklch": "oklch(0.000 0.000 0.0)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 11,
+    "tokens": [
+     "$govuk-colours-organisations-ministry-of-justice-colour",
+     "$govuk-default-functional-colours-border-name",
+     "$govuk-default-functional-colours-focus-text-name",
+     "$govuk-default-functional-colours-hover-name"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#0B0C0C",
+    "rgb": [
+     11,
+     12,
+     12
+    ],
+    "hsl": [
+     180,
+     4,
+     5
+    ],
+    "oklch": "oklch(0.153 0.002 0.0)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 9,
+    "tokens": [
+     "$govuk-border-colour",
+     "$govuk-colours-organisations-prime-ministers-office-10-downing-street-colour",
+     "$govuk-focus-text-colour",
+     "$govuk-hover-colour"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#1D70B8",
+    "rgb": [
+     29,
+     112,
+     184
+    ],
+    "hsl": [
+     208,
+     73,
+     42
+    ],
+    "oklch": "oklch(0.535 0.136 249.9)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 5,
+    "tokens": [
+     "$govuk-brand-colour",
+     "$govuk-link-colour",
+     "$govuk-link-hover-colour",
+     "$govuk-palette-blue-primary"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#FFFFFF",
+    "rgb": [
+     255,
+     255,
+     255
+    ],
+    "hsl": [
+     0,
+     0,
+     100
+    ],
+    "oklch": "oklch(1.000 0.000 0.0)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 4,
+    "tokens": [
+     "$govuk-body-background-colour",
+     "$govuk-default-functional-colours-body-background-name",
+     "$govuk-default-functional-colours-inverse-text-name",
+     "$govuk-palette-white"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#00205C",
+    "rgb": [
+     0,
+     32,
+     92
+    ],
+    "hsl": [
+     219,
+     100,
+     18
+    ],
+    "oklch": "oklch(0.268 0.114 260.7)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 3,
+    "tokens": [
+     "$govuk-colours-organisations-northern-ireland-office-colour",
+     "$govuk-colours-organisations-office-of-the-advocate-general-for-scotland-colour",
+     "$govuk-colours-organisations-scotland-office-colour"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#FFDD00",
+    "rgb": [
+     255,
+     221,
+     0
+    ],
+    "hsl": [
+     52,
+     100,
+     50
+    ],
+    "oklch": "oklch(0.899 0.186 97.9)",
+    "family": "yellow",
+    "temperature": "warm",
+    "uses": 2,
+    "tokens": [
+     "$govuk-focus-colour",
+     "$govuk-palette-yellow-primary"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#CA3535",
+    "rgb": [
+     202,
+     53,
+     53
+    ],
+    "hsl": [
+     0,
+     58,
+     50
+    ],
+    "oklch": "oklch(0.558 0.186 25.6)",
+    "family": "orange",
+    "temperature": "warm",
+    "uses": 2,
+    "tokens": [
+     "$govuk-error-colour",
+     "$govuk-palette-red-primary"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#0F7A52",
+    "rgb": [
+     15,
+     122,
+     82
+    ],
+    "hsl": [
+     158,
+     78,
+     27
+    ],
+    "oklch": "oklch(0.514 0.110 161.0)",
+    "family": "green",
+    "temperature": "cool",
+    "uses": 2,
+    "tokens": [
+     "$govuk-palette-green-primary",
+     "$govuk-success-colour"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#54319F",
+    "rgb": [
+     84,
+     49,
+     159
+    ],
+    "hsl": [
+     259,
+     53,
+     41
+    ],
+    "oklch": "oklch(0.422 0.168 292.3)",
+    "family": "violet",
+    "temperature": "cool",
+    "uses": 2,
+    "tokens": [
+     "$govuk-link-visited-colour",
+     "$govuk-palette-purple-primary"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#B2292E",
+    "rgb": [
+     178,
+     41,
+     46
+    ],
+    "hsl": [
+     358,
+     63,
+     43
+    ],
+    "oklch": "oklch(0.504 0.173 24.4)",
+    "family": "orange",
+    "temperature": "warm",
+    "uses": 2,
+    "tokens": [
+     "$govuk-colours-organisations-civil-service-colour",
+     "$govuk-colours-organisations-hm-treasury-colour"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#ED1588",
+    "rgb": [
+     237,
+     21,
+     136
+    ],
+    "hsl": [
+     328,
+     86,
+     51
+    ],
+    "oklch": "oklch(0.620 0.246 357.1)",
+    "family": "red",
+    "temperature": "warm",
+    "uses": 2,
+    "tokens": [
+     "$govuk-colours-organisations-department-for-culture-media-sport-colour",
+     "$govuk-colours-organisations-department-for-digital-culture-media-sport-colour"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#D6177A",
+    "rgb": [
+     214,
+     23,
+     122
+    ],
+    "hsl": [
+     329,
+     81,
+     46
+    ],
+    "oklch": "oklch(0.576 0.225 357.4)",
+    "family": "red",
+    "temperature": "warm",
+    "uses": 2,
+    "tokens": [
+     "$govuk-colours-organisations-department-for-culture-media-sport-contrast-safe",
+     "$govuk-colours-organisations-department-for-digital-culture-media-sport-contrast-safe"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#A91C8E",
+    "rgb": [
+     169,
+     28,
+     142
+    ],
+    "hsl": [
+     311,
+     72,
+     39
+    ],
+    "oklch": "oklch(0.510 0.206 337.8)",
+    "family": "magenta",
+    "temperature": "warm",
+    "uses": 1,
+    "tokens": [
+     "$govuk-colours-organisations-attorney-generals-office-colour"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#0056B8",
+    "rgb": [
+     0,
+     86,
+     184
+    ],
+    "hsl": [
+     212,
+     100,
+     36
+    ],
+    "oklch": "oklch(0.472 0.171 257.5)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 1,
+    "tokens": [
+     "$govuk-colours-organisations-cabinet-office-colour"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#FF4328",
+    "rgb": [
+     255,
+     67,
+     40
+    ],
+    "hsl": [
+     8,
+     100,
+     58
+    ],
+    "oklch": "oklch(0.660 0.227 31.4)",
+    "family": "orange",
+    "temperature": "warm",
+    "uses": 1,
+    "tokens": [
+     "$govuk-colours-organisations-department-for-business-innovation-science-trade-colour"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#D92F14",
+    "rgb": [
+     217,
+     47,
+     20
+    ],
+    "hsl": [
+     8,
+     83,
+     46
+    ],
+    "oklch": "oklch(0.577 0.209 31.6)",
+    "family": "orange",
+    "temperature": "warm",
+    "uses": 1,
+    "tokens": [
+     "$govuk-colours-organisations-department-for-business-innovation-science-trade-contrast-safe"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#E52D13",
+    "rgb": [
+     229,
+     45,
+     19
+    ],
+    "hsl": [
+     7,
+     85,
+     49
+    ],
+    "oklch": "oklch(0.597 0.221 31.2)",
+    "family": "orange",
+    "temperature": "warm",
+    "uses": 1,
+    "tokens": [
+     "$govuk-colours-organisations-department-for-business-trade-colour"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#E02C13",
+    "rgb": [
+     224,
+     44,
+     19
+    ],
+    "hsl": [
+     7,
+     84,
+     48
+    ],
+    "oklch": "oklch(0.587 0.217 31.1)",
+    "family": "orange",
+    "temperature": "warm",
+    "uses": 1,
+    "tokens": [
+     "$govuk-colours-organisations-department-for-business-trade-contrast-safe"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#003764",
+    "rgb": [
+     0,
+     55,
+     100
+    ],
+    "hsl": [
+     207,
+     100,
+     20
+    ],
+    "oklch": "oklch(0.332 0.095 250.2)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 1,
+    "tokens": [
+     "$govuk-colours-organisations-department-for-education-colour"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#003479",
+    "rgb": [
+     0,
+     52,
+     121
+    ],
+    "hsl": [
+     214,
+     100,
+     24
+    ],
+    "oklch": "oklch(0.342 0.128 258.3)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 1,
+    "tokens": [
+     "$govuk-colours-organisations-department-for-energy-security-net-zero-colour"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#00A33B",
+    "rgb": [
+     0,
+     163,
+     59
+    ],
+    "hsl": [
+     142,
+     100,
+     32
+    ],
+    "oklch": "oklch(0.623 0.185 147.1)",
+    "family": "green",
+    "temperature": "cool",
+    "uses": 1,
+    "tokens": [
+     "$govuk-colours-organisations-department-for-environment-food-rural-affairs-colour"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#008531",
+    "rgb": [
+     0,
+     133,
+     49
+    ],
+    "hsl": [
+     142,
+     100,
+     26
+    ],
+    "oklch": "oklch(0.538 0.157 147.6)",
+    "family": "green",
+    "temperature": "cool",
+    "uses": 1,
+    "tokens": [
+     "$govuk-colours-organisations-department-for-environment-food-rural-affairs-contrast-safe"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#00F8F8",
+    "rgb": [
+     0,
+     248,
+     248
+    ],
+    "hsl": [
+     180,
+     100,
+     49
+    ],
+    "oklch": "oklch(0.887 0.151 194.8)",
+    "family": "teal",
+    "temperature": "cool",
+    "uses": 1,
+    "tokens": [
+     "$govuk-colours-organisations-department-for-science-innovation-technology-colour"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#008180",
+    "rgb": [
+     0,
+     129,
+     128
+    ],
+    "hsl": [
+     180,
+     100,
+     25
+    ],
+    "oklch": "oklch(0.546 0.093 193.8)",
+    "family": "teal",
+    "temperature": "cool",
+    "uses": 1,
+    "tokens": [
+     "$govuk-colours-organisations-department-for-science-innovation-technology-contrast-safe"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#006853",
+    "rgb": [
+     0,
+     104,
+     83
+    ],
+    "hsl": [
+     168,
+     100,
+     20
+    ],
+    "oklch": "oklch(0.461 0.089 172.5)",
+    "family": "teal",
+    "temperature": "cool",
+    "uses": 1,
+    "tokens": [
+     "$govuk-colours-organisations-department-for-transport-colour"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#00BCB5",
+    "rgb": [
+     0,
+     188,
+     181
+    ],
+    "hsl": [
+     178,
+     100,
+     37
+    ],
+    "oklch": "oklch(0.718 0.124 190.0)",
+    "family": "teal",
+    "temperature": "cool",
+    "uses": 1,
+    "tokens": [
+     "$govuk-colours-organisations-department-for-work-pensions-colour"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#00857E",
+    "rgb": [
+     0,
+     133,
+     126
+    ],
+    "hsl": [
+     177,
+     100,
+     26
+    ],
+    "oklch": "oklch(0.556 0.097 188.3)",
+    "family": "teal",
+    "temperature": "cool",
+    "uses": 1,
+    "tokens": [
+     "$govuk-colours-organisations-department-for-work-pensions-contrast-safe"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#00A990",
+    "rgb": [
+     0,
+     169,
+     144
+    ],
+    "hsl": [
+     171,
+     100,
+     33
+    ],
+    "oklch": "oklch(0.657 0.122 177.1)",
+    "family": "teal",
+    "temperature": "cool",
+    "uses": 1,
+    "tokens": [
+     "$govuk-colours-organisations-department-of-health-social-care-colour"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#008674",
+    "rgb": [
+     0,
+     134,
+     116
+    ],
+    "hsl": [
+     172,
+     100,
+     26
+    ],
+    "oklch": "oklch(0.555 0.101 178.9)",
+    "family": "teal",
+    "temperature": "cool",
+    "uses": 1,
+    "tokens": [
+     "$govuk-colours-organisations-department-of-health-social-care-contrast-safe"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#012069",
+    "rgb": [
+     1,
+     32,
+     105
+    ],
+    "hsl": [
+     222,
+     98,
+     21
+    ],
+    "oklch": "oklch(0.282 0.132 262.5)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 1,
+    "tokens": [
+     "$govuk-colours-organisations-foreign-commonwealth-development-office-colour"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#266EBC",
+    "rgb": [
+     38,
+     110,
+     188
+    ],
+    "hsl": [
+     211,
+     66,
+     44
+    ],
+    "oklch": "oklch(0.535 0.141 253.5)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 1,
+    "tokens": [
+     "$govuk-colours-organisations-hm-government-colour"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#008670",
+    "rgb": [
+     0,
+     134,
+     112
+    ],
+    "hsl": [
+     170,
+     100,
+     26
+    ],
+    "oklch": "oklch(0.554 0.104 175.7)",
+    "family": "teal",
+    "temperature": "cool",
+    "uses": 1,
+    "tokens": [
+     "$govuk-colours-organisations-hm-revenue-customs-colour"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#732282",
+    "rgb": [
+     115,
+     34,
+     130
+    ],
+    "hsl": [
+     291,
+     59,
+     32
+    ],
+    "oklch": "oklch(0.421 0.164 320.9)",
+    "family": "magenta",
+    "temperature": "cool",
+    "uses": 1,
+    "tokens": [
+     "$govuk-colours-organisations-home-office-colour"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#532A45",
+    "rgb": [
+     83,
+     42,
+     69
+    ],
+    "hsl": [
+     320,
+     33,
+     25
+    ],
+    "oklch": "oklch(0.349 0.072 341.5)",
+    "family": "magenta",
+    "temperature": "warm",
+    "uses": 1,
+    "tokens": [
+     "$govuk-colours-organisations-ministry-of-defence-colour"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#00625E",
+    "rgb": [
+     0,
+     98,
+     94
+    ],
+    "hsl": [
+     178,
+     100,
+     19
+    ],
+    "oklch": "oklch(0.448 0.077 189.9)",
+    "family": "teal",
+    "temperature": "cool",
+    "uses": 1,
+    "tokens": [
+     "$govuk-colours-organisations-ministry-of-housing-communities-local-government-colour"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#497629",
+    "rgb": [
+     73,
+     118,
+     41
+    ],
+    "hsl": [
+     95,
+     48,
+     31
+    ],
+    "oklch": "oklch(0.516 0.118 134.5)",
+    "family": "green",
+    "temperature": "cool",
+    "uses": 1,
+    "tokens": [
+     "$govuk-colours-organisations-office-of-the-leader-of-the-house-of-commons-colour"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#9C182F",
+    "rgb": [
+     156,
+     24,
+     47
+    ],
+    "hsl": [
+     350,
+     73,
+     35
+    ],
+    "oklch": "oklch(0.450 0.165 18.7)",
+    "family": "red",
+    "temperature": "warm",
+    "uses": 1,
+    "tokens": [
+     "$govuk-colours-organisations-office-of-the-leader-of-the-house-of-lords-colour"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#82368C",
+    "rgb": [
+     130,
+     54,
+     140
+    ],
+    "hsl": [
+     293,
+     44,
+     38
+    ],
+    "oklch": "oklch(0.472 0.153 322.9)",
+    "family": "magenta",
+    "temperature": "cool",
+    "uses": 1,
+    "tokens": [
+     "$govuk-colours-organisations-serious-fraud-office-colour"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#CF102D",
+    "rgb": [
+     207,
+     16,
+     45
+    ],
+    "hsl": [
+     351,
+     86,
+     44
+    ],
+    "oklch": "oklch(0.544 0.213 23.0)",
+    "family": "orange",
+    "temperature": "warm",
+    "uses": 1,
+    "tokens": [
+     "$govuk-colours-organisations-uk-export-finance-colour"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#A33038",
+    "rgb": [
+     163,
+     48,
+     56
+    ],
+    "hsl": [
+     356,
+     55,
+     41
+    ],
+    "oklch": "oklch(0.485 0.150 21.0)",
+    "family": "orange",
+    "temperature": "warm",
+    "uses": 1,
+    "tokens": [
+     "$govuk-colours-organisations-wales-office-colour"
+    ],
+    "themes": [
+     "default"
+    ]
+   }
+  ]
+ },
+ "typography": {
+  "families": [
+   {
+    "stack": "\"GDS Transport\", arial, sans-serif",
+    "primary": "GDS Transport",
+    "uses": 1,
+    "generic_fallback": true,
+    "arabic": false,
+    "mono": false
+   },
+   {
+    "stack": "sans-serif",
+    "primary": "sans-serif",
+    "uses": 1,
+    "generic_fallback": true,
+    "arabic": false,
+    "mono": false
+   }
+  ],
+  "arabic_family": null,
+  "mono_family": null,
+  "ui_family": "GDS Transport",
+  "sizes_px": [
+   16.0,
+   19.0,
+   21.0,
+   24.0,
+   27.0,
+   32.0,
+   36.0,
+   48.0,
+   53.0,
+   80.0
+  ],
+  "size_count": 10,
+  "body_px_nearest_16": 16.0,
+  "scale_ratio": 1.143,
+  "weights": [
+   400,
+   700
+  ],
+  "line_heights": [
+   1.05,
+   1.1,
+   1.15,
+   1.2,
+   20.0,
+   25.0,
+   30.0,
+   35.0,
+   40.0,
+   50.0,
+   55.0,
+   80.0
+  ],
+  "letter_spacing": []
+ },
+ "spacing": {
+  "values_px": [
+   5.0,
+   10.0,
+   15.0,
+   20.0,
+   25.0,
+   30.0,
+   40.0,
+   50.0,
+   60.0
+  ],
+  "base_px": null,
+  "on_4px_grid_pct": 33.3
+ },
+ "radius": {
+  "values_px": [],
+  "pill": false
+ },
+ "shadow": {
+  "count": 0,
+  "examples": []
+ },
+ "motion": {
+  "durations_ms": [],
+  "easings": []
+ },
+ "breakpoints_px": [
+  320.0,
+  641.0,
+  769.0
+ ],
+ "media_query_widths_px": [],
+ "z_index": [],
+ "border_widths_px": [
+  2.0,
+  4.0,
+  5.0,
+  10.0
+ ],
+ "signals": {
+  "reduced_motion": 0,
+  "dark_theme": 0,
+  "focus_visible": 0,
+  "logical_properties": 0,
+  "rtl_selectors": 0,
+  "fluid_type_clamp": 0,
+  "high_contrast": 0
+ }
+}

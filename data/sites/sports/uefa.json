@@ -1,0 +1,47 @@
+{
+ "id": "uefa",
+ "name": "UEFA",
+ "url": "https://www.uefa.com/",
+ "domain": "uefa.com",
+ "sector": "sports",
+ "subsector": "football-federation",
+ "country": "CH",
+ "languages": [
+  "en",
+  "multi"
+ ],
+ "platform": "web",
+ "patterns": [
+  "live-scores",
+  "match-timeline",
+  "brackets",
+  "ticketing",
+  "video-player"
+ ],
+ "selection": {
+  "rationale_en": "Competition brackets, live match centre and ticketing.",
+  "rationale_ar": "شجرة البطولات ومركز المباريات المباشر وبيع التذاكر.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.uefa.com/",
+    "label": "Official site"
+   }
+  ]
+ },
+ "design_system": null,
+ "analysis": {
+  "depth": "page-structure",
+  "date": "2026-12-14",
+  "measurement": null,
+  "unavailable": [
+   "tokens",
+   "components",
+   "motion",
+   "imagery",
+   "live-page-capture"
+  ],
+  "pages": "data/pages/uefa.json"
+ },
+ "metadata_confidence": "Inferred"
+}

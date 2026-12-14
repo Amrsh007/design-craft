@@ -1,0 +1,77 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "design-craft/capture",
+ "title": "Screenshot archive entry (local captures only; images are never committed)",
+ "type": "object",
+ "required": [
+  "site_id",
+  "url",
+  "viewport",
+  "captured_at",
+  "page_type",
+  "device",
+  "theme",
+  "file"
+ ],
+ "properties": {
+  "site_id": {
+   "type": "string"
+  },
+  "url": {
+   "type": "string",
+   "pattern": "^https://"
+  },
+  "viewport": {
+   "type": "object",
+   "required": [
+    "width",
+    "height"
+   ],
+   "properties": {
+    "width": {
+     "type": "integer",
+     "minimum": 200
+    },
+    "height": {
+     "type": "integer",
+     "minimum": 200
+    }
+   }
+  },
+  "captured_at": {
+   "type": "string"
+  },
+  "page_type": {
+   "type": "string"
+  },
+  "device": {
+   "enum": [
+    "mobile",
+    "tablet",
+    "desktop",
+    "tv"
+   ]
+  },
+  "theme": {
+   "enum": [
+    "light",
+    "dark"
+   ]
+  },
+  "components": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "file": {
+   "type": "string"
+  },
+  "robots_allowed": {
+   "type": "boolean"
+  },
+  "computed": {
+   "type": "object"
+  }
+ }
+}
