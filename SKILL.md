@@ -16,15 +16,15 @@ description: UI/UX design engineering for apps, websites, desktop software, dash
 - **With `vibe-kit`:** this skill owns visual design; vibe-kit owns engineering and store review.
 
 ## 5-Step Design Workflow
-1. **Frame:** State target user, single primary action, and worst-case state.
-2. **Explore Visually:** On redesigns or style selection only, generate a comparison board (4 directions by default) with `scripts/generate_design_board.py` or browse `showcase/index.html`.
-3. **Lock Tokens:** Reuse the project's `DESIGN.md` or theme tokens if present; otherwise define semantic tokens (`60/30/10` tinted palette, modular type scale, `4/8pt` spacing, concentric radii, motion curves) and export them with `scripts/export_design_md.py`. Never scatter raw hex values.
-4. **Build Core + Stress:** Design **Home + Busiest Screen** with all states (hover, active, focus-visible, loading, empty, error, offline, dark, responsive, RTL).
-5. **Audit:** Run the De-AI checklist and deterministic check (`scripts/validate_ui.py`).
+1. **Frame:** Read `PRODUCT.md` if present; state user, one primary action, worst-case state. Ask at most once.
+2. **Explore Visually:** For redesigns or style choice only, generate a 4-direction board with `scripts/generate_design_board.py` (find styles with `scripts/query_styles.py`).
+3. **Lock Tokens:** Reuse the project's `DESIGN.md` or theme tokens; otherwise define semantic tokens (`60/30/10` tinted palette, modular type scale, `4/8pt` spacing, concentric radii, motion curves) and export with `scripts/export_design_md.py` or `scripts/export_tokens.py` (Flutter, Qt, Compose, SwiftUI, Tailwind). Never scatter raw hex.
+4. **Build Core + Stress:** Design **Home + Busiest Screen** with every state (focus, loading, empty, error, offline, dark, RTL).
+5. **Audit:** Run the De-AI checklist and `scripts/validate_ui.py`.
 
 ## Environment Modes
-- **Tool-enabled:** Deliver the code/spec first, a board only for step 2, then verify with `validate_ui.py`. Run scripts as `python3 <skill-dir>/scripts/<name>.py`.
-- **Tool-less (any chat model):** Start with the ready deliverable and a self-contained HTML/CSS preview.
+- **Tool-enabled:** Deliver code first, then verify with `validate_ui.py`. Run `python3 <skill-dir>/scripts/<name>.py`.
+- **Tool-less:** Start with the deliverable and a self-contained HTML/CSS preview.
 
 ## Progressive Disclosure (load only when needed)
 | Need | File |
@@ -37,5 +37,6 @@ description: UI/UX design engineering for apps, websites, desktop software, dash
 | 35 style systems (tokens & specs) | `references/06-style-systems-index.md`, `references/catalog-data.json` |
 | Arabic & RTL: bidi, digits, fonts, mirroring | `references/07-arabic-rtl.md` |
 | Icons: sizes, RTL, Lucide, app icons | `references/08-icon-system.md` |
-| Templates: deliverables, `DESIGN.md` | `templates/design-deliverable-ar.md`, `-en.md`, `templates/design-md-template.md` |
-| Showcase & redesign generator | `scripts/build_showcase.py`, `scripts/generate_design_board.py` |
+| States, screens, landing, charts, frames | `references/09-patterns-screens.md`, `showcase/library/` |
+| Review passes (critique, audit, polish, stress) | `commands/` |
+| Templates: deliverables, `DESIGN.md`, `PRODUCT.md` | `templates/` |

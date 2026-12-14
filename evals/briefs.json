@@ -1,0 +1,13 @@
+{
+  "_about": "Fixed briefs for comparing UI built with and without design-craft. Keep them unchanged between runs so scores compare.",
+  "briefs": [
+    {"id": "saas-landing", "lang": "en", "brief": "A landing page for a small invoicing tool for freelancers. One page, light and dark, mobile first."},
+    {"id": "clinic-booking", "lang": "ar", "brief": "صفحة حجز موعد لعيادة أسنان في الرياض: اختيار الطبيب والوقت، ونموذج بالاسم والجوال، وحالة النجاح. عربي أولاً مع دعم الإنجليزية."},
+    {"id": "ops-dashboard", "lang": "en", "brief": "An operations dashboard for a delivery company: today's orders, late deliveries, a chart by hour, and a table of drivers."},
+    {"id": "grocery-checkout", "lang": "ar", "brief": "شاشة سلة ودفع لتطبيق بقالة: المنتجات، الكميات، الضريبة، الشحن، والمجموع، مع حالة السلة الفارغة."},
+    {"id": "settings-panel", "lang": "en", "brief": "A settings screen for a note-taking app: account, notifications, appearance, export, and delete account."},
+    {"id": "news-reader", "lang": "ar", "brief": "صفحة مقال في تطبيق أخبار عربي: العنوان، الكاتب، وقت القراءة، النص، ومقالات ذات صلة، مع وضع داكن."},
+    {"id": "onboarding-fitness", "lang": "en", "brief": "Three onboarding screens and a paywall for a home workout app."},
+    {"id": "desktop-files", "lang": "en", "brief": "A desktop file manager window: sidebar, file list with sizes and dates, a context menu and a status bar."}
+  ]
+}

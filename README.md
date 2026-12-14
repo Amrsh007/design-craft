@@ -2,11 +2,11 @@
 
 # Design Craft (`design-craft`)
 
-**A UI/UX design engineering skill for AI agents, with 35 original multi-page design systems (175 live pages), 4 Arabic-first product demos, a 168-icon Lucide set with RTL flags, a redesign board generator and a deterministic UI auditor.**
+**A UI/UX design engineering skill for AI agents, with 35 original multi-page design systems (175 live pages), 4 Arabic-first product demos, a pattern library, a 168-icon Lucide set with RTL flags, token exports for web, Flutter, Qt, Compose and SwiftUI, and a deterministic UI auditor that runs in CI and after every edit.**
 
 [**Live Showcase**](https://amrsh007.github.io/design-craft/) · [English](#why-design-craft) · [Screenshots](#visual-showcase) · [Installation](#installation) · [العربية](#arabic)
 
-`35 systems` · `175 live pages` · `4 Arabic-first demos` · `168 icons` · `350-word core` · `English LTR + Arabic RTL` · `MIT License`
+`35 systems` · `175 live pages` · `4 Arabic-first demos` · `9 pattern pages` · `168 icons` · `22 audit rules` · `350-word core` · `English LTR + Arabic RTL` · `MIT License`
 
 <br />
 
@@ -89,7 +89,9 @@ Most AI design skills are one long prompt of style opinions. `design-craft` keep
 | **Deterministic verification** | None | **`scripts/validate_ui.py`** catches raw hex leaks, emoji icons, missing focus/motion/hover guards, WCAG contrast failures in the colour tokens, tap targets under 44px, and on Arabic pages physical left/right properties, tracking or caps on Arabic text and mirrored containers |
 | **Bilingual RTL/LTR** | English only or broken RTL | **English LTR and Arabic RTL** on every page and demo, plus an Arabic reference (bidi isolation, digits, Hijri dates, Arabic fonts, mirroring, forms) and 4 Arabic-first demos |
 | **Icons** | Emoji or "use any icon library" | **168 Lucide icons (ISC)** with Arabic keywords and an RTL mirror flag per icon, plus `scripts/icons.py` |
-| **Exports** | Copy-paste snippets | **CSS `:root`, design-token JSON, Tailwind config, multi-page HTML** |
+| **Exports** | Copy-paste snippets | **CSS `:root`, W3C design tokens, Tailwind 4 `@theme`, Flutter `ThemeData`, Qt/PySide6 QSS, Jetpack Compose, SwiftUI, `DESIGN.md`, multi-page HTML** |
+| **Patterns** | Generic advice | **Pattern library:** six screen states, nine common screens, 12 landing shapes, device frames, a store-screenshot template, charts and desktop density, Arabic first |
+| **Workflow** | One prompt | **Seven review commands** (critique, audit, polish, harden, stress, quieter, bolder), a check after every HTML/CSS edit, a GitHub Action with SARIF output, and fixed eval briefs |
 
 ---
 
@@ -101,7 +103,8 @@ Most AI design skills are one long prompt of style opinions. `design-craft` keep
 |---|---|
 | **Agent skills CLI** | `npx skills add Amrsh007/design-craft` |
 | **Antigravity** | Copy this folder to `~/.gemini/config/skills/design-craft` |
-| **Claude Code** | Copy this folder to `~/.claude/skills/design-craft` |
+| **Claude Code (plugin)** | `/plugin marketplace add Amrsh007/design-craft`, then `/plugin install design-craft@design-craft`. Adds the skill, the review commands and the after-edit check |
+| **Claude Code (skill only)** | Copy this folder to `~/.claude/skills/design-craft` |
 | **OpenAI Codex** | Copy this folder to `~/.codex/skills/design-craft` |
 | **Cursor** | Copy `platforms/cursor-rule.mdc` to `.cursor/rules/design-craft.mdc` |
 | **ChatGPT / Gemini** | Paste `platforms/system-prompt-en.md` or `platforms/system-prompt-ar.md` into the custom instructions |
@@ -133,9 +136,47 @@ npx @google/design.md lint DESIGN.md
 # 6) Find an icon (English or Arabic) and print inline SVG with the RTL class
 python3 scripts/icons.py search cart
 python3 scripts/icons.py svg shopping-cart --size 20 --label "السلة"
+
+# 7) Export a style's tokens for another platform
+#    (flutter, qss, compose, swiftui, tailwind4, dtcg, css)
+python3 scripts/export_tokens.py --style ember-paper --format flutter --out lib/theme.dart
+python3 scripts/export_tokens.py --style ember-paper --format qss --out app.qss
+
+# 8) Search the 35 styles in Arabic or English, or draw three at random
+python3 scripts/query_styles.py "متجر هادئ"
+python3 scripts/query_styles.py --random 3 --seed 7
+
+# 9) Make favicons, a maskable icon and a web manifest from one SVG
+python3 scripts/app_icon_kit.py --svg logo.svg --bg "#1F5D3A" --out icons/ --name "My App"
+
+# 10) CI-friendly audit output, and rule-by-rule docs
+python3 scripts/validate_ui.py --ui src/ --format sarif --output design.sarif --strict
+python3 scripts/validate_ui.py --rules
 ```
 
-When the skill is installed elsewhere, run the scripts from its folder, e.g. `python3 ~/.claude/skills/design-craft/scripts/validate_ui.py --all` (on Windows use `py`). Python 3.10 or newer, standard library only.
+A finding you mean to keep can be silenced in the file with a reason, for example
+`<!-- dc-ignore DC-012: desktop pointer density -->`. An ignore without a reason is not honoured.
+
+When the skill is installed elsewhere, run the scripts from its folder, e.g. `python3 ~/.claude/skills/design-craft/scripts/validate_ui.py --all` (on Windows use `py`). Python 3.10 or newer, standard library only. Two steps use an optional package when it is installed: PNG sizes in `app_icon_kit.py` (`cairosvg`) and the in-browser check `render_check.py` (Playwright). Without them those steps are skipped, never required.
+
+---
+
+## Pattern Library, Commands and CI
+
+- **Pattern library** (`showcase/library/`, rules in `references/09-patterns-screens.md`): screen states, common screens (sign-in, onboarding, paywall, settings, data table, form, command palette, notifications, checkout), 12 landing-page shapes, device frames, a 1320×2868 store-screenshot template with `?export=ar|en`, colour-blind-safe charts, desktop patterns and the icon gallery.
+- **Review commands** (`commands/`): `critique` scores five axes, `audit` lists P0–P2, `polish`, `harden`, `stress` (worst-case Arabic and English data from `templates/stress-data.json`), `quieter` and `bolder`. They read `PRODUCT.md` first (`templates/product-md-template.md`).
+- **After-edit check** (`hooks/`): in the Claude Code plugin, every HTML or CSS file the agent writes is audited and the findings go straight back to it.
+- **GitHub Action** (`action.yml`):
+
+```yaml
+- uses: actions/checkout@v4
+- uses: Amrsh007/design-craft@main
+  with:
+    path: src
+    strict: "true"
+```
+
+- **Evals** (`evals/`): eight fixed briefs, three in Arabic, and `run_eval.py`, which scores output built with and without the skill using the validator.
 
 ---
 
@@ -204,6 +245,10 @@ design-craft/
 - **4 نماذج عربية أولاً (`showcase/arabic/`):** لوحة تحكم اشتراكات، خدمة حكومية لتجديد الهوية، متجر، وتطبيق مواقيت صلاة وأذكار بالأرقام الهندية.
 - **أيقونات:** `168` أيقونة من `Lucide` (رخصة `ISC`) بكلمات بحث عربية وإنجليزية وعلامة لكل أيقونة تقول هل تُعكس في الواجهة العربية، مع `scripts/icons.py`.
 - **تصدير `DESIGN.md`:** يحوّل النمط المختار إلى ملف `DESIGN.md` بصيغة Google القابلة للفحص (`scripts/export_design_md.py`) ليبقى مرجع الرموز ثابتاً بين الجلسات.
+- **مكتبة أنماط (`showcase/library/`):** حالات الشاشة الست، شاشات شائعة (دخول، تعريف، اشتراك، إعدادات، جدول، نموذج، لوحة أوامر، إشعارات، دفع)، 12 شكلاً لصفحات الهبوط، إطارات أجهزة، قالب لقطات متجر بمقاس 1320×2868، رسوم بيانية بألوان آمنة لعمى الألوان، وأنماط سطح المكتب.
+- **تصدير الرموز لمنصات أخرى (`scripts/export_tokens.py`):** `Flutter` و`Qt/PySide6 QSS` و`Jetpack Compose` و`SwiftUI` و`Tailwind 4` ورموز W3C.
+- **أوامر مراجعة (`commands/`):** نقد بخمسة محاور، فحص، تلميع، تقوية الحالات، اختبار ببيانات عربية وإنجليزية صعبة، تهدئة، وجرأة أكثر.
+- **فحص بعد كل تعديل وفي CI:** إضافة `Claude Code` تفحص كل ملف HTML أو CSS بعد كتابته، و`action.yml` يشغّل الفحص على GitHub مع مخرجات SARIF، ولكل قاعدة رقم يمكن تجاهله بسبب مكتوب.
 - **العمل مع [`vibe-kit`](https://github.com/Amrsh007/vibe-kit):** عند تثبيت المهارتين تتولى `design-craft` التصميم البصري، وتتولى `vibe-kit` الهندسة ومراجعة المتاجر والإطلاق.
 
 </div>
