@@ -6,7 +6,7 @@
 | 1 | Purple→blue gradients & decorative glowing hero blobs | Flat, deliberate single accent (`10%`); put color in the actual product UI |
 | 2 | 3 identical feature cards (rounded icon box + heading + 2 lines) | Break symmetry with Bento (`2fr 1fr`), 1 hero metric + 3 secondary, or real product preview |
 | 3 | Nested cards inside cards (`card > card > card`) | Flatten hierarchy with spacing, hairline `1px` borders, or subtle surface steps |
-| 4 | Emoji used as UI icons (`🚀 ✨ 🔥`) | Single consistent open-source vector icon set with uniform stroke weight |
+| 4 | Emoji used as UI icons (`🚀 ✨ 🔥`) | Single consistent open-source vector icon set with uniform stroke weight (the bundled Lucide subset in `icons/`, see `icons/README.md`) |
 | 5 | Heavy uniform drop shadows (`16px` / `25%` black) on everything | Shadows ONLY on truly floating layers; 2-layer subtle elevation elsewhere |
 | 6 | Multiple competing Primary buttons on one screen | Exactly **1 Primary CTA** per view; demote secondary actions to outline or text link |
 | 7 | Generic copy & fake stats (`10K+ users`, `99.9%`, `Welcome back, Jordan`) | Specific outcome headline (fails competitor-swap test), real named proof, date ranges + sparklines |

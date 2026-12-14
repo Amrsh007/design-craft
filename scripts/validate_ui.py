@@ -374,7 +374,32 @@ def validate_skill() -> list[dict]:
         else:
             issues.append({"level": "PASS", "check": f"Link {rel}", "detail": "Exists"})
 
+    issues.append(check_icon_set())
     return issues
+
+
+def check_icon_set() -> dict:
+    """Every icon in icons/manifest.json exists, has a valid rtl flag, and the licence ships with it."""
+    icon_root = SKILL_ROOT / "icons"
+    manifest_path = icon_root / "manifest.json"
+    if not manifest_path.exists():
+        return {"level": "WARN", "check": "Icon set", "detail": "icons/manifest.json not found"}
+    problems = []
+    if not (icon_root / "LICENSE-lucide.txt").exists():
+        problems.append("LICENSE-lucide.txt missing")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    for entry in manifest.get("icons", []):
+        if not (icon_root / entry.get("file", "")).exists():
+            problems.append(f"{entry.get('name')}: file missing")
+        if entry.get("rtl") not in ("mirror", "keep"):
+            problems.append(f"{entry.get('name')}: rtl must be mirror or keep")
+        if not entry.get("keywords_ar"):
+            problems.append(f"{entry.get('name')}: no Arabic keywords")
+    if problems:
+        return {"level": "FAIL", "check": "Icon set", "detail": "; ".join(problems[:5])}
+    count = len(manifest.get("icons", []))
+    mirrored = sum(1 for e in manifest["icons"] if e["rtl"] == "mirror")
+    return {"level": "PASS", "check": "Icon set", "detail": f"{count} icons, {mirrored} flip in RTL, licence present"}
 
 
 # Patterns that must never ship in this public repository.
