@@ -5,13 +5,13 @@
   },
   "metadata": {
     "description": "UI/UX design skill: Arabic-first, 35 style systems, a deterministic validator, a pattern library and token exports.",
-    "version": "1.4.0"
+    "version": "1.5.0"
   },
   "plugins": [
     {
       "name": "design-craft",
       "description": "Design UI that does not look generated: 35 style systems, Arabic and RTL rules, icon set, pattern library, token exports for web, Flutter, Qt, Compose and SwiftUI, a validator that runs after every HTML/CSS edit, twelve review and workflow commands, platform conventions, style dials, a palette builder and a native-CSS guide.",
-      "version": "1.4.0",
+      "version": "1.5.0",
       "source": "./",
       "strict": false,
       "category": "design",

@@ -1,0 +1,63 @@
+# 14 — Sector intelligence: from a request to original directions
+
+Load this file when a request names a field (a hospital, a club, an observatory, a factory, a
+bank, a ministry) and you need to know what works there before drawing anything.
+
+## The flow
+`scripts/sector_brief.py` runs the steps in order and prints each result:
+
+1. **Understand the sector.** Arabic or English words pick it (`مستشفى`, `نادي`, `مرصد`, `مصنع`,
+   `hospital`, `league`, `telescope`, `factory`...), or pass `--sector`.
+2. **Find references.** The best analysed sites in that sector: measured first, then by the share
+   of checked points they earn.
+3. **Compare.** What the measured references share: geometry, density, light or dark, median
+   radius, body size, type-scale ratio, spacing base, common UI families, accent families.
+4. **Read the sector guidance** (`data/sectors.json`): goals, the components it needs, colour, type,
+   motion, accessibility, what to avoid, icon subject areas.
+5. **Build tokens.** Three original directions: *sector norm*, *calmer and airier*, *bolder and
+   denser*. Each brand hue comes from the sector's hue list and moves until it is at least 20°
+   from every reference accent; `palette.py` solves it into light and dark tokens that pass WCAG AA
+   and the validator.
+6. **Pick icons** from the sector's subject areas (`icons.py list --domain medical`).
+7. **Build and audit** as in the main workflow: Home and the busiest screen with every state, then
+   `validate_ui.py`.
+
+```bash
+python3 scripts/sector_brief.py "hospital appointment booking app"
+python3 scripts/sector_brief.py "تطبيق لنادي كرة قدم ونتائج المباريات" --lang ar --html brief.html
+python3 scripts/sector_brief.py "observatory dashboard" --sector space --json
+```
+
+The HTML preview passes the UI audit in Arabic (RTL) and English (LTR). Then carry the chosen
+direction on with `generate_design_board.py` (style systems), `export_tokens.py` (Flutter, Qt,
+Compose, SwiftUI, Tailwind) or `export_design_md.py`.
+
+## Sector notes that change decisions
+A short digest of `data/sectors.json` (design-craft's own guidance, `Inferred`):
+| Sector | What matters most | Watch out for |
+|---|---|---|
+| Health | Low-chroma neutrals, one blue or teal accent; red only for urgency | Red as a brand colour; stock-photo heroes above the task |
+| Engineering | Neutral greys, one functional accent; units always shown | Gradients over drawings; hairlines as the only separators |
+| Sports | Live state first (score, minute, fixtures); team colours as small accents | Carousels that hide live scores; tiny tables on mobile |
+| Science | Quiet neutrals so figures carry colour; colour-blind-safe palettes | Rainbow colour maps; text set in images |
+| Space | Dark surfaces that are not pure black; a fixed severity scale | Pure black with pure white small text; star fields behind body text |
+| Earth science | Perceptual scales for maps; alerts fixed by severity | Jet or rainbow maps; information shown only on a map |
+| Media | Reading comfort; section colours as small keys | Autoplay video with sound; late ads that shift the layout |
+| Finance | Calm base, one accent; never red and green alone for up and down | Hidden fees; dark patterns in consent |
+| Industry | Strong neutrals; status colours mapped to standards | Video-only product pages; thin low-contrast type over photos |
+| Government | Restrained palette; strong focus; colour never the only signal | Marketing language; requirements hidden until after Start |
+
+Measured figures per sector are in `data/reports/README.md`; the full guidance is in
+`data/sectors.json`; the showcase pages are in `showcase/intelligence/` (directory, systems,
+colours, type, geometry, motion, components, galleries, comparison and one report per site).
+
+## Originality
+References are for study. Never reuse a reference's logo, pictures, fonts, exact palette or page
+layout. The brief's directions are design-craft's own (`Inferred`), and the galleries in
+`showcase/intelligence/galleries.html` are original samples drawn with those palettes.
+
+## بالعربية
+`scripts/sector_brief.py` يحوّل طلباً عادياً بالعربية أو الإنجليزية إلى موجز تصميم: يحدد القطاع، يختار
+المواقع المرجعية، يلخّص ما تشترك فيه أنظمتها المقيسة، يضيف إرشاد القطاع، ثم يبني ثلاثة اتجاهات أصلية
+بألوان مفحوصة للوضعين الفاتح والداكن، بعيدة 20 درجة على الأقل عن ألوان المراجع، مع أيقونات القطاع.
+المعاينة HTML تنجح في الفحص بالعربية والإنجليزية.
