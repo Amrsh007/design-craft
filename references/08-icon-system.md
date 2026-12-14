@@ -3,7 +3,7 @@
 One icon language per product. Mixed sets, emoji and stretched glyphs are the fastest way to make a screen look assembled rather than designed.
 
 ## 1. The bundled set
-- **Source:** `icons/lucide/` is a 168-icon subset of [Lucide](https://lucide.dev) (ISC licence, `icons/LICENSE-lucide.txt`). 24×24 grid, 2px stroke, round caps and joins, `fill="none"`, `stroke="currentColor"`.
+- **Source:** `icons/lucide/` is a 277-icon subset of [Lucide](https://lucide.dev) (ISC licence, `icons/LICENSE-lucide.txt`). 24×24 grid, 2px stroke, round caps and joins, `fill="none"`, `stroke="currentColor"`.
 - **Find:** `python3 scripts/icons.py search <word>` takes English or Arabic keywords (`search سلة`). `list --category <name>` lists a group.
 - **Inline:** `python3 scripts/icons.py svg <name> --size 20` prints one-line markup. Add `--label "…"` only when the icon is the control's only content.
 - **Browse:** `showcase/icons.html` has search, copy-SVG and an RTL preview.

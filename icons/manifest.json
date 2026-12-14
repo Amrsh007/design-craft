@@ -11,7 +11,7 @@
   "mirror": "flip with scaleX(-1) in RTL: the icon points along reading direction",
   "keep": "never flip: clocks, media play, checkmarks, logos, real-world objects"
  },
- "count": 168,
+ "count": 277,
  "icons": [
   {
    "name": "activity",
@@ -29,7 +29,12 @@
    "keywords_ar": [
     "نشاط"
    ],
-   "file": "lucide/activity.svg"
+   "file": "lucide/activity.svg",
+   "domains": [
+    "medical",
+    "sports",
+    "data-visualization"
+   ]
   },
   {
    "name": "alarm-clock",
@@ -44,7 +49,34 @@
     "منبه",
     "تذكير"
    ],
-   "file": "lucide/alarm-clock.svg"
+   "file": "lucide/alarm-clock.svg",
+   "domains": []
+  },
+  {
+   "name": "ambulance",
+   "category": "medical",
+   "rtl": "mirror",
+   "keywords_en": [
+    "ambulance",
+    "emergency",
+    "first aid",
+    "healthcare",
+    "medical",
+    "rescue",
+    "siren",
+    "transportation",
+    "urgent",
+    "vehicle"
+   ],
+   "keywords_ar": [
+    "إسعاف",
+    "طوارئ"
+   ],
+   "file": "lucide/ambulance.svg",
+   "domains": [
+    "medical",
+    "transportation"
+   ]
   },
   {
    "name": "arrow-down",
@@ -60,7 +92,8 @@
     "أسفل",
     "سهم"
    ],
-   "file": "lucide/arrow-down.svg"
+   "file": "lucide/arrow-down.svg",
+   "domains": []
   },
   {
    "name": "arrow-left",
@@ -75,7 +108,8 @@
     "السابق",
     "سهم"
    ],
-   "file": "lucide/arrow-left.svg"
+   "file": "lucide/arrow-left.svg",
+   "domains": []
   },
   {
    "name": "arrow-left-right",
@@ -94,7 +128,8 @@
    "keywords_ar": [
     "تحويل"
    ],
-   "file": "lucide/arrow-left-right.svg"
+   "file": "lucide/arrow-left-right.svg",
+   "domains": []
   },
   {
    "name": "arrow-right",
@@ -109,7 +144,8 @@
     "تقدم",
     "سهم"
    ],
-   "file": "lucide/arrow-right.svg"
+   "file": "lucide/arrow-right.svg",
+   "domains": []
   },
   {
    "name": "arrow-up",
@@ -124,7 +160,8 @@
     "أعلى",
     "سهم"
    ],
-   "file": "lucide/arrow-up.svg"
+   "file": "lucide/arrow-up.svg",
+   "domains": []
   },
   {
    "name": "arrow-up-down",
@@ -143,7 +180,8 @@
     "ترتيب",
     "فرز"
    ],
-   "file": "lucide/arrow-up-down.svg"
+   "file": "lucide/arrow-up-down.svg",
+   "domains": []
   },
   {
    "name": "arrow-up-right",
@@ -159,7 +197,8 @@
     "خارجي",
     "سهم"
    ],
-   "file": "lucide/arrow-up-right.svg"
+   "file": "lucide/arrow-up-right.svg",
+   "domains": []
   },
   {
    "name": "at-sign",
@@ -174,7 +213,59 @@
    "keywords_ar": [
     "إشارة"
    ],
-   "file": "lucide/at-sign.svg"
+   "file": "lucide/at-sign.svg",
+   "domains": [
+    "communication"
+   ]
+  },
+  {
+   "name": "atom",
+   "category": "physics",
+   "rtl": "keep",
+   "keywords_en": [
+    "atom",
+    "atomic",
+    "chemistry",
+    "electricity",
+    "element",
+    "energy",
+    "molecule",
+    "nuclear",
+    "particle",
+    "physics"
+   ],
+   "keywords_ar": [
+    "ذرة",
+    "فيزياء",
+    "نواة"
+   ],
+   "file": "lucide/atom.svg",
+   "domains": [
+    "physics",
+    "science"
+   ]
+  },
+  {
+   "name": "backpack",
+   "category": "education",
+   "rtl": "keep",
+   "keywords_en": [
+    "backpack",
+    "bag",
+    "camping",
+    "childhood",
+    "hiking",
+    "school",
+    "travel"
+   ],
+   "keywords_ar": [
+    "حقيبة ظهر",
+    "طالب"
+   ],
+   "file": "lucide/backpack.svg",
+   "domains": [
+    "education"
+   ]
   },
   {
    "name": "badge-check",
@@ -192,7 +283,8 @@
    "keywords_ar": [
     "موثّق"
    ],
-   "file": "lucide/badge-check.svg"
+   "file": "lucide/badge-check.svg",
+   "domains": []
   },
   {
    "name": "ban",
@@ -210,7 +302,40 @@
    "keywords_ar": [
     "محظور"
    ],
-   "file": "lucide/ban.svg"
+   "file": "lucide/ban.svg",
+   "domains": []
+  },
+  {
+   "name": "bandage",
+   "category": "medical",
+   "rtl": "keep",
+   "keywords_en": [
+    "aid",
+    "band-aid",
+    "bandage",
+    "care",
+    "emergency",
+    "first aid",
+    "healing",
+    "health",
+    "injury",
+    "medical",
+    "patch",
+    "patient",
+    "plaster",
+    "protection",
+    "safety",
+    "treatment",
+    "wound"
+   ],
+   "keywords_ar": [
+    "ضماد",
+    "جرح"
+   ],
+   "file": "lucide/bandage.svg",
+   "domains": [
+    "medical"
+   ]
   },
   {
    "name": "banknote",
@@ -227,7 +352,10 @@
    "keywords_ar": [
     "نقد"
    ],
-   "file": "lucide/banknote.svg"
+   "file": "lucide/banknote.svg",
+   "domains": [
+    "finance"
+   ]
   },
   {
    "name": "battery-medium",
@@ -239,7 +367,29 @@
    "keywords_ar": [
     "بطارية"
    ],
-   "file": "lucide/battery-medium.svg"
+   "file": "lucide/battery-medium.svg",
+   "domains": []
+  },
+  {
+   "name": "beaker",
+   "category": "science",
+   "rtl": "keep",
+   "keywords_en": [
+    "beaker",
+    "chemistry",
+    "cup",
+    "experiment",
+    "lab",
+    "test"
+   ],
+   "keywords_ar": [
+    "كأس مخبري",
+    "كيمياء"
+   ],
+   "file": "lucide/beaker.svg",
+   "domains": [
+    "science"
+   ]
   },
   {
    "name": "bell",
@@ -255,7 +405,8 @@
     "إشعارات",
     "تنبيهات"
    ],
-   "file": "lucide/bell.svg"
+   "file": "lucide/bell.svg",
+   "domains": []
   },
   {
    "name": "bell-off",
@@ -269,7 +420,47 @@
     "كتم",
     "الإشعارات"
    ],
-   "file": "lucide/bell-off.svg"
+   "file": "lucide/bell-off.svg",
+   "domains": []
+  },
+  {
+   "name": "bike",
+   "category": "sports",
+   "rtl": "mirror",
+   "keywords_en": [
+    "bike"
+   ],
+   "keywords_ar": [
+    "دراجة",
+    "سباق"
+   ],
+   "file": "lucide/bike.svg",
+   "domains": [
+    "sports",
+    "transportation"
+   ]
+  },
+  {
+   "name": "bone",
+   "category": "medical",
+   "rtl": "keep",
+   "keywords_en": [
+    "bone",
+    "death",
+    "dog",
+    "health",
+    "pets",
+    "skeleton",
+    "skull"
+   ],
+   "keywords_ar": [
+    "عظم",
+    "عظام"
+   ],
+   "file": "lucide/bone.svg",
+   "domains": [
+    "medical"
+   ]
   },
   {
    "name": "book-open",
@@ -290,7 +481,10 @@
     "قراءة",
     "مصحف"
    ],
-   "file": "lucide/book-open.svg"
+   "file": "lucide/book-open.svg",
+   "domains": [
+    "education"
+   ]
   },
   {
    "name": "bookmark",
@@ -308,7 +502,116 @@
     "حفظ",
     "علامة"
    ],
-   "file": "lucide/bookmark.svg"
+   "file": "lucide/bookmark.svg",
+   "domains": []
+  },
+  {
+   "name": "bot",
+   "category": "technology",
+   "rtl": "keep",
+   "keywords_en": [
+    "agent",
+    "ai",
+    "ai-assistant",
+    "assistant",
+    "automation",
+    "bot",
+    "chat",
+    "chatbot",
+    "intelligent-assistant",
+    "machine-learning",
+    "robot"
+   ],
+   "keywords_ar": [
+    "روبوت",
+    "مساعد آلي"
+   ],
+   "file": "lucide/bot.svg",
+   "domains": [
+    "technology"
+   ]
+  },
+  {
+   "name": "brain",
+   "category": "medical",
+   "rtl": "keep",
+   "keywords_en": [
+    "ai",
+    "artificial intelligence",
+    "brain",
+    "cerebral",
+    "computing",
+    "consciousness",
+    "deep learning",
+    "expertise",
+    "genius",
+    "insight",
+    "intellect",
+    "intelligent",
+    "machine learning",
+    "medical",
+    "mental",
+    "mind",
+    "skill",
+    "skills",
+    "smart",
+    "think",
+    "thought"
+   ],
+   "keywords_ar": [
+    "دماغ",
+    "عقل",
+    "أعصاب"
+   ],
+   "file": "lucide/brain.svg",
+   "domains": [
+    "medical",
+    "science"
+   ]
+  },
+  {
+   "name": "briefcase",
+   "category": "business",
+   "rtl": "keep",
+   "keywords_en": [
+    "bag",
+    "baggage",
+    "briefcase",
+    "career",
+    "employment",
+    "experience",
+    "folder",
+    "hiring",
+    "job",
+    "work"
+   ],
+   "keywords_ar": [
+    "حقيبة",
+    "عمل",
+    "وظيفة"
+   ],
+   "file": "lucide/briefcase.svg",
+   "domains": [
+    "business"
+   ]
+  },
+  {
+   "name": "building-2",
+   "category": "business",
+   "rtl": "keep",
+   "keywords_en": [
+    "building"
+   ],
+   "keywords_ar": [
+    "مبنى",
+    "شركة",
+    "مكتب"
+   ],
+   "file": "lucide/building-2.svg",
+   "domains": [
+    "business",
+    "engineering"
+   ]
   },
   {
    "name": "building-complex",
@@ -326,7 +629,30 @@
     "شركة",
     "مبنى"
    ],
-   "file": "lucide/building-complex.svg"
+   "file": "lucide/building-complex.svg",
+   "domains": []
+  },
+  {
+   "name": "bus",
+   "category": "transportation",
+   "rtl": "keep",
+   "keywords_en": [
+    "bus",
+    "coach",
+    "road",
+    "transport",
+    "trip",
+    "vehicle"
+   ],
+   "keywords_ar": [
+    "حافلة",
+    "باص",
+    "نقل عام"
+   ],
+   "file": "lucide/bus.svg",
+   "domains": [
+    "transportation"
+   ]
   },
   {
    "name": "calendar",
@@ -344,7 +670,8 @@
     "التقويم",
     "تاريخ"
    ],
-   "file": "lucide/calendar.svg"
+   "file": "lucide/calendar.svg",
+   "domains": []
   },
   {
    "name": "calendar-check",
@@ -361,7 +688,8 @@
     "موعد",
     "محجوز"
    ],
-   "file": "lucide/calendar-check.svg"
+   "file": "lucide/calendar-check.svg",
+   "domains": []
   },
   {
    "name": "calendar-days",
@@ -376,7 +704,8 @@
     "جدول",
     "مواعيد"
    ],
-   "file": "lucide/calendar-days.svg"
+   "file": "lucide/calendar-days.svg",
+   "domains": []
   },
   {
    "name": "camera",
@@ -394,7 +723,145 @@
    "keywords_ar": [
     "كاميرا"
    ],
-   "file": "lucide/camera.svg"
+   "file": "lucide/camera.svg",
+   "domains": [
+    "media"
+   ]
+  },
+  {
+   "name": "car",
+   "category": "transportation",
+   "rtl": "keep",
+   "keywords_en": [
+    "car",
+    "drive",
+    "journey",
+    "trip",
+    "vehicle"
+   ],
+   "keywords_ar": [
+    "سيارة",
+    "قيادة"
+   ],
+   "file": "lucide/car.svg",
+   "domains": [
+    "transportation"
+   ]
+  },
+  {
+   "name": "chart-area",
+   "category": "data-visualization",
+   "rtl": "keep",
+   "keywords_en": [
+    "analysis",
+    "analytics",
+    "analyze",
+    "area",
+    "chart",
+    "data",
+    "data visualisation",
+    "diagram",
+    "graph",
+    "insights",
+    "kpi",
+    "metrics",
+    "presentation",
+    "reporting",
+    "statistics",
+    "visualisation",
+    "visualization"
+   ],
+   "keywords_ar": [
+    "مخطط مساحي",
+    "اتجاه"
+   ],
+   "file": "lucide/chart-area.svg",
+   "domains": [
+    "data-visualization"
+   ]
+  },
+  {
+   "name": "chart-bar",
+   "category": "data-visualization",
+   "rtl": "keep",
+   "keywords_en": [
+    "analysis",
+    "analytics",
+    "analyze",
+    "bar",
+    "categorical",
+    "chart",
+    "comparison",
+    "data",
+    "data visualisation",
+    "diagram",
+    "graph",
+    "insights",
+    "kpi",
+    "metrics",
+    "presentation",
+    "reporting",
+    "statistics",
+    "visualisation",
+    "visualization"
+   ],
+   "keywords_ar": [
+    "مخطط أعمدة",
+    "إحصاءات"
+   ],
+   "file": "lucide/chart-bar.svg",
+   "domains": [
+    "data-visualization"
+   ]
+  },
+  {
+   "name": "chart-candlestick",
+   "category": "finance",
+   "rtl": "keep",
+   "keywords_en": [
+    "analysis",
+    "analytics",
+    "analyze",
+    "assets",
+    "candlestick",
+    "chart",
+    "commodities",
+    "currencies",
+    "currency",
+    "data",
+    "data visualisation",
+    "diagram",
+    "exchange",
+    "financial",
+    "graph",
+    "hedge fund",
+    "insights",
+    "kpi",
+    "markets",
+    "metrics",
+    "portfolio",
+    "presentation",
+    "prices",
+    "reporting",
+    "statistics",
+    "stocks",
+    "trader",
+    "trading",
+    "valuation",
+    "value",
+    "visualisation",
+    "visualization"
+   ],
+   "keywords_ar": [
+    "شموع",
+    "سوق الأسهم",
+    "تداول"
+   ],
+   "file": "lucide/chart-candlestick.svg",
+   "domains": [
+    "finance",
+    "data-visualization"
+   ]
   },
   {
    "name": "chart-column",
@@ -410,7 +877,11 @@
     "رسم",
     "أعمدة"
    ],
-   "file": "lucide/chart-column.svg"
+   "file": "lucide/chart-column.svg",
+   "domains": [
+    "data-visualization",
+    "business"
+   ]
   },
   {
    "name": "chart-line",
@@ -425,7 +896,53 @@
     "رسم",
     "خطي"
    ],
-   "file": "lucide/chart-line.svg"
+   "file": "lucide/chart-line.svg",
+   "domains": [
+    "data-visualization",
+    "finance"
+   ]
+  },
+  {
+   "name": "chart-network",
+   "category": "data-visualization",
+   "rtl": "keep",
+   "keywords_en": [
+    "analysis",
+    "analytics",
+    "analyze",
+    "chart",
+    "cluster",
+    "connections",
+    "data",
+    "data visualisation",
+    "diagram",
+    "edges",
+    "graph",
+    "insights",
+    "kpi",
+    "links",
+    "metrics",
+    "network",
+    "nodes",
+    "presentation",
+    "relationships",
+    "reporting",
+    "statistics",
+    "structure",
+    "topology",
+    "visualisation",
+    "visualization",
+    "web"
+   ],
+   "keywords_ar": [
+    "شبكة",
+    "علاقات"
+   ],
+   "file": "lucide/chart-network.svg",
+   "domains": [
+    "data-visualization",
+    "technology"
+   ]
   },
   {
    "name": "chart-pie",
@@ -439,7 +956,44 @@
     "رسم",
     "دائري"
    ],
-   "file": "lucide/chart-pie.svg"
+   "file": "lucide/chart-pie.svg",
+   "domains": [
+    "data-visualization",
+    "business"
+   ]
+  },
+  {
+   "name": "chart-scatter",
+   "category": "data-visualization",
+   "rtl": "keep",
+   "keywords_en": [
+    "analysis",
+    "analytics",
+    "analyze",
+    "chart",
+    "data",
+    "data visualisation",
+    "diagram",
+    "graph",
+    "insights",
+    "kpi",
+    "metrics",
+    "presentation",
+    "reporting",
+    "scatter",
+    "statistics",
+    "visualisation",
+    "visualization"
+   ],
+   "keywords_ar": [
+    "مخطط انتشار",
+    "بيانات"
+   ],
+   "file": "lucide/chart-scatter.svg",
+   "domains": [
+    "data-visualization",
+    "science"
+   ]
   },
   {
    "name": "check",
@@ -453,7 +1007,8 @@
     "تم",
     "تأكيد"
    ],
-   "file": "lucide/check.svg"
+   "file": "lucide/check.svg",
+   "domains": []
   },
   {
    "name": "chevron-down",
@@ -471,7 +1026,8 @@
     "قائمة",
     "منسدلة"
    ],
-   "file": "lucide/chevron-down.svg"
+   "file": "lucide/chevron-down.svg",
+   "domains": []
   },
   {
    "name": "chevron-left",
@@ -488,7 +1044,8 @@
     "رجوع",
     "السابق"
    ],
-   "file": "lucide/chevron-left.svg"
+   "file": "lucide/chevron-left.svg",
+   "domains": []
   },
   {
    "name": "chevron-right",
@@ -508,7 +1065,8 @@
     "التالي",
     "تفاصيل"
    ],
-   "file": "lucide/chevron-right.svg"
+   "file": "lucide/chevron-right.svg",
+   "domains": []
   },
   {
    "name": "chevron-up",
@@ -528,7 +1086,8 @@
     "طي",
     "أعلى"
    ],
-   "file": "lucide/chevron-up.svg"
+   "file": "lucide/chevron-up.svg",
+   "domains": []
   },
   {
    "name": "chevrons-left",
@@ -544,7 +1103,8 @@
     "الأول",
     "بداية"
    ],
-   "file": "lucide/chevrons-left.svg"
+   "file": "lucide/chevrons-left.svg",
+   "domains": []
   },
   {
    "name": "chevrons-right",
@@ -560,7 +1120,8 @@
     "الأخير",
     "نهاية"
    ],
-   "file": "lucide/chevrons-right.svg"
+   "file": "lucide/chevrons-right.svg",
+   "domains": []
   },
   {
    "name": "circle-check",
@@ -572,7 +1133,8 @@
    "keywords_ar": [
     "نجاح"
    ],
-   "file": "lucide/circle-check.svg"
+   "file": "lucide/circle-check.svg",
+   "domains": []
   },
   {
    "name": "circle-exclamation-point",
@@ -586,7 +1148,8 @@
     "خطأ",
     "تنبيه"
    ],
-   "file": "lucide/circle-exclamation-point.svg"
+   "file": "lucide/circle-exclamation-point.svg",
+   "domains": []
   },
   {
    "name": "circle-question-mark",
@@ -600,7 +1163,8 @@
     "مساعدة",
     "سؤال"
    ],
-   "file": "lucide/circle-question-mark.svg"
+   "file": "lucide/circle-question-mark.svg",
+   "domains": []
   },
   {
    "name": "circle-x",
@@ -618,7 +1182,56 @@
    "keywords_ar": [
     "فشل"
    ],
-   "file": "lucide/circle-x.svg"
+   "file": "lucide/circle-x.svg",
+   "domains": []
+  },
+  {
+   "name": "circuit-board",
+   "category": "technology",
+   "rtl": "keep",
+   "keywords_en": [
+    "board",
+    "circuit",
+    "computing",
+    "electricity",
+    "electronics"
+   ],
+   "keywords_ar": [
+    "لوحة إلكترونية",
+    "دارة"
+   ],
+   "file": "lucide/circuit-board.svg",
+   "domains": [
+    "technology",
+    "engineering"
+   ]
+  },
+  {
+   "name": "clapperboard",
+   "category": "media",
+   "rtl": "keep",
+   "keywords_en": [
+    "action",
+    "camera",
+    "cinema",
+    "clapperboard",
+    "cut",
+    "entertainment",
+    "film",
+    "movie",
+    "show",
+    "television",
+    "tv",
+    "video"
+   ],
+   "keywords_ar": [
+    "لوح تصوير",
+    "إنتاج"
+   ],
+   "file": "lucide/clapperboard.svg",
+   "domains": [
+    "media"
+   ]
   },
   {
    "name": "clipboard",
@@ -632,7 +1245,41 @@
     "لصق",
     "حافظة"
    ],
-   "file": "lucide/clipboard.svg"
+   "file": "lucide/clipboard.svg",
+   "domains": []
+  },
+  {
+   "name": "clipboard-plus",
+   "category": "medical",
+   "rtl": "keep",
+   "keywords_en": [
+    "+",
+    "add",
+    "added",
+    "addition",
+    "clipboard",
+    "copy",
+    "create",
+    "doctor",
+    "document",
+    "extra",
+    "increase",
+    "increment",
+    "insert",
+    "medical",
+    "new",
+    "paste",
+    "plus",
+    "report"
+   ],
+   "keywords_ar": [
+    "سجل طبي",
+    "إضافة ملاحظة"
+   ],
+   "file": "lucide/clipboard-plus.svg",
+   "domains": [
+    "medical"
+   ]
   },
   {
    "name": "clock",
@@ -646,7 +1293,8 @@
     "الوقت",
     "ساعة"
    ],
-   "file": "lucide/clock.svg"
+   "file": "lucide/clock.svg",
+   "domains": []
   },
   {
    "name": "cloud",
@@ -660,7 +1308,97 @@
    "keywords_ar": [
     "سحابة"
    ],
-   "file": "lucide/cloud.svg"
+   "file": "lucide/cloud.svg",
+   "domains": [
+    "technology"
+   ]
+  },
+  {
+   "name": "code",
+   "category": "technology",
+   "rtl": "keep",
+   "keywords_en": [
+    "code",
+    "coding",
+    "dev",
+    "developer",
+    "development",
+    "html",
+    "programming",
+    "source",
+    "xml"
+   ],
+   "keywords_ar": [
+    "برمجة",
+    "كود"
+   ],
+   "file": "lucide/code.svg",
+   "domains": [
+    "technology"
+   ]
+  },
+  {
+   "name": "cog",
+   "category": "engineering",
+   "rtl": "keep",
+   "keywords_en": [
+    "build",
+    "cog",
+    "cogwheel",
+    "computing",
+    "configuration",
+    "construction",
+    "control panel",
+    "controls",
+    "customization",
+    "edit",
+    "fixed",
+    "gear",
+    "options",
+    "parts",
+    "pinion",
+    "preferences",
+    "settings",
+    "sprocket",
+    "tools"
+   ],
+   "keywords_ar": [
+    "ترس",
+    "آلة",
+    "إعدادات"
+   ],
+   "file": "lucide/cog.svg",
+   "domains": [
+    "engineering",
+    "industrial",
+    "technology"
+   ]
+  },
+  {
+   "name": "coins",
+   "category": "finance",
+   "rtl": "keep",
+   "keywords_en": [
+    "cash",
+    "coins",
+    "digit",
+    "finance",
+    "gamble",
+    "money",
+    "number",
+    "numeral",
+    "numeric",
+    "numerical"
+   ],
+   "keywords_ar": [
+    "عملات",
+    "نقود",
+    "مال"
+   ],
+   "file": "lucide/coins.svg",
+   "domains": [
+    "finance"
+   ]
   },
   {
    "name": "compass",
@@ -680,7 +1418,31 @@
     "قبلة",
     "اتجاه"
    ],
-   "file": "lucide/compass.svg"
+   "file": "lucide/compass.svg",
+   "domains": [
+    "navigation",
+    "geology"
+   ]
+  },
+  {
+   "name": "construction",
+   "category": "engineering",
+   "rtl": "keep",
+   "keywords_en": [
+    "barricade",
+    "blockade",
+    "construction",
+    "maintenance",
+    "roadwork"
+   ],
+   "keywords_ar": [
+    "إنشاءات",
+    "أعمال طرق"
+   ],
+   "file": "lucide/construction.svg",
+   "domains": [
+    "engineering"
+   ]
   },
   {
    "name": "contact",
@@ -699,7 +1461,33 @@
     "جهات",
     "الاتصال"
    ],
-   "file": "lucide/contact.svg"
+   "file": "lucide/contact.svg",
+   "domains": []
+  },
+  {
+   "name": "container",
+   "category": "industrial",
+   "rtl": "keep",
+   "keywords_en": [
+    "code",
+    "coding",
+    "container",
+    "devops",
+    "environment",
+    "freight",
+    "shipping",
+    "storage",
+    "supply chain"
+   ],
+   "keywords_ar": [
+    "حاوية",
+    "شحن"
+   ],
+   "file": "lucide/container.svg",
+   "domains": [
+    "industrial",
+    "transportation"
+   ]
   },
   {
    "name": "copy",
@@ -713,7 +1501,8 @@
    "keywords_ar": [
     "نسخ"
    ],
-   "file": "lucide/copy.svg"
+   "file": "lucide/copy.svg",
+   "domains": []
   },
   {
    "name": "corner-down-left",
@@ -728,7 +1517,35 @@
     "إدخال",
     "رجوع"
    ],
-   "file": "lucide/corner-down-left.svg"
+   "file": "lucide/corner-down-left.svg",
+   "domains": []
+  },
+  {
+   "name": "cpu",
+   "category": "technology",
+   "rtl": "keep",
+   "keywords_en": [
+    "chip",
+    "circuit",
+    "computer",
+    "cores",
+    "cpu",
+    "ghz",
+    "gigahertz",
+    "memory",
+    "processor",
+    "ram",
+    "specs",
+    "technology"
+   ],
+   "keywords_ar": [
+    "معالج",
+    "شريحة"
+   ],
+   "file": "lucide/cpu.svg",
+   "domains": [
+    "technology"
+   ]
   },
   {
    "name": "credit-card",
@@ -747,7 +1564,28 @@
     "بطاقة",
     "دفع"
    ],
-   "file": "lucide/credit-card.svg"
+   "file": "lucide/credit-card.svg",
+   "domains": [
+    "finance"
+   ]
+  },
+  {
+   "name": "cross",
+   "category": "medical",
+   "rtl": "keep",
+   "keywords_en": [
+    "cross",
+    "first aid",
+    "healthcare"
+   ],
+   "keywords_ar": [
+    "صليب طبي",
+    "إسعاف أولي"
+   ],
+   "file": "lucide/cross.svg",
+   "domains": [
+    "medical"
+   ]
   },
   {
    "name": "database",
@@ -765,7 +1603,35 @@
     "قاعدة",
     "بيانات"
    ],
-   "file": "lucide/database.svg"
+   "file": "lucide/database.svg",
+   "domains": [
+    "technology",
+    "data-visualization"
+   ]
+  },
+  {
+   "name": "dna",
+   "category": "science",
+   "rtl": "keep",
+   "keywords_en": [
+    "chromosome",
+    "dna",
+    "gene",
+    "gmo",
+    "helix",
+    "heredity",
+    "nucleic acid"
+   ],
+   "keywords_ar": [
+    "حمض نووي",
+    "وراثة",
+    "جينات"
+   ],
+   "file": "lucide/dna.svg",
+   "domains": [
+    "science",
+    "medical"
+   ]
   },
   {
    "name": "download",
@@ -783,7 +1649,111 @@
     "تنزيل",
     "تحميل"
    ],
-   "file": "lucide/download.svg"
+   "file": "lucide/download.svg",
+   "domains": []
+  },
+  {
+   "name": "drafting-compass",
+   "category": "engineering",
+   "rtl": "keep",
+   "keywords_en": [
+    "arc",
+    "calculate",
+    "circumference",
+    "compass",
+    "curve",
+    "diameter",
+    "drafting",
+    "draw",
+    "geometry",
+    "measure",
+    "radius",
+    "sketch",
+    "trigonometry"
+   ],
+   "keywords_ar": [
+    "فرجار",
+    "رسم هندسي"
+   ],
+   "file": "lucide/drafting-compass.svg",
+   "domains": [
+    "engineering"
+   ]
+  },
+  {
+   "name": "droplets",
+   "category": "geology",
+   "rtl": "keep",
+   "keywords_en": [
+    "bead",
+    "damp",
+    "droplets",
+    "fluid",
+    "globule",
+    "liquid",
+    "moisture",
+    "water",
+    "weather",
+    "wet"
+   ],
+   "keywords_ar": [
+    "قطرات",
+    "ماء",
+    "رطوبة"
+   ],
+   "file": "lucide/droplets.svg",
+   "domains": [
+    "geology",
+    "science"
+   ]
+  },
+  {
+   "name": "dumbbell",
+   "category": "sports",
+   "rtl": "keep",
+   "keywords_en": [
+    "barbell",
+    "dumbbell",
+    "gym",
+    "weight",
+    "workout"
+   ],
+   "keywords_ar": [
+    "دمبل",
+    "رياضة",
+    "لياقة"
+   ],
+   "file": "lucide/dumbbell.svg",
+   "domains": [
+    "sports",
+    "medical"
+   ]
+  },
+  {
+   "name": "earth",
+   "category": "geology",
+   "rtl": "keep",
+   "keywords_en": [
+    "browser",
+    "earth",
+    "globe",
+    "http",
+    "https",
+    "language",
+    "translate",
+    "website",
+    "world",
+    "www"
+   ],
+   "keywords_ar": [
+    "الأرض",
+    "كوكب"
+   ],
+   "file": "lucide/earth.svg",
+   "domains": [
+    "geology",
+    "astronomy"
+   ]
   },
   {
    "name": "ellipsis",
@@ -801,7 +1771,8 @@
    "keywords_ar": [
     "المزيد"
    ],
-   "file": "lucide/ellipsis.svg"
+   "file": "lucide/ellipsis.svg",
+   "domains": []
   },
   {
    "name": "ellipsis-vertical",
@@ -819,7 +1790,8 @@
    "keywords_ar": [
     "المزيد"
    ],
-   "file": "lucide/ellipsis-vertical.svg"
+   "file": "lucide/ellipsis-vertical.svg",
+   "domains": []
   },
   {
    "name": "external-link",
@@ -838,7 +1810,8 @@
     "في",
     "نافذة"
    ],
-   "file": "lucide/external-link.svg"
+   "file": "lucide/external-link.svg",
+   "domains": []
   },
   {
    "name": "eye",
@@ -856,7 +1829,8 @@
     "عرض",
     "إظهار"
    ],
-   "file": "lucide/eye.svg"
+   "file": "lucide/eye.svg",
+   "domains": []
   },
   {
    "name": "eye-off",
@@ -870,7 +1844,32 @@
    "keywords_ar": [
     "إخفاء"
    ],
-   "file": "lucide/eye-off.svg"
+   "file": "lucide/eye-off.svg",
+   "domains": [
+    "security"
+   ]
+  },
+  {
+   "name": "factory",
+   "category": "industrial",
+   "rtl": "keep",
+   "keywords_en": [
+    "building",
+    "business",
+    "energy",
+    "factory",
+    "industry",
+    "manufacture",
+    "sector"
+   ],
+   "keywords_ar": [
+    "مصنع",
+    "إنتاج"
+   ],
+   "file": "lucide/factory.svg",
+   "domains": [
+    "industrial"
+   ]
   },
   {
    "name": "file",
@@ -882,7 +1881,8 @@
    "keywords_ar": [
     "ملف"
    ],
-   "file": "lucide/file.svg"
+   "file": "lucide/file.svg",
+   "domains": []
   },
   {
    "name": "file-check",
@@ -896,7 +1896,8 @@
     "مستند",
     "معتمد"
    ],
-   "file": "lucide/file-check.svg"
+   "file": "lucide/file-check.svg",
+   "domains": []
   },
   {
    "name": "file-text",
@@ -915,7 +1916,8 @@
    "keywords_ar": [
     "مستند"
    ],
-   "file": "lucide/file-text.svg"
+   "file": "lucide/file-text.svg",
+   "domains": []
   },
   {
    "name": "files",
@@ -929,7 +1931,46 @@
    "keywords_ar": [
     "ملفات"
    ],
-   "file": "lucide/files.svg"
+   "file": "lucide/files.svg",
+   "domains": []
+  },
+  {
+   "name": "film",
+   "category": "media",
+   "rtl": "keep",
+   "keywords_en": [
+    "camera",
+    "cinema",
+    "entertainment",
+    "film",
+    "movie",
+    "reel",
+    "video"
+   ],
+   "keywords_ar": [
+    "فيلم",
+    "سينما"
+   ],
+   "file": "lucide/film.svg",
+   "domains": [
+    "media"
+   ]
+  },
+  {
+   "name": "fingerprint",
+   "category": "security",
+   "rtl": "keep",
+   "keywords_en": [
+    "fingerprint"
+   ],
+   "keywords_ar": [
+    "بصمة",
+    "هوية"
+   ],
+   "file": "lucide/fingerprint.svg",
+   "domains": [
+    "security"
+   ]
   },
   {
    "name": "fingerprint-pattern",
@@ -945,7 +1986,82 @@
    "keywords_ar": [
     "بصمة"
    ],
-   "file": "lucide/fingerprint-pattern.svg"
+   "file": "lucide/fingerprint-pattern.svg",
+   "domains": []
+  },
+  {
+   "name": "flag",
+   "category": "sports",
+   "rtl": "keep",
+   "keywords_en": [
+    "attention",
+    "banner",
+    "flag",
+    "goal",
+    "marker",
+    "milestone",
+    "notice",
+    "notification",
+    "report",
+    "signal",
+    "warning"
+   ],
+   "keywords_ar": [
+    "علم",
+    "راية",
+    "خط النهاية"
+   ],
+   "file": "lucide/flag.svg",
+   "domains": [
+    "sports",
+    "navigation"
+   ]
+  },
+  {
+   "name": "flask-conical",
+   "category": "science",
+   "rtl": "keep",
+   "keywords_en": [
+    "beaker",
+    "chemistry",
+    "conical",
+    "erlenmeyer",
+    "experiment",
+    "flask",
+    "lab",
+    "test"
+   ],
+   "keywords_ar": [
+    "دورق",
+    "تجربة",
+    "كيمياء"
+   ],
+   "file": "lucide/flask-conical.svg",
+   "domains": [
+    "science"
+   ]
+  },
+  {
+   "name": "flask-round",
+   "category": "science",
+   "rtl": "keep",
+   "keywords_en": [
+    "beaker",
+    "chemistry",
+    "experiment",
+    "flask",
+    "lab",
+    "round",
+    "test"
+   ],
+   "keywords_ar": [
+    "قارورة",
+    "كيمياء"
+   ],
+   "file": "lucide/flask-round.svg",
+   "domains": [
+    "science"
+   ]
   },
   {
    "name": "folder",
@@ -958,7 +2074,8 @@
    "keywords_ar": [
     "مجلد"
    ],
-   "file": "lucide/folder.svg"
+   "file": "lucide/folder.svg",
+   "domains": []
   },
   {
    "name": "folder-open",
@@ -972,7 +2089,60 @@
     "مجلد",
     "مفتوح"
    ],
-   "file": "lucide/folder-open.svg"
+   "file": "lucide/folder-open.svg",
+   "domains": []
+  },
+  {
+   "name": "footprints",
+   "category": "sports",
+   "rtl": "mirror",
+   "keywords_en": [
+    "feet",
+    "foot",
+    "footprints",
+    "shoe",
+    "steps",
+    "trail",
+    "walking"
+   ],
+   "keywords_ar": [
+    "آثار أقدام",
+    "مشي",
+    "خطوات"
+   ],
+   "file": "lucide/footprints.svg",
+   "domains": [
+    "sports",
+    "navigation"
+   ]
+  },
+  {
+   "name": "forklift",
+   "category": "industrial",
+   "rtl": "mirror",
+   "keywords_en": [
+    "equipment",
+    "forklift",
+    "heavy-duty",
+    "industrial",
+    "lifting",
+    "logistics",
+    "machinery",
+    "moving",
+    "storage",
+    "transport",
+    "vehicle",
+    "warehouse"
+   ],
+   "keywords_ar": [
+    "رافعة شوكية",
+    "مستودع"
+   ],
+   "file": "lucide/forklift.svg",
+   "domains": [
+    "industrial",
+    "transportation"
+   ]
   },
   {
    "name": "forward",
@@ -990,7 +2160,29 @@
     "إعادة",
     "توجيه"
    ],
-   "file": "lucide/forward.svg"
+   "file": "lucide/forward.svg",
+   "domains": []
+  },
+  {
+   "name": "fuel",
+   "category": "industrial",
+   "rtl": "keep",
+   "keywords_en": [
+    "filling-station",
+    "fuel",
+    "gas",
+    "petrol",
+    "tank"
+   ],
+   "keywords_ar": [
+    "وقود",
+    "محطة وقود"
+   ],
+   "file": "lucide/fuel.svg",
+   "domains": [
+    "industrial",
+    "transportation"
+   ]
   },
   {
    "name": "funnel",
@@ -1004,7 +2196,8 @@
     "تصفية",
     "فلتر"
    ],
-   "file": "lucide/funnel.svg"
+   "file": "lucide/funnel.svg",
+   "domains": []
   },
   {
    "name": "gauge",
@@ -1022,7 +2215,46 @@
    "keywords_ar": [
     "أداء"
    ],
-   "file": "lucide/gauge.svg"
+   "file": "lucide/gauge.svg",
+   "domains": [
+    "data-visualization",
+    "industrial"
+   ]
+  },
+  {
+   "name": "gem",
+   "category": "geology",
+   "rtl": "keep",
+   "keywords_en": [
+    "crystal",
+    "diamond",
+    "exclusive",
+    "gem",
+    "gift",
+    "jewellery",
+    "marriage",
+    "premium",
+    "present",
+    "price",
+    "pro",
+    "proposal",
+    "ring",
+    "ruby",
+    "rubygems",
+    "special",
+    "vip",
+    "wedding"
+   ],
+   "keywords_ar": [
+    "جوهرة",
+    "معدن",
+    "بلورة"
+   ],
+   "file": "lucide/gem.svg",
+   "domains": [
+    "geology",
+    "finance"
+   ]
   },
   {
    "name": "globe",
@@ -1041,7 +2273,104 @@
     "عالم",
     "موقع"
    ],
-   "file": "lucide/globe.svg"
+   "file": "lucide/globe.svg",
+   "domains": []
+  },
+  {
+   "name": "globe-2",
+   "category": "geology",
+   "rtl": "keep",
+   "keywords_en": [
+    "globe"
+   ],
+   "keywords_ar": [
+    "كرة أرضية",
+    "عالم"
+   ],
+   "file": "lucide/globe-2.svg",
+   "domains": [
+    "geology",
+    "navigation"
+   ]
+  },
+  {
+   "name": "goal",
+   "category": "sports",
+   "rtl": "keep",
+   "keywords_en": [
+    "bullseye",
+    "flag",
+    "goal",
+    "objective",
+    "okr",
+    "outcome",
+    "result"
+   ],
+   "keywords_ar": [
+    "مرمى",
+    "هدف"
+   ],
+   "file": "lucide/goal.svg",
+   "domains": [
+    "sports"
+   ]
+  },
+  {
+   "name": "graduation-cap",
+   "category": "education",
+   "rtl": "keep",
+   "keywords_en": [
+    "academic",
+    "bachelor's",
+    "cap",
+    "ceremony",
+    "diploma",
+    "doctorate",
+    "education",
+    "expertise",
+    "graduation",
+    "hat",
+    "learn",
+    "master's",
+    "mortarboard",
+    "school",
+    "skill",
+    "skills",
+    "study",
+    "university"
+   ],
+   "keywords_ar": [
+    "تخرج",
+    "جامعة",
+    "قبعة تخرج"
+   ],
+   "file": "lucide/graduation-cap.svg",
+   "domains": [
+    "education"
+   ]
+  },
+  {
+   "name": "hammer",
+   "category": "engineering",
+   "rtl": "keep",
+   "keywords_en": [
+    "build",
+    "construction",
+    "diy",
+    "hammer",
+    "mallet",
+    "nails",
+    "toolbox"
+   ],
+   "keywords_ar": [
+    "مطرقة",
+    "بناء"
+   ],
+   "file": "lucide/hammer.svg",
+   "domains": [
+    "engineering",
+    "industrial"
+   ]
   },
   {
    "name": "hand-coins",
@@ -1063,7 +2392,56 @@
     "زكاة",
     "صدقة"
    ],
-   "file": "lucide/hand-coins.svg"
+   "file": "lucide/hand-coins.svg",
+   "domains": []
+  },
+  {
+   "name": "handshake",
+   "category": "business",
+   "rtl": "keep",
+   "keywords_en": [
+    "agreement",
+    "assistance",
+    "business",
+    "cooperation",
+    "deal",
+    "friendship",
+    "handshake",
+    "partnership",
+    "terms",
+    "union"
+   ],
+   "keywords_ar": [
+    "مصافحة",
+    "اتفاق",
+    "شراكة"
+   ],
+   "file": "lucide/handshake.svg",
+   "domains": [
+    "business"
+   ]
+  },
+  {
+   "name": "hard-hat",
+   "category": "engineering",
+   "rtl": "keep",
+   "keywords_en": [
+    "construction",
+    "hard",
+    "hat",
+    "helmet",
+    "safety"
+   ],
+   "keywords_ar": [
+    "خوذة",
+    "سلامة",
+    "موقع عمل"
+   ],
+   "file": "lucide/hard-hat.svg",
+   "domains": [
+    "engineering",
+    "industrial"
+   ]
   },
   {
    "name": "headphones",
@@ -1078,7 +2456,8 @@
    "keywords_ar": [
     "استماع"
    ],
-   "file": "lucide/headphones.svg"
+   "file": "lucide/headphones.svg",
+   "domains": []
   },
   {
    "name": "heart",
@@ -1095,7 +2474,63 @@
    "keywords_ar": [
     "إعجاب"
    ],
-   "file": "lucide/heart.svg"
+   "file": "lucide/heart.svg",
+   "domains": []
+  },
+  {
+   "name": "heart-pulse",
+   "category": "medical",
+   "rtl": "keep",
+   "keywords_en": [
+    "blood pressure",
+    "cardiac",
+    "diastole",
+    "health",
+    "heart",
+    "heartbeat",
+    "medical",
+    "pulse",
+    "systole"
+   ],
+   "keywords_ar": [
+    "نبض",
+    "قلب",
+    "صحة"
+   ],
+   "file": "lucide/heart-pulse.svg",
+   "domains": [
+    "medical",
+    "sports"
+   ]
+  },
+  {
+   "name": "hospital",
+   "category": "medical",
+   "rtl": "keep",
+   "keywords_en": [
+    "building",
+    "clinic",
+    "doctor",
+    "emergency room",
+    "healthcare",
+    "hospice",
+    "hospital",
+    "infirmary",
+    "medical",
+    "patient",
+    "sanatorium",
+    "sick",
+    "vet",
+    "ward"
+   ],
+   "keywords_ar": [
+    "مستشفى",
+    "طوارئ"
+   ],
+   "file": "lucide/hospital.svg",
+   "domains": [
+    "medical"
+   ]
   },
   {
    "name": "hourglass",
@@ -1108,7 +2543,8 @@
    "keywords_ar": [
     "انتظار"
    ],
-   "file": "lucide/hourglass.svg"
+   "file": "lucide/hourglass.svg",
+   "domains": []
   },
   {
    "name": "house",
@@ -1126,7 +2562,8 @@
     "الرئيسية",
     "بيت"
    ],
-   "file": "lucide/house.svg"
+   "file": "lucide/house.svg",
+   "domains": []
   },
   {
    "name": "id-card",
@@ -1145,7 +2582,8 @@
     "هوية",
     "بطاقة"
    ],
-   "file": "lucide/id-card.svg"
+   "file": "lucide/id-card.svg",
+   "domains": []
   },
   {
    "name": "image",
@@ -1158,7 +2596,8 @@
    "keywords_ar": [
     "صورة"
    ],
-   "file": "lucide/image.svg"
+   "file": "lucide/image.svg",
+   "domains": []
   },
   {
    "name": "inbox",
@@ -1172,7 +2611,33 @@
     "صندوق",
     "الوارد"
    ],
-   "file": "lucide/inbox.svg"
+   "file": "lucide/inbox.svg",
+   "domains": [
+    "communication"
+   ]
+  },
+  {
+   "name": "infinity",
+   "category": "physics",
+   "rtl": "keep",
+   "keywords_en": [
+    "ci/cd",
+    "cicd",
+    "devops",
+    "forever",
+    "infinity",
+    "loop",
+    "math",
+    "pipeline",
+    "unlimited"
+   ],
+   "keywords_ar": [
+    "لانهاية"
+   ],
+   "file": "lucide/infinity.svg",
+   "domains": [
+    "physics"
+   ]
   },
   {
    "name": "info",
@@ -1190,7 +2655,49 @@
    "keywords_ar": [
     "معلومات"
    ],
-   "file": "lucide/info.svg"
+   "file": "lucide/info.svg",
+   "domains": []
+  },
+  {
+   "name": "key",
+   "category": "security",
+   "rtl": "keep",
+   "keywords_en": [
+    "API key",
+    "access",
+    "authentication",
+    "authorization",
+    "credentials",
+    "encryption",
+    "fob",
+    "key",
+    "key ring",
+    "keychain",
+    "license",
+    "login",
+    "ownership",
+    "passkey",
+    "password",
+    "permission",
+    "privacy",
+    "private",
+    "protected",
+    "protection",
+    "public",
+    "secret",
+    "secure",
+    "security",
+    "token",
+    "unlocked"
+   ],
+   "keywords_ar": [
+    "مفتاح",
+    "دخول"
+   ],
+   "file": "lucide/key.svg",
+   "domains": [
+    "security"
+   ]
   },
   {
    "name": "key-round",
@@ -1205,7 +2712,10 @@
     "كلمة",
     "مرور"
    ],
-   "file": "lucide/key-round.svg"
+   "file": "lucide/key-round.svg",
+   "domains": [
+    "security"
+   ]
   },
   {
    "name": "landmark",
@@ -1225,7 +2735,11 @@
     "جهة",
     "حكومية"
    ],
-   "file": "lucide/landmark.svg"
+   "file": "lucide/landmark.svg",
+   "domains": [
+    "finance",
+    "business"
+   ]
   },
   {
    "name": "languages",
@@ -1239,7 +2753,11 @@
     "اللغة",
     "ترجمة"
    ],
-   "file": "lucide/languages.svg"
+   "file": "lucide/languages.svg",
+   "domains": [
+    "education",
+    "communication"
+   ]
   },
   {
    "name": "laptop",
@@ -1253,7 +2771,32 @@
    "keywords_ar": [
     "حاسوب"
    ],
-   "file": "lucide/laptop.svg"
+   "file": "lucide/laptop.svg",
+   "domains": []
+  },
+  {
+   "name": "layers",
+   "category": "geology",
+   "rtl": "keep",
+   "keywords_en": [
+    "copies",
+    "copy",
+    "layers",
+    "pages",
+    "paperwork",
+    "pile",
+    "sheets",
+    "stack"
+   ],
+   "keywords_ar": [
+    "طبقات",
+    "صخور رسوبية"
+   ],
+   "file": "lucide/layers.svg",
+   "domains": [
+    "geology",
+    "data-visualization"
+   ]
   },
   {
    "name": "layout-dashboard",
@@ -1268,7 +2811,8 @@
     "لوحة",
     "التحكم"
    ],
-   "file": "lucide/layout-dashboard.svg"
+   "file": "lucide/layout-dashboard.svg",
+   "domains": []
   },
   {
    "name": "layout-grid",
@@ -1287,7 +2831,71 @@
     "شبكة",
     "تطبيقات"
    ],
-   "file": "lucide/layout-grid.svg"
+   "file": "lucide/layout-grid.svg",
+   "domains": []
+  },
+  {
+   "name": "leaf",
+   "category": "science",
+   "rtl": "keep",
+   "keywords_en": [
+    "autumn",
+    "energy",
+    "leaf",
+    "nature",
+    "plant",
+    "sustainability"
+   ],
+   "keywords_ar": [
+    "ورقة نبات",
+    "بيئة",
+    "طبيعة"
+   ],
+   "file": "lucide/leaf.svg",
+   "domains": [
+    "science"
+   ]
+  },
+  {
+   "name": "library",
+   "category": "education",
+   "rtl": "keep",
+   "keywords_en": [
+    "academy",
+    "albums",
+    "authors",
+    "books",
+    "collection",
+    "college",
+    "education",
+    "fiction",
+    "high school",
+    "information",
+    "knowledge",
+    "knowledge base",
+    "learning",
+    "library",
+    "music",
+    "novels",
+    "package",
+    "reading",
+    "records",
+    "research",
+    "stories",
+    "study",
+    "university",
+    "vinyl",
+    "wiki",
+    "written"
+   ],
+   "keywords_ar": [
+    "مكتبة",
+    "كتب"
+   ],
+   "file": "lucide/library.svg",
+   "domains": [
+    "education"
+   ]
   },
   {
    "name": "link",
@@ -1304,7 +2912,8 @@
    "keywords_ar": [
     "رابط"
    ],
-   "file": "lucide/link.svg"
+   "file": "lucide/link.svg",
+   "domains": []
   },
   {
    "name": "list",
@@ -1318,7 +2927,8 @@
    "keywords_ar": [
     "قائمة"
    ],
-   "file": "lucide/list.svg"
+   "file": "lucide/list.svg",
+   "domains": []
   },
   {
    "name": "list-checks",
@@ -1333,7 +2943,8 @@
    "keywords_ar": [
     "مهام"
    ],
-   "file": "lucide/list-checks.svg"
+   "file": "lucide/list-checks.svg",
+   "domains": []
   },
   {
    "name": "list-ordered",
@@ -1349,7 +2960,8 @@
     "قائمة",
     "مرقمة"
    ],
-   "file": "lucide/list-ordered.svg"
+   "file": "lucide/list-ordered.svg",
+   "domains": []
   },
   {
    "name": "loader-circle",
@@ -1363,7 +2975,28 @@
    "keywords_ar": [
     "تحميل"
    ],
-   "file": "lucide/loader-circle.svg"
+   "file": "lucide/loader-circle.svg",
+   "domains": []
+  },
+  {
+   "name": "locate",
+   "category": "navigation",
+   "rtl": "keep",
+   "keywords_en": [
+    "cross",
+    "gps",
+    "locate",
+    "location",
+    "map"
+   ],
+   "keywords_ar": [
+    "تحديد الموقع",
+    "موقعي"
+   ],
+   "file": "lucide/locate.svg",
+   "domains": [
+    "navigation"
+   ]
   },
   {
    "name": "lock",
@@ -1378,7 +3011,10 @@
     "قفل",
     "آمن"
    ],
-   "file": "lucide/lock.svg"
+   "file": "lucide/lock.svg",
+   "domains": [
+    "security"
+   ]
   },
   {
    "name": "lock-open",
@@ -1391,7 +3027,8 @@
     "فتح",
     "القفل"
    ],
-   "file": "lucide/lock-open.svg"
+   "file": "lucide/lock-open.svg",
+   "domains": []
   },
   {
    "name": "log-in",
@@ -1409,7 +3046,8 @@
     "تسجيل",
     "الدخول"
    ],
-   "file": "lucide/log-in.svg"
+   "file": "lucide/log-in.svg",
+   "domains": []
   },
   {
    "name": "log-out",
@@ -1428,7 +3066,28 @@
     "تسجيل",
     "الخروج"
    ],
-   "file": "lucide/log-out.svg"
+   "file": "lucide/log-out.svg",
+   "domains": []
+  },
+  {
+   "name": "magnet",
+   "category": "physics",
+   "rtl": "keep",
+   "keywords_en": [
+    "horseshoe",
+    "lock",
+    "magnet",
+    "science",
+    "snap"
+   ],
+   "keywords_ar": [
+    "مغناطيس",
+    "جذب"
+   ],
+   "file": "lucide/magnet.svg",
+   "domains": [
+    "physics"
+   ]
   },
   {
    "name": "mail",
@@ -1443,7 +3102,10 @@
    "keywords_ar": [
     "بريد"
    ],
-   "file": "lucide/mail.svg"
+   "file": "lucide/mail.svg",
+   "domains": [
+    "communication"
+   ]
   },
   {
    "name": "map",
@@ -1458,7 +3120,10 @@
    "keywords_ar": [
     "خريطة"
    ],
-   "file": "lucide/map.svg"
+   "file": "lucide/map.svg",
+   "domains": [
+    "navigation"
+   ]
   },
   {
    "name": "map-pin",
@@ -1473,7 +3138,10 @@
    "keywords_ar": [
     "الموقع"
    ],
-   "file": "lucide/map-pin.svg"
+   "file": "lucide/map-pin.svg",
+   "domains": [
+    "navigation"
+   ]
   },
   {
    "name": "maximize-2",
@@ -1488,7 +3156,30 @@
     "ملء",
     "الشاشة"
    ],
-   "file": "lucide/maximize-2.svg"
+   "file": "lucide/maximize-2.svg",
+   "domains": []
+  },
+  {
+   "name": "medal",
+   "category": "sports",
+   "rtl": "keep",
+   "keywords_en": [
+    "achievement",
+    "award",
+    "medal",
+    "prize",
+    "sports",
+    "trophy",
+    "winner"
+   ],
+   "keywords_ar": [
+    "ميدالية",
+    "جائزة"
+   ],
+   "file": "lucide/medal.svg",
+   "domains": [
+    "sports"
+   ]
   },
   {
    "name": "megaphone",
@@ -1505,7 +3196,11 @@
    "keywords_ar": [
     "إعلان"
    ],
-   "file": "lucide/megaphone.svg"
+   "file": "lucide/megaphone.svg",
+   "domains": [
+    "communication",
+    "media"
+   ]
   },
   {
    "name": "menu",
@@ -1521,7 +3216,8 @@
    "keywords_ar": [
     "القائمة"
    ],
-   "file": "lucide/menu.svg"
+   "file": "lucide/menu.svg",
+   "domains": []
   },
   {
    "name": "message-circle",
@@ -1538,7 +3234,10 @@
    "keywords_ar": [
     "محادثة"
    ],
-   "file": "lucide/message-circle.svg"
+   "file": "lucide/message-circle.svg",
+   "domains": [
+    "communication"
+   ]
   },
   {
    "name": "message-square",
@@ -1555,7 +3254,8 @@
    "keywords_ar": [
     "تعليق"
    ],
-   "file": "lucide/message-square.svg"
+   "file": "lucide/message-square.svg",
+   "domains": []
   },
   {
    "name": "mic",
@@ -1573,7 +3273,57 @@
     "ميكروفون",
     "تسجيل"
    ],
-   "file": "lucide/mic.svg"
+   "file": "lucide/mic.svg",
+   "domains": [
+    "media",
+    "communication"
+   ]
+  },
+  {
+   "name": "microscope",
+   "category": "science",
+   "rtl": "keep",
+   "keywords_en": [
+    "education",
+    "imaging",
+    "medical",
+    "microscope",
+    "research",
+    "science"
+   ],
+   "keywords_ar": [
+    "مجهر",
+    "مختبر",
+    "تحليل"
+   ],
+   "file": "lucide/microscope.svg",
+   "domains": [
+    "science",
+    "medical"
+   ]
+  },
+  {
+   "name": "milestone",
+   "category": "navigation",
+   "rtl": "keep",
+   "keywords_en": [
+    "direction",
+    "east",
+    "forward",
+    "milestone",
+    "right",
+    "signpost",
+    "version control",
+    "waypoint"
+   ],
+   "keywords_ar": [
+    "معلم",
+    "مرحلة"
+   ],
+   "file": "lucide/milestone.svg",
+   "domains": [
+    "navigation"
+   ]
   },
   {
    "name": "minimize-2",
@@ -1587,7 +3337,8 @@
    "keywords_ar": [
     "تصغير"
    ],
-   "file": "lucide/minimize-2.svg"
+   "file": "lucide/minimize-2.svg",
+   "domains": []
   },
   {
    "name": "minus",
@@ -1607,7 +3358,8 @@
     "إنقاص",
     "طرح"
    ],
-   "file": "lucide/minus.svg"
+   "file": "lucide/minus.svg",
+   "domains": []
   },
   {
    "name": "monitor",
@@ -1624,7 +3376,8 @@
    "keywords_ar": [
     "شاشة"
    ],
-   "file": "lucide/monitor.svg"
+   "file": "lucide/monitor.svg",
+   "domains": []
   },
   {
    "name": "moon",
@@ -1639,7 +3392,85 @@
     "قمر",
     "ليل"
    ],
-   "file": "lucide/moon.svg"
+   "file": "lucide/moon.svg",
+   "domains": [
+    "astronomy"
+   ]
+  },
+  {
+   "name": "mountain",
+   "category": "geology",
+   "rtl": "keep",
+   "keywords_en": [
+    "alpine",
+    "altitude",
+    "cliff",
+    "climb",
+    "elevation",
+    "hike",
+    "hiking",
+    "landscape",
+    "mountain",
+    "mountaineering",
+    "outdoors",
+    "peak",
+    "ridge",
+    "rock",
+    "summit",
+    "terrain",
+    "trekking",
+    "wilderness"
+   ],
+   "keywords_ar": [
+    "جبل",
+    "تضاريس"
+   ],
+   "file": "lucide/mountain.svg",
+   "domains": [
+    "geology"
+   ]
+  },
+  {
+   "name": "mountain-snow",
+   "category": "geology",
+   "rtl": "keep",
+   "keywords_en": [
+    "alpine",
+    "altitude",
+    "cliff",
+    "climb",
+    "cold",
+    "elevation",
+    "glacier",
+    "hike",
+    "hiking",
+    "ice",
+    "landscape",
+    "mountain",
+    "mountaineering",
+    "outdoors",
+    "peak",
+    "resort",
+    "ridge",
+    "rock",
+    "ski",
+    "skiing",
+    "snow",
+    "snowboarding",
+    "summit",
+    "terrain",
+    "trekking",
+    "wilderness",
+    "winter"
+   ],
+   "keywords_ar": [
+    "جبل ثلجي",
+    "قمة"
+   ],
+   "file": "lucide/mountain-snow.svg",
+   "domains": [
+    "geology"
+   ]
   },
   {
    "name": "move-left",
@@ -1653,7 +3484,8 @@
    "keywords_ar": [
     "سحب"
    ],
-   "file": "lucide/move-left.svg"
+   "file": "lucide/move-left.svg",
+   "domains": []
   },
   {
    "name": "move-right",
@@ -1667,7 +3499,8 @@
    "keywords_ar": [
     "سحب"
    ],
-   "file": "lucide/move-right.svg"
+   "file": "lucide/move-right.svg",
+   "domains": []
   },
   {
    "name": "navigation",
@@ -1682,7 +3515,10 @@
    "keywords_ar": [
     "ملاحة"
    ],
-   "file": "lucide/navigation.svg"
+   "file": "lucide/navigation.svg",
+   "domains": [
+    "navigation"
+   ]
   },
   {
    "name": "newspaper",
@@ -1699,7 +3535,99 @@
    "keywords_ar": [
     "أخبار"
    ],
-   "file": "lucide/newspaper.svg"
+   "file": "lucide/newspaper.svg",
+   "domains": [
+    "media"
+   ]
+  },
+  {
+   "name": "notebook-pen",
+   "category": "education",
+   "rtl": "keep",
+   "keywords_en": [
+    "academy",
+    "amend",
+    "annotate",
+    "author",
+    "band",
+    "change",
+    "closure",
+    "college",
+    "comment",
+    "compose",
+    "create",
+    "customize",
+    "diary",
+    "doodle",
+    "draft",
+    "draw",
+    "edit",
+    "elastic",
+    "eraser",
+    "high school",
+    "homework",
+    "journal",
+    "modify",
+    "moleskine",
+    "note",
+    "notebook",
+    "noted",
+    "notepad",
+    "notes",
+    "organiser",
+    "organizer",
+    "pen",
+    "pencil",
+    "planner",
+    "reading",
+    "rename",
+    "research",
+    "revise",
+    "rubber",
+    "sketch",
+    "sketchbook",
+    "stationery",
+    "strap",
+    "student",
+    "study",
+    "university",
+    "update",
+    "write",
+    "writer",
+    "writing",
+    "written"
+   ],
+   "keywords_ar": [
+    "دفتر",
+    "ملاحظات",
+    "واجب"
+   ],
+   "file": "lucide/notebook-pen.svg",
+   "domains": [
+    "education"
+   ]
+  },
+  {
+   "name": "orbit",
+   "category": "astronomy",
+   "rtl": "keep",
+   "keywords_en": [
+    "moons",
+    "orbit",
+    "physics",
+    "planet",
+    "satellites",
+    "space"
+   ],
+   "keywords_ar": [
+    "مدار",
+    "دوران"
+   ],
+   "file": "lucide/orbit.svg",
+   "domains": [
+    "astronomy",
+    "physics"
+   ]
   },
   {
    "name": "package",
@@ -1719,7 +3647,11 @@
     "طلب",
     "طرد"
    ],
-   "file": "lucide/package.svg"
+   "file": "lucide/package.svg",
+   "domains": [
+    "industrial",
+    "transportation"
+   ]
   },
   {
    "name": "panel-left",
@@ -1734,7 +3666,8 @@
     "الشريط",
     "الجانبي"
    ],
-   "file": "lucide/panel-left.svg"
+   "file": "lucide/panel-left.svg",
+   "domains": []
   },
   {
    "name": "panel-right",
@@ -1750,7 +3683,8 @@
     "لوحة",
     "جانبية"
    ],
-   "file": "lucide/panel-right.svg"
+   "file": "lucide/panel-right.svg",
+   "domains": []
   },
   {
    "name": "paperclip",
@@ -1765,7 +3699,30 @@
     "إرفاق",
     "مرفق"
    ],
-   "file": "lucide/paperclip.svg"
+   "file": "lucide/paperclip.svg",
+   "domains": []
+  },
+  {
+   "name": "parking-meter",
+   "category": "transportation",
+   "rtl": "keep",
+   "keywords_en": [
+    "car park",
+    "driving",
+    "meter",
+    "parking",
+    "pavement",
+    "pay",
+    "sidewalk"
+   ],
+   "keywords_ar": [
+    "عداد موقف",
+    "مواقف"
+   ],
+   "file": "lucide/parking-meter.svg",
+   "domains": [
+    "transportation"
+   ]
   },
   {
    "name": "pause",
@@ -1779,7 +3736,8 @@
     "إيقاف",
     "مؤقت"
    ],
-   "file": "lucide/pause.svg"
+   "file": "lucide/pause.svg",
+   "domains": []
   },
   {
    "name": "pencil",
@@ -1795,7 +3753,70 @@
     "تعديل",
     "تحرير"
    ],
-   "file": "lucide/pencil.svg"
+   "file": "lucide/pencil.svg",
+   "domains": [
+    "education"
+   ]
+  },
+  {
+   "name": "pencil-ruler",
+   "category": "engineering",
+   "rtl": "keep",
+   "keywords_en": [
+    "amend",
+    "annotate",
+    "artist",
+    "author",
+    "breadth",
+    "centimeters",
+    "change",
+    "cm",
+    "comment",
+    "compose",
+    "create",
+    "customize",
+    "depth",
+    "dimensions",
+    "doodle",
+    "draft",
+    "draw",
+    "edit",
+    "extent",
+    "feet",
+    "foot",
+    "height",
+    "inches",
+    "length",
+    "measurements",
+    "metre",
+    "millimeters",
+    "mm",
+    "modify",
+    "note",
+    "pencil",
+    "rename",
+    "revise",
+    "rubber",
+    "ruler",
+    "size",
+    "sketch",
+    "stationery",
+    "units",
+    "update",
+    "width",
+    "write",
+    "writer",
+    "writing"
+   ],
+   "keywords_ar": [
+    "تصميم",
+    "قلم ومسطرة"
+   ],
+   "file": "lucide/pencil-ruler.svg",
+   "domains": [
+    "engineering",
+    "education"
+   ]
   },
   {
    "name": "percent",
@@ -1810,7 +3831,10 @@
    "keywords_ar": [
     "نسبة"
    ],
-   "file": "lucide/percent.svg"
+   "file": "lucide/percent.svg",
+   "domains": [
+    "finance"
+   ]
   },
   {
    "name": "phone",
@@ -1823,7 +3847,39 @@
     "اتصال",
     "هاتف"
    ],
-   "file": "lucide/phone.svg"
+   "file": "lucide/phone.svg",
+   "domains": [
+    "communication"
+   ]
+  },
+  {
+   "name": "pickaxe",
+   "category": "geology",
+   "rtl": "keep",
+   "keywords_en": [
+    "advancement",
+    "building",
+    "construction",
+    "crafting",
+    "creation",
+    "extraction",
+    "labor",
+    "land worker",
+    "mine",
+    "mining",
+    "pickaxe",
+    "progress"
+   ],
+   "keywords_ar": [
+    "معول",
+    "تعدين",
+    "حفر"
+   ],
+   "file": "lucide/pickaxe.svg",
+   "domains": [
+    "geology",
+    "industrial"
+   ]
   },
   {
    "name": "piggy-bank",
@@ -1837,7 +3893,75 @@
    "keywords_ar": [
     "ادخار"
    ],
-   "file": "lucide/piggy-bank.svg"
+   "file": "lucide/piggy-bank.svg",
+   "domains": [
+    "finance"
+   ]
+  },
+  {
+   "name": "pill",
+   "category": "medical",
+   "rtl": "keep",
+   "keywords_en": [
+    "drug",
+    "illness",
+    "medication",
+    "medicine",
+    "pharmacy",
+    "pill",
+    "prescription",
+    "sick",
+    "tablet"
+   ],
+   "keywords_ar": [
+    "دواء",
+    "حبة",
+    "صيدلية"
+   ],
+   "file": "lucide/pill.svg",
+   "domains": [
+    "medical"
+   ]
+  },
+  {
+   "name": "pipette",
+   "category": "science",
+   "rtl": "keep",
+   "keywords_en": [
+    "chemistry",
+    "color picker",
+    "eye dropper",
+    "lab",
+    "pipette"
+   ],
+   "keywords_ar": [
+    "ماصة",
+    "عينة"
+   ],
+   "file": "lucide/pipette.svg",
+   "domains": [
+    "science",
+    "medical"
+   ]
+  },
+  {
+   "name": "plane",
+   "category": "transportation",
+   "rtl": "keep",
+   "keywords_en": [
+    "airplane",
+    "plane",
+    "trip"
+   ],
+   "keywords_ar": [
+    "طائرة",
+    "رحلة",
+    "طيران"
+   ],
+   "file": "lucide/plane.svg",
+   "domains": [
+    "transportation"
+   ]
   },
   {
    "name": "play",
@@ -1852,7 +3976,8 @@
    "keywords_ar": [
     "تشغيل"
    ],
-   "file": "lucide/play.svg"
+   "file": "lucide/play.svg",
+   "domains": []
   },
   {
    "name": "plus",
@@ -1873,7 +3998,59 @@
     "إضافة",
     "جديد"
    ],
-   "file": "lucide/plus.svg"
+   "file": "lucide/plus.svg",
+   "domains": []
+  },
+  {
+   "name": "podcast",
+   "category": "media",
+   "rtl": "keep",
+   "keywords_en": [
+    "podcast"
+   ],
+   "keywords_ar": [
+    "بودكاست",
+    "تسجيل صوتي"
+   ],
+   "file": "lucide/podcast.svg",
+   "domains": [
+    "media"
+   ]
+  },
+  {
+   "name": "presentation",
+   "category": "business",
+   "rtl": "keep",
+   "keywords_en": [
+    "blackboard",
+    "chalk",
+    "easel",
+    "learning",
+    "lesson",
+    "marker pens",
+    "markers",
+    "meeting",
+    "office",
+    "planning",
+    "powerpoint",
+    "ppt",
+    "pptx",
+    "presentation",
+    "project",
+    "school",
+    "screen",
+    "slides",
+    "whiteboard"
+   ],
+   "keywords_ar": [
+    "عرض تقديمي",
+    "اجتماع"
+   ],
+   "file": "lucide/presentation.svg",
+   "domains": [
+    "business",
+    "education"
+   ]
   },
   {
    "name": "printer",
@@ -1888,7 +4065,8 @@
    "keywords_ar": [
     "طباعة"
    ],
-   "file": "lucide/printer.svg"
+   "file": "lucide/printer.svg",
+   "domains": []
   },
   {
    "name": "qr-code",
@@ -1907,7 +4085,8 @@
     "استجابة",
     "سريعة"
    ],
-   "file": "lucide/qr-code.svg"
+   "file": "lucide/qr-code.svg",
+   "domains": []
   },
   {
    "name": "quote",
@@ -1919,7 +4098,57 @@
    "keywords_ar": [
     "اقتباس"
    ],
-   "file": "lucide/quote.svg"
+   "file": "lucide/quote.svg",
+   "domains": []
+  },
+  {
+   "name": "radiation",
+   "category": "physics",
+   "rtl": "keep",
+   "keywords_en": [
+    "atomic",
+    "element",
+    "fallout",
+    "molecule",
+    "nuclear",
+    "particle",
+    "physics",
+    "radiation",
+    "radioactive",
+    "waste"
+   ],
+   "keywords_ar": [
+    "إشعاع",
+    "خطر نووي"
+   ],
+   "file": "lucide/radiation.svg",
+   "domains": [
+    "physics",
+    "security"
+   ]
+  },
+  {
+   "name": "radio",
+   "category": "media",
+   "rtl": "keep",
+   "keywords_en": [
+    "broadcast",
+    "connectivity",
+    "frequency",
+    "live",
+    "radio",
+    "signal"
+   ],
+   "keywords_ar": [
+    "راديو",
+    "إذاعة",
+    "بث"
+   ],
+   "file": "lucide/radio.svg",
+   "domains": [
+    "media",
+    "communication"
+   ]
   },
   {
    "name": "receipt",
@@ -1938,7 +4167,11 @@
     "فاتورة",
     "إيصال"
    ],
-   "file": "lucide/receipt.svg"
+   "file": "lucide/receipt.svg",
+   "domains": [
+    "finance",
+    "business"
+   ]
   },
   {
    "name": "redo-2",
@@ -1950,7 +4183,8 @@
    "keywords_ar": [
     "إعادة"
    ],
-   "file": "lucide/redo-2.svg"
+   "file": "lucide/redo-2.svg",
+   "domains": []
   },
   {
    "name": "refresh-cw",
@@ -1966,7 +4200,8 @@
    "keywords_ar": [
     "تحديث"
    ],
-   "file": "lucide/refresh-cw.svg"
+   "file": "lucide/refresh-cw.svg",
+   "domains": []
   },
   {
    "name": "reply",
@@ -1979,7 +4214,33 @@
    "keywords_ar": [
     "رد"
    ],
-   "file": "lucide/reply.svg"
+   "file": "lucide/reply.svg",
+   "domains": []
+  },
+  {
+   "name": "rocket",
+   "category": "astronomy",
+   "rtl": "keep",
+   "keywords_en": [
+    "boost",
+    "deploy",
+    "deployment",
+    "launch",
+    "release",
+    "rocket",
+    "space",
+    "version"
+   ],
+   "keywords_ar": [
+    "صاروخ",
+    "إطلاق",
+    "فضاء"
+   ],
+   "file": "lucide/rocket.svg",
+   "domains": [
+    "astronomy",
+    "technology"
+   ]
   },
   {
    "name": "rotate-ccw",
@@ -1998,7 +4259,8 @@
     "إعادة",
     "ضبط"
    ],
-   "file": "lucide/rotate-ccw.svg"
+   "file": "lucide/rotate-ccw.svg",
+   "domains": []
   },
   {
    "name": "rotate-ccw-clock",
@@ -2017,7 +4279,179 @@
    "keywords_ar": [
     "السجل"
    ],
-   "file": "lucide/rotate-ccw-clock.svg"
+   "file": "lucide/rotate-ccw-clock.svg",
+   "domains": []
+  },
+  {
+   "name": "route",
+   "category": "navigation",
+   "rtl": "keep",
+   "keywords_en": [
+    "auto",
+    "detour",
+    "direction",
+    "directional",
+    "flow",
+    "forward",
+    "gps",
+    "journey",
+    "location",
+    "map",
+    "navigate",
+    "path",
+    "planner",
+    "points",
+    "reroute",
+    "right",
+    "route",
+    "stations",
+    "stops",
+    "turn",
+    "waypoint"
+   ],
+   "keywords_ar": [
+    "مسار",
+    "طريق"
+   ],
+   "file": "lucide/route.svg",
+   "domains": [
+    "navigation",
+    "transportation"
+   ]
+  },
+  {
+   "name": "rss",
+   "category": "media",
+   "rtl": "keep",
+   "keywords_en": [
+    "alert",
+    "articles",
+    "blog",
+    "broadcast",
+    "channels",
+    "content",
+    "digest",
+    "feed",
+    "following",
+    "inbox",
+    "news",
+    "newsletter",
+    "notifications",
+    "podcast",
+    "posts",
+    "publishing",
+    "reader",
+    "rss",
+    "subscribe",
+    "syndication",
+    "updates",
+    "weblog"
+   ],
+   "keywords_ar": [
+    "تغذية",
+    "أخبار"
+   ],
+   "file": "lucide/rss.svg",
+   "domains": [
+    "media",
+    "communication"
+   ]
+  },
+  {
+   "name": "ruler",
+   "category": "engineering",
+   "rtl": "keep",
+   "keywords_en": [
+    "breadth",
+    "centimeters",
+    "cm",
+    "depth",
+    "dimensions",
+    "extent",
+    "feet",
+    "foot",
+    "height",
+    "inches",
+    "length",
+    "measurements",
+    "metre",
+    "millimeters",
+    "mm",
+    "ruler",
+    "size",
+    "stationery",
+    "units",
+    "width"
+   ],
+   "keywords_ar": [
+    "مسطرة",
+    "قياس"
+   ],
+   "file": "lucide/ruler.svg",
+   "domains": [
+    "engineering"
+   ]
+  },
+  {
+   "name": "satellite",
+   "category": "astronomy",
+   "rtl": "keep",
+   "keywords_en": [
+    "orbit",
+    "satellite",
+    "space station",
+    "transmitter"
+   ],
+   "keywords_ar": [
+    "قمر صناعي",
+    "فضاء"
+   ],
+   "file": "lucide/satellite.svg",
+   "domains": [
+    "astronomy",
+    "communication"
+   ]
+  },
+  {
+   "name": "scan-face",
+   "category": "security",
+   "rtl": "keep",
+   "keywords_en": [
+    "2fa",
+    "access",
+    "ar",
+    "area",
+    "augmented reality",
+    "authentication",
+    "barcode",
+    "biometric",
+    "boundary",
+    "bounds",
+    "box",
+    "camera",
+    "checkout",
+    "dashed",
+    "face",
+    "focus",
+    "frame",
+    "identification",
+    "lens",
+    "login",
+    "qr-code",
+    "scan",
+    "select",
+    "square",
+    "surveillance",
+    "target"
+   ],
+   "keywords_ar": [
+    "بصمة الوجه",
+    "تعرف على الوجه"
+   ],
+   "file": "lucide/scan-face.svg",
+   "domains": [
+    "security"
+   ]
   },
   {
    "name": "scan-line",
@@ -2037,7 +4471,46 @@
     "مسح",
     "ضوئي"
    ],
-   "file": "lucide/scan-line.svg"
+   "file": "lucide/scan-line.svg",
+   "domains": []
+  },
+  {
+   "name": "school",
+   "category": "education",
+   "rtl": "keep",
+   "keywords_en": [
+    "academia",
+    "assignment",
+    "building",
+    "campus",
+    "childhood",
+    "classroom",
+    "course",
+    "degree",
+    "diploma",
+    "education",
+    "exam",
+    "graduation",
+    "homework",
+    "knowledge",
+    "learning",
+    "lecture",
+    "professor",
+    "research",
+    "scholar",
+    "school",
+    "student",
+    "study",
+    "tutorial",
+    "university"
+   ],
+   "keywords_ar": [
+    "مدرسة"
+   ],
+   "file": "lucide/school.svg",
+   "domains": [
+    "education"
+   ]
   },
   {
    "name": "search",
@@ -2050,7 +4523,8 @@
    "keywords_ar": [
     "بحث"
    ],
-   "file": "lucide/search.svg"
+   "file": "lucide/search.svg",
+   "domains": []
   },
   {
    "name": "send",
@@ -2067,7 +4541,28 @@
    "keywords_ar": [
     "إرسال"
    ],
-   "file": "lucide/send.svg"
+   "file": "lucide/send.svg",
+   "domains": [
+    "communication"
+   ]
+  },
+  {
+   "name": "server",
+   "category": "technology",
+   "rtl": "keep",
+   "keywords_en": [
+    "cloud",
+    "server",
+    "storage"
+   ],
+   "keywords_ar": [
+    "خادم",
+    "سيرفر"
+   ],
+   "file": "lucide/server.svg",
+   "domains": [
+    "technology"
+   ]
   },
   {
    "name": "settings",
@@ -2080,7 +4575,8 @@
    "keywords_ar": [
     "الإعدادات"
    ],
-   "file": "lucide/settings.svg"
+   "file": "lucide/settings.svg",
+   "domains": []
   },
   {
    "name": "share-2",
@@ -2092,7 +4588,88 @@
    "keywords_ar": [
     "مشاركة"
    ],
-   "file": "lucide/share-2.svg"
+   "file": "lucide/share-2.svg",
+   "domains": []
+  },
+  {
+   "name": "shield",
+   "category": "security",
+   "rtl": "keep",
+   "keywords_en": [
+    "admin",
+    "antivirus",
+    "armored",
+    "armoured",
+    "army",
+    "audit",
+    "battle",
+    "block",
+    "bravery",
+    "cadet",
+    "crest",
+    "cybersecurity",
+    "defence",
+    "defender",
+    "defense",
+    "detection",
+    "find",
+    "foot soldier",
+    "guard",
+    "guardian",
+    "infantry",
+    "invincibility",
+    "invincible",
+    "invulnerable",
+    "knight",
+    "military",
+    "pawn",
+    "prevention",
+    "privacy",
+    "protected",
+    "protection",
+    "safeguard",
+    "safety",
+    "scan",
+    "scout",
+    "secure",
+    "security",
+    "shield",
+    "strength",
+    "strong",
+    "threat",
+    "tough",
+    "trooper",
+    "undamaged",
+    "verification",
+    "vigilance",
+    "vigilant",
+    "war"
+   ],
+   "keywords_ar": [
+    "درع",
+    "حماية"
+   ],
+   "file": "lucide/shield.svg",
+   "domains": [
+    "security"
+   ]
+  },
+  {
+   "name": "shield-alert",
+   "category": "security",
+   "rtl": "keep",
+   "keywords_en": [
+    "alert",
+    "shield"
+   ],
+   "keywords_ar": [
+    "تنبيه أمني",
+    "تهديد"
+   ],
+   "file": "lucide/shield-alert.svg",
+   "domains": [
+    "security"
+   ]
   },
   {
    "name": "shield-check",
@@ -2111,7 +4688,39 @@
    "keywords_ar": [
     "حماية"
    ],
-   "file": "lucide/shield-check.svg"
+   "file": "lucide/shield-check.svg",
+   "domains": [
+    "security"
+   ]
+  },
+  {
+   "name": "ship",
+   "category": "transportation",
+   "rtl": "keep",
+   "keywords_en": [
+    "boat",
+    "cruise",
+    "knots",
+    "maritime",
+    "nautical mile",
+    "navy",
+    "ocean liner",
+    "releases",
+    "sailing",
+    "ship",
+    "tanker",
+    "trip",
+    "vessel",
+    "yacht"
+   ],
+   "keywords_ar": [
+    "سفينة",
+    "ميناء"
+   ],
+   "file": "lucide/ship.svg",
+   "domains": [
+    "transportation"
+   ]
   },
   {
    "name": "shopping-bag",
@@ -2128,7 +4737,8 @@
     "حقيبة",
     "متجر"
    ],
-   "file": "lucide/shopping-bag.svg"
+   "file": "lucide/shopping-bag.svg",
+   "domains": []
   },
   {
    "name": "shopping-cart",
@@ -2145,7 +4755,36 @@
    "keywords_ar": [
     "السلة"
    ],
-   "file": "lucide/shopping-cart.svg"
+   "file": "lucide/shopping-cart.svg",
+   "domains": []
+  },
+  {
+   "name": "sigma",
+   "category": "physics",
+   "rtl": "keep",
+   "keywords_en": [
+    "alphabet",
+    "calculate",
+    "character",
+    "enumerate",
+    "enumeration",
+    "font",
+    "formula",
+    "math",
+    "sigma",
+    "sum",
+    "text",
+    "typography"
+   ],
+   "keywords_ar": [
+    "مجموع",
+    "رياضيات"
+   ],
+   "file": "lucide/sigma.svg",
+   "domains": [
+    "physics",
+    "data-visualization"
+   ]
   },
   {
    "name": "signature",
@@ -2163,7 +4802,41 @@
    "keywords_ar": [
     "توقيع"
    ],
-   "file": "lucide/signature.svg"
+   "file": "lucide/signature.svg",
+   "domains": []
+  },
+  {
+   "name": "signpost",
+   "category": "navigation",
+   "rtl": "keep",
+   "keywords_en": [
+    "arrow",
+    "bidirectional",
+    "checkpoint",
+    "direction",
+    "east",
+    "guide",
+    "indicator",
+    "left",
+    "location",
+    "marker",
+    "milestone",
+    "navigation",
+    "pointer",
+    "right",
+    "route",
+    "signpost",
+    "wayfinding",
+    "west"
+   ],
+   "keywords_ar": [
+    "لافتة",
+    "اتجاهات"
+   ],
+   "file": "lucide/signpost.svg",
+   "domains": [
+    "navigation"
+   ]
   },
   {
    "name": "skip-back",
@@ -2178,7 +4851,8 @@
    "keywords_ar": [
     "السابق"
    ],
-   "file": "lucide/skip-back.svg"
+   "file": "lucide/skip-back.svg",
+   "domains": []
   },
   {
    "name": "skip-forward",
@@ -2194,7 +4868,8 @@
    "keywords_ar": [
     "التالي"
    ],
-   "file": "lucide/skip-forward.svg"
+   "file": "lucide/skip-forward.svg",
+   "domains": []
   },
   {
    "name": "sliders-horizontal",
@@ -2211,7 +4886,8 @@
     "خيارات",
     "ضبط"
    ],
-   "file": "lucide/sliders-horizontal.svg"
+   "file": "lucide/sliders-horizontal.svg",
+   "domains": []
   },
   {
    "name": "smartphone",
@@ -2228,7 +4904,75 @@
    "keywords_ar": [
     "جوال"
    ],
-   "file": "lucide/smartphone.svg"
+   "file": "lucide/smartphone.svg",
+   "domains": [
+    "technology",
+    "communication"
+   ]
+  },
+  {
+   "name": "sparkles",
+   "category": "astronomy",
+   "rtl": "keep",
+   "keywords_en": [
+    "ai",
+    "artificial intelligence",
+    "assistant",
+    "automation",
+    "effect",
+    "enchantment",
+    "enhancement",
+    "filter",
+    "generate",
+    "glitter",
+    "magic",
+    "night",
+    "polish",
+    "sanitize",
+    "shimmer",
+    "shine",
+    "shiny",
+    "smart",
+    "sparkle",
+    "sparkles",
+    "stars",
+    "twinkle"
+   ],
+   "keywords_ar": [
+    "نجوم",
+    "لمعان"
+   ],
+   "file": "lucide/sparkles.svg",
+   "domains": [
+    "astronomy"
+   ]
+  },
+  {
+   "name": "square-dashed-bottom",
+   "category": "engineering",
+   "rtl": "keep",
+   "keywords_en": [
+    "1:1",
+    "aspect ratio",
+    "bottom",
+    "broken line",
+    "code",
+    "coding",
+    "dashed",
+    "dotted",
+    "rectangle",
+    "shape",
+    "snippet",
+    "square"
+   ],
+   "keywords_ar": [
+    "مخطط",
+    "مساحة"
+   ],
+   "file": "lucide/square-dashed-bottom.svg",
+   "domains": [
+    "engineering"
+   ]
   },
   {
    "name": "star",
@@ -2242,7 +4986,10 @@
     "مفضلة",
     "تقييم"
    ],
-   "file": "lucide/star.svg"
+   "file": "lucide/star.svg",
+   "domains": [
+    "astronomy"
+   ]
   },
   {
    "name": "star-half",
@@ -2256,7 +5003,31 @@
     "نصف",
     "نجمة"
    ],
-   "file": "lucide/star-half.svg"
+   "file": "lucide/star-half.svg",
+   "domains": []
+  },
+  {
+   "name": "stethoscope",
+   "category": "medical",
+   "rtl": "keep",
+   "keywords_en": [
+    "heart",
+    "lungs",
+    "medical",
+    "patient",
+    "phonendoscope",
+    "sound",
+    "stethoscope"
+   ],
+   "keywords_ar": [
+    "سماعة طبية",
+    "طبيب",
+    "فحص"
+   ],
+   "file": "lucide/stethoscope.svg",
+   "domains": [
+    "medical"
+   ]
   },
   {
    "name": "store",
@@ -2273,7 +5044,8 @@
    "keywords_ar": [
     "متجر"
    ],
-   "file": "lucide/store.svg"
+   "file": "lucide/store.svg",
+   "domains": []
   },
   {
    "name": "sun",
@@ -2291,7 +5063,36 @@
     "شمس",
     "نهار"
    ],
-   "file": "lucide/sun.svg"
+   "file": "lucide/sun.svg",
+   "domains": [
+    "astronomy"
+   ]
+  },
+  {
+   "name": "sun-moon",
+   "category": "astronomy",
+   "rtl": "keep",
+   "keywords_en": [
+    "appearance",
+    "auto theme",
+    "brightness",
+    "dark",
+    "light",
+    "moon",
+    "summer",
+    "sun",
+    "system theme",
+    "theme",
+    "weather"
+   ],
+   "keywords_ar": [
+    "شمس وقمر",
+    "ليل ونهار"
+   ],
+   "file": "lucide/sun-moon.svg",
+   "domains": [
+    "astronomy"
+   ]
   },
   {
    "name": "sunrise",
@@ -2309,7 +5110,8 @@
     "شروق",
     "فجر"
    ],
-   "file": "lucide/sunrise.svg"
+   "file": "lucide/sunrise.svg",
+   "domains": []
   },
   {
    "name": "sunset",
@@ -2327,7 +5129,32 @@
     "غروب",
     "مغرب"
    ],
-   "file": "lucide/sunset.svg"
+   "file": "lucide/sunset.svg",
+   "domains": []
+  },
+  {
+   "name": "syringe",
+   "category": "medical",
+   "rtl": "keep",
+   "keywords_en": [
+    "blood",
+    "medical",
+    "medicine",
+    "needle",
+    "nozzle",
+    "plunger",
+    "pump",
+    "syringe"
+   ],
+   "keywords_ar": [
+    "حقنة",
+    "لقاح",
+    "إبرة"
+   ],
+   "file": "lucide/syringe.svg",
+   "domains": [
+    "medical"
+   ]
   },
   {
    "name": "table",
@@ -2345,7 +5172,10 @@
    "keywords_ar": [
     "جدول"
    ],
-   "file": "lucide/table.svg"
+   "file": "lucide/table.svg",
+   "domains": [
+    "data-visualization"
+   ]
   },
   {
    "name": "tag",
@@ -2364,7 +5194,164 @@
     "سعر",
     "وسم"
    ],
-   "file": "lucide/tag.svg"
+   "file": "lucide/tag.svg",
+   "domains": []
+  },
+  {
+   "name": "target",
+   "category": "business",
+   "rtl": "keep",
+   "keywords_en": [
+    "bullseye",
+    "deadline",
+    "logo",
+    "objective",
+    "okr",
+    "outcome",
+    "overview",
+    "productivity",
+    "projects",
+    "result",
+    "target",
+    "work"
+   ],
+   "keywords_ar": [
+    "هدف",
+    "دقة"
+   ],
+   "file": "lucide/target.svg",
+   "domains": [
+    "business",
+    "sports"
+   ]
+  },
+  {
+   "name": "telescope",
+   "category": "astronomy",
+   "rtl": "keep",
+   "keywords_en": [
+    "astronomy",
+    "discovery",
+    "exploration",
+    "explore",
+    "focus",
+    "observe",
+    "perspective",
+    "space",
+    "stargazing",
+    "telescope",
+    "view",
+    "vision"
+   ],
+   "keywords_ar": [
+    "تلسكوب",
+    "مرصد",
+    "فلك"
+   ],
+   "file": "lucide/telescope.svg",
+   "domains": [
+    "astronomy"
+   ]
+  },
+  {
+   "name": "terminal",
+   "category": "technology",
+   "rtl": "keep",
+   "keywords_en": [
+    "code",
+    "coding",
+    "command line",
+    "dev",
+    "developer",
+    "development",
+    "programming",
+    "prompt",
+    "shell",
+    "terminal"
+   ],
+   "keywords_ar": [
+    "طرفية",
+    "سطر أوامر"
+   ],
+   "file": "lucide/terminal.svg",
+   "domains": [
+    "technology"
+   ]
+  },
+  {
+   "name": "test-tube",
+   "category": "science",
+   "rtl": "keep",
+   "keywords_en": [
+    "ampoule",
+    "ampule",
+    "chemistry",
+    "experiment",
+    "flask",
+    "lab",
+    "phial",
+    "test",
+    "tube",
+    "vial"
+   ],
+   "keywords_ar": [
+    "أنبوب اختبار",
+    "عينة"
+   ],
+   "file": "lucide/test-tube.svg",
+   "domains": [
+    "science",
+    "medical"
+   ]
+  },
+  {
+   "name": "test-tubes",
+   "category": "science",
+   "rtl": "keep",
+   "keywords_en": [
+    "ampoules",
+    "ampules",
+    "chemistry",
+    "experiment",
+    "flasks",
+    "lab",
+    "phials",
+    "test",
+    "tubes",
+    "vials"
+   ],
+   "keywords_ar": [
+    "أنابيب اختبار",
+    "عينات",
+    "مختبر"
+   ],
+   "file": "lucide/test-tubes.svg",
+   "domains": [
+    "science",
+    "medical"
+   ]
+  },
+  {
+   "name": "thermometer",
+   "category": "medical",
+   "rtl": "keep",
+   "keywords_en": [
+    "celsius",
+    "fahrenheit",
+    "temperature",
+    "thermometer",
+    "weather"
+   ],
+   "keywords_ar": [
+    "ميزان حرارة",
+    "حرارة",
+    "حمى"
+   ],
+   "file": "lucide/thermometer.svg",
+   "domains": [
+    "medical",
+    "science"
+   ]
   },
   {
    "name": "ticket-percent",
@@ -2380,7 +5367,8 @@
     "كوبون",
     "خصم"
    ],
-   "file": "lucide/ticket-percent.svg"
+   "file": "lucide/ticket-percent.svg",
+   "domains": []
   },
   {
    "name": "timer",
@@ -2393,7 +5381,68 @@
    "keywords_ar": [
     "مؤقت"
    ],
-   "file": "lucide/timer.svg"
+   "file": "lucide/timer.svg",
+   "domains": [
+    "sports"
+   ]
+  },
+  {
+   "name": "train-front",
+   "category": "transportation",
+   "rtl": "keep",
+   "keywords_en": [
+    "bullet",
+    "commute",
+    "fast",
+    "front",
+    "high-speed",
+    "line",
+    "liner",
+    "metro",
+    "passenger",
+    "rail",
+    "railway",
+    "station",
+    "subway",
+    "track",
+    "train",
+    "transportation",
+    "travel",
+    "underground",
+    "vehicle"
+   ],
+   "keywords_ar": [
+    "قطار",
+    "سكة حديد"
+   ],
+   "file": "lucide/train-front.svg",
+   "domains": [
+    "transportation"
+   ]
+  },
+  {
+   "name": "tram-front",
+   "category": "transportation",
+   "rtl": "keep",
+   "keywords_en": [
+    "front",
+    "line",
+    "metro",
+    "railway",
+    "subway",
+    "tourism",
+    "track",
+    "tram",
+    "underground"
+   ],
+   "keywords_ar": [
+    "ترام",
+    "مترو"
+   ],
+   "file": "lucide/tram-front.svg",
+   "domains": [
+    "transportation"
+   ]
   },
   {
    "name": "trash",
@@ -2412,7 +5461,8 @@
    "keywords_ar": [
     "حذف"
    ],
-   "file": "lucide/trash.svg"
+   "file": "lucide/trash.svg",
+   "domains": []
   },
   {
    "name": "trending-down",
@@ -2425,7 +5475,8 @@
    "keywords_ar": [
     "انخفاض"
    ],
-   "file": "lucide/trending-down.svg"
+   "file": "lucide/trending-down.svg",
+   "domains": []
   },
   {
    "name": "trending-up",
@@ -2439,7 +5490,12 @@
     "ارتفاع",
     "نمو"
    ],
-   "file": "lucide/trending-up.svg"
+   "file": "lucide/trending-up.svg",
+   "domains": [
+    "business",
+    "finance",
+    "data-visualization"
+   ]
   },
   {
    "name": "triangle-exclamation-point",
@@ -2453,7 +5509,43 @@
    "keywords_ar": [
     "تحذير"
    ],
-   "file": "lucide/triangle-exclamation-point.svg"
+   "file": "lucide/triangle-exclamation-point.svg",
+   "domains": []
+  },
+  {
+   "name": "trophy",
+   "category": "sports",
+   "rtl": "keep",
+   "keywords_en": [
+    "achievement",
+    "award",
+    "celebration",
+    "champion",
+    "competition",
+    "cup",
+    "first",
+    "gold",
+    "leaderboard",
+    "prize",
+    "ranking",
+    "result",
+    "reward",
+    "sports",
+    "success",
+    "tournament",
+    "trophy",
+    "victory",
+    "winner"
+   ],
+   "keywords_ar": [
+    "كأس",
+    "بطولة",
+    "فوز"
+   ],
+   "file": "lucide/trophy.svg",
+   "domains": [
+    "sports"
+   ]
   },
   {
    "name": "truck",
@@ -2470,7 +5562,57 @@
     "شحن",
     "توصيل"
    ],
-   "file": "lucide/truck.svg"
+   "file": "lucide/truck.svg",
+   "domains": [
+    "transportation",
+    "industrial"
+   ]
+  },
+  {
+   "name": "tv",
+   "category": "media",
+   "rtl": "keep",
+   "keywords_en": [
+    "1080p",
+    "4k",
+    "8k",
+    "aerial",
+    "broadcast",
+    "cable",
+    "channels",
+    "connection",
+    "connectivity",
+    "digital",
+    "display",
+    "entertainment",
+    "frequency",
+    "hd",
+    "high-definition",
+    "live",
+    "receiver",
+    "satellite",
+    "scan",
+    "showtime",
+    "signal",
+    "smart",
+    "stream",
+    "television",
+    "terrestrial",
+    "transmission",
+    "tune",
+    "tv",
+    "video",
+    "widescreen"
+   ],
+   "keywords_ar": [
+    "تلفاز",
+    "تلفزيون",
+    "بث"
+   ],
+   "file": "lucide/tv.svg",
+   "domains": [
+    "media"
+   ]
   },
   {
    "name": "type",
@@ -2484,7 +5626,8 @@
     "خط",
     "نص"
    ],
-   "file": "lucide/type.svg"
+   "file": "lucide/type.svg",
+   "domains": []
   },
   {
    "name": "undo-2",
@@ -2502,7 +5645,8 @@
    "keywords_ar": [
     "تراجع"
    ],
-   "file": "lucide/undo-2.svg"
+   "file": "lucide/undo-2.svg",
+   "domains": []
   },
   {
    "name": "upload",
@@ -2515,7 +5659,8 @@
    "keywords_ar": [
     "رفع"
    ],
-   "file": "lucide/upload.svg"
+   "file": "lucide/upload.svg",
+   "domains": []
   },
   {
    "name": "user",
@@ -2529,7 +5674,8 @@
     "المستخدم",
     "حساب"
    ],
-   "file": "lucide/user.svg"
+   "file": "lucide/user.svg",
+   "domains": []
   },
   {
    "name": "user-plus",
@@ -2546,7 +5692,8 @@
     "دعوة",
     "إضافة"
    ],
-   "file": "lucide/user-plus.svg"
+   "file": "lucide/user-plus.svg",
+   "domains": []
   },
   {
    "name": "user-round-check",
@@ -2562,7 +5709,8 @@
     "عضو",
     "موثق"
    ],
-   "file": "lucide/user-round-check.svg"
+   "file": "lucide/user-round-check.svg",
+   "domains": []
   },
   {
    "name": "users",
@@ -2576,7 +5724,8 @@
     "فريق",
     "مجموعة"
    ],
-   "file": "lucide/users.svg"
+   "file": "lucide/users.svg",
+   "domains": []
   },
   {
    "name": "video",
@@ -2596,7 +5745,75 @@
     "مكالمة",
     "فيديو"
    ],
-   "file": "lucide/video.svg"
+   "file": "lucide/video.svg",
+   "domains": [
+    "media",
+    "communication"
+   ]
+  },
+  {
+   "name": "volcano",
+   "category": "geology",
+   "rtl": "keep",
+   "keywords_en": [
+    "ash",
+    "crater",
+    "disaster",
+    "eruption",
+    "geology",
+    "hazard",
+    "lava",
+    "magma",
+    "mountain",
+    "nature",
+    "volcano"
+   ],
+   "keywords_ar": [
+    "بركان",
+    "حمم"
+   ],
+   "file": "lucide/volcano.svg",
+   "domains": [
+    "geology"
+   ]
+  },
+  {
+   "name": "volleyball",
+   "category": "sports",
+   "rtl": "keep",
+   "keywords_en": [
+    "beach",
+    "bounce",
+    "embroidery",
+    "football",
+    "futbol",
+    "goal",
+    "holiday",
+    "kick",
+    "knitting",
+    "leather",
+    "net",
+    "pitch",
+    "sand",
+    "score",
+    "sewing",
+    "soccer",
+    "summer",
+    "textile",
+    "thread",
+    "vacation",
+    "volleyball",
+    "wool",
+    "yarn"
+   ],
+   "keywords_ar": [
+    "كرة طائرة",
+    "كرة"
+   ],
+   "file": "lucide/volleyball.svg",
+   "domains": [
+    "sports"
+   ]
   },
   {
    "name": "volume-2",
@@ -2609,7 +5826,8 @@
    "keywords_ar": [
     "الصوت"
    ],
-   "file": "lucide/volume-2.svg"
+   "file": "lucide/volume-2.svg",
+   "domains": []
   },
   {
    "name": "volume-x",
@@ -2621,7 +5839,8 @@
    "keywords_ar": [
     "كتم"
    ],
-   "file": "lucide/volume-x.svg"
+   "file": "lucide/volume-x.svg",
+   "domains": []
   },
   {
    "name": "wallet",
@@ -2639,7 +5858,52 @@
     "محفظة",
     "رصيد"
    ],
-   "file": "lucide/wallet.svg"
+   "file": "lucide/wallet.svg",
+   "domains": [
+    "finance"
+   ]
+  },
+  {
+   "name": "warehouse",
+   "category": "industrial",
+   "rtl": "keep",
+   "keywords_en": [
+    "building",
+    "depository",
+    "depot",
+    "logistics",
+    "repository",
+    "stockroom",
+    "storage",
+    "storehouse",
+    "warehouse"
+   ],
+   "keywords_ar": [
+    "مستودع",
+    "مخزن"
+   ],
+   "file": "lucide/warehouse.svg",
+   "domains": [
+    "industrial"
+   ]
+  },
+  {
+   "name": "waves",
+   "category": "physics",
+   "rtl": "keep",
+   "keywords_en": [
+    "waves"
+   ],
+   "keywords_ar": [
+    "موجات",
+    "بحر",
+    "تردد"
+   ],
+   "file": "lucide/waves.svg",
+   "domains": [
+    "physics",
+    "geology"
+   ]
   },
   {
    "name": "wifi",
@@ -2656,7 +5920,11 @@
     "شبكة",
     "متصل"
    ],
-   "file": "lucide/wifi.svg"
+   "file": "lucide/wifi.svg",
+   "domains": [
+    "technology",
+    "communication"
+   ]
   },
   {
    "name": "wifi-off",
@@ -2670,7 +5938,33 @@
     "غير",
     "متصل"
    ],
-   "file": "lucide/wifi-off.svg"
+   "file": "lucide/wifi-off.svg",
+   "domains": []
+  },
+  {
+   "name": "wrench",
+   "category": "engineering",
+   "rtl": "keep",
+   "keywords_en": [
+    "account",
+    "build",
+    "construction",
+    "diy",
+    "settings",
+    "spanner",
+    "toolbox",
+    "wrench"
+   ],
+   "keywords_ar": [
+    "مفتاح ربط",
+    "صيانة",
+    "إصلاح"
+   ],
+   "file": "lucide/wrench.svg",
+   "domains": [
+    "engineering",
+    "industrial"
+   ]
   },
   {
    "name": "x",
@@ -2687,7 +5981,35 @@
     "إغلاق",
     "إلغاء"
    ],
-   "file": "lucide/x.svg"
+   "file": "lucide/x.svg",
+   "domains": []
+  },
+  {
+   "name": "zap",
+   "category": "physics",
+   "rtl": "keep",
+   "keywords_en": [
+    "camera",
+    "electricity",
+    "energy",
+    "flash",
+    "lightning",
+    "power",
+    "quick",
+    "thunder",
+    "thunderbolt",
+    "zap"
+   ],
+   "keywords_ar": [
+    "كهرباء",
+    "طاقة",
+    "شحنة"
+   ],
+   "file": "lucide/zap.svg",
+   "domains": [
+    "physics",
+    "technology"
+   ]
   },
   {
    "name": "zoom-in",
@@ -2700,7 +6022,8 @@
    "keywords_ar": [
     "تكبير"
    ],
-   "file": "lucide/zoom-in.svg"
+   "file": "lucide/zoom-in.svg",
+   "domains": []
   },
   {
    "name": "zoom-out",
@@ -2713,7 +6036,9 @@
    "keywords_ar": [
     "تصغير"
    ],
-   "file": "lucide/zoom-out.svg"
+   "file": "lucide/zoom-out.svg",
+   "domains": []
   }
- ]
+ ],
+ "domains": "data/taxonomy.json icon_domains: one or more subject areas per icon, used by sitedb and sector briefs"
 }
