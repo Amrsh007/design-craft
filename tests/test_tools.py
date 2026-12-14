@@ -60,6 +60,20 @@ class Exporters(unittest.TestCase):
         self.assertEqual(run(SCRIPTS / "export_tokens.py", "--style", base["id"], "--mode", "dark").returncode, 2)
         self.assertEqual(run(SCRIPTS / "export_tokens.py", "--style", base["id"], "--brand", "nope").returncode, 2)
 
+    def test_design_md_with_a_brand_colour(self):
+        import palette
+        sets = palette.build("#1F7A6D")
+        out = run(SCRIPTS / "export_design_md.py", "--style", "ember-paper", "--brand", "#1F7A6D", "--mode", "dark")
+        self.assertEqual(out.returncode, 0, out.stderr)
+        self.assertIn(f'background: "{palette.hexa(sets["dark"]["bg"])}"', out.stdout)
+        self.assertIn(f'primary: "{palette.hexa(sets["dark"]["accent"])}"', out.stdout)
+        self.assertIn("**Mode:** dark", out.stdout)
+        self.assertIn("**Brand colour:** #1F7A6D", out.stdout)
+        plain = run(SCRIPTS / "export_design_md.py", "--style", "ember-paper")
+        self.assertNotIn("Brand colour", plain.stdout)
+        self.assertEqual(run(SCRIPTS / "export_design_md.py", "--style", "ember-paper", "--mode", "dark").returncode, 2)
+        self.assertEqual(run(SCRIPTS / "export_design_md.py", "--style", "ember-paper", "--brand", "nope").returncode, 2)
+
     def test_translucent_line_keeps_alpha(self):
         self.assertEqual(export_tokens.argb_hex("rgba(255,255,255,0.10)"), "0x1AFFFFFF")
         self.assertEqual(export_tokens.css_hex("rgba(255,255,255,0.10)"), "#FFFFFF1A")

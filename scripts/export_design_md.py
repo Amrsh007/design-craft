@@ -11,6 +11,10 @@ references/catalog-data.json; nothing is invented.
 Usage:
   python3 scripts/export_design_md.py --list
   python3 scripts/export_design_md.py --style ember-paper --out DESIGN.md
+  python3 scripts/export_design_md.py --style ember-paper --brand "#1F7A6D" --mode dark --out DESIGN.md
+
+--brand keeps the style's type, radii, spacing and motion and builds the colours from one brand
+colour with scripts/palette.py (contrast-checked for light and dark).
 """
 
 from __future__ import annotations
@@ -88,6 +92,20 @@ def q(value) -> str:
     return json.dumps(str(value), ensure_ascii=False)
 
 
+def with_brand(system: dict, brand: str, mode: str | None = None) -> dict:
+    """The same style with its colour roles built from one brand colour for one mode."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from palette import build as build_palette, hexa  # noqa: E402
+    mode = mode or system["mode"]
+    colours = build_palette(brand)[mode]
+    tokens = dict(system["tokens"])
+    for var, _, _ in COLOR_ROLES:
+        tokens[var] = hexa(colours[var[2:]])
+    return {**system, "tokens": tokens, "mode": mode, "brand": brand,
+            "name_en": f"{system['name_en']} ({brand}, {mode})",
+            "summary_en": f"{system['summary_en']} Colours rebuilt from the brand colour {brand} for {mode} mode."}
+
+
 def build(system: dict) -> str:
     t, eng = system["tokens"], system["engineering"]
     motion = eng["motion"]
@@ -163,6 +181,8 @@ def build(system: dict) -> str:
         "",
         f"- **Style system:** {system['name_en']} ({system['name_ar']}), `{system['id']}` from design-craft.",
         f"- **Mode:** {system['mode']}. **Mood:** {', '.join(system['tags'])}.",
+        *([f"- **Brand colour:** {system['brand']}. The colour roles below come from it (scripts/palette.py); "
+           "type, radii, spacing and motion come from the style."] if system.get("brand") else []),
         f"- **Built for:** {eng['architecture']}.",
         "",
         "## Colors",
@@ -236,6 +256,8 @@ def main() -> int:
     parser.add_argument("--style", help="Style system id, e.g. ember-paper (see --list)")
     parser.add_argument("--out", help="Output path (default: print to stdout)")
     parser.add_argument("--list", action="store_true", help="List style ids and names")
+    parser.add_argument("--brand", help="Build the colours from this brand colour, e.g. \"#1F7A6D\"")
+    parser.add_argument("--mode", choices=["light", "dark"], help="With --brand: which mode (default: the style's)")
     args = parser.parse_args()
 
     systems = load_systems()
@@ -249,6 +271,15 @@ def main() -> int:
     if not match:
         print(f"Unknown style id: {args.style}. Run with --list.", file=sys.stderr)
         return 1
+
+    if args.mode and not args.brand:
+        parser.error("--mode needs --brand")
+    if args.brand:
+        try:
+            match = with_brand(match, args.brand, args.mode)
+        except (ValueError, KeyError) as exc:
+            print(f"Bad brand colour {args.brand!r}: {exc}", file=sys.stderr)
+            return 2
 
     text = build(match)
     if args.out:
