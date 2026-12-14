@@ -96,6 +96,52 @@ class ScoreAndApca(unittest.TestCase):
         self.assertEqual(validate_ui.check_contrast(fixed)[0]["level"], "PASS")
 
 
+class ThemeAwareContrast(unittest.TestCase):
+    LIGHT = "--bg:#ffffff;--surface:#ffffff;--ink:#111111;--muted:#595959"
+
+    def level_and_detail(self, css):
+        result = validate_ui.check_contrast(css)[0]
+        return result["level"], result["detail"]
+
+    def test_system_dark_media_is_its_own_theme(self):
+        css = ":root{" + self.LIGHT + "}@media (prefers-color-scheme: dark){:root{--bg:#111;--surface:#1a1a1a;--ink:#eee;--muted:#444}}"
+        level, detail = self.level_and_detail(css)
+        self.assertEqual(level, "FAIL")
+        self.assertIn("[dark, system]", detail)
+        # A light failure is no longer hidden by the dark block that comes after it.
+        css = ":root{--bg:#fff;--ink:#111;--muted:#aaaaaa}@media (prefers-color-scheme: dark){:root{--bg:#111;--ink:#eee;--muted:#bbbbbb}}"
+        level, detail = self.level_and_detail(css)
+        self.assertEqual(level, "FAIL")
+        self.assertIn("--muted on --bg = ", detail)
+
+    def test_width_queries_do_not_count_as_themes(self):
+        css = ":root{" + self.LIGHT + "}@media (min-width: 600px){:root{--gap:2rem}}"
+        self.assertEqual([label for label, _ in validate_ui.theme_tokens(css)], [""])
+
+    def test_dark_class_and_selector_lists(self):
+        css = ':root,[data-theme="light"]{' + self.LIGHT + "}.dark{--bg:#111;--ink:#eee;--muted:#333}"
+        level, detail = self.level_and_detail(css)
+        self.assertEqual(level, "FAIL")
+        self.assertIn("[dark]", detail)
+
+    def test_light_dark_function(self):
+        css = ":root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#111,#eee);--muted:light-dark(#595959,#3a3a3a)}"
+        level, detail = self.level_and_detail(css)
+        self.assertEqual(level, "FAIL")
+        self.assertIn("[dark, light-dark]", detail)
+        self.assertNotIn("--muted on --bg = 7", detail)
+
+    def test_modern_colour_syntax(self):
+        red = validate_ui.parse_color("oklch(62.8% 0.2577 29.23)", {})
+        self.assertEqual([round(c) for c in red[:3]], [255, 0, 0])
+        self.assertEqual(validate_ui.parse_color("hsl(0 100% 50%)", {})[:3], (255.0, 0.0, 0.0))
+        self.assertEqual(validate_ui.parse_color("hsla(120, 100%, 25%, 0.5)", {}), (0.0, 127.5, 0.0, 0.5))
+        self.assertAlmostEqual(validate_ui.parse_color("oklab(0.5 0 0 / 50%)", {})[3], 0.5)
+        self.assertIsNone(validate_ui.parse_color("oklch(var(--l) 0.1 200)", {}))
+        css = ":root{--bg:oklch(98% 0.01 90);--ink:oklch(0.2 0.02 260);--muted:oklch(70% 0.02 260)}"
+        self.assertEqual(self.level_and_detail(css)[0], "FAIL")
+
+
 class Showcase(unittest.TestCase):
     def test_showcase_pages_have_no_findings(self):
         pages = validate_ui.collect_ui_paths([str(ROOT / "showcase")])
