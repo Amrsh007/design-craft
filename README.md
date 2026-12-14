@@ -101,7 +101,6 @@ Most AI design skills are one long prompt of style opinions. `design-craft` keep
 |---|---|
 | **Agent skills CLI** | `npx skills add Amrsh007/design-craft` |
 | **Antigravity** | Copy this folder to `~/.gemini/config/skills/design-craft` |
-| **Claude Code** | Copy this folder to `~/.claude/skills/design-craft` |
 | **OpenAI Codex** | Copy this folder to `~/.codex/skills/design-craft` |
 | **Cursor** | Copy `platforms/cursor-rule.mdc` to `.cursor/rules/design-craft.mdc` |
 | **ChatGPT / Gemini** | Paste `platforms/system-prompt-en.md` or `platforms/system-prompt-ar.md` into the custom instructions |
@@ -135,7 +134,7 @@ python3 scripts/icons.py search cart
 python3 scripts/icons.py svg shopping-cart --size 20 --label "السلة"
 ```
 
-When the skill is installed elsewhere, run the scripts from its folder, e.g. `python3 ~/.claude/skills/design-craft/scripts/validate_ui.py --all` (on Windows use `py`). Python 3.10 or newer, standard library only.
+When the skill is installed elsewhere, run the scripts from its folder, e.g. `python3 ~/.gemini/config/skills/design-craft/scripts/validate_ui.py --all` (on Windows use `py`). Python 3.10 or newer, standard library only.
 
 ---
 
@@ -193,7 +192,7 @@ design-craft/
 
 ## نبذة بالعربية (`design-craft`)
 
-مهارة لهندسة تصميم الواجهات تعمل مع أي نموذج أو وكيل ذكاء اصطناعي: وكلاء البرمجة (`Antigravity`, `Claude Code`, `Codex`, `Cursor` وغيرها) ومنصات الدردشة (`ChatGPT`, `Gemini` وغيرها)، وكل ما فيها عمل أصلي مكتوب لها (**رخصة MIT**).
+مهارة لهندسة تصميم الواجهات تعمل مع أي نموذج أو وكيل ذكاء اصطناعي: وكلاء البرمجة (`Antigravity`, `Codex`, `Cursor` وغيرها) ومنصات الدردشة (`ChatGPT`, `Gemini` وغيرها)، وكل ما فيها عمل أصلي مكتوب لها (**رخصة MIT**).
 
 **المعرض المباشر:** [https://amrsh007.github.io/design-craft/](https://amrsh007.github.io/design-craft/)
 
