@@ -293,10 +293,16 @@ PAGES = [
 ]
 
 
+def all_pages() -> list:
+    """Icon gallery plus the pattern pages, which live in library_patterns.py (imported late to avoid a cycle)."""
+    from library_patterns import PATTERN_PAGES
+    return PATTERN_PAGES + PAGES
+
+
 def index_page() -> str:
     tiles = "".join(
         f'<a class="tile" href="{href}">{ic(icon, 24)}{t(ar, en, "strong")}{t(dar, den, "span", "muted")}</a>'
-        for href, icon, ar, en, dar, den, _ in PAGES)
+        for href, icon, ar, en, dar, den, _ in all_pages())
     return page("مكتبة الأنماط", "Pattern library",
                 "حالات الشاشات والشاشات الشائعة والأيقونات والإطارات، جاهزة للنسخ وتمر على المدقق.",
                 "Screen states, common screens, icons and frames, ready to copy and passing the validator.",
@@ -306,9 +312,10 @@ def index_page() -> str:
 def generate_all() -> int:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     (OUT_DIR / "index.html").write_text(index_page(), encoding="utf-8")
-    for href, *_rest, fn in PAGES:
+    pages = all_pages()
+    for href, *_rest, fn in pages:
         (OUT_DIR / href).write_text(fn(), encoding="utf-8")
-    return len(PAGES) + 1
+    return len(pages) + 1
 
 
 if __name__ == "__main__":

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Landing-page shapes — design-craft library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap">
+  <style>
+:root {
+  --bg: #F5F4F0;
+  --surface: #FDFCFA;
+  --surface-2: #ECEAE4;
+  --ink: #181713;
+  --muted: #5A574F;
+  --line: #E0DDD5;
+  --accent: #2F5B8F;
+  --accent-ink: #F6F9FD;
+  --accent-text: #2B5585;
+  --accent-soft: #E4ECF5;
+  --success: #1E6A43;
+  --danger: #A8281D;
+  --warn: #835700;
+  --font-ui: "IBM Plex Sans Arabic", "IBM Plex Sans", system-ui, "Segoe UI", Tahoma, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --focus-ring: var(--accent-text);
+  --r-sm: 8px; --r-md: 12px; --r-lg: 16px;
+  --ease: cubic-bezier(.16,1,.3,1);
+}
+[data-theme="dark"] {
+  --bg: #101112;
+  --surface: #17181A;
+  --surface-2: #202225;
+  --ink: #ECEBE7;
+  --muted: #A3A29C;
+  --line: #2C2E32;
+  --accent: #8DB6E8;
+  --accent-ink: #0C1A2B;
+  --accent-text: #9CC0EC;
+  --accent-soft: #1B2735;
+  --success: #74CF9C;
+  --danger: #FF8D80;
+  --warn: #E5B964;
+  --focus-ring: var(--accent);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { color-scheme: light dark; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-ui); font-size: 16px;
+  line-height: 1.65; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { line-height: 1.3; margin: 0; font-weight: 700; }
+h1 { font-size: clamp(24px, 3vw, 32px); } h2 { font-size: 20px; } h3 { font-size: 16px; }
+p { margin: 0; }
+bdi { unicode-bidi: isolate; }
+code, .mono { font-family: var(--font-mono); font-size: 13px; }
+.num { font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+.icon { flex: none; vertical-align: -0.2em; }
+[dir="rtl"] .icon--mirror { transform: scaleX(-1); }
+a { color: var(--accent-text); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: var(--r-sm); }
+.wrap { max-width: 1180px; margin-inline: auto; padding-inline: 24px; }
+.topbar { position: sticky; inset-block-start: 0; z-index: 5; background: var(--surface);
+  border-block-end: 1px solid var(--line); }
+.topbar-inner { display: flex; align-items: center; gap: 10px; min-height: 64px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--ink); text-decoration: none; }
+.brand-mark { display: grid; place-items: center; inline-size: 34px; block-size: 34px; border-radius: 9px;
+  background: var(--accent); color: var(--accent-ink); }
+.spacer { flex: 1; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px;
+  padding-inline: 16px; border-radius: var(--r-md); border: 1px solid var(--line); background: var(--surface);
+  color: var(--ink); font: inherit; font-weight: 600; font-size: 15px; cursor: pointer; text-decoration: none;
+  transition: transform .15s var(--ease), background-color .2s var(--ease); }
+.btn:active { transform: scale(.97); }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn-quiet { background: transparent; border-color: transparent; }
+.btn-danger { color: var(--danger); }
+.icon-btn { inline-size: 44px; min-height: 44px; padding: 0; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px; }
+.page-head { padding-block: 36px 20px; display: grid; gap: 8px; }
+.page-head p { color: var(--muted); max-width: 68ch; }
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.label { font-size: 13px; font-weight: 600; color: var(--muted); }
+.field { display: block; inline-size: 100%; min-height: 44px; padding-inline: 12px; border-radius: var(--r-sm);
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; }
+.field[aria-invalid="true"] { border-color: var(--danger); }
+.hint { font-size: 13px; color: var(--muted); }
+.err { font-size: 13px; color: var(--danger); display: flex; gap: 6px; align-items: center; }
+.badge { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px;
+  font-size: 13px; font-weight: 600; background: var(--surface-2); color: var(--muted); }
+.badge-ok { background: var(--accent-soft); color: var(--accent-text); }
+.foot { padding-block: 32px; color: var(--muted); font-size: 14px; }
+.tiles { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.tile { display: grid; gap: 6px; padding: 18px; border-radius: var(--r-lg); border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink); text-decoration: none; }
+.tile .icon { color: var(--accent-text); }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { background: var(--surface-2); }
+  .btn-primary:hover { background: var(--accent); filter: brightness(1.08); }
+  .tile:hover { border-color: var(--accent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+.shapes { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.shape { display: grid; gap: 10px; padding: 16px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+.wire { display: grid; gap: 6px; padding: 10px; border-radius: var(--r-md); background: var(--bg); aspect-ratio: 4 / 3; }
+.wire i { display: block; border-radius: 4px; background: var(--surface-2); }
+.wire i.a { background: var(--accent-soft); }
+.wire i.t { block-size: 8px; } .wire i.h { block-size: 14px; inline-size: 70%; } .wire i.b { block-size: 10px; inline-size: 30%; background: var(--accent); }
+.shape p { color: var(--muted); font-size: 14px; }
+
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html"><span class="brand-mark"><svg class="icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></span><span data-ar="مكتبة design-craft" data-en="design-craft library">مكتبة design-craft</span></a>
+      <span class="spacer"></span>
+      <a class="btn btn-quiet" href="index.html"><svg class="icon icon--mirror" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg><span data-ar="المكتبة" data-en="Library">المكتبة</span></a>
+      <button type="button" class="btn" onclick="toggleLang()"><svg class="icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg><span data-ar="English" data-en="العربية">English</span></button>
+      <button type="button" class="btn icon-btn" onclick="toggleTheme()" aria-label="Toggle dark mode"><svg class="icon" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="page-head">
+      <h1 data-ar="أشكال صفحات الهبوط" data-en="Landing-page shapes">أشكال صفحات الهبوط</h1>
+      <p data-ar="اثنا عشر شكلاً أصلياً. اختر الشكل من نوع الحجة التي يحتاجها المنتج، لا من الموضة." data-en="Twelve original shapes. Pick the shape from the argument the product needs, not from fashion.">اثنا عشر شكلاً أصلياً. اختر الشكل من نوع الحجة التي يحتاجها المنتج، لا من الموضة.</p>
+    </div>
+<div class="shapes"><article class="shape"><div class="wire" style="grid-template-columns:1fr 1fr" aria-hidden="true"><div style="display:grid;gap:6px;align-content:center"><i class="h"></i><i class="t"></i><i class="b"></i></div><i class="a"></i></div><strong data-ar="نص وبجانبه المنتج الحي" data-en="Split hero, live product">نص وبجانبه المنتج الحي</strong><p data-ar="لمنتج يُفهم من لقطة واحدة." data-en="For a product one screenshot explains.">لمنتج يُفهم من لقطة واحدة.</p></article><article class="shape"><div class="wire" style="grid-template-rows:2fr auto auto" aria-hidden="true"><i class="a"></i><i class="h"></i><i class="b"></i></div><strong data-ar="المنتج أولاً" data-en="Product first">المنتج أولاً</strong><p data-ar="لقطة كبيرة فوق الطيّ، والعنوان تحتها." data-en="A large screenshot above the fold, headline under it.">لقطة كبيرة فوق الطيّ، والعنوان تحتها.</p></article><article class="shape"><div class="wire" style="grid-template-rows:auto 1fr 1fr 1fr" aria-hidden="true"><i class="h"></i><i></i><i></i><i class="a"></i></div><strong data-ar="سلّم المشكلة والنتيجة" data-en="Problem to outcome ladder">سلّم المشكلة والنتيجة</strong><p data-ar="ثلاث درجات: الألم، التحول، النتيجة بالأرقام." data-en="Three rungs: the pain, the change, the result in numbers.">ثلاث درجات: الألم، التحول، النتيجة بالأرقام.</p></article><article class="shape"><div class="wire" style="grid-template-rows:auto repeat(5,auto) auto;padding-inline:22%" aria-hidden="true"><i class="h"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="b"></i></div><strong data-ar="رسالة بعمود واحد" data-en="Single-column letter">رسالة بعمود واحد</strong><p data-ar="نص طويل من المؤسس؛ للمنتجات الجديدة التي تحتاج حجة." data-en="A founder’s long-form letter; for new categories that need an argument.">نص طويل من المؤسس؛ للمنتجات الجديدة التي تحتاج حجة.</p></article><article class="shape"><div class="wire" style="grid-template-rows:auto 2fr" aria-hidden="true"><i class="h"></i><i class="a" style="border:2px dashed var(--accent)"></i></div><strong data-ar="جرّبه في الصفحة" data-en="Try it inline">جرّبه في الصفحة</strong><p data-ar="أداة صغيرة تعمل في البطل نفسه، بلا تسجيل." data-en="A small working tool in the hero itself, no sign-up.">أداة صغيرة تعمل في البطل نفسه، بلا تسجيل.</p></article><article class="shape"><div class="wire" style="grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr" aria-hidden="true"><i class="a" style="grid-row:span 2"></i><i></i><i></i></div><strong data-ar="شبكة الإثبات" data-en="Proof grid">شبكة الإثبات</strong><p data-ar="مربعات بأحجام مختلفة، كل واحد بقياس حقيقي." data-en="Tiles of different sizes, each with a real measurement.">مربعات بأحجام مختلفة، كل واحد بقياس حقيقي.</p></article><article class="shape"><div class="wire" style="grid-template-columns:1fr 1fr;grid-template-rows:auto repeat(4,1fr)" aria-hidden="true"><i class="h" style="grid-column:span 2"></i><i></i><i class="a"></i><i></i><i class="a"></i><i></i><i class="a"></i><i></i><i class="a"></i></div><strong data-ar="مقارنة مع الطريقة القديمة" data-en="Old way vs. new way">مقارنة مع الطريقة القديمة</strong><p data-ar="جدول من عمودين يبدأ به البطل." data-en="A two-column table opens the hero.">جدول من عمودين يبدأ به البطل.</p></article><article class="shape"><div class="wire" style="grid-template-rows:auto auto 2fr" aria-hidden="true"><i class="h"></i><div style="display:flex;gap:4px"><i class="b"></i><i class="t" style="inline-size:20%"></i><i class="t" style="inline-size:20%"></i></div><i class="a"></i></div><strong data-ar="مبدّل حالات الاستخدام" data-en="Use-case switcher">مبدّل حالات الاستخدام</strong><p data-ar="تبويب لكل جمهور، واللقطة تتبدل." data-en="A tab per audience; the screenshot changes with it.">تبويب لكل جمهور، واللقطة تتبدل.</p></article><article class="shape"><div class="wire" style="grid-template-rows:auto 1fr;grid-template-columns:repeat(3,1fr)" aria-hidden="true"><i class="h" style="grid-column:span 3"></i><i class="a"></i><i class="a"></i><i class="a"></i></div><strong data-ar="ثلاث خطوات" data-en="Three steps">ثلاث خطوات</strong><p data-ar="كيف يعمل، أفقياً، وكل خطوة بلقطة." data-en="How it works, across, a screenshot per step.">كيف يعمل، أفقياً، وكل خطوة بلقطة.</p></article><article class="shape"><div class="wire" style="grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr)" aria-hidden="true"><i class="a"></i><i></i><i class="a"></i><i></i><i class="a"></i><i></i></div><strong data-ar="جدار المعرض" data-en="Gallery wall">جدار المعرض</strong><p data-ar="للقوالب والأعمال: المحتوى هو البطل." data-en="For templates and portfolios: the work is the hero.">للقوالب والأعمال: المحتوى هو البطل.</p></article><article class="shape"><div class="wire" style="grid-template-rows:auto 2fr;grid-template-columns:repeat(3,1fr)" aria-hidden="true"><i class="h" style="grid-column:span 3"></i><i></i><i class="a"></i><i></i></div><strong data-ar="السعر أولاً" data-en="Pricing first">السعر أولاً</strong><p data-ar="لأداة سعرها واضح: البطاقات فوق الطيّ." data-en="For a tool with a clear price: plans above the fold.">لأداة سعرها واضح: البطاقات فوق الطيّ.</p></article><article class="shape"><div class="wire" style="grid-template-columns:1fr 3fr" aria-hidden="true"><i></i><div style="display:grid;gap:6px;grid-template-rows:auto 1fr"><i class="h"></i><i class="a"></i></div></div><strong data-ar="بأسلوب التوثيق" data-en="Docs-style">بأسلوب التوثيق</strong><p data-ar="لأدوات المطورين: مثال كود في البطل وشريط جانبي." data-en="For developer tools: a code sample in the hero and a sidebar.">لأدوات المطورين: مثال كود في البطل وشريط جانبي.</p></article></div>
+  </main>
+  <footer class="wrap foot">
+    <p data-ar="جزء من design-craft. نصوص وبيانات تجريبية للعرض فقط. الأيقونات من Lucide (ISC)." data-en="Part of design-craft. Sample copy and data only. Icons from Lucide (ISC).">جزء من design-craft. نصوص وبيانات تجريبية للعرض فقط. الأيقونات من Lucide (ISC).</p>
+  </footer>
+  <script>
+(function () {
+  var root = document.documentElement;
+  var theme = null, lang = null;
+  try { theme = localStorage.getItem('dc-lib-theme'); lang = localStorage.getItem('dc-lib-lang'); } catch (e) {}
+  if (theme ? theme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches) root.setAttribute('data-theme', 'dark');
+  function applyLang(l) {
+    root.lang = l; root.dir = l === 'ar' ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-ar][data-en]').forEach(function (el) { el.textContent = el.getAttribute('data-' + l); });
+    document.querySelectorAll('[data-ar-label]').forEach(function (el) { el.setAttribute('aria-label', el.getAttribute('data-' + l + '-label')); });
+    document.querySelectorAll('[data-ar-ph]').forEach(function (el) { el.setAttribute('placeholder', el.getAttribute('data-' + l + '-ph')); });
+    document.dispatchEvent(new CustomEvent('dc-lang', { detail: l }));
+  }
+  if (lang === 'en') applyLang('en');
+  window.toggleTheme = function () {
+    var dark = root.getAttribute('data-theme') !== 'dark';
+    if (dark) root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
+    try { localStorage.setItem('dc-lib-theme', dark ? 'dark' : 'light'); } catch (e) {}
+  };
+  window.toggleLang = function () {
+    var next = root.lang === 'ar' ? 'en' : 'ar';
+    applyLang(next);
+    try { localStorage.setItem('dc-lib-lang', next); } catch (e) {}
+  };
+})();
+</script>
+</body>
+</html>
