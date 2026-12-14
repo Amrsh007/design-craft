@@ -193,6 +193,21 @@ class Parsers(unittest.TestCase):
         self.assertEqual(roles["accent"]["hex"], "#0055FF")
         self.assertEqual(notes, [])
 
+    def test_js_template_literals_use_constants_from_the_same_file(self):
+        text = "const base = ', Arial, sans-serif';\nexport const FF_SANS = `Brand Sans${base}`;\nexport const BAD = `x${missing}`;"
+        pairs = dict(measure._js_walk(text))
+        self.assertEqual(pairs["FF_SANS"], "Brand Sans, Arial, sans-serif")
+        self.assertNotIn("BAD", pairs)
+
+    def test_consistency_rejects_labels_without_measurements(self):
+        m = {"color": {"palette": [], "harmony": "achromatic", "roles": {}, "contrast": {}},
+             "typography": {"sizes_px": [16.0], "scale_ratio": 1.2, "body_px_nearest_16": 16.0, "ui_family": "X", "families": []},
+             "spacing": {"base_px": None, "values_px": []}}
+        problems = db.consistency(m)
+        self.assertEqual(len(problems), 3)
+        for f in sorted((ROOT / "data" / "measurements").glob("*.json")):
+            self.assertEqual(db.consistency(json.loads(f.read_text(encoding="utf-8"))), [], f.name)
+
     def test_schema_checker(self):
         schema = {"type": "object", "required": ["a"], "additionalProperties": False,
                   "properties": {"a": {"type": "string", "pattern": "^x"}, "b": {"type": "array", "minItems": 1}}}

@@ -170,6 +170,12 @@ def _js_walk(text: str) -> list[tuple[str, str]]:
             toks.append(("w", m.group("word")))
         elif m.group("p") is not None:
             toks.append(("p", m.group("p")))
+    consts = {name: val for name, _q, val in JS_CONST_RE.findall(text) if "${" not in val}
+
+    def interpolate(value: str) -> str:
+        """Fill `${name}` from plain string constants declared in the same file; leave anything else."""
+        return re.sub(r"\$\{\s*([A-Za-z_$][\w$]*)\s*\}", lambda m: consts.get(m.group(1), m.group(0)), value)
+
     out: list[tuple[str, str]] = []
     stack: list[dict] = []  # each: {"seg": str, "scalars": {key: value}}
     pending: str | None = None
@@ -203,6 +209,8 @@ def _js_walk(text: str) -> list[tuple[str, str]]:
             pending = None
         elif pending is not None and kind in ("s", "w") and nxt[1] in (",", "}", "]", ";", "") :
             value = _js_unquote(val) if kind == "s" else val
+            if kind == "s" and "${" in value:
+                value = interpolate(value)
             if kind == "s" or re.fullmatch(r"-?\d+(?:\.\d+)?", val):
                 if value and len(value) <= 200 and "${" not in value:
                     if stack:
@@ -397,7 +405,7 @@ def ms(value: str) -> float | None:
 
 
 KIND_RULES = [
-    ("font-family", re.compile(r"font-?famil|typeface|(?:^|-)family(?:-|$)|font-stack|font-face(?:-|$)|(?:^|-)fonts?-(?:sans|serif|mono|body|heading|display|base|primary|brand|text)$")),
+    ("font-family", re.compile(r"font-?famil|typeface|(?:^|-)family(?:-|$)|font-stack|font-face(?:-|$)|(?:^|-)ff(?:-|$)|(?:^|-)fonts?-(?:sans|serif|mono|body|heading|display|base|primary|brand|text)$")),
     ("line-height", re.compile(r"line-?height|leading")),
     ("letter-spacing", re.compile(r"letter-?spacing|tracking")),
     ("font-weight", re.compile(r"font-?weight|(?:^|-)weight(?:-|$)")),
@@ -543,7 +551,12 @@ def _family_primary(stack: str) -> str:  # noqa: D401
 def _ui_family(families: list[dict]) -> str | None:
     """The interface family: not mono, not generic, a sans stack before a serif one (Inferred from the stacks)."""
     cands = [f for f in families if not f["mono"] and f["primary"].lower() not in GENERIC and not f["arabic"]]
-    cands.sort(key=lambda f: (bool(re.search(r"(?:^|[\s,])serif\s*$", f["stack"].lower())) and "sans" not in f["stack"].lower(), -f["uses"]))
+    def serif_only(f: dict) -> bool:
+        stack, name = f["stack"].lower(), f["primary"].lower()
+        by_stack = bool(re.search(r"(?:^|[\s,])serif\s*$", stack)) and "sans" not in stack
+        by_name = "serif" in name and "sans" not in name
+        return by_stack or by_name
+    cands.sort(key=lambda f: (serif_only(f), -f["uses"]))
     return cands[0]["primary"] if cands else None
 
 
@@ -605,8 +618,8 @@ def summarise(tokens: list[dict], signals: dict, media: list[float]) -> dict:
         "temperature": dict(temp_counts),
         "lightness_quartiles": [round(q, 3) for q in statistics.quantiles(lights, n=4)] if len(lights) >= 4 else None,
         "chroma_quartiles": [round(q, 3) for q in statistics.quantiles(chromas, n=4)] if len(chromas) >= 4 else None,
-        "harmony": C.harmony(main_hues),
-        "harmony_confidence": "Inferred",
+        "harmony": C.harmony(main_hues) if palette else "Unavailable",
+        "harmony_confidence": "Inferred" if palette else "Unavailable",
         "roles": roles,
         "role_notes": role_notes,
         "contrast": contrast,

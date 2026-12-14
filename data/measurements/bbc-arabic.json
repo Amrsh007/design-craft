@@ -32,20 +32,20 @@
   }
  ],
  "counts": {
-  "tokens": 181,
+  "tokens": 188,
   "border-width": 0,
   "breakpoint": 11,
   "color": 43,
   "duration": 0,
   "easing": 0,
-  "font-family": 16,
+  "font-family": 17,
   "font-size": 45,
   "font-weight": 0,
   "letter-spacing": 0,
   "line-height": 45,
   "radius": 0,
   "shadow": 1,
-  "spacing": 9,
+  "spacing": 13,
   "z-index": 0
  },
  "color": {
@@ -1052,6 +1052,14 @@
     "mono": false
    },
    {
+    "stack": "\"BBC Reith Qalam\", Arial, Verdana, Geneva, Helvetica, sans-serif",
+    "primary": "BBC Reith Qalam",
+    "uses": 1,
+    "generic_fallback": true,
+    "arabic": true,
+    "mono": false
+   },
+   {
     "stack": "\"Noto Serif Bengali\", Helmet, Freesans, Helvetica, Arial, sans-serif",
     "primary": "Noto Serif Bengali",
     "uses": 1,
@@ -1090,17 +1098,9 @@
     "generic_fallback": true,
     "arabic": false,
     "mono": false
-   },
-   {
-    "stack": "\"Apple SD Gothic Neo\", AppleGothic, \"Malgun Gothic\", Dotum, \"Noto Sans CJK KR\", sans-serif",
-    "primary": "Apple SD Gothic Neo",
-    "uses": 1,
-    "generic_fallback": true,
-    "arabic": false,
-    "mono": false
    }
   ],
-  "arabic_family": "Tahoma",
+  "arabic_family": "BBC Reith Qalam",
   "mono_family": null,
   "ui_family": "Noto Sans Ethiopic",
   "sizes_px": [

@@ -73,6 +73,7 @@ def validate() -> list[str]:
                 errors.append(f"{f}: depth is measured but {a.get('measurement')} is missing")
             else:
                 errors += [f"measurements/{s['id']}.json: {e}" for e in check(m, schemas["measurement"])]
+                errors += [f"measurements/{s['id']}.json: {e}" for e in consistency(m)]
                 pk = {src["package"] for src in m["sources"]}
                 if s["design_system"] is None or not pk <= set(s["design_system"]["packages"]) | pk:
                     errors.append(f"{f}: measured packages are not listed in design_system")
@@ -86,6 +87,30 @@ def validate() -> list[str]:
                     errors.append(f"{f}: depth {a['depth']} does not match page status {page['status']}")
     errors += [f"duplicate: {d}" for d in duplicates(sites)["errors"]]
     return errors
+
+
+def consistency(m: dict) -> list[str]:
+    """Values that cannot be true together, so a label never claims more than was measured."""
+    out: list[str] = []
+    c, t = m.get("color", {}), m.get("typography", {})
+    if not c.get("palette") and c.get("harmony") != "Unavailable":
+        out.append(f"harmony '{c.get('harmony')}' given with no measured colours")
+    if c.get("roles") and not c.get("palette"):
+        out.append("colour roles given with no measured colours")
+    sizes = t.get("sizes_px") or []
+    if t.get("scale_ratio") and len(sizes) < 3:
+        out.append(f"type-scale ratio from {len(sizes)} sizes (needs 3 or more)")
+    if t.get("body_px_nearest_16") and not sizes:
+        out.append("body size given with no measured type sizes")
+    if t.get("ui_family") and t["ui_family"] not in {f.get("primary") for f in t.get("families", [])}:
+        out.append(f"interface family {t['ui_family']} is not among the measured families")
+    for role, pair in (c.get("contrast") or {}).items():
+        if not 1 <= pair.get("ratio", 0) <= 21:
+            out.append(f"contrast {role} ratio {pair.get('ratio')} is outside 1 to 21")
+    sp = m.get("spacing", {})
+    if sp.get("base_px") and not sp.get("values_px"):
+        out.append("spacing base given with no measured spacing values")
+    return out
 
 
 def _norm(text: str) -> str:
