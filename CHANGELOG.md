@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.6.0
+
+- **Unified showcase shell and theme (`scripts/showcase_shell.py`):** every page across `showcase/`, `showcase/arabic/index.html`, `showcase/library/` (11 pages) and `showcase/intelligence/` (12 pages) now shares one architectural theme (`#F6F6F4` / `#0E0E10` surfaces, `#1F7A6D` / `#4FC3B0` accent, `[DC]` frosted header, dashed drafting rails, 2-column hero and stat strip) and syncs language (`dc-lang` / `?lang=`) and theme (`dc-theme` / `?theme=`) without flash.
+- **Scrollable primary and secondary tab bars:** horizontal tab strips (`nav.cat-bar`, `nav.sub-bar` and demo `.page-tabs`) now scroll smoothly with the mouse wheel, click-and-drag, `‹` / `›` 44px step buttons, keyboard arrows, touch swipe and a thin scrollbar, with edge fade masks and automatic active-tab centring in both LTR and RTL.
+- **Live Arabic-first showcase hub:** `showcase/arabic/index.html` now renders live scaled `<iframe>` previews, modal inspection, colour swatches and RTL audit rules, while the four Arabic product demos sync dark mode and include a top demo switcher HUD.
+- **Validator and mobile field zoom fix:** `DC-028` now also catches `<16px` field text declared through CSS `font:` shorthand; fixed `.search-input` and `.field` across the showcase and all 35 multi-page demos so every page scores 100/100 under `--strict`.
+- **Vendor-neutral package hygiene:** removed agent-specific plugin folders and environment variables, and added a permanent hygiene rule in `validate_ui.py`.
+
 ## 1.5.0
 
 - **Site design database:** 100 real websites in 14 sectors with sources and Arabic and English notes; tokens measured from 46 published design-system packages pinned by version and sha512; home page structure for 46 more; 8 recorded as unavailable with the reason. Every value carries `Verified`, `Measured`, `Inferred` or `Unavailable`, and scores count only the points that could be checked. JSON Schemas, a SQLite index and `scripts/sitedb.py` with validate, search, compare, rank, sector, icons, export, report, measure and link checks, checked in CI (#21).

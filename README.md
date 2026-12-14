@@ -120,10 +120,10 @@ python3 scripts/generate_design_board.py --title "Sample Wallet" --brief "Arabic
 # 2) Audit any generated HTML/CSS file against the design-craft guardrails
 python3 scripts/validate_ui.py --ui board.html
 
-# 3) Audit the skill, the showcase pages, the 35 demos and the Arabic demos
+# 3) Audit the skill, hygiene, and every showcase page (hubs, 35 demos, Arabic demos, pattern library, intelligence)
 python3 scripts/validate_ui.py --all
 
-# 4) Rebuild the showcase (8 category pages, the generator, the 35 demos and the Arabic demos)
+# 4) Rebuild the entire showcase (main hub, generator, 35 demos, Arabic demos, pattern library and intelligence pages)
 python3 scripts/build_showcase.py
 
 # 5) Export a chosen style as DESIGN.md for coding agents, then lint it
@@ -234,6 +234,8 @@ When the skill is installed elsewhere, run the scripts from its folder, e.g. `py
 ```text
 design-craft/
 ├── SKILL.md                             # 350-word core + 36-word activation description
+├── CHANGELOG.md                         # Release history
+├── action.yml                           # Reusable GitHub Action with SARIF 2.1.0 output
 ├── docs/screenshots/                    # Screenshots of the showcase and demos
 ├── references/
 │   ├── 01-geometry-optical-math.md      # Concentric radii, 4/8pt grids, optical offsets, RTL basics
@@ -243,14 +245,20 @@ design-craft/
 │   ├── 05-domains-apps-web-desktop-icons.md
 │   ├── 06-style-systems-index.md        # Index of the 35 original style systems
 │   ├── 07-arabic-rtl.md                 # Bidi, digits, Hijri dates, Arabic type, mirroring, forms, stress data
+│   ├── 08-icon-system.md                # Icon sizes, optical alignment, RTL mirroring, app icon kits
+│   ├── 09-patterns-screens.md           # Screen states, 9 common screens, 12 landing shapes, charts
+│   ├── 10-platform-conventions.md       # iOS, Android, Windows, macOS, web and TV conventions
+│   ├── 11-style-dials.md                # Density, motion and character dials (0–100) mapped to tokens
+│   ├── 12-modern-css.md                 # Native browser UI & CSS features with Baseline support and fallbacks
 │   ├── 13-site-database.md              # The 100-site database: method, confidence, scores, sitedb commands
 │   ├── 14-sector-intelligence.md        # From a request to sector references and original directions
 │   └── catalog-data.json                # Tokens and engineering specs of the 35 systems
-├── showcase/                            # Static HTML showcase, generated
+├── showcase/                            # Static HTML showcase, generated with one unified theme
 │   ├── index.html + 7 category pages    # The Style Library
 │   ├── generator.html                   # 4-page design generator & token exporter
 │   ├── demos/*.html                     # 35 multi-page interactive systems (175 live pages)
-│   ├── arabic/*.html                    # 4 Arabic-first demos: dashboard, gov service, store, prayer app
+│   ├── arabic/*.html                    # Arabic-first hub + 4 demos: dashboard, gov service, store, prayer app
+│   ├── library/*.html                   # 11 pattern library pages: states, screens, landing, frames, TV, icons
 │   └── intelligence/*.html              # 12 design intelligence pages: directory, explorers, galleries, reports
 ├── data/
 │   ├── sites/<sector>/*.json            # 100 sites with sources and analysis depth
@@ -262,24 +270,29 @@ design-craft/
 │   └── reports/                         # Generated coverage and score tables
 ├── icons/
 │   ├── lucide/*.svg                     # 277 Lucide icons (ISC licence in LICENSE-lucide.txt)
-│   └── manifest.json                    # Category, EN/AR keywords and RTL mirror flag per icon
+│   └── manifest.json                    # Category, subject areas, EN/AR keywords and RTL mirror flag per icon
+├── commands/                            # 12 focused review & workflow commands (brief, extract, adapt, audit…)
+├── hooks/                               # Post-edit HTML/CSS validator hook for coding agents
+├── evals/                               # 8 fixed bilingual briefs and A/B eval runner
 ├── scripts/
-│   ├── build_showcase.py                # Builds showcase/ from catalog-data.json
-│   ├── full_demos.py                    # Writes the 35 demos
-│   ├── arabic_demos.py                  # Writes the Arabic-first demos
-│   ├── icons.py                         # Searches the icon set by word or subject area, prints inline SVG
+│   ├── build_showcase.py                # Builds the unified showcase/ shell and pages
+│   ├── full_demos.py                    # Writes the 35 multi-page demos
+│   ├── arabic_demos.py                  # Writes the Arabic-first hub and 4 product demos
+│   ├── library_pages.py + library_patterns.py # Writes showcase/library/
+│   ├── intelligence_pages.py            # Writes showcase/intelligence/
+│   ├── icons.py + app_icon_kit.py       # Icon search, inline SVG, favicons & maskable app icon kit
+│   ├── palette.py + extract_tokens.py   # WCAG/APCA palette solver & CSS light/dark token extractor
+│   ├── export_tokens.py + export_design_md.py # Multi-platform token & DESIGN.md exporters
+│   ├── query_styles.py + generate_design_board.py # Style search & redesign direction boards
 │   ├── sitedb.py + dbkit/               # Site database: validate, search, compare, rank, measure, report
 │   ├── sector_brief.py                  # Sector references and three original directions from a request
-│   ├── intelligence_pages.py            # Writes showcase/intelligence/
-│   ├── capture_site.py                  # Optional Playwright captures to the ignored local-captures/
-│   ├── generate_design_board.py         # Redesign direction boards
+│   ├── capture_site.py + render_check.py # Optional Playwright local captures & browser audit
 │   ├── font_links.py                    # Google Fonts links for the generated pages
-│   ├── export_design_md.py              # Exports a style system as DESIGN.md
-│   └── validate_ui.py                   # Skill + UI auditor, hygiene scan
-├── templates/                           # Bilingual deliverable templates (EN + AR) + DESIGN.md template
+│   └── validate_ui.py                   # Deterministic 28-rule UI + skill + hygiene auditor
+├── templates/                           # Bilingual deliverable templates, PRODUCT.md, DESIGN.md & stress data
 ├── platforms/                           # Cursor rule + tool-less ChatGPT/Gemini system prompts
 └── .github/workflows/
-    ├── validate.yml                     # Validator, showcase freshness check and DESIGN.md export on every push and PR
+    ├── validate.yml                     # Validator, unit tests, sitedb, showcase freshness & DESIGN.md lint
     └── pages.yml                        # Deploys showcase/ to GitHub Pages on every push to main
 ```
 
@@ -319,7 +332,7 @@ design-craft/
 
 ## Changelog
 
-What changed in each version is in [CHANGELOG.md](./CHANGELOG.md). The current version is 1.5.0.
+What changed in each version is in [CHANGELOG.md](./CHANGELOG.md). The current version is 1.6.0.
 
 ## License
 
