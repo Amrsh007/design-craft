@@ -36,6 +36,6 @@ description: UI/UX design engineering for apps, websites, desktop software, dash
 | Apps, Web, Desktop, Dashboards, Icons, Print | `references/05-domains-apps-web-desktop-icons.md` |
 | 35 style systems (tokens & specs) | `references/06-style-systems-index.md`, `references/catalog-data.json` |
 | Arabic & RTL: bidi, digits, fonts, mirroring | `references/07-arabic-rtl.md` |
-| Icon set (Lucide, RTL flags) | `icons/manifest.json`, `scripts/icons.py` |
+| Icons: sizes, RTL, Lucide, app icons | `references/08-icon-system.md` |
 | Templates: deliverables, `DESIGN.md` | `templates/design-deliverable-ar.md`, `-en.md`, `templates/design-md-template.md` |
 | Showcase & redesign generator | `scripts/build_showcase.py`, `scripts/generate_design_board.py` |

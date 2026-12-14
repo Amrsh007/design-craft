@@ -196,7 +196,7 @@ def page(key: str, title: str, brand: str, brand_icon: str, css: str, body: str,
     <div class="wrap topbar-inner">
       <a class="brand" href="index.html"><span class="brand-mark">{ic(brand_icon, 20)}</span>{html.escape(brand)}</a>
       <span class="spacer"></span>
-      <a class="btn btn-quiet" href="index.html">{ic("arrow-right", 18)}كل النماذج العربية</a>
+      <a class="btn btn-quiet" href="index.html">{ic("arrow-left", 18)}كل النماذج العربية</a>
       <button type="button" class="btn icon-btn" onclick="toggleTheme()" aria-label="تبديل الوضع الداكن">{ic("moon", 20)}</button>
     </div>
   </header>
@@ -335,7 +335,7 @@ td.num, th.num { text-align: end; }
       <section class="card" style="margin-block-end:16px">
         <div class="section-head">
           <h2>أحدث الفواتير</h2>
-          <a class="btn btn-quiet" href="#" style="margin-inline-start:auto">عرض الكل{ic("chevron-left", 18)}</a>
+          <a class="btn btn-quiet" href="#" style="margin-inline-start:auto">عرض الكل{ic("chevron-right", 18)}</a>
         </div>
         <div class="tbl-wrap">
           <table>
@@ -412,7 +412,7 @@ form .card + .card { margin-block-start: 16px; }
   <main class="wrap">
     <section class="hero">
       <div>
-        <nav class="crumbs" aria-label="مسار التنقل"><a href="#">الخدمات</a>{ic("chevron-left", 14)}<a href="#">الأحوال المدنية</a>{ic("chevron-left", 14)}<span aria-current="page">تجديد الهوية الوطنية</span></nav>
+        <nav class="crumbs" aria-label="مسار التنقل"><a href="#">الخدمات</a>{ic("chevron-right", 14)}<a href="#">الأحوال المدنية</a>{ic("chevron-right", 14)}<span aria-current="page">تجديد الهوية الوطنية</span></nav>
         <h1>تجديد الهوية الوطنية</h1>
         <p class="muted">تستغرق الخدمة نحو 5 دقائق، ويصلك إشعار عند جاهزية الهوية للاستلام.</p>
       </div>
@@ -462,7 +462,7 @@ form .card + .card { margin-block-start: 16px; }
         </section>
 
         <div class="actions">
-          <button type="submit" class="btn btn-primary">متابعة{ic("arrow-left", 18)}</button>
+          <button type="submit" class="btn btn-primary">متابعة{ic("arrow-right", 18)}</button>
           <button type="button" class="btn">{ic("bookmark", 18)}حفظ والمتابعة لاحقاً</button>
         </div>
       </form>
@@ -579,7 +579,7 @@ def store() -> str:
       <div class="sum"><span>المجموع</span><span class="num">{bdi("288.00")} ر.س</span></div>
       <div class="sum"><span>التوصيل</span><span>مجاني فوق {bdi("200")} ر.س</span></div>
       <div class="sum total"><span>الإجمالي</span><span class="num">{bdi("288.00")} ر.س</span></div>
-      <button type="button" class="btn btn-primary full" style="margin-block-start:12px">إتمام الطلب{ic("arrow-left", 18)}</button>
+      <button type="button" class="btn btn-primary full" style="margin-block-start:12px">إتمام الطلب{ic("arrow-right", 18)}</button>
       <p class="hint muted" style="font-size:13px;margin-block-start:8px">{ic("lock", 14)} الدفع عبر مدى أو <span lang="en">Apple Pay</span> أو البطاقات الائتمانية.</p>
     </aside>
   </div>
@@ -718,7 +718,7 @@ def index_page() -> str:
         <h2>{title}</h2>
         <p>{desc}</p>
         <span class="font" lang="en">{font}</span>
-        <span class="go">افتح النموذج{ic("arrow-left", 18)}</span>
+        <span class="go">افتح النموذج{ic("arrow-right", 18)}</span>
       </a>"""
         for href, icon, title, desc, font in DEMOS
     )
@@ -741,7 +741,7 @@ def index_page() -> str:
         <li>{ic("check", 18)}<span>ارتفاع سطر مريح للعربية وحقول لاتينية من اليسار لليمين</span></li>
       </ul>
     </section>
-    <p><a class="btn" href="../index.html">{ic("arrow-right", 18)}العودة إلى مكتبة الأنماط</a></p>
+    <p><a class="btn" href="../index.html">{ic("arrow-left", 18)}العودة إلى مكتبة الأنماط</a></p>
   </main>
 """
     return page("saas", "نماذج عربية أولاً", "design-craft", "languages", css, body)

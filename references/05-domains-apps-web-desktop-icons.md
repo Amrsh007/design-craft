@@ -32,6 +32,7 @@ Design standards for every medium: mobile, web, dashboards, desktop software, ic
 - **Multi-Window & Persistence:** Restore window geometry, sidebar state, open tabs, and scroll position on relaunch.
 
 ## 5. Icons, App Icons & Logos
+Full icon rules, the bundled Lucide set and the app-icon kit: `08-icon-system.md`.
 - **UI Icon Systems:** Pick one open-source icon library; lock uniform **bounding box** (`16 / 20 / 24px`) and uniform **stroke weight** (`1.5px` or `2px`) matching adjacent text weight; apply `1–3px` optical centering for asymmetric glyphs.
 - **App Icons (iOS/Android/Desktop):**
   - Design on a `1024×1024` master grid with safe inner zone (`~68–76%`) so OS squircle/circle masks never clip the mark.

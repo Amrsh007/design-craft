@@ -120,6 +120,9 @@ sources. Pick one, label the axis, and never mix the two on one screen.
 The bundled set (`icons/manifest.json`) flags each icon `"rtl": "mirror"` or `"keep"`. Flip only the
 flagged ones with `[dir="rtl"] .icon--mirror { transform: scaleX(-1); }`; `scripts/icons.py svg`
 adds the class for you.
+- **Author in LTR terms:** "next" is `arrow-right` / `chevron-right` and "back" is `arrow-left`, even on an
+  Arabic-only page. The mirror class turns them, so an RTL-drawn `chevron-left` for "next" ends up
+  pointing backwards.
 - **Mirror:** arrows and chevrons for back/next, send, reply, forward, undo/redo, list and checklist
   icons, sidebar panels, shopping cart, delivery truck, volume, megaphone, half star, log in/out.
 - **Keep:** clocks and history, play/pause/skip, checkmarks, search, refresh, up/down arrows,

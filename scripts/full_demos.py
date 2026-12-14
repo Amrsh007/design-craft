@@ -11,6 +11,7 @@ import json
 from pathlib import Path
 
 from font_links import font_link_tags
+from icons import inline_svg
 from validate_ui import contrast_ratio, parse_color
 
 
@@ -23,6 +24,18 @@ def _bi(ar: str, en: str, tag: str = "span", cls: str = "", style: str = "", ext
     if extra:
         attrs.append(extra)
     return f'<{tag} {" ".join(attrs)}>{html.escape(en)}</{tag}>'
+
+
+def _ic(name: str, size: int = 18) -> str:
+    """Decorative Lucide icon (icons/, ISC) that takes the text colour."""
+    return inline_svg(name, size)
+
+
+def _icon_btn(icon: str, ar: str, en: str, cls: str, onclick: str, style: str = "") -> str:
+    """Button with an icon and a label; only the inner span swaps language, so the icon survives."""
+    st = f' style="{html.escape(style)}"' if style else ""
+    return (f'<button type="button" class="{cls}"{st} onclick="{onclick}">{_ic(icon)}'
+            f'{_bi(ar, en)}</button>')
 
 
 def _split_page_label(raw: str) -> tuple[str, str]:
@@ -108,6 +121,17 @@ def _base_css(sys_obj: dict) -> str:
       transition: border-color 140ms var(--ease), transform 140ms var(--ease);
     }}
     .tool-btn:active {{ transform: scale(0.96); }}
+    .icon {{ flex-shrink: 0; vertical-align: -0.2em; }}
+    [dir="rtl"] .icon--mirror {{ transform: scaleX(-1); }}
+    .tool-btn, .page-tab, .tab-item {{ display: inline-flex; align-items: center; gap: 6px; }}
+    .tab-bar {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 14px; padding-top: 6px; border-top: 1px solid var(--line); }}
+    .tab-item {{
+      flex-direction: column; justify-content: center; gap: 3px; min-height: 48px; border: 0; background: none;
+      color: var(--muted); font: 700 11px/1.1 var(--font-body); cursor: pointer; border-radius: 10px;
+    }}
+    .tab-item[aria-current="page"] {{ color: var(--accent-text, var(--accent)); }}
+    .icon-row {{ display: flex; align-items: end; gap: 18px; color: var(--ink); }}
+    .icon-row figure {{ margin: 0; display: grid; justify-items: center; gap: 6px; font: 600 11px/1 var(--font-body); color: var(--muted); }}
     .page-view {{ display: none; }}
     .page-view.active {{ display: block; animation: dcFade 220ms var(--ease); }}
     @keyframes dcFade {{ from {{ opacity: 0; transform: translateY(6px); }} to {{ opacity: 1; transform: translateY(0); }} }}
@@ -325,11 +349,11 @@ def _mobile_app_pages(sys_obj: dict) -> list[str]:
             <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)"><div>{_bi("تسوية دفعة عميل", "Client Settlement", "div", style="font-weight:600;font-size:13px")}{_bi("أمس · حوالة بنكية", "Yesterday · Wire", "div", style="font-size:11px;color:var(--muted)")}</div><strong class="num" style="color:var(--accent)">+$3,200.00</strong></div>
             <div style="display:flex;justify-content:space-between;padding:10px 0"><div>{_bi("حساب السحابة", "Cloud Compute", "div", style="font-weight:600;font-size:13px")}{_bi("29 نوفمبر · تلقائي", "Nov 29 · Auto", "div", style="font-size:11px;color:var(--muted)")}</div><strong class="num">-$24.00</strong></div>
           </div>
-          <nav style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:14px;padding-top:10px;border-top:1px solid var(--line);font-size:11px;font-weight:700;text-align:center">
-            <span style="color:var(--accent);cursor:pointer" onclick="goPage(0)" data-ar="الرئيسية" data-en="Home">Home</span>
-            <span style="color:var(--muted);cursor:pointer" onclick="goPage(1)" data-ar="الاستكشاف" data-en="Explore">Explore</span>
-            <span style="color:var(--muted);cursor:pointer" onclick="goPage(2)" data-ar="الرؤى" data-en="Insights">Insights</span>
-            <span style="color:var(--muted);cursor:pointer" onclick="goPage(3)" data-ar="الدفع" data-en="Checkout">Checkout</span>
+          <nav class="tab-bar" aria-label="Tab bar">
+            <button type="button" class="tab-item" aria-current="page" onclick="goPage(0)">{_ic("house", 22)}{_bi("الرئيسية", "Home")}</button>
+            <button type="button" class="tab-item" onclick="goPage(1)">{_ic("compass", 22)}{_bi("الاستكشاف", "Explore")}</button>
+            <button type="button" class="tab-item" onclick="goPage(2)">{_ic("chart-column", 22)}{_bi("الرؤى", "Insights")}</button>
+            <button type="button" class="tab-item" onclick="goPage(3)">{_ic("shopping-cart", 22)}{_bi("الدفع", "Checkout")}</button>
           </nav>
         </section>
 
@@ -553,11 +577,11 @@ def _dashboard_pages(sys_obj: dict) -> list[str]:
     sidebar = f"""
       <aside class="card" style="padding:18px;display:flex;flex-direction:column;gap:6px">
         <strong style="font-family:var(--font-display);font-size:16px;padding:6px 10px 14px" data-ar="{name_ar}" data-en="{name_en} OS">{name_en} OS</strong>
-        <button type="button" class="page-tab" style="text-align:start;border-radius:10px" onclick="goPage(0)" data-ar="النظرة العامة" data-en="Overview">Overview</button>
-        <button type="button" class="page-tab" style="text-align:start;border-radius:10px" onclick="goPage(1)" data-ar="التحليلات" data-en="Analytics">Analytics</button>
-        <button type="button" class="page-tab" style="text-align:start;border-radius:10px" onclick="goPage(2)" data-ar="المشاريع" data-en="Projects">Projects</button>
-        <button type="button" class="page-tab" style="text-align:start;border-radius:10px" onclick="goPage(3)" data-ar="الفوترة" data-en="Billing">Billing</button>
-        <button type="button" class="page-tab" style="text-align:start;border-radius:10px" onclick="goPage(4)" data-ar="المواصفات الهندسية" data-en="Engineering Specs">Engineering Specs</button>
+        {_icon_btn("layout-dashboard", "النظرة العامة", "Overview", "page-tab", "goPage(0)", "justify-content:flex-start;border-radius:10px")}
+        {_icon_btn("chart-line", "التحليلات", "Analytics", "page-tab", "goPage(1)", "justify-content:flex-start;border-radius:10px")}
+        {_icon_btn("folder", "المشاريع", "Projects", "page-tab", "goPage(2)", "justify-content:flex-start;border-radius:10px")}
+        {_icon_btn("credit-card", "الفوترة", "Billing", "page-tab", "goPage(3)", "justify-content:flex-start;border-radius:10px")}
+        {_icon_btn("sliders-horizontal", "المواصفات الهندسية", "Engineering Specs", "page-tab", "goPage(4)", "justify-content:flex-start;border-radius:10px")}
       </aside>
     """
     p1 = f"""
@@ -660,7 +684,7 @@ def _component_and_brand_pages(sys_obj: dict) -> list[str]:
       </div>
       <div class="grid-2">
         <div class="card">{_bi("نمط حقول رمز التحقق", "OTP Verification Pattern", "h3", style="margin:0 0 12px")}<div style="display:flex;gap:10px" dir="ltr"><input class="field num" style="text-align:center;font-size:22px;font-weight:700" maxlength="1" value="4" /><input class="field num" style="text-align:center;font-size:22px;font-weight:700" maxlength="1" value="8" /><input class="field num" style="text-align:center;font-size:22px;font-weight:700" maxlength="1" value="2" /><input class="field num" style="text-align:center;font-size:22px;font-weight:700" maxlength="1" value="9" /></div></div>
-        <div class="card">{_bi("مقاسات الأيقونات البصرية (16 ← 64 بكسل)", "Optical Icon Sizing (16px → 64px)", "h3", style="margin:0 0 12px")}<div style="display:flex;align-items:end;gap:18px"><div style="width:16px;height:16px;border-radius:4px;background:var(--accent)"></div><div style="width:24px;height:24px;border-radius:6px;background:var(--accent)"></div><div style="width:32px;height:32px;border-radius:8px;background:var(--accent)"></div><div style="width:48px;height:48px;border-radius:12px;background:var(--accent)"></div><div style="width:64px;height:64px;border-radius:16px;background:var(--accent)"></div></div></div>
+        <div class="card">{_bi("مقاسات الأيقونات (12 ← 32 بكسل، خط ثابت)", "Icon Sizes (12px → 32px, constant stroke)", "h3", style="margin:0 0 12px")}<div class="icon-row"><figure>{_ic("bell", 12)}<figcaption class="num">12</figcaption></figure><figure>{_ic("bell", 16)}<figcaption class="num">16</figcaption></figure><figure>{_ic("bell", 20)}<figcaption class="num">20</figcaption></figure><figure>{_ic("bell", 24)}<figcaption class="num">24</figcaption></figure><figure>{_ic("bell", 32)}<figcaption class="num">32</figcaption></figure></div></div>
       </div>
     </div>
     """
@@ -755,9 +779,9 @@ def render_demo_html(sys_obj: dict) -> str:
     </div>
     <nav class="page-tabs" aria-label="Multi-page switcher">{tabs_html}</nav>
     <div class="demo-tools">
-      <button type="button" class="tool-btn" onclick="toggleLang()" data-ar="English" data-en="العربية">العربية</button>
-      <button type="button" class="tool-btn" onclick="toggleDrawer()" data-ar="القياسات" data-en="Specs">Specs</button>
-      <button type="button" class="tool-btn" onclick="exportW3CJson()" data-ar="تصدير الرموز" data-en="Tokens JSON">Tokens JSON</button>
+      {_icon_btn("languages", "English", "العربية", "tool-btn", "toggleLang()")}
+      {_icon_btn("sliders-horizontal", "القياسات", "Specs", "tool-btn", "toggleDrawer()")}
+      {_icon_btn("download", "تصدير الرموز", "Tokens JSON", "tool-btn", "exportW3CJson()")}
     </div>
   </header>
 
@@ -766,7 +790,7 @@ def render_demo_html(sys_obj: dict) -> str:
   <aside class="spec-drawer" id="specDrawer" aria-label="Engineering Specifications">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
       {_bi("القياسات والمواصفات الهندسية", "Engineering Specifications", "strong")}
-      <button type="button" class="tool-btn" onclick="toggleDrawer()" data-ar="إغلاق" data-en="Close">Close</button>
+      {_icon_btn("x", "إغلاق", "Close", "tool-btn", "toggleDrawer()")}
     </div>
     <div class="spec-kv">{_bi("الشبكة الأساسية", "Grid Base")}<strong class="mono">{eng['base_grid_px']}px</strong></div>
     <div class="spec-kv">{_bi("الانحناء الخارجي", "Outer Radius")}<strong class="mono">{eng['outer_radius_px']}px</strong></div>
@@ -824,6 +848,9 @@ def render_demo_html(sys_obj: dict) -> str:
     function goPage(idx) {{
       document.querySelectorAll(".page-view").forEach((el, i) => el.classList.toggle("active", i === idx));
       document.querySelectorAll(".demo-bar .page-tab").forEach((btn, i) => btn.classList.toggle("active", i === idx));
+      document.querySelectorAll(".tab-bar .tab-item").forEach((btn, i) => {{
+        if (i === idx) btn.setAttribute("aria-current", "page"); else btn.removeAttribute("aria-current");
+      }});
       window.scrollTo({{ top: 0, behavior: "smooth" }});
     }}
     function toggleDrawer() {{
