@@ -69,6 +69,7 @@ RULES = [
     ("DC-020", "Card in card", "No card nested inside another card"),
     ("DC-021", "Invented social proof", "No placeholder people, logos or five-star blurbs"),
     ("DC-022", "One primary action", "At most one distinct primary action per section"),
+    ("DC-023", "Mobile viewport height", "Full-height panels use dvh/svh, not 100vh alone"),
 ]
 RULE_ID = {check: rid for rid, check, _ in RULES}
 IGNORE_RE = re.compile(r"dc-ignore\s+(DC-\d{3})(?:\s*:\s*([^\n*>-][^\n]*?))?\s*(?:-->|\*/|$)", re.I | re.M)
@@ -532,11 +533,14 @@ def check_rtl(content: str, css: str) -> list[dict]:
 
 
 # ---------------------------------------------------------------------------------------------
-# Layout and copy rules (DC-018 ... DC-022)
+# Layout and copy rules (DC-018 ... DC-023)
 # ---------------------------------------------------------------------------------------------
 TRANSITION_ALL_RE = re.compile(r"transition(?:-property)?\s*:\s*all\b", re.I)
 OVERFLOW_X_RE = re.compile(r"(?:^|[\s,}])(?:html|body)\s*(?:,\s*(?:html|body)\s*)?\{[^{}]*overflow-x\s*:\s*hidden", re.I)
 VW_WIDTH_RE = re.compile(r"(?<![\w-])(?:min-|max-)?width\s*:\s*100vw", re.I)
+# 100vh on phones is the height with the address bar hidden, so a full-height panel runs under it.
+VH_HEIGHT_RE = re.compile(r"(?<![\w-])((?:min-|max-)?(?:height|block-size))\s*:\s*[^;{}]*\b100vh\b", re.I)
+DYNAMIC_VH_RE = re.compile(r"\d(?:dvh|svh|lvh)\b", re.I)
 CARD_CLASS_RE = re.compile(r"^(?:card|[\w-]+-card)$")
 VOID_TAGS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 SOCIAL_PROOF_RE = re.compile(
@@ -577,6 +581,17 @@ def check_layout_rules(css: str, markup: str) -> list[dict]:
         found.append("width: 100vw is wider than the page when a scrollbar shows; use 100%")
     issues.append({"level": "WARN", "check": "Horizontal overflow", "detail": "; ".join(found)}
                   if found else {"level": "PASS", "check": "Horizontal overflow", "detail": "No 100vw or hidden horizontal overflow"})
+
+    tall = []
+    for _media, selector, body in _css_rules(css_nc):
+        for m in VH_HEIGHT_RE.finditer(body):
+            # `min-height: 100vh; min-height: 100dvh;` is the usual fallback pair and passes.
+            if not re.search(rf"(?<![\w-]){m.group(1)}\s*:[^;{{}}]*{DYNAMIC_VH_RE.pattern}", body, re.I):
+                tall.append(selector.split(",")[0].strip()[:40])
+    issues.append({"level": "WARN", "check": "Mobile viewport height",
+                   "detail": f"{len(tall)} rule(s) size to 100vh only: {', '.join(sorted(set(tall))[:3])}; "
+                             "add a 100dvh (or 100svh) line after it so phone address bars don't cover the bottom"}
+                  if tall else {"level": "PASS", "check": "Mobile viewport height", "detail": "No 100vh-only heights"})
 
     # Card in card: walk the markup and keep a stack of open elements.
     stack, nested = [], set()
