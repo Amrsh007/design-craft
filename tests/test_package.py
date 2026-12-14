@@ -98,5 +98,16 @@ class PlatformReference(unittest.TestCase):
                 self.assertIn(value, text, prompt)
 
 
+class StyleDials(unittest.TestCase):
+    def test_dials_are_wired_through(self):
+        ref = (ROOT / "references" / "11-style-dials.md").read_text(encoding="utf-8")
+        for dial in ("## Density", "## Motion", "## Character", "prefers-reduced-motion"):
+            self.assertIn(dial, ref)
+        self.assertIn("Style dials", (ROOT / "templates" / "product-md-template.md").read_text(encoding="utf-8"))
+        self.assertIn("11-style-dials.md", (ROOT / "SKILL.md").read_text(encoding="utf-8"))
+        for cmd in ("quieter", "bolder"):
+            self.assertIn("11-style-dials.md", (ROOT / "commands" / f"{cmd}.md").read_text(encoding="utf-8"))
+
+
 if __name__ == "__main__":
     unittest.main()

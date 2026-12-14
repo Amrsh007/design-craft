@@ -16,3 +16,5 @@ For `$ARGUMENTS`: add character through the system, not around it.
 5. Avoid the AI clichés in `references/04-de-ai-audit-checklist.md`: purple-to-blue gradients, glow on
    everything, emoji icons, invented stats.
 6. Re-run the validator and describe the two moves in two lines.
+7. If `PRODUCT.md` has style dials, raise Character by one band at most (`references/11-style-dials.md`),
+   keep Density and Motion unless asked, and write the new values back with a reason.
