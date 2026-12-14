@@ -10,7 +10,7 @@
   "plugins": [
     {
       "name": "design-craft",
-      "description": "Design UI that does not look generated: 35 style systems, Arabic and RTL rules, icon set, pattern library, token exports for web, Flutter, Qt, Compose and SwiftUI, a validator that runs after every HTML/CSS edit, and seven review commands.",
+      "description": "Design UI that does not look generated: 35 style systems, Arabic and RTL rules, icon set, pattern library, token exports for web, Flutter, Qt, Compose and SwiftUI, a validator that runs after every HTML/CSS edit, twelve review and workflow commands, platform conventions and style dials.",
       "version": "1.2.0",
       "source": "./",
       "strict": false,
