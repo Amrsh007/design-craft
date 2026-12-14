@@ -23,7 +23,7 @@ browsers lack it, so use it only as an extra. Refresh these lines before quoting
 | Rows that line up across cards | `grid-template-rows: subgrid` | Titles, prices and buttons align in a row of cards. |
 | Springy or custom easing | `linear(…)` | Spring curves without a library; keep `prefers-reduced-motion` fallbacks. |
 | Order between resets, libraries and components | `@layer reset, base, components, utilities;` | Ends specificity fights without `!important`. |
-| Mobile height that ignores the address bar | `100dvh` / `100svh` | Never `100vh` for full-screen panels on phones. |
+| Mobile height that ignores the address bar | `100dvh` / `100svh` | Never `100vh` alone for full-screen panels on phones; keep it only as the line before `100dvh` (DC-023). |
 | Breakpoints that read like maths | `@media (600px <= width < 840px)` | |
 | RTL for free | `margin-inline-start`, `inset-inline-end`, `border-start-start-radius` | See file 07. |
 

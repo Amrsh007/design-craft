@@ -24,9 +24,18 @@ class NewRules(unittest.TestCase):
         self.issues = by_id(validate_ui.audit_ui_file(FIX / "bad-landing.html"))
 
     def test_rules_fire(self):
-        for rid in ("DC-018", "DC-019", "DC-020", "DC-021", "DC-022"):
+        for rid in ("DC-018", "DC-019", "DC-020", "DC-021", "DC-022", "DC-023"):
             with self.subTest(rid=rid):
                 self.assertEqual(self.issues[rid]["level"], "WARN", self.issues[rid]["detail"])
+
+    def test_viewport_height_fallback_pair_passes(self):
+        css = ".a{min-height:100vh;min-height:100dvh}.b{height:100svh}.c{width:100vh}"
+        issues = {i["check"]: i for i in validate_ui.check_layout_rules(css, "")}
+        self.assertEqual(issues["Mobile viewport height"]["level"], "PASS")
+        css = "@media (max-width:600px){.sheet{block-size:calc(100vh - 64px)}}"
+        issues = {i["check"]: i for i in validate_ui.check_layout_rules(css, "")}
+        self.assertEqual(issues["Mobile viewport height"]["level"], "WARN")
+        self.assertIn(".sheet", issues["Mobile viewport height"]["detail"])
 
     def test_every_finding_has_a_known_id(self):
         known = {rid for rid, _, _ in validate_ui.RULES}

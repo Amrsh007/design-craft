@@ -85,6 +85,7 @@ def _base_css(sys_obj: dict) -> str:
     html, body {{
       margin: 0;
       min-height: 100vh;
+      min-height: 100dvh;
       background: var(--bg);
       color: var(--ink);
       font-family: var(--font-body);
