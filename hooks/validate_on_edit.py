@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """
-Claude Code PostToolUse hook: audit an HTML or CSS file right after Claude writes or edits it.
+PostToolUse hook for coding agents: audit an HTML or CSS file right after the agent writes or edits it.
 
 Reads the hook payload on stdin, runs scripts/validate_ui.py on `tool_input.file_path` and, when the
-file has findings, exits with code 2 so Claude sees them and can fix them in the same turn.
+file has findings, exits with code 2 so the agent sees them and can fix them in the same turn.
 Any other file, or a clean file, exits 0 silently. Set DC_HOOK_LEVEL=fail to report failures only.
 
-Plugin installs wire it up through hooks/hooks.json. For a plain skill copy, add this to
-.claude/settings.json (adjust the path):
+Plugin installs wire it up through hooks/hooks.json. For a plain skill copy, add this to the agent's
+project settings file (adjust the path to where the skill lives):
   {"hooks": {"PostToolUse": [{"matcher": "Write|Edit|MultiEdit",
-    "hooks": [{"type": "command", "command": "python3 .claude/skills/design-craft/hooks/validate_on_edit.py", "timeout": 20}]}]}}
+    "hooks": [{"type": "command", "command": "python3 path/to/design-craft/hooks/validate_on_edit.py", "timeout": 20}]}]}}
 """
 
 import json

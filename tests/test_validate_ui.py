@@ -66,6 +66,25 @@ class Formats(unittest.TestCase):
         self.assertIn("title=DC-018 Transition all", out)
 
 
+class ScoreAndApca(unittest.TestCase):
+    def test_score_weights(self):
+        issues = [{"level": "FAIL"}, {"level": "WARN"}, {"level": "WARN"}, {"level": "PASS"}, {"level": "IGNORED"}]
+        self.assertEqual(validate_ui.quality_score(issues), 100 - 15 - 8)
+        self.assertEqual(validate_ui.quality_score([{"level": "FAIL"}] * 9), 0)
+
+    def test_apca_reference_values(self):
+        self.assertAlmostEqual(validate_ui.apca_lc((0, 0, 0), (255, 255, 255)), 106.04, places=1)
+        self.assertAlmostEqual(validate_ui.apca_lc((255, 255, 255), (0, 0, 0)), -107.88, places=1)
+        self.assertAlmostEqual(validate_ui.apca_lc((136, 136, 136), (255, 255, 255)), 63.06, places=1)
+        self.assertEqual(validate_ui.apca_lc((200, 200, 200), (200, 200, 200)), 0.0)
+
+    def test_contrast_pass_names_weakest_apca_pair(self):
+        css = ":root{--bg:#ffffff;--ink:#111111;--muted:#6b6b6b;--accent:#1f5d3a;--accent-ink:#ffffff}"
+        detail = validate_ui.check_contrast(css)[0]["detail"]
+        self.assertIn("lowest APCA Lc", detail)
+        self.assertIn("--muted on --bg", detail)
+
+
 class Showcase(unittest.TestCase):
     def test_showcase_pages_have_no_findings(self):
         pages = validate_ui.collect_ui_paths([str(ROOT / "showcase")])

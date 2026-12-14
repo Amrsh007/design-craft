@@ -86,7 +86,7 @@ Most AI design skills are one long prompt of style opinions. `design-craft` keep
 | **Live interactive systems** | Text descriptions only | **35 multi-page HTML systems (`175` live pages)** |
 | **Concrete rules** | Adjectives ("clean", "modern") | Concentric radii, 4/8pt grids, 60/30/10 palettes, motion timings, tap targets, WCAG contrast |
 | **Pre-code exploration** | Jumps straight into one UI | **HTML redesign direction board** ranked against the product brief |
-| **Deterministic verification** | None | **`scripts/validate_ui.py`** catches raw hex leaks, emoji icons, missing focus/motion/hover guards, WCAG contrast failures in the colour tokens, tap targets under 44px, and on Arabic pages physical left/right properties, tracking or caps on Arabic text and mirrored containers |
+| **Deterministic verification** | None | **`scripts/validate_ui.py`** catches raw hex leaks, emoji icons, missing focus/motion/hover guards, WCAG contrast failures in the colour tokens (with an APCA `Lc` note for the weakest text pair), tap targets under 44px, and on Arabic pages physical left/right properties, tracking or caps on Arabic text and mirrored containers |
 | **Bilingual RTL/LTR** | English only or broken RTL | **English LTR and Arabic RTL** on every page and demo, plus an Arabic reference (bidi isolation, digits, Hijri dates, Arabic fonts, mirroring, forms) and 4 Arabic-first demos |
 | **Icons** | Emoji or "use any icon library" | **168 Lucide icons (ISC)** with Arabic keywords and an RTL mirror flag per icon, plus `scripts/icons.py` |
 | **Exports** | Copy-paste snippets | **CSS `:root`, W3C design tokens, Tailwind 4 `@theme`, Flutter `ThemeData`, Qt/PySide6 QSS, Jetpack Compose, SwiftUI, `DESIGN.md`, multi-page HTML** |
@@ -154,6 +154,8 @@ python3 scripts/validate_ui.py --rules
 
 A finding you mean to keep can be silenced in the file with a reason, for example
 `<!-- dc-ignore DC-012: desktop pointer density -->`. An ignore without a reason is not honoured.
+Every report ends with a 0–100 score (100 minus 15 per failure and 4 per warning), and `--format json`
+adds it per file, so a pull request can show whether a change made the UI better or worse.
 
 When the skill is installed elsewhere, run the scripts from its folder, e.g. `python3 ~/.gemini/config/skills/design-craft/scripts/validate_ui.py --all` (on Windows use `py`). Python 3.10 or newer, standard library only. Two steps use an optional package when it is installed: PNG sizes in `app_icon_kit.py` (`cairosvg`) and the in-browser check `render_check.py` (Playwright). Without them those steps are skipped, never required.
 
