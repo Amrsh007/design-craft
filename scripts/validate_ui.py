@@ -74,6 +74,7 @@ RULES = [
     ("DC-025", "Heading order", "Heading levels do not skip on the way down"),
     ("DC-026", "Image alt text", "Every <img> has an alt attribute (empty for decoration)"),
     ("DC-027", "Dialog names", "Every dialog has aria-label or aria-labelledby"),
+    ("DC-028", "Field text size", "Text fields use 16px or more on phones, so iOS does not zoom"),
 ]
 RULE_ID = {check: rid for rid, check, _ in RULES}
 IGNORE_RE = re.compile(r"dc-ignore\s+(DC-\d{3})(?:\s*:\s*([^\n*>-][^\n]*?))?\s*(?:-->|\*/|$)", re.I | re.M)
@@ -653,6 +654,43 @@ def _attrs(text: str) -> dict:
     return {k.lower(): (v or "").strip("\"'") for k, v in ATTR_RE.findall(text)}
 
 
+FONT_SIZE_RE = re.compile(r"(?<![\w-])font-size\s*:\s*(\d+(?:\.\d+)?)(px|rem)\b", re.I)
+NON_TEXT_INPUT_RE = re.compile(r"type\s*=\s*[\"']?(checkbox|radio|range|hidden|color|submit|button|reset|image|file)", re.I)
+
+
+def check_field_text_size(css: str, markup: str) -> list[dict]:
+    """iOS Safari zooms the page when a focused field's text is under 16px."""
+    field_cls, other_cls = set(), set()
+    for tag, attrs in MARKUP_TAG_RE.findall(markup):
+        m = re.search(r"class\s*=\s*[\"']([^\"']+)[\"']", attrs)
+        if not m:
+            continue
+        is_field = tag.lower() in ("input", "select", "textarea") and not NON_TEXT_INPUT_RE.search(attrs)
+        (field_cls if is_field else other_cls).update(m.group(1).split())
+    field_cls -= other_cls  # a class shared with buttons or links is not a field class
+
+    small = set()
+    for media, selector, body in _css_rules(css):
+        if re.search(r"min-width\s*:\s*(?:[6-9]\d\d|\d{4,})px", media):
+            continue  # desktop-only sizes cannot zoom a phone
+        for part in selector.split(","):
+            last = re.split(r"[\s>+~]+", part.strip())[-1]
+            if "::" in last or NON_TEXT_INPUT_RE.search(last):
+                continue
+            bare = re.sub(r":[\w-]+(\([^)]*\))?|\[[^\]]*\]", "", last)
+            if not (re.match(r"(input|select|textarea)\b", bare)
+                    or any(c in field_cls for c in re.findall(r"\.([\w-]+)", bare))):
+                continue
+            for m in FONT_SIZE_RE.finditer(body):
+                px = float(m.group(1)) * (16 if m.group(2).lower() == "rem" else 1)
+                if px < 16:
+                    small.add(f"{part.strip()[:40]} ({m.group(1)}{m.group(2)})")
+    return [{"level": "WARN", "check": "Field text size",
+             "detail": f"{len(small)} field rule(s) under 16px: {', '.join(sorted(small)[:3])}; iPhone zooms the page "
+                       "when such a field is focused. Use 16px, or keep the small size inside @media (min-width: 768px)"}
+            if small else {"level": "PASS", "check": "Field text size", "detail": "Text fields are 16px or more"}]
+
+
 def check_markup_a11y(markup: str) -> list[dict]:
     """Names and structure a screen reader needs, read from the static markup only."""
     clean = re.sub(r"<(script|style|template)\b.*?</\1>|<!--.*?-->", "", markup, flags=re.S | re.I)
@@ -928,6 +966,7 @@ def audit_ui_file(path: Path) -> list[dict]:
     # 15. Names and structure for screen readers (HTML only).
     if markup:
         issues.extend(check_markup_a11y(markup))
+    issues.extend(check_field_text_size(css_all, markup))
 
     return apply_ignores(issues, content)
 
