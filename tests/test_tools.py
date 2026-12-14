@@ -12,6 +12,7 @@ SCRIPTS = ROOT / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 
 import export_tokens  # noqa: E402
+import extract_tokens  # noqa: E402
 
 
 def run(*args):
@@ -40,6 +41,46 @@ class Exporters(unittest.TestCase):
     def test_translucent_line_keeps_alpha(self):
         self.assertEqual(export_tokens.argb_hex("rgba(255,255,255,0.10)"), "0x1AFFFFFF")
         self.assertEqual(export_tokens.css_hex("rgba(255,255,255,0.10)"), "#FFFFFF1A")
+
+
+class ExtractTokens(unittest.TestCase):
+    FIX = ROOT / "tests" / "fixtures" / "legacy-styles.html"
+
+    def test_roles_from_usage(self):
+        r = extract_tokens.analyse([str(self.FIX)])
+        self.assertEqual(r["roles"]["--bg"], "#FAFAF7")
+        self.assertEqual(r["roles"]["--ink"], "#1B1C1E")
+        self.assertEqual(r["roles"]["--accent"], "#1F5D3A")
+        self.assertEqual(r["roles"]["--surface"], "#FFFFFF")
+        self.assertEqual(r["roles"]["--line"], "#E4E3DE")
+
+    def test_drift_and_grid(self):
+        r = extract_tokens.analyse([str(self.FIX)])
+        accent = next(p for p in r["palette"] if p["hex"] == "#1F5D3A")
+        self.assertIn("#1E5C39", accent["merged"])  # hover shade one step away is the same colour
+        self.assertEqual(r["spacing_base"], 4)
+        self.assertEqual(r["off_grid_spacing"], [6, 10, 18])
+        self.assertEqual(r["type_ratio"], 1.333)
+
+    def test_named_custom_properties_win(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            css = Path(tmp) / "theme.css"
+            css.write_text(":root{--primary:#7A2E8C;--background:#0E0F12;--text:#ECEDEE;--border:rgba(255,255,255,.1)}"
+                           ".a{background:#FF0000;color:#00FF00}", encoding="utf-8")
+            roles = extract_tokens.analyse([tmp])["roles"]
+        self.assertEqual(roles["--accent"], "#7A2E8C")
+        self.assertEqual(roles["--bg"], "#0E0F12")
+        self.assertEqual(roles["--ink"], "#ECEDEE")
+        self.assertEqual(roles["--line"], "rgba(255, 255, 255, 0.1)")
+
+    def test_cli_formats(self):
+        for fmt, marker in (("css", ":root {"), ("design-md", "name: Extracted draft"), ("text", "Colour roles")):
+            with self.subTest(fmt=fmt):
+                out = run(SCRIPTS / "extract_tokens.py", self.FIX, "--format", fmt)
+                self.assertEqual(out.returncode, 0, out.stderr)
+                self.assertIn(marker, out.stdout)
+        data = json.loads(run(SCRIPTS / "extract_tokens.py", self.FIX, "--format", "json").stdout)
+        self.assertEqual(data["files"], 1)
 
 
 class StyleSearch(unittest.TestCase):

@@ -91,7 +91,7 @@ Most AI design skills are one long prompt of style opinions. `design-craft` keep
 | **Icons** | Emoji or "use any icon library" | **168 Lucide icons (ISC)** with Arabic keywords and an RTL mirror flag per icon, plus `scripts/icons.py` |
 | **Exports** | Copy-paste snippets | **CSS `:root`, W3C design tokens, Tailwind 4 `@theme`, Flutter `ThemeData`, Qt/PySide6 QSS, Jetpack Compose, SwiftUI, `DESIGN.md`, multi-page HTML** |
 | **Patterns** | Generic advice | **Pattern library:** six screen states, nine common screens, 12 landing shapes, device frames, a store-screenshot template, charts and desktop density, Arabic first |
-| **Workflow** | One prompt | **Seven review commands** (critique, audit, polish, harden, stress, quieter, bolder), a check after every HTML/CSS edit, a GitHub Action with SARIF output, and fixed eval briefs |
+| **Workflow** | One prompt | **Nine commands** (brief, extract, critique, audit, polish, harden, stress, quieter, bolder), a check after every HTML/CSS edit, a GitHub Action with SARIF output, and fixed eval briefs |
 
 ---
 
@@ -150,6 +150,10 @@ python3 scripts/app_icon_kit.py --svg logo.svg --bg "#1F5D3A" --out icons/ --nam
 # 10) CI-friendly audit output, and rule-by-rule docs
 python3 scripts/validate_ui.py --ui src/ --format sarif --output design.sarif --strict
 python3 scripts/validate_ui.py --rules
+
+# 11) Start a redesign from the styles a product already has: roles, drift, off-grid spacing
+python3 scripts/extract_tokens.py src/styles/
+python3 scripts/extract_tokens.py src/ --format design-md --out DESIGN.md
 ```
 
 A finding you mean to keep can be silenced in the file with a reason, for example
@@ -164,7 +168,7 @@ When the skill is installed elsewhere, run the scripts from its folder, e.g. `py
 ## Pattern Library, Commands and CI
 
 - **Pattern library** (`showcase/library/`, rules in `references/09-patterns-screens.md`): screen states, common screens (sign-in, onboarding, paywall, settings, data table, form, command palette, notifications, checkout), 12 landing-page shapes, device frames, a 1320×2868 store-screenshot template with `?export=ar|en`, colour-blind-safe charts, desktop patterns and the icon gallery.
-- **Review commands** (`commands/`): `critique` scores five axes, `audit` lists P0–P2, `polish`, `harden`, `stress` (worst-case Arabic and English data from `templates/stress-data.json`), `quieter` and `bolder`. They read `PRODUCT.md` first (`templates/product-md-template.md`).
+- **Review commands** (`commands/`): `brief` writes `PRODUCT.md` from what the project shows, `extract` turns existing CSS into draft tokens (`scripts/extract_tokens.py`), `critique` scores five axes, `audit` lists P0–P2, `polish`, `harden`, `stress` (worst-case Arabic and English data from `templates/stress-data.json`), `quieter` and `bolder`. They read `PRODUCT.md` first (`templates/product-md-template.md`).
 - **After-edit check** (`hooks/`): in agents that support edit hooks, every HTML or CSS file the agent writes is audited and the findings go straight back to it.
 - **GitHub Action** (`action.yml`):
 
@@ -247,7 +251,7 @@ design-craft/
 - **تصدير `DESIGN.md`:** يحوّل النمط المختار إلى ملف `DESIGN.md` بصيغة Google القابلة للفحص (`scripts/export_design_md.py`) ليبقى مرجع الرموز ثابتاً بين الجلسات.
 - **مكتبة أنماط (`showcase/library/`):** حالات الشاشة الست، شاشات شائعة (دخول، تعريف، اشتراك، إعدادات، جدول، نموذج، لوحة أوامر، إشعارات، دفع)، 12 شكلاً لصفحات الهبوط، إطارات أجهزة، قالب لقطات متجر بمقاس 1320×2868، رسوم بيانية بألوان آمنة لعمى الألوان، وأنماط سطح المكتب.
 - **تصدير الرموز لمنصات أخرى (`scripts/export_tokens.py`):** `Flutter` و`Qt/PySide6 QSS` و`Jetpack Compose` و`SwiftUI` و`Tailwind 4` ورموز W3C.
-- **أوامر مراجعة (`commands/`):** نقد بخمسة محاور، فحص، تلميع، تقوية الحالات، اختبار ببيانات عربية وإنجليزية صعبة، تهدئة، وجرأة أكثر.
+- **أوامر مراجعة (`commands/`):** كتابة `PRODUCT.md`، استخراج الألوان والمسافات من CSS الموجود كمسودة رموز، نقد بخمسة محاور، فحص، تلميع، تقوية الحالات، اختبار ببيانات عربية وإنجليزية صعبة، تهدئة، وجرأة أكثر.
 - **فحص بعد كل تعديل وفي CI:** في الوكلاء التي تدعم ذلك يُفحص كل ملف HTML أو CSS بعد كتابته، و`action.yml` يشغّل الفحص على GitHub مع مخرجات SARIF، ولكل قاعدة رقم يمكن تجاهله بسبب مكتوب.
 - **العمل مع [`vibe-kit`](https://github.com/Amrsh007/vibe-kit):** عند تثبيت المهارتين تتولى `design-craft` التصميم البصري، وتتولى `vibe-kit` الهندسة ومراجعة المتاجر والإطلاق.
 
