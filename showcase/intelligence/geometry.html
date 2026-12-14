@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Geometry and grid explorer — design-craft intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap">
+  <style>
+:root {
+  --bg: #F5F4F0;
+  --surface: #FDFCFA;
+  --surface-2: #ECEAE4;
+  --ink: #181713;
+  --muted: #5A574F;
+  --line: #E0DDD5;
+  --accent: #2F5B8F;
+  --accent-ink: #F6F9FD;
+  --accent-text: #2B5585;
+  --accent-soft: #E4ECF5;
+  --success: #1E6A43;
+  --danger: #A8281D;
+  --warn: #835700;
+  --font-ui: "IBM Plex Sans Arabic", "IBM Plex Sans", system-ui, "Segoe UI", Tahoma, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --focus-ring: var(--accent-text);
+  --r-sm: 8px; --r-md: 12px; --r-lg: 16px;
+  --ease: cubic-bezier(.16,1,.3,1);
+}
+[data-theme="dark"] {
+  --bg: #101112;
+  --surface: #17181A;
+  --surface-2: #202225;
+  --ink: #ECEBE7;
+  --muted: #BCBBB5;
+  --line: #2C2E32;
+  --accent: #8DB6E8;
+  --accent-ink: #0C1A2B;
+  --accent-text: #9CC0EC;
+  --accent-soft: #1B2735;
+  --success: #74CF9C;
+  --danger: #FF8D80;
+  --warn: #E5B964;
+  --focus-ring: var(--accent);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { color-scheme: light dark; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-ui); font-size: 16px;
+  line-height: 1.65; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { line-height: 1.3; margin: 0; font-weight: 700; }
+h1 { font-size: clamp(24px, 3vw, 32px); } h2 { font-size: 20px; } h3 { font-size: 16px; }
+p { margin: 0; }
+bdi { unicode-bidi: isolate; }
+code, .mono { font-family: var(--font-mono); font-size: 13px; }
+.num { font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+.icon { flex: none; vertical-align: -0.2em; }
+[dir="rtl"] .icon--mirror { transform: scaleX(-1); }
+a { color: var(--accent-text); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: var(--r-sm); }
+.wrap { max-width: 1180px; margin-inline: auto; padding-inline: 24px; }
+.topbar { position: sticky; inset-block-start: 0; z-index: 5; background: var(--surface);
+  border-block-end: 1px solid var(--line); }
+.topbar-inner { display: flex; align-items: center; gap: 10px; min-height: 64px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--ink); text-decoration: none; }
+.brand-mark { display: grid; place-items: center; inline-size: 34px; block-size: 34px; border-radius: 9px;
+  background: var(--accent); color: var(--accent-ink); }
+.spacer { flex: 1; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px;
+  padding-inline: 16px; border-radius: var(--r-md); border: 1px solid var(--line); background: var(--surface);
+  color: var(--ink); font: inherit; font-weight: 600; font-size: 15px; cursor: pointer; text-decoration: none;
+  transition: transform .15s var(--ease), background-color .2s var(--ease); }
+.btn:active { transform: scale(.97); }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn-quiet { background: transparent; border-color: transparent; }
+.btn-danger { color: var(--danger); }
+.icon-btn { inline-size: 44px; min-height: 44px; padding: 0; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px; }
+.page-head { padding-block: 36px 20px; display: grid; gap: 8px; }
+.page-head p { color: var(--muted); max-width: 68ch; }
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.label { font-size: 13px; font-weight: 600; color: var(--muted); }
+.field { display: block; inline-size: 100%; min-height: 44px; padding-inline: 12px; border-radius: var(--r-sm);
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; }
+.field[aria-invalid="true"] { border-color: var(--danger); }
+.hint { font-size: 13px; color: var(--muted); }
+.err { font-size: 13px; color: var(--danger); display: flex; gap: 6px; align-items: center; }
+.badge { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px;
+  font-size: 13px; font-weight: 600; background: var(--surface-2); color: var(--muted); }
+.badge-ok { background: var(--accent-soft); color: var(--accent-text); }
+.foot { padding-block: 32px; color: var(--muted); font-size: 14px; }
+.tiles { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.tile { display: grid; gap: 6px; padding: 18px; border-radius: var(--r-lg); border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink); text-decoration: none; }
+.tile .icon { color: var(--accent-text); }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { background: var(--surface-2); }
+  .btn-primary:hover { background: var(--accent); filter: brightness(1.08); }
+  .tile:hover { border-color: var(--accent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+.filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-block: 8px 16px; }
+.filters label { display: grid; gap: 4px; min-inline-size: 160px; }
+.filters .field { min-inline-size: 160px; }
+.count { color: var(--muted); font-size: 14px; }
+table { border-collapse: collapse; inline-size: 100%; font-size: 14px; }
+th, td { text-align: start; padding: 10px 8px; border-block-end: 1px solid var(--line); vertical-align: top; }
+thead th { position: sticky; inset-block-start: 64px; background: var(--bg); font-size: 13px; color: var(--muted); }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+.sw { display: inline-block; inline-size: 22px; block-size: 22px; border-radius: 6px; border: 1px solid var(--line);
+  vertical-align: middle; }
+.sw-lg { inline-size: 36px; block-size: 36px; }
+.strip { display: flex; flex-wrap: wrap; gap: 4px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0; list-style: none; }
+.chips li { padding: 2px 10px; border-radius: 999px; background: var(--surface-2); font-size: 13px; }
+.section { display: grid; gap: 14px; margin-block: 28px; }
+.kv { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; font-size: 14px; margin: 0; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; }
+.bar { block-size: 10px; border-radius: 5px; background: var(--accent); min-inline-size: 2px; }
+.bars { display: grid; gap: 6px; }
+.bars div { display: grid; grid-template-columns: 7rem 1fr 3rem; gap: 10px; align-items: center; font-size: 13px; }
+.report { display: grid; gap: 10px; scroll-margin-block-start: 80px; }
+.report h2 { font-size: 18px; }
+.legend { display: grid; gap: 6px; padding: 0; margin: 0; list-style: none; }
+.conf { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: var(--surface-2);
+  color: var(--muted); white-space: nowrap; }
+.conf-Measured { background: var(--accent-soft); color: var(--accent-text); }
+.sample { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 18px; background: var(--s-bg);
+  color: var(--s-ink); display: grid; gap: 12px; }
+.sample .s-surface { background: var(--s-surface); border: 1px solid var(--s-line); border-radius: var(--s-r); padding: 14px; }
+.sample .s-muted { color: var(--s-muted); }
+.sample .s-btn { display: inline-flex; align-items: center; gap: 8px; min-block-size: 44px; padding-inline: 16px;
+  border: 0; border-radius: var(--s-r); background: var(--s-accent); color: var(--s-accent-ink); font: inherit; font-weight: 600; }
+.sample .s-chip { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px;
+  background: var(--s-soft); color: var(--s-accent-text); font-size: 13px; font-weight: 600; }
+.sample .s-ok { color: var(--s-success); } .sample .s-bad { color: var(--s-danger); } .sample .s-warn { color: var(--s-warn); }
+.sample .kpis { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
+.sample .kpi strong { display: block; font-size: 24px; font-variant-numeric: tabular-nums; }
+.sample svg text { fill: var(--s-muted); font-size: 11px; }
+.sample table { font-size: 13px; }
+.sample th, .sample td { border-color: var(--s-line); }
+.note { font-size: 13px; color: var(--muted); }
+.curve { inline-size: 64px; block-size: 64px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); }
+.curve path { fill: none; stroke: var(--accent-text); stroke-width: 2; }
+
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html"><span class="brand-mark"><svg class="icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></span><span data-ar="ذكاء التصميم" data-en="Design intelligence">ذكاء التصميم</span></a>
+      <span class="spacer"></span>
+      <a class="btn btn-quiet" href="index.html"><svg class="icon icon--mirror" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg><span data-ar="ذكاء التصميم" data-en="Design intelligence">ذكاء التصميم</span></a>
+      <button type="button" class="btn" onclick="toggleLang()"><svg class="icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg><span data-ar="English" data-en="العربية">English</span></button>
+      <button type="button" class="btn icon-btn" onclick="toggleTheme()" aria-label="Toggle dark mode"><svg class="icon" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="page-head">
+      <h1 data-ar="مستكشف الهندسة والشبكة" data-en="Geometry and grid explorer">مستكشف الهندسة والشبكة</h1>
+      <p data-ar="الزوايا والمسافات ونقاط التوقف في الأنظمة المقيسة." data-en="Radius, spacing and breakpoints in the measured systems.">الزوايا والمسافات ونقاط التوقف في الأنظمة المقيسة.</p>
+    </div>
+
+    <div class="section">
+      <h2 data-ar="نقاط التوقف الشائعة (مقرّبة إلى 100px، تظهر في أكثر من نظام)" data-en="Common breakpoints (rounded to 100px, seen in more than one system)">نقاط التوقف الشائعة (مقرّبة إلى 100px، تظهر في أكثر من نظام)</h2>
+      <div class="bars"><div><span class="num">~200px</span><span class="bar" style="inline-size:8%"></span><span class="num">2</span></div><div><span class="num">~300px</span><span class="bar" style="inline-size:46%"></span><span class="num">11</span></div><div><span class="num">~400px</span><span class="bar" style="inline-size:29%"></span><span class="num">7</span></div><div><span class="num">~500px</span><span class="bar" style="inline-size:33%"></span><span class="num">8</span></div><div><span class="num">~600px</span><span class="bar" style="inline-size:71%"></span><span class="num">17</span></div><div><span class="num">~700px</span><span class="bar" style="inline-size:21%"></span><span class="num">5</span></div><div><span class="num">~800px</span><span class="bar" style="inline-size:54%"></span><span class="num">13</span></div><div><span class="num">~1000px</span><span class="bar" style="inline-size:100%"></span><span class="num">24</span></div><div><span class="num">~1100px</span><span class="bar" style="inline-size:17%"></span><span class="num">4</span></div><div><span class="num">~1200px</span><span class="bar" style="inline-size:42%"></span><span class="num">10</span></div><div><span class="num">~1300px</span><span class="bar" style="inline-size:33%"></span><span class="num">8</span></div><div><span class="num">~1400px</span><span class="bar" style="inline-size:25%"></span><span class="num">6</span></div><div><span class="num">~1700px</span><span class="bar" style="inline-size:8%"></span><span class="num">2</span></div><div><span class="num">~1900px</span><span class="bar" style="inline-size:8%"></span><span class="num">2</span></div></div>
+    </div>
+    <div data-filter-scope>
+      <div class="filters">
+        <label><span class="label" data-ar="بحث" data-en="Search">بحث</span><input class="field" type="search" data-filter="q" data-ar-label="بحث" data-en-label="Search" aria-label="بحث" data-ar-ph="اسم أو قطاع أو نطاق" data-en-ph="Name, sector or domain" placeholder="اسم أو قطاع أو نطاق"></label>
+        <label><span class="label" data-ar="القطاع" data-en="Sector">القطاع</span><select class="field" data-filter="sector" data-ar-label="القطاع" data-en-label="Sector" aria-label="القطاع"><option value="" data-ar="الكل" data-en="All">الكل</option><option value="space" data-ar="الفلك والفضاء" data-en="Astronomy and space">الفلك والفضاء</option><option value="commerce" data-ar="التجارة والخدمات" data-en="Commerce and services">التجارة والخدمات</option><option value="education" data-ar="التعليم" data-en="Education">التعليم</option><option value="engineering" data-ar="الهندسة والعمارة" data-en="Engineering and architecture">الهندسة والعمارة</option><option value="finance" data-ar="المال والمصارف" data-en="Finance and banking">المال والمصارف</option><option value="earth-science" data-ar="الجيولوجيا وعلوم الأرض" data-en="Geology and earth sciences">الجيولوجيا وعلوم الأرض</option><option value="government" data-ar="الحكومة والخدمات العامة" data-en="Government and public services">الحكومة والخدمات العامة</option><option value="health" data-ar="الصحة والطب" data-en="Health and medicine">الصحة والطب</option><option value="industry" data-ar="الصناعة والتصنيع" data-en="Industry and manufacturing">الصناعة والتصنيع</option><option value="media" data-ar="الإعلام والأخبار" data-en="Media and news">الإعلام والأخبار</option><option value="science" data-ar="العلوم والفيزياء" data-en="Science and physics">العلوم والفيزياء</option><option value="technology" data-ar="التقنية والبرمجيات" data-en="Technology and software">التقنية والبرمجيات</option></select></label>
+        <label><span class="label" data-ar="الهندسة" data-en="Geometry">الهندسة</span><select class="field" data-filter="geometry" data-ar-label="الهندسة" data-en-label="Geometry" aria-label="الهندسة"><option value="" data-ar="الكل" data-en="All">الكل</option><option value="sharp" data-ar="sharp" data-en="sharp">sharp</option><option value="soft" data-ar="soft" data-en="soft">soft</option><option value="rounded" data-ar="rounded" data-en="rounded">rounded</option><option value="very-rounded" data-ar="very-rounded" data-en="very-rounded">very-rounded</option></select></label>
+        <label><span class="label" data-ar="الكثافة" data-en="Density">الكثافة</span><select class="field" data-filter="density" data-ar-label="الكثافة" data-en-label="Density" aria-label="الكثافة"><option value="" data-ar="الكل" data-en="All">الكل</option><option value="compact" data-ar="compact" data-en="compact">compact</option><option value="regular" data-ar="regular" data-en="regular">regular</option><option value="airy" data-ar="airy" data-en="airy">airy</option></select></label>
+      </div>
+      <p class="count" aria-live="polite"><span data-count class="num">46</span> <span data-ar="ظاهر من" data-en="shown of">ظاهر من</span> <span class="num">46</span></p>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col"><span data-ar="الموقع" data-en="Site">الموقع</span></th><th scope="col"><span data-ar="الزوايا px" data-en="Radius px">الزوايا px</span></th>
+        <th scope="col"><span data-ar="أساس المسافات" data-en="Spacing base">أساس المسافات</span></th><th scope="col"><span data-ar="على شبكة 4px" data-en="On a 4px grid">على شبكة 4px</span></th>
+        <th scope="col"><span data-ar="الكثافة" data-en="Density">الكثافة</span></th><th scope="col"><span data-ar="نقاط التوقف" data-en="Breakpoints">نقاط التوقف</span></th></tr></thead>
+        <tbody><tr data-item data-sector="technology" data-geometry="rounded" data-density="regular" data-q="Adobe"><td><a href="https://www.adobe.com/" rel="noopener">Adobe</a><div class="note"><span data-ar="التقنية والبرمجيات" data-en="Technology and software">التقنية والبرمجيات</span></div></td><td>rounded<ul class="chips"><li>0</li><li>0.5</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li></ul></td><td class="num">—</td><td class="num">38.7%</td><td>regular</td><td class="num">—</td></tr><tr data-item data-sector="space" data-geometry="soft" data-density="regular" data-q="Astro UX Design System"><td><a href="https://www.astrouxds.com/" rel="noopener">Astro UX Design System</a><div class="note"><span data-ar="الفلك والفضاء" data-en="Astronomy and space">الفلك والفضاء</span></div></td><td>soft · pill<ul class="chips"><li>3</li></ul></td><td class="num">2</td><td class="num">92.9%</td><td>regular</td><td class="num">—</td></tr><tr data-item data-sector="technology" data-geometry="soft" data-density="regular" data-q="Atlassian"><td><a href="https://www.atlassian.com/" rel="noopener">Atlassian</a><div class="note"><span data-ar="التقنية والبرمجيات" data-en="Technology and software">التقنية والبرمجيات</span></div></td><td>soft · pill<ul class="chips"><li>0</li><li>1</li><li>2</li><li>4</li><li>6</li><li>8</li><li>12</li><li>16</li></ul></td><td class="num">2</td><td class="num">100.0%</td><td>regular</td><td class="num">—</td></tr><tr data-item data-sector="engineering" data-geometry="soft" data-density="airy" data-q="Autodesk"><td><a href="https://www.autodesk.com/" rel="noopener">Autodesk</a><div class="note"><span data-ar="الهندسة والعمارة" data-en="Engineering and architecture">الهندسة والعمارة</span></div></td><td>soft · pill<ul class="chips"><li>0</li><li>2</li><li>4</li></ul></td><td class="num">4</td><td class="num">94.4%</td><td>airy</td><td class="num">—</td></tr><tr data-item data-sector="media" data-geometry="sharp" data-density="regular" data-q="BBC"><td><a href="https://www.bbc.co.uk/" rel="noopener">BBC</a><div class="note"><span data-ar="الإعلام والأخبار" data-en="Media and news">الإعلام والأخبار</span></div></td><td>sharp<ul class="chips"></ul></td><td class="num">4</td><td class="num">100.0%</td><td>regular</td><td class="num">240, 399, 400, 599, 600, 1007, 1008, 1279</td></tr><tr data-item data-sector="media" data-geometry="sharp" data-density="regular" data-q="BBC News Arabic"><td><a href="https://www.bbc.com/arabic" rel="noopener">BBC News Arabic</a><div class="note"><span data-ar="الإعلام والأخبار" data-en="Media and news">الإعلام والأخبار</span></div></td><td>sharp<ul class="chips"></ul></td><td class="num">4</td><td class="num">100.0%</td><td>regular</td><td class="num">240, 399, 400, 599, 600, 1007, 1008, 1279</td></tr><tr data-item data-sector="engineering" data-geometry="soft" data-density="regular" data-q="Bentley Systems"><td><a href="https://www.bentley.com/" rel="noopener">Bentley Systems</a><div class="note"><span data-ar="الهندسة والعمارة" data-en="Engineering and architecture">الهندسة والعمارة</span></div></td><td>soft · pill<ul class="chips"><li>4</li></ul></td><td class="num">4</td><td class="num">100.0%</td><td>regular</td><td class="num">—</td></tr><tr data-item data-sector="industry" data-geometry="rounded" data-density="regular" data-q="Deutsche Bahn"><td><a href="https://www.bahn.de/" rel="noopener">Deutsche Bahn</a><div class="note"><span data-ar="الصناعة والتصنيع" data-en="Industry and manufacturing">الصناعة والتصنيع</span></div></td><td>rounded · pill<ul class="chips"><li>1</li><li>2</li><li>4</li><li>8</li><li>12</li><li>16</li><li>24</li><li>28</li></ul></td><td class="num">2</td><td class="num">100.0%</td><td>regular</td><td class="num">—</td></tr><tr data-item data-sector="commerce" data-geometry="soft" data-density="regular" data-q="Deutsche Telekom"><td><a href="https://www.telekom.de/" rel="noopener">Deutsche Telekom</a><div class="note"><span data-ar="التجارة والخدمات" data-en="Commerce and services">التجارة والخدمات</span></div></td><td>soft · pill<ul class="chips"><li>0</li><li>1</li><li>2</li><li>4</li><li>6</li><li>8</li><li>12</li></ul></td><td class="num">—</td><td class="num">74.1%</td><td>regular</td><td class="num">—</td></tr><tr data-item data-sector="commerce" data-geometry="rounded" data-density="regular" data-q="eBay"><td><a href="https://www.ebay.com/" rel="noopener">eBay</a><div class="note"><span data-ar="التجارة والخدمات" data-en="Commerce and services">التجارة والخدمات</span></div></td><td>rounded<ul class="chips"><li>0</li><li>4</li><li>8</li><li>16</li><li>24</li></ul></td><td class="num">2</td><td class="num">100.0%</td><td>regular</td><td class="num">320, 512, 600, 800, 1100, 1400, 1920</td></tr><tr data-item data-sector="education" data-geometry="rounded" data-density="compact" data-q="edX"><td><a href="https://www.edx.org/" rel="noopener">edX</a><div class="note"><span data-ar="التعليم" data-en="Education">التعليم</span></div></td><td>rounded · pill<ul class="chips"><li>0</li><li>1</li><li>2</li><li>4</li><li>6</li><li>6.8</li><li>16</li><li>160</li></ul></td><td class="num">—</td><td class="num">29.2%</td><td>compact</td><td class="num">576, 768, 992, 1200, 1400</td></tr><tr data-item data-sector="technology" data-geometry="rounded" data-density="regular" data-q="Elastic"><td><a href="https://www.elastic.co/" rel="noopener">Elastic</a><div class="note"><span data-ar="التقنية والبرمجيات" data-en="Technology and software">التقنية والبرمجيات</span></div></td><td>rounded<ul class="chips"><li>0</li><li>4</li><li>6</li><li>8</li><li>12</li><li>16</li></ul></td><td class="num">2</td><td class="num">100.0%</td><td>regular</td><td class="num">575, 768, 992, 1200</td></tr><tr data-item data-sector="industry" data-geometry="soft" data-density="regular" data-q="Equinor"><td><a href="https://www.equinor.com/" rel="noopener">Equinor</a><div class="note"><span data-ar="الصناعة والتصنيع" data-en="Industry and manufacturing">الصناعة والتصنيع</span></div></td><td>soft · pill<ul class="chips"><li>0</li><li>3.01</li><li>4</li></ul></td><td class="num">—</td><td class="num">38.1%</td><td>regular</td><td class="num">—</td></tr><tr data-item data-sector="earth-science" data-geometry="soft" data-density="regular" data-q="Esri"><td><a href="https://www.esri.com/" rel="noopener">Esri</a><div class="note"><span data-ar="الجيولوجيا وعلوم الأرض" data-en="Geology and earth sciences">الجيولوجيا وعلوم الأرض</span></div></td><td>soft · pill<ul class="chips"><li>0</li><li>2</li><li>4</li></ul></td><td class="num">2</td><td class="num">93.8%</td><td>regular</td><td class="num">—</td></tr><tr data-item data-sector="government" data-geometry="soft" data-density="regular" data-q="European Commission"><td><a href="https://commission.europa.eu/" rel="noopener">European Commission</a><div class="note"><span data-ar="الحكومة والخدمات العامة" data-en="Government and public services">الحكومة والخدمات العامة</span></div></td><td>soft<ul class="chips"><li>4</li></ul></td><td class="num">2</td><td class="num">95.2%</td><td>regular</td><td class="num">480, 768, 970, 996, 1140</td></tr><tr data-item data-sector="media" data-geometry="sharp" data-density="regular" data-q="Financial Times"><td><a href="https://www.ft.com/" rel="noopener">Financial Times</a><div class="note"><span data-ar="الإعلام والأخبار" data-en="Media and news">الإعلام والأخبار</span></div></td><td>sharp<ul class="chips"></ul></td><td class="num">4</td><td class="num">100.0%</td><td>regular</td><td class="num">—</td></tr><tr data-item data-sector="technology" data-geometry="soft" data-density="regular" data-q="GitHub"><td><a href="https://github.com/" rel="noopener">GitHub</a><div class="note"><span data-ar="التقنية والبرمجيات" data-en="Technology and software">التقنية والبرمجيات</span></div></td><td>soft · pill<ul class="chips"><li>3</li><li>6</li><li>12</li></ul></td><td class="num">2</td><td class="num">100.0%</td><td>regular</td><td class="num">320, 544, 768, 1012, 1280, 1400</td></tr><tr data-item data-sector="government" data-geometry="sharp" data-density="regular" data-q="GOV.UK"><td><a href="https://www.gov.uk/" rel="noopener">GOV.UK</a><div class="note"><span data-ar="الحكومة والخدمات العامة" data-en="Government and public services">الحكومة والخدمات العامة</span></div></td><td>sharp<ul class="chips"></ul></td><td class="num">—</td><td class="num">33.3%</td><td>regular</td><td class="num">320, 641, 769</td></tr><tr data-item data-sector="technology" data-geometry="soft" data-density="regular" data-q="HashiCorp"><td><a href="https://www.hashicorp.com/" rel="noopener">HashiCorp</a><div class="note"><span data-ar="التقنية والبرمجيات" data-en="Technology and software">التقنية والبرمجيات</span></div></td><td>soft · pill<ul class="chips"><li>2</li><li>3</li><li>5</li><li>6</li><li>8</li><li>50</li><li>500</li></ul></td><td class="num">—</td><td class="num">35.0%</td><td>regular</td><td class="num">—</td></tr><tr data-item data-sector="health" data-geometry="soft" data-density="regular" data-q="HealthCare.gov"><td><a href="https://www.healthcare.gov/" rel="noopener">HealthCare.gov</a><div class="note"><span data-ar="الصحة والطب" data-en="Health and medicine">الصحة والطب</span></div></td><td>soft · pill<ul class="chips"><li>0</li><li>2</li><li>3</li><li>4</li><li>8</li></ul></td><td class="num">4</td><td class="num">100.0%</td><td>regular</td><td class="num">—</td></tr><tr data-item data-sector="technology" data-geometry="sharp" data-density="regular" data-q="IBM"><td><a href="https://www.ibm.com/" rel="noopener">IBM</a><div class="note"><span data-ar="التقنية والبرمجيات" data-en="Technology and software">التقنية والبرمجيات</span></div></td><td>sharp<ul class="chips"><li>2</li></ul></td><td class="num">—</td><td class="num">73.3%</td><td>regular</td><td class="num">—</td></tr><tr data-item data-sector="education" data-geometry="soft" data-density="regular" data-q="Instructure (Canvas LMS)"><td><a href="https://www.instructure.com/" rel="noopener">Instructure (Canvas LMS)</a><div class="note"><span data-ar="التعليم" data-en="Education">التعليم</span></div></td><td>soft<ul class="chips"><li>2</li><li>4</li><li>8</li></ul></td><td class="num">2</td><td class="num">100.0%</td><td>regular</td><td class="num">256, 480, 768, 991, 992, 1024, 1200</td></tr><tr data-item data-sector="finance" data-geometry="sharp" data-density="regular" data-q="J.P. Morgan"><td><a href="https://www.jpmorgan.com/" rel="noopener">J.P. Morgan</a><div class="note"><span data-ar="المال والمصارف" data-en="Finance and banking">المال والمصارف</span></div></td><td>sharp · pill<ul class="chips"><li>0</li></ul></td><td class="num">—</td><td class="num">40.0%</td><td>regular</td><td class="num">—</td></tr><tr data-item data-sector="education" data-geometry="rounded" data-density="airy" data-q="Khan Academy"><td><a href="https://www.khanacademy.org/" rel="noopener">Khan Academy</a><div class="note"><span data-ar="التعليم" data-en="Education">التعليم</span></div></td><td>rounded · pill<ul class="chips"><li>0</li><li>1</li><li>4</li><li>8</li><li>12</li><li>24</li></ul></td><td class="num">—</td><td class="num">8.3%</td><td>airy</td><td class="num">567, 568, 681, 682, 1023, 1024, 1199, 1200</td></tr><tr data-item data-sector="commerce" data-geometry="rounded" data-density="regular" data-q="Kiwi.com"><td><a href="https://www.kiwi.com/" rel="noopener">Kiwi.com</a><div class="note"><span data-ar="التجارة والخدمات" data-en="Commerce and services">التجارة والخدمات</span></div></td><td>rounded · pill<ul class="chips"><li>0</li><li>2</li><li>4</li><li>6</li><li>8</li><li>9</li><li>12</li><li>16</li></ul></td><td class="num">2</td><td class="num">100.0%</td><td>regular</td><td class="num">320, 414, 576, 768, 992, 1200</td></tr><tr data-item data-sector="earth-science" data-geometry="soft" data-density="regular" data-q="Mapbox"><td><a href="https://www.mapbox.com/" rel="noopener">Mapbox</a><div class="note"><span data-ar="الجيولوجيا وعلوم الأرض" data-en="Geology and earth sciences">الجيولوجيا وعلوم الأرض</span></div></td><td>soft · pill<ul class="chips"><li>4</li><li>8</li></ul></td><td class="num">—</td><td class="num">—%</td><td>regular</td><td class="num">—</td></tr><tr data-item data-sector="technology" data-geometry="rounded" data-density="regular" data-q="Microsoft"><td><a href="https://www.microsoft.com/" rel="noopener">Microsoft</a><div class="note"><span data-ar="التقنية والبرمجيات" data-en="Technology and software">التقنية والبرمجيات</span></div></td><td>rounded · pill<ul class="chips"><li>0</li><li>2</li><li>4</li><li>6</li><li>8</li><li>12</li><li>16</li><li>24</li></ul></td><td class="num">2</td><td class="num">100.0%</td><td>regular</td><td class="num">—</td></tr><tr data-item data-sector="space" data-geometry="sharp" data-density="airy" data-q="NASA Jet Propulsion Laboratory"><td><a href="https://www.jpl.nasa.gov/" rel="noopener">NASA Jet Propulsion Laboratory</a><div class="note"><span data-ar="الفلك والفضاء" data-en="Astronomy and space">الفلك والفضاء</span></div></td><td>sharp<ul class="chips"><li>0</li></ul></td><td class="num">2</td><td class="num">100.0%</td><td>airy</td><td class="num">—</td></tr><tr data-item data-sector="science" data-geometry="soft" data-density="regular" data-q="Nature"><td><a href="https://www.nature.com/" rel="noopener">Nature</a><div class="note"><span data-ar="العلوم والفيزياء" data-en="Science and physics">العلوم والفيزياء</span></div></td><td>soft<ul class="chips"><li>2</li><li>4</li></ul></td><td class="num">4</td><td class="num">100.0%</td><td>regular</td><td class="num">320, 580, 768, 1024, 1220</td></tr><tr data-item data-sector="health" data-geometry="soft" data-density="regular" data-q="NHS website"><td><a href="https://www.nhs.uk/" rel="noopener">NHS website</a><div class="note"><span data-ar="الصحة والطب" data-en="Health and medicine">الصحة والطب</span></div></td><td>soft<ul class="chips"><li>4</li></ul></td><td class="num">4</td><td class="num">100.0%</td><td>regular</td><td class="num">320, 641, 769, 990</td></tr><tr data-item data-sector="media" data-geometry="sharp" data-density="regular" data-q="Pinterest"><td><a href="https://www.pinterest.com/" rel="noopener">Pinterest</a><div class="note"><span data-ar="الإعلام والأخبار" data-en="Media and news">الإعلام والأخبار</span></div></td><td>sharp<ul class="chips"></ul></td><td class="num">2</td><td class="num">94.7%</td><td>regular</td><td class="num">—</td></tr><tr data-item data-sector="industry" data-geometry="rounded" data-density="regular" data-q="Porsche"><td><a href="https://www.porsche.com/" rel="noopener">Porsche</a><div class="note"><span data-ar="الصناعة والتصنيع" data-en="Industry and manufacturing">الصناعة والتصنيع</span></div></td><td>rounded<ul class="chips"><li>2</li><li>4</li><li>6</li><li>8</li><li>12</li><li>16</li><li>24</li><li>32</li></ul></td><td class="num">—</td><td class="num">85.7%</td><td>regular</td><td class="num">480, 760, 1000, 1300, 1760, 1920</td></tr><tr data-item data-sector="engineering" data-geometry="soft" data-density="airy" data-q="Procore"><td><a href="https://www.procore.com/" rel="noopener">Procore</a><div class="note"><span data-ar="الهندسة والعمارة" data-en="Engineering and architecture">الهندسة والعمارة</span></div></td><td>soft<ul class="chips"><li>2</li><li>4</li></ul></td><td class="num">2</td><td class="num">92.3%</td><td>airy</td><td class="num">—</td></tr><tr data-item data-sector="finance" data-geometry="rounded" data-density="regular" data-q="SEB"><td><a href="https://sebgroup.com/" rel="noopener">SEB</a><div class="note"><span data-ar="المال والمصارف" data-en="Finance and banking">المال والمصارف</span></div></td><td>rounded · pill<ul class="chips"><li>0</li><li>1</li><li>2</li><li>4</li><li>6</li><li>8</li><li>12</li><li>16</li></ul></td><td class="num">2</td><td class="num">94.1%</td><td>regular</td><td class="num">320, 425, 768, 1024, 1280, 1440, 2560, 3840</td></tr><tr data-item data-sector="industry" data-geometry="soft" data-density="regular" data-q="Siemens"><td><a href="https://www.siemens.com/" rel="noopener">Siemens</a><div class="note"><span data-ar="الصناعة والتصنيع" data-en="Industry and manufacturing">الصناعة والتصنيع</span></div></td><td>soft · pill<ul class="chips"><li>0</li><li>2</li><li>4</li></ul></td><td class="num">2</td><td class="num">100.0%</td><td>regular</td><td class="num">576, 768, 992, 1200, 1400</td></tr><tr data-item data-sector="industry" data-geometry="rounded" data-density="regular" data-q="Swiss Post"><td><a href="https://www.post.ch/" rel="noopener">Swiss Post</a><div class="note"><span data-ar="الصناعة والتصنيع" data-en="Industry and manufacturing">الصناعة والتصنيع</span></div></td><td>rounded<ul class="chips"><li>2</li><li>4</li><li>8</li><li>9</li><li>12</li><li>16</li><li>17</li><li>100</li></ul></td><td class="num">—</td><td class="num">32.6%</td><td>regular</td><td class="num">—</td></tr><tr data-item data-sector="media" data-geometry="sharp" data-density="regular" data-q="The Economist"><td><a href="https://www.economist.com/" rel="noopener">The Economist</a><div class="note"><span data-ar="الإعلام والأخبار" data-en="Media and news">الإعلام والأخبار</span></div></td><td>sharp<ul class="chips"></ul></td><td class="num">4</td><td class="num">100.0%</td><td>regular</td><td class="num">—</td></tr><tr data-item data-sector="media" data-geometry="sharp" data-density="regular" data-q="The Guardian"><td><a href="https://www.theguardian.com/" rel="noopener">The Guardian</a><div class="note"><span data-ar="الإعلام والأخبار" data-en="Media and news">الإعلام والأخبار</span></div></td><td>sharp<ul class="chips"></ul></td><td class="num">4</td><td class="num">93.3%</td><td>regular</td><td class="num">320, 375, 480, 660, 740, 980, 1140, 1300</td></tr><tr data-item data-sector="media" data-geometry="sharp" data-density="airy" data-q="The Washington Post"><td><a href="https://www.washingtonpost.com/" rel="noopener">The Washington Post</a><div class="note"><span data-ar="الإعلام والأخبار" data-en="Media and news">الإعلام والأخبار</span></div></td><td>sharp<ul class="chips"></ul></td><td class="num">4</td><td class="num">100.0%</td><td>airy</td><td class="num">—</td></tr><tr data-item data-sector="engineering" data-geometry="sharp" data-density="regular" data-q="Trimble"><td><a href="https://www.trimble.com/" rel="noopener">Trimble</a><div class="note"><span data-ar="الهندسة والعمارة" data-en="Engineering and architecture">الهندسة والعمارة</span></div></td><td>sharp<ul class="chips"></ul></td><td class="num">—</td><td class="num">—%</td><td>regular</td><td class="num">—</td></tr><tr data-item data-sector="government" data-geometry="soft" data-density="airy" data-q="UAE Government portal"><td><a href="https://u.ae/" rel="noopener">UAE Government portal</a><div class="note"><span data-ar="الحكومة والخدمات العامة" data-en="Government and public services">الحكومة والخدمات العامة</span></div></td><td>soft<ul class="chips"><li>0</li><li>1</li><li>4</li></ul></td><td class="num">—</td><td class="num">42.9%</td><td>airy</td><td class="num">—</td></tr><tr data-item data-sector="technology" data-geometry="sharp" data-density="regular" data-q="Ubuntu"><td><a href="https://ubuntu.com/" rel="noopener">Ubuntu</a><div class="note"><span data-ar="التقنية والبرمجيات" data-en="Technology and software">التقنية والبرمجيات</span></div></td><td>sharp<ul class="chips"><li>0</li></ul></td><td class="num">—</td><td class="num">—%</td><td>regular</td><td class="num">460, 620, 1036, 1681</td></tr><tr data-item data-sector="health" data-geometry="rounded" data-density="regular" data-q="VA.gov"><td><a href="https://www.va.gov/" rel="noopener">VA.gov</a><div class="note"><span data-ar="الصحة والطب" data-en="Health and medicine">الصحة والطب</span></div></td><td>rounded · pill<ul class="chips"><li>0</li><li>2</li><li>4</li><li>8</li><li>12</li><li>16</li><li>20</li><li>24</li></ul></td><td class="num">2</td><td class="num">93.8%</td><td>regular</td><td class="num">320, 480, 640, 880, 1024, 1201, 1400</td></tr><tr data-item data-sector="industry" data-geometry="rounded" data-density="airy" data-q="Volvo Cars"><td><a href="https://www.volvocars.com/" rel="noopener">Volvo Cars</a><div class="note"><span data-ar="الصناعة والتصنيع" data-en="Industry and manufacturing">الصناعة والتصنيع</span></div></td><td>rounded · pill<ul class="chips"><li>4</li><li>8</li><li>16</li></ul></td><td class="num">2</td><td class="num">100.0%</td><td>airy</td><td class="num">—</td></tr><tr data-item data-sector="education" data-geometry="sharp" data-density="regular" data-q="Wikipedia"><td><a href="https://www.wikipedia.org/" rel="noopener">Wikipedia</a><div class="note"><span data-ar="التعليم" data-en="Education">التعليم</span></div></td><td>sharp · pill<ul class="chips"><li>0</li><li>2</li></ul></td><td class="num">—</td><td class="num">66.7%</td><td>regular</td><td class="num">320, 640, 720, 1000, 1120, 1200, 1680, 2000</td></tr><tr data-item data-sector="finance" data-geometry="very-rounded" data-density="regular" data-q="Wise"><td><a href="https://wise.com/" rel="noopener">Wise</a><div class="note"><span data-ar="المال والمصارف" data-en="Finance and banking">المال والمصارف</span></div></td><td>very-rounded · pill<ul class="chips"><li>10</li><li>16</li><li>24</li><li>32</li></ul></td><td class="num">—</td><td class="num">77.8%</td><td>regular</td><td class="num">—</td></tr></tbody>
+      </table></div>
+      <p class="note" data-ar="القيم مقيسة. الهندسة (حادة، ناعمة، مستديرة) والكثافة مستنتجة بقواعد مكتوبة في data/taxonomy.json." data-en="Values are Measured. Geometry (sharp, soft, rounded) and density are Inferred by rules written in data/taxonomy.json.">القيم مقيسة. الهندسة (حادة، ناعمة، مستديرة) والكثافة مستنتجة بقواعد مكتوبة في data/taxonomy.json.</p>
+    </div>
+  </main>
+  <footer class="wrap foot">
+    <p data-ar="جزء من design-craft. الأرقام من قاعدة بيانات المواقع (data/) مع درجة الثقة لكل قيمة. النماذج في المعارض تصميم أصلي، وليست مأخوذة من أي موقع. الأيقونات من Lucide (ISC)." data-en="Part of design-craft. Figures come from the site database (data/) with a confidence label each. Gallery samples are original design work, not taken from any site. Icons from Lucide (ISC).">جزء من design-craft. الأرقام من قاعدة بيانات المواقع (data/) مع درجة الثقة لكل قيمة. النماذج في المعارض تصميم أصلي، وليست مأخوذة من أي موقع. الأيقونات من Lucide (ISC).</p>
+  </footer>
+  <script>
+(function () {
+  var root = document.documentElement;
+  var theme = null, lang = null;
+  try { theme = localStorage.getItem('dc-lib-theme'); lang = localStorage.getItem('dc-lib-lang'); } catch (e) {}
+  if (theme ? theme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches) root.setAttribute('data-theme', 'dark');
+  function applyLang(l) {
+    root.lang = l; root.dir = l === 'ar' ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-ar][data-en]').forEach(function (el) { el.textContent = el.getAttribute('data-' + l); });
+    document.querySelectorAll('[data-ar-label]').forEach(function (el) { el.setAttribute('aria-label', el.getAttribute('data-' + l + '-label')); });
+    document.querySelectorAll('[data-ar-ph]').forEach(function (el) { el.setAttribute('placeholder', el.getAttribute('data-' + l + '-ph')); });
+    document.dispatchEvent(new CustomEvent('dc-lang', { detail: l }));
+  }
+  if (lang === 'en') applyLang('en');
+  window.toggleTheme = function () {
+    var dark = root.getAttribute('data-theme') !== 'dark';
+    if (dark) root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
+    try { localStorage.setItem('dc-lib-theme', dark ? 'dark' : 'light'); } catch (e) {}
+  };
+  window.toggleLang = function () {
+    var next = root.lang === 'ar' ? 'en' : 'ar';
+    applyLang(next);
+    try { localStorage.setItem('dc-lib-lang', next); } catch (e) {}
+  };
+})();
+
+(function () {
+  document.querySelectorAll('[data-filter-scope]').forEach(function (scope) {
+    var controls = scope.querySelectorAll('[data-filter]');
+    var items = scope.querySelectorAll('[data-item]');
+    var count = scope.querySelector('[data-count]');
+    function apply() {
+      var n = 0;
+      items.forEach(function (it) {
+        var ok = true;
+        controls.forEach(function (c) {
+          var key = c.getAttribute('data-filter');
+          var v = (c.type === 'checkbox' ? (c.checked ? c.value : '') : c.value).trim().toLowerCase();
+          if (!v) return;
+          var have = (it.getAttribute('data-' + key) || '').toLowerCase();
+          if (key === 'q' ? have.indexOf(v) === -1 : (' ' + have + ' ').indexOf(' ' + v + ' ') === -1) ok = false;
+        });
+        it.hidden = !ok;
+        if (ok) n++;
+      });
+      if (count) count.textContent = n;
+    }
+    controls.forEach(function (c) { c.addEventListener('input', apply); c.addEventListener('change', apply); });
+    apply();
+  });
+})();
+</script>
+</body>
+</html>

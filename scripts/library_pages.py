@@ -140,16 +140,20 @@ SHELL_JS = """
 
 
 def page(title_ar: str, title_en: str, lead_ar: str, lead_en: str, body: str, css: str = "", js: str = "",
-         back: bool = True) -> str:
+         back: bool = True, brand: tuple = ("مكتبة design-craft", "design-craft library"),
+         back_label: tuple = ("المكتبة", "Library"), foot: tuple = (
+             "جزء من design-craft. نصوص وبيانات تجريبية للعرض فقط. الأيقونات من Lucide (ISC).",
+             "Part of design-craft. Sample copy and data only. Icons from Lucide (ISC)."),
+         suffix: str = "design-craft library") -> str:
     back_link = (f'<a class="btn btn-quiet" href="index.html">{ic("arrow-left", 18)}'
-                 f'{t("المكتبة", "Library")}</a>') if back else (
+                 f'{t(*back_label)}</a>') if back else (
         f'<a class="btn btn-quiet" href="../index.html">{ic("arrow-left", 18)}{t("المعرض", "Showcase")}</a>')
     return f"""<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{html.escape(title_en)} — design-craft library</title>
+  <title>{html.escape(title_en)} — {html.escape(suffix)}</title>
 {font_link_tags(FONT_UI, FONT_MONO)}  <style>
 :root {{
 {_vars(TOKENS_LIGHT)}  --font-ui: {FONT_UI};
@@ -167,7 +171,7 @@ def page(title_ar: str, title_en: str, lead_ar: str, lead_en: str, body: str, cs
 <body>
   <header class="topbar">
     <div class="wrap topbar-inner">
-      <a class="brand" href="index.html"><span class="brand-mark">{ic("layout-grid", 18)}</span>{t("مكتبة design-craft", "design-craft library")}</a>
+      <a class="brand" href="index.html"><span class="brand-mark">{ic("layout-grid", 18)}</span>{t(*brand)}</a>
       <span class="spacer"></span>
       {back_link}
       <button type="button" class="btn" onclick="toggleLang()">{ic("languages", 18)}<span data-ar="English" data-en="العربية">English</span></button>
@@ -182,8 +186,7 @@ def page(title_ar: str, title_en: str, lead_ar: str, lead_en: str, body: str, cs
 {body}
   </main>
   <footer class="wrap foot">
-    {t("جزء من design-craft. نصوص وبيانات تجريبية للعرض فقط. الأيقونات من Lucide (ISC).",
-       "Part of design-craft. Sample copy and data only. Icons from Lucide (ISC).", "p")}
+    {t(*foot, "p")}
   </footer>
   <script>{SHELL_JS}{js}</script>
 </body>
