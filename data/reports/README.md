@@ -33,7 +33,7 @@ Points are out of what could be checked from tokens (`checked`), never out of 10
 | Site | Sector | Earned | Checked | % of checked | Colour | Type | Layout | A11y |
 |---|---|---|---|---|---|---|---|---|
 | Atlassian | technology | 32.0 | 32 | 100.0 | 3.0/3 | 10.0/10 | 10.0/10 | n/a |
-| BBC | media | 24.0 | 24 | 100.0 | n/a | 8.0/8 | 12.0/12 | n/a |
+| BBC | media | 25.0 | 25 | 100.0 | n/a | 9.0/9 | 12.0/12 | n/a |
 | Autodesk | engineering | 38.8 | 39 | 99.5 | 8.0/8 | 10.0/10 | 9.8/10 | 3.0/3 |
 | Elastic | technology | 44.5 | 45 | 98.9 | 7.5/8 | 10.0/10 | 12.0/12 | 3.0/3 |
 | Pinterest | media | 39.3 | 40 | 98.2 | 10.0/10 | 9.5/10 | 9.8/10 | 3.0/3 |

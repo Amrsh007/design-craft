@@ -20,20 +20,20 @@
   }
  ],
  "counts": {
-  "tokens": 112,
+  "tokens": 119,
   "border-width": 0,
   "breakpoint": 11,
   "color": 0,
   "duration": 0,
   "easing": 0,
-  "font-family": 1,
+  "font-family": 4,
   "font-size": 45,
   "font-weight": 0,
   "letter-spacing": 0,
   "line-height": 45,
   "radius": 0,
   "shadow": 0,
-  "spacing": 9,
+  "spacing": 13,
   "z-index": 0
  },
  "color": {
@@ -45,8 +45,8 @@
   "temperature": {},
   "lightness_quartiles": null,
   "chroma_quartiles": null,
-  "harmony": "achromatic",
-  "harmony_confidence": "Inferred",
+  "harmony": "Unavailable",
+  "harmony_confidence": "Unavailable",
   "roles": {},
   "role_notes": [],
   "contrast": {},
@@ -55,10 +55,35 @@
   "palette": []
  },
  "typography": {
-  "families": [],
+  "families": [
+   {
+    "stack": "ReithSerif, Helvetica, Arial, sans-serif",
+    "primary": "ReithSerif",
+    "uses": 1,
+    "generic_fallback": true,
+    "arabic": false,
+    "mono": false
+   },
+   {
+    "stack": "ReithSans, Helvetica, Arial, sans-serif",
+    "primary": "ReithSans",
+    "uses": 1,
+    "generic_fallback": true,
+    "arabic": false,
+    "mono": false
+   },
+   {
+    "stack": "ReithSansCondensed, Helvetica, Arial, sans-serif",
+    "primary": "ReithSansCondensed",
+    "uses": 1,
+    "generic_fallback": true,
+    "arabic": false,
+    "mono": false
+   }
+  ],
   "arabic_family": null,
   "mono_family": null,
-  "ui_family": null,
+  "ui_family": "ReithSans",
   "sizes_px": [
    12.0,
    13.0,

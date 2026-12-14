@@ -24,7 +24,7 @@
   "color": 823,
   "duration": 0,
   "easing": 0,
-  "font-family": 18,
+  "font-family": 19,
   "font-size": 30,
   "font-weight": 0,
   "letter-spacing": 0,
@@ -1183,7 +1183,7 @@
    {
     "stack": "Inter,arial,sans-serif",
     "primary": "Inter",
-    "uses": 17,
+    "uses": 18,
     "generic_fallback": true,
     "arabic": false,
     "mono": false
