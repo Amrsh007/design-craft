@@ -43,6 +43,7 @@ Every designed screen or interactive component must specify:
   - Guard hover-only UI inside `@media (hover: hover) and (pointer: fine)`.
   - NEVER hide destructive buttons (close `×`, delete) or primary actions behind hover (a hover-only `×` can appear a split second before the click lands and cause accidental closes).
   - Minimum hit area: **`44×44pt`** (iOS/Web) and **`48×48dp`** (Android) with `≥ 8px` gap between targets — even when the visible icon is `20px`.
+- **Every control has a name, and the outline is real:** a field gets `<label for>` or a wrapping `<label>` (a placeholder disappears on typing and is not a name; use `aria-label` only when no visible label fits, as in a search box with an icon); an `<img>` gets `alt` (`alt=""` for decoration); a `<dialog>` points `aria-labelledby` at its heading; headings go down one level at a time, and a card title that looks small is still the next level, sized with CSS. The validator checks these as DC-024 to DC-027.
 - **Safe Triangle (Submenus):** Allow diagonal pointer movement toward open submenus without instant dismissal.
 - **Scrollable Tabs:** Use edge fade mask (not ugly scrollbar) + mouse arrow buttons that stay `disabled` under cursor at the end (no accidental tab click) + `scroll-padding` so keyboard focus clears the fade.
 - **Component Selection Rules:**

@@ -19,7 +19,7 @@ PATTERN_CSS = """
 .mock { display: grid; gap: 14px; padding: 20px; border-radius: var(--r-lg); border: 1px solid var(--line);
   background: var(--surface); }
 .mock-head { display: grid; gap: 2px; padding-block-end: 12px; border-block-end: 1px solid var(--line); }
-.mock-head strong { font-size: 15px; }
+.mock-head h2 { font-size: 15px; }
 .mock-head span { font-size: 13px; color: var(--muted); }
 .state { display: grid; justify-items: center; text-align: center; gap: 10px; padding: 24px 12px; }
 .state-icon { display: grid; place-items: center; inline-size: 56px; block-size: 56px; border-radius: 16px;
@@ -86,7 +86,7 @@ kbd { font-family: var(--font-mono); font-size: 12px; padding: 1px 6px; border-r
 
 
 def mock(title_ar: str, title_en: str, rule_ar: str, rule_en: str, body: str) -> str:
-    return (f'<article class="mock"><div class="mock-head">{t(title_ar, title_en, "strong")}'
+    return (f'<article class="mock"><div class="mock-head">{t(title_ar, title_en, "h2")}'
             f'{t(rule_ar, rule_en)}</div>{body}</article>')
 
 
@@ -540,7 +540,7 @@ TV_CSS = """
 .tv-nav button[aria-current="page"] { color: var(--tv-ink); background: var(--tv-card); }
 .tv-body { display: grid; align-content: start; gap: 14px; min-inline-size: 0; }
 .tv-head { font-size: 22px; font-weight: 700; margin: 4px 0 0; }
-.tv-row h3 { font-size: 15px; font-weight: 600; color: var(--tv-muted); margin: 0 0 8px; }
+.tv-row h2 { font-size: 15px; font-weight: 600; color: var(--tv-muted); margin: 0 0 8px; }
 .tv-cards { display: flex; gap: 14px; overflow: hidden; padding: 8px 4px; }
 .tv-card { flex: 0 0 22%; aspect-ratio: 16 / 9; min-height: 48px; border-radius: 10px; background: var(--tv-card);
   display: flex; align-items: flex-end; padding: 10px; font-size: 14px; font-weight: 600; text-align: start;
@@ -570,7 +570,7 @@ def tv_page() -> str:
         btns = "".join(f'<button type="button" class="tv-card" tabindex="-1" data-r="{r}" data-c="{c}">'
                        f'<span class="art" aria-hidden="true">{c + 1}</span>{t(a, e)}</button>'
                        for c, (a, e) in enumerate(cards))
-        body += f'<section class="tv-row">{t(ar, en, "h3")}<div class="tv-cards">{btns}</div></section>'
+        body += f'<section class="tv-row">{t(ar, en, "h2")}<div class="tv-cards">{btns}</div></section>'
     screen = (f'<div class="tv" id="tv"><nav class="tv-nav" aria-label="Main">{nav}</nav>'
               f'<div class="tv-body">{t("مساء الخير", "Good evening", "p", "tv-head")}{body}</div></div>')
     keys = ('<div class="tv-keys">' + t("انقر على بطاقة ثم استخدم الأسهم:", "Click a card, then use the arrow keys:", "span")

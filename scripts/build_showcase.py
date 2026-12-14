@@ -458,6 +458,8 @@ function applyLang(lang) {
   });
   document.querySelectorAll('[data-ph-ar][data-ph-en]').forEach(el => {
     el.setAttribute('placeholder', el.getAttribute(isAr ? 'data-ph-ar' : 'data-ph-en'));
+    // A field named only by its placeholder keeps the same words as its accessible name.
+    if (el.hasAttribute('aria-label')) el.setAttribute('aria-label', el.getAttribute(isAr ? 'data-ph-ar' : 'data-ph-en'));
   });
   document.querySelectorAll('[data-title-ar][data-title-en]').forEach(el => {
     el.setAttribute('title', el.getAttribute(isAr ? 'data-title-ar' : 'data-title-en'));
@@ -716,7 +718,7 @@ def build_category_pages(systems: list, meta: dict):
 
         body = f"""
         <div class="filter-row">
-          <input id="searchBox" class="search-input" type="search" placeholder="{html.escape(ph_en)}" data-ph-ar="{html.escape(ph_ar)}" data-ph-en="{html.escape(ph_en)}" oninput="filterSystems()">
+          <input id="searchBox" class="search-input" type="search" placeholder="{html.escape(ph_en)}" aria-label="{html.escape(ph_en)}" data-ph-ar="{html.escape(ph_ar)}" data-ph-en="{html.escape(ph_en)}" oninput="filterSystems()">
           <select id="modeFilter" class="btn" onchange="filterSystems()" aria-label="Filter by theme mode">
             <option value="all" data-ar="كل الأنماط" data-en="All Modes">All Modes</option>
             <option value="light" data-ar="النمط الفاتح" data-en="Light Mode">Light Mode</option>

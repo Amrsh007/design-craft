@@ -401,9 +401,9 @@ def _mobile_app_pages(sys_obj: dict) -> list[str]:
         <div style="display:flex;gap:8px;flex-wrap:wrap">{_bi("الكل", "All Items", "span", "pill")}{_bi("الأعلى تقييماً", "Top Rated", "span", "pill")}{_bi("توصيل سريع", "Fast Delivery", "span", "pill")}</div>
       </div>
       <div class="grid-3">
-        <article class="card">{_bi("مميز", "Featured", "span", "pill")}{_bi("محصول مختص أحادي المصدر", "Single-Origin Reserve", "h3", style="margin:12px 0 6px")}{_bi("حبوب محمصة بدقة بإيحاءات الياسمين وتوازن عطري عالٍ.", "Washed Ethiopian beans with jasmine aroma and calibrated roast profile.", "p", style="margin:0 0 16px;color:var(--muted);font-size:13px")}<div style="display:flex;justify-content:space-between;align-items:center"><strong class="num" style="font-size:18px">$18.50</strong><button type="button" class="btn-main" style="min-height:38px;padding:0 16px" onclick="goPage(3)" data-ar="اختيار" data-en="Select">Select</button></div></article>
-        <article class="card">{_bi("الأكثر طلباً", "Popular", "span", "pill")}{_bi("طقم تقطير خزفي مطفي", "Ceramic Pour-Over Kit", "h3", style="margin:12px 0 6px")}{_bi("قمع معماري بثبات حراري ممتاز وتصميم أضلاع دقيقة للترشيح.", "Matte architectural dripper with thermal stability and precision filter rib geometry.", "p", style="margin:0 0 16px;color:var(--muted);font-size:13px")}<div style="display:flex;justify-content:space-between;align-items:center"><strong class="num" style="font-size:18px">$46.00</strong><button type="button" class="btn-main" style="min-height:38px;padding:0 16px" onclick="goPage(3)" data-ar="اختيار" data-en="Select">Select</button></div></article>
-        <article class="card">{_bi("جديد", "New", "span", "pill")}{_bi("ميزان رقمي فائق الدقة", "Precision Digital Scale", "h3", style="margin:12px 0 6px")}{_bi("قراءة بصرية بدقة 0.1 غرام مع مؤقت مدمج ومقاومة للماء.", "0.1g optical readout, built-in bloom timer, and USB-C sealed waterproof deck.", "p", style="margin:0 0 16px;color:var(--muted);font-size:13px")}<div style="display:flex;justify-content:space-between;align-items:center"><strong class="num" style="font-size:18px">$74.00</strong><button type="button" class="btn-main" style="min-height:38px;padding:0 16px" onclick="goPage(3)" data-ar="اختيار" data-en="Select">Select</button></div></article>
+        <article class="card">{_bi("مميز", "Featured", "span", "pill")}{_bi("محصول مختص أحادي المصدر", "Single-Origin Reserve", "h2", style="font-size:1.17em;margin:12px 0 6px")}{_bi("حبوب محمصة بدقة بإيحاءات الياسمين وتوازن عطري عالٍ.", "Washed Ethiopian beans with jasmine aroma and calibrated roast profile.", "p", style="margin:0 0 16px;color:var(--muted);font-size:13px")}<div style="display:flex;justify-content:space-between;align-items:center"><strong class="num" style="font-size:18px">$18.50</strong><button type="button" class="btn-main" style="min-height:38px;padding:0 16px" onclick="goPage(3)" data-ar="اختيار" data-en="Select">Select</button></div></article>
+        <article class="card">{_bi("الأكثر طلباً", "Popular", "span", "pill")}{_bi("طقم تقطير خزفي مطفي", "Ceramic Pour-Over Kit", "h2", style="font-size:1.17em;margin:12px 0 6px")}{_bi("قمع معماري بثبات حراري ممتاز وتصميم أضلاع دقيقة للترشيح.", "Matte architectural dripper with thermal stability and precision filter rib geometry.", "p", style="margin:0 0 16px;color:var(--muted);font-size:13px")}<div style="display:flex;justify-content:space-between;align-items:center"><strong class="num" style="font-size:18px">$46.00</strong><button type="button" class="btn-main" style="min-height:38px;padding:0 16px" onclick="goPage(3)" data-ar="اختيار" data-en="Select">Select</button></div></article>
+        <article class="card">{_bi("جديد", "New", "span", "pill")}{_bi("ميزان رقمي فائق الدقة", "Precision Digital Scale", "h2", style="font-size:1.17em;margin:12px 0 6px")}{_bi("قراءة بصرية بدقة 0.1 غرام مع مؤقت مدمج ومقاومة للماء.", "0.1g optical readout, built-in bloom timer, and USB-C sealed waterproof deck.", "p", style="margin:0 0 16px;color:var(--muted);font-size:13px")}<div style="display:flex;justify-content:space-between;align-items:center"><strong class="num" style="font-size:18px">$74.00</strong><button type="button" class="btn-main" style="min-height:38px;padding:0 16px" onclick="goPage(3)" data-ar="اختيار" data-en="Select">Select</button></div></article>
       </div>
     </div>
     """
@@ -419,7 +419,7 @@ def _mobile_app_pages(sys_obj: dict) -> list[str]:
         <div class="card">{_bi("سلسلة الالتزام", "Active Streak", "div", style="font-size:12px;color:var(--muted)")}<div class="num" style="font-size:28px;font-weight:800;margin-top:6px" data-ar="28 يوماً" data-en="28 days">28 days</div></div>
       </div>
       <div class="card">
-        {_bi("توزيع الفئات", "Category Distribution", "h3", style="margin:0 0 14px")}
+        {_bi("توزيع الفئات", "Category Distribution", "h2", style="font-size:1.17em;margin:0 0 14px")}
         <table class="dc-tbl">
           <thead><tr><th>{_bi("الفئة", "Category")}</th><th>{_bi("الجلسات", "Sessions")}</th><th>{_bi("الحصة", "Share")}</th><th>{_bi("الاتجاه", "Trend")}</th></tr></thead>
           <tbody>
@@ -445,7 +445,7 @@ def _mobile_app_pages(sys_obj: dict) -> list[str]:
             <div style="display:flex;justify-content:space-between;padding:10px 0 0;margin-top:8px;border-top:1px solid var(--line);font-size:16px">{_bi("الإجمالي المستحق", "Total Due", "strong")}<strong class="num" style="color:var(--accent)">$41.50</strong></div>
           </div>
           {_bi("عنوان التوصيل", "Delivery Address", "label", style="display:block;font-size:12px;font-weight:600;margin-bottom:6px")}
-          <input class="field" id="addrInput" value="42 Al Olaya St, Suite 12" data-val-ar="شارع العليا 42، مكتب 12" data-val-en="42 Al Olaya St, Suite 12" style="margin-bottom:14px" />
+          <input class="field" id="addrInput" aria-label="Delivery address" data-label-ar="عنوان التوصيل" data-label-en="Delivery address" value="42 Al Olaya St, Suite 12" data-val-ar="شارع العليا 42، مكتب 12" data-val-en="42 Al Olaya St, Suite 12" style="margin-bottom:14px" />
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
             <button type="button" class="btn-main" onclick="showToast(tBi('تم تأكيد الطلب #DC-4092 بنجاح!', 'Order #DC-4092 confirmed successfully!'))" data-ar="ادفع $41.50" data-en="Pay $41.50">Pay $41.50</button>
             <button type="button" class="btn-ghost" onclick="goPage(0)" data-ar="العودة للرئيسية" data-en="Back Home">Back Home</button>
@@ -483,9 +483,9 @@ def _website_pages(sys_obj: dict) -> list[str]:
         </div>
       </section>
       <section class="grid-3">
-        <article class="card">{_bi("01 · الهندسة", "01 · Geometry", "span", "pill")}{_bi("تداخل الزوايا المتمركز", "Concentric Nesting", "h3", style="margin:14px 0 8px;font-family:var(--font-display)")}{_bi("كل سطح داخلي يتبع معادلة رياضية دقيقة لانحناء الزوايا لتبقى الحواف متوازية بصرياً.", "Every nested surface follows strict mathematical inner-radius offsets so corners stay visually parallel.", "p", style="margin:0;color:var(--muted);font-size:14px")}</article>
-        <article class="card">{_bi("02 · الألوان", "02 · Color", "span", "pill")}{_bi("انضباط لون تمييز واحد", "Single Accent Discipline", "h3", style="margin:14px 0 8px;font-family:var(--font-display)")}{_bi("90% درجات محايدة هادئة، و10% لون تمييز مخصص للإجراءات الأساسية والإشارات النشطة.", "90% calm neutrals, 10% purposeful brand accent reserved for primary actions and active telemetry.", "p", style="margin:0;color:var(--muted);font-size:14px")}</article>
-        <article class="card">{_bi("03 · الحركة", "03 · Motion", "span", "pill")}{_bi("منحنيات حركة معايرة", "Calibrated Easing", "h3", style="margin:14px 0 8px;font-family:var(--font-display)")}{_bi("منحنيات تباطؤ ناعمة تستقر بثبات دون ارتداد مبالغ فيه أو إجهاد للمعالج الرسومي.", "Exponential ease-out curves settle smoothly without childish overshoot or GPU-blocking blur thrash.", "p", style="margin:0;color:var(--muted);font-size:14px")}</article>
+        <article class="card">{_bi("01 · الهندسة", "01 · Geometry", "span", "pill")}{_bi("تداخل الزوايا المتمركز", "Concentric Nesting", "h2", style="font-size:1.17em;margin:14px 0 8px;font-family:var(--font-display)")}{_bi("كل سطح داخلي يتبع معادلة رياضية دقيقة لانحناء الزوايا لتبقى الحواف متوازية بصرياً.", "Every nested surface follows strict mathematical inner-radius offsets so corners stay visually parallel.", "p", style="margin:0;color:var(--muted);font-size:14px")}</article>
+        <article class="card">{_bi("02 · الألوان", "02 · Color", "span", "pill")}{_bi("انضباط لون تمييز واحد", "Single Accent Discipline", "h2", style="font-size:1.17em;margin:14px 0 8px;font-family:var(--font-display)")}{_bi("90% درجات محايدة هادئة، و10% لون تمييز مخصص للإجراءات الأساسية والإشارات النشطة.", "90% calm neutrals, 10% purposeful brand accent reserved for primary actions and active telemetry.", "p", style="margin:0;color:var(--muted);font-size:14px")}</article>
+        <article class="card">{_bi("03 · الحركة", "03 · Motion", "span", "pill")}{_bi("منحنيات حركة معايرة", "Calibrated Easing", "h2", style="font-size:1.17em;margin:14px 0 8px;font-family:var(--font-display)")}{_bi("منحنيات تباطؤ ناعمة تستقر بثبات دون ارتداد مبالغ فيه أو إجهاد للمعالج الرسومي.", "Exponential ease-out curves settle smoothly without childish overshoot or GPU-blocking blur thrash.", "p", style="margin:0;color:var(--muted);font-size:14px")}</article>
       </section>
     </div>
     """
@@ -530,7 +530,7 @@ def _website_pages(sys_obj: dict) -> list[str]:
         <div class="card">{_bi("تقييم إتاحة الوصول", "Accessibility Score", "div", style="font-size:12px;color:var(--muted)")}<div class="num" style="font-size:38px;font-weight:800">100/100</div></div>
       </div>
       <div class="card">
-        {_bi("مقارنة التدقيق الهندسي قبل وبعد", "Before vs. After Engineering Audit", "h3", style="margin:0 0 10px")}
+        {_bi("مقارنة التدقيق الهندسي قبل وبعد", "Before vs. After Engineering Audit", "h2", style="font-size:1.17em;margin:0 0 10px")}
         <table class="dc-tbl">
           <thead><tr><th>{_bi("المعيار", "Dimension")}</th><th>{_bi("الواجهة القديمة", "Legacy UI")}</th><th>{_bi("النظام المُعاد هندسته", "Redesigned System")}</th></tr></thead>
           <tbody>
@@ -601,7 +601,7 @@ def _dashboard_pages(sys_obj: dict) -> list[str]:
           <div class="card">{_bi("سرعة التسوية", "Settlement Speed", "div", style="font-size:12px;color:var(--muted)")}<div class="num" style="font-size:32px;font-weight:800;margin-top:6px" data-ar="1.4 ث" data-en="1.4s">1.4s</div>{_bi("ضمن معيار الجودة", "P99 SLA met", "div", style="font-size:12px;color:var(--accent);font-weight:600;margin-top:4px")}</div>
         </div>
         <div class="card">
-          {_bi("الفواتير الأخيرة", "Recent Invoices", "h3", style="margin:0 0 12px")}
+          {_bi("الفواتير الأخيرة", "Recent Invoices", "h2", style="font-size:1.17em;margin:0 0 12px")}
           <table class="dc-tbl">
             <thead><tr><th>{_bi("الفاتورة", "Invoice")}</th><th>{_bi("الحساب", "Account")}</th><th>{_bi("الحالة", "Status")}</th><th>{_bi("المبلغ", "Amount")}</th></tr></thead>
             <tbody>
@@ -634,9 +634,9 @@ def _dashboard_pages(sys_obj: dict) -> list[str]:
         {_bi("الصفحة 3 · المشاريع النشطة والسباقات", "Page 3 · Active Projects & Sprints", "span", "pill")}
         {_bi("خط تسليم المنتجات", "Delivery Pipeline", "h2", style="font-family:var(--font-display);margin:10px 0 18px")}
         <div class="grid-3">
-          <div class="card">{_bi("قيد التنفيذ", "In Progress", "span", "pill")}{_bi("إطلاق تجربة الدفع الجديدة", "Checkout v4 Rollout", "h3", style="margin:12px 0 6px")}{_bi("بطاقات متداخلة الزوايا مع مسار دفع فوري.", "Concentric cards + instant one-tap pay flow.", "p", style="font-size:13px;color:var(--muted)")}{_bi("مكتمل بنسبة 78%", "78% complete", "div", "num", "font-weight:700;color:var(--accent)")}</div>
-          <div class="card">{_bi("قيد المراجعة", "Review", "span", "pill")}{_bi("دعم كامل للغة العربية", "Arabic RTL Support", "h3", style="margin:12px 0 6px")}{_bi("ترحيل الخصائص المنطقية عبر 42 مكوّناً.", "Logical CSS migration across 42 components.", "p", style="font-size:13px;color:var(--muted)")}{_bi("مكتمل بنسبة 92%", "92% complete", "div", "num", "font-weight:700")}</div>
-          <div class="card">{_bi("تم الإطلاق", "Shipped", "span", "pill")}{_bi("مزامنة رموز التصميم تلقائياً", "Token Sync CLI", "h3", style="margin:12px 0 6px")}{_bi("تحويل آلي من رموز التصميم إلى متغيرات الأنماط.", "Automated token JSON to CSS variables CI.", "p", style="font-size:13px;color:var(--muted)")}{_bi("مكتمل 100% ومباشر", "100% live", "div", "num", "font-weight:700;color:var(--accent)")}</div>
+          <div class="card">{_bi("قيد التنفيذ", "In Progress", "span", "pill")}{_bi("إطلاق تجربة الدفع الجديدة", "Checkout v4 Rollout", "h2", style="font-size:1.17em;margin:12px 0 6px")}{_bi("بطاقات متداخلة الزوايا مع مسار دفع فوري.", "Concentric cards + instant one-tap pay flow.", "p", style="font-size:13px;color:var(--muted)")}{_bi("مكتمل بنسبة 78%", "78% complete", "div", "num", "font-weight:700;color:var(--accent)")}</div>
+          <div class="card">{_bi("قيد المراجعة", "Review", "span", "pill")}{_bi("دعم كامل للغة العربية", "Arabic RTL Support", "h2", style="font-size:1.17em;margin:12px 0 6px")}{_bi("ترحيل الخصائص المنطقية عبر 42 مكوّناً.", "Logical CSS migration across 42 components.", "p", style="font-size:13px;color:var(--muted)")}{_bi("مكتمل بنسبة 92%", "92% complete", "div", "num", "font-weight:700")}</div>
+          <div class="card">{_bi("تم الإطلاق", "Shipped", "span", "pill")}{_bi("مزامنة رموز التصميم تلقائياً", "Token Sync CLI", "h2", style="font-size:1.17em;margin:12px 0 6px")}{_bi("تحويل آلي من رموز التصميم إلى متغيرات الأنماط.", "Automated token JSON to CSS variables CI.", "p", style="font-size:13px;color:var(--muted)")}{_bi("مكتمل 100% ومباشر", "100% live", "div", "num", "font-weight:700;color:var(--accent)")}</div>
         </div>
       </main>
     </div>
@@ -666,9 +666,9 @@ def _component_and_brand_pages(sys_obj: dict) -> list[str]:
       {_bi("الصفحة 1 · الأسس وهرمية الأسطح", "Page 1 · Foundations & Surface Hierarchy", "span", "pill")}
       <h1 style="font-family:var(--font-display);font-size:clamp(28px,4vw,42px);margin:10px 0 18px" data-ar="{name_ar}" data-en="{name_en}">{name_en}</h1>
       <div class="grid-3">
-        <div class="card">{_bi("الطبقة 01 · الأساس", "LAYER 01 · BASE", "div", "mono", "font-size:11px;color:var(--muted)")}{_bi("الخلفية والأرضية", "Canvas & Ground", "h3", style="margin:8px 0")}<div class="well" style="height:80px;display:grid;place-items:center"><code class="mono">--bg</code></div></div>
-        <div class="card">{_bi("الطبقة 02 · السطح", "LAYER 02 · ELEVATED", "div", "mono", "font-size:11px;color:var(--muted)")}{_bi("البطاقة والحدود الدقيقة", "Card & Hairline", "h3", style="margin:8px 0")}<div class="well" style="height:80px;display:grid;place-items:center;background:var(--surface)"><code class="mono">--surface</code></div></div>
-        <div class="card">{_bi("الطبقة 03 · الإشارة", "LAYER 03 · SIGNAL", "div", "mono", "font-size:11px;color:var(--muted)")}{_bi("لون التمييز التفاعلي", "Action Accent", "h3", style="margin:8px 0")}<div class="well" style="height:80px;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink)"><code class="mono">--accent</code></div></div>
+        <div class="card">{_bi("الطبقة 01 · الأساس", "LAYER 01 · BASE", "div", "mono", "font-size:11px;color:var(--muted)")}{_bi("الخلفية والأرضية", "Canvas & Ground", "h2", style="font-size:1.17em;margin:8px 0")}<div class="well" style="height:80px;display:grid;place-items:center"><code class="mono">--bg</code></div></div>
+        <div class="card">{_bi("الطبقة 02 · السطح", "LAYER 02 · ELEVATED", "div", "mono", "font-size:11px;color:var(--muted)")}{_bi("البطاقة والحدود الدقيقة", "Card & Hairline", "h2", style="font-size:1.17em;margin:8px 0")}<div class="well" style="height:80px;display:grid;place-items:center;background:var(--surface)"><code class="mono">--surface</code></div></div>
+        <div class="card">{_bi("الطبقة 03 · الإشارة", "LAYER 03 · SIGNAL", "div", "mono", "font-size:11px;color:var(--muted)")}{_bi("لون التمييز التفاعلي", "Action Accent", "h2", style="font-size:1.17em;margin:8px 0")}<div class="well" style="height:80px;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink)"><code class="mono">--accent</code></div></div>
       </div>
     </div>
     """
@@ -686,8 +686,8 @@ def _component_and_brand_pages(sys_obj: dict) -> list[str]:
         </div>
       </div>
       <div class="grid-2">
-        <div class="card">{_bi("نمط حقول رمز التحقق", "OTP Verification Pattern", "h3", style="margin:0 0 12px")}<div style="display:flex;gap:10px" dir="ltr"><input class="field num" style="text-align:center;font-size:22px;font-weight:700" maxlength="1" value="4" /><input class="field num" style="text-align:center;font-size:22px;font-weight:700" maxlength="1" value="8" /><input class="field num" style="text-align:center;font-size:22px;font-weight:700" maxlength="1" value="2" /><input class="field num" style="text-align:center;font-size:22px;font-weight:700" maxlength="1" value="9" /></div></div>
-        <div class="card">{_bi("مقاسات الأيقونات (12 ← 32 بكسل، خط ثابت)", "Icon Sizes (12px → 32px, constant stroke)", "h3", style="margin:0 0 12px")}<div class="icon-row"><figure>{_ic("bell", 12)}<figcaption class="num">12</figcaption></figure><figure>{_ic("bell", 16)}<figcaption class="num">16</figcaption></figure><figure>{_ic("bell", 20)}<figcaption class="num">20</figcaption></figure><figure>{_ic("bell", 24)}<figcaption class="num">24</figcaption></figure><figure>{_ic("bell", 32)}<figcaption class="num">32</figcaption></figure></div></div>
+        <div class="card">{_bi("نمط حقول رمز التحقق", "OTP Verification Pattern", "h2", style="font-size:1.17em;margin:0 0 12px")}<div style="display:flex;gap:10px" dir="ltr"><input class="field num" style="text-align:center;font-size:22px;font-weight:700" maxlength="1" aria-label="Digit 1 of 4" inputmode="numeric" value="4" /><input class="field num" style="text-align:center;font-size:22px;font-weight:700" maxlength="1" aria-label="Digit 2 of 4" inputmode="numeric" value="8" /><input class="field num" style="text-align:center;font-size:22px;font-weight:700" maxlength="1" aria-label="Digit 3 of 4" inputmode="numeric" value="2" /><input class="field num" style="text-align:center;font-size:22px;font-weight:700" maxlength="1" aria-label="Digit 4 of 4" inputmode="numeric" value="9" /></div></div>
+        <div class="card">{_bi("مقاسات الأيقونات (12 ← 32 بكسل، خط ثابت)", "Icon Sizes (12px → 32px, constant stroke)", "h2", style="font-size:1.17em;margin:0 0 12px")}<div class="icon-row"><figure>{_ic("bell", 12)}<figcaption class="num">12</figcaption></figure><figure>{_ic("bell", 16)}<figcaption class="num">16</figcaption></figure><figure>{_ic("bell", 20)}<figcaption class="num">20</figcaption></figure><figure>{_ic("bell", 24)}<figcaption class="num">24</figcaption></figure><figure>{_ic("bell", 32)}<figcaption class="num">32</figcaption></figure></div></div>
       </div>
     </div>
     """
@@ -792,7 +792,7 @@ def render_demo_html(sys_obj: dict) -> str:
 
   <dialog class="spec-drawer" id="specDrawer" aria-label="Engineering Specifications">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
-      {_bi("القياسات والمواصفات الهندسية", "Engineering Specifications", "strong")}
+      {_bi("القياسات والمواصفات الهندسية", "Engineering Specifications", "h2", style="font-size:inherit;margin:0")}
       {_icon_btn("x", "إغلاق", "Close", "tool-btn", "toggleDrawer()")}
     </div>
     <div class="spec-kv">{_bi("الشبكة الأساسية", "Grid Base")}<strong class="mono">{eng['base_grid_px']}px</strong></div>
@@ -802,7 +802,7 @@ def render_demo_html(sys_obj: dict) -> str:
     <div class="spec-kv">{_bi("أدنى هدف لمس", "Min Tap Target")}<strong class="mono">{eng['min_tap_target_px']}px</strong></div>
     <div class="spec-kv">{_bi("منحنى الحركة", "Motion Curve")}<strong class="mono" dir="ltr">{html.escape(eng['motion']['curve'])}</strong></div>
     <div class="spec-kv">{_bi("النابض", "Spring")}<strong class="mono" dir="ltr">{html.escape(eng['motion']['spring'])}</strong></div>
-    {_bi("رموز الألوان", "Color Tokens", "h4", style="margin:16px 0 8px;font-size:13px")}
+    {_bi("رموز الألوان", "Color Tokens", "h3", style="margin:16px 0 8px;font-size:13px")}
     {drawer_swatches}
     <div style="display:grid;gap:8px;margin-top:16px">
       <button type="button" class="btn-main" onclick="exportCSS()" data-ar="نسخ رموز الأنماط" data-en="Copy CSS :root">Copy CSS :root</button>
@@ -828,6 +828,7 @@ def render_demo_html(sys_obj: dict) -> str:
       }});
       document.querySelectorAll("input[data-val-ar][data-val-en]").forEach(el => {{
         el.value = el.getAttribute(isAr ? "data-val-ar" : "data-val-en");
+        if (el.hasAttribute("data-label-ar")) el.setAttribute("aria-label", el.getAttribute(isAr ? "data-label-ar" : "data-label-en"));
       }});
       const titleEl = document.querySelector("title[data-ar][data-en]");
       if (titleEl) document.title = titleEl.getAttribute(isAr ? "data-ar" : "data-en");
