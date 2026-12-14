@@ -15,3 +15,4 @@ alwaysApply: false
   5. Audit generated HTML/CSS with `python scripts/validate_ui.py --ui <file.html>`.
   6. For Arabic or bilingual UI, read `references/07-arabic-rtl.md`; for icons, use the Lucide subset in `icons/` (`python scripts/icons.py search <word>`).
   7. For iOS, Android, Windows, macOS or TV targets, read `references/10-platform-conventions.md` (target sizes, navigation, TV focus and safe margins); to start from existing styles, run `python scripts/extract_tokens.py <css-or-folder>`.
+  8. Read the style dials (density, motion, character, 0–100) from `PRODUCT.md`; `references/11-style-dials.md` maps each to tokens.

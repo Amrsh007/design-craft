@@ -17,6 +17,11 @@ asks you anything. Leave a line empty rather than guess.
 - Three words it must never feel like:
 - Products or places with the right spirit (for mood only, never to copy):
 
+## Style dials (0–100, see references/11-style-dials.md; leave empty for the defaults)
+- Density (airy 0 – dense 100), and why:
+- Motion (still 0 – expressive 100), and why:
+- Character (quiet 0 – bold 100), and why:
+
 ## Constraints
 - Platforms (web, iOS, Android, desktop):
 - Existing brand: colours, typefaces, logo rules:
