@@ -185,15 +185,18 @@ def _base_css(sys_obj: dict) -> str:
     table.dc-tbl th {{ color: var(--muted); font-size: 11px; }}
     :lang(en) table.dc-tbl th {{ text-transform: uppercase; letter-spacing: 0.05em; }}
 
+    /* A non-modal <dialog>: closed, it is display:none, so its buttons leave the tab order. */
     .spec-drawer {{
-      position: fixed; inset-block: 0; inset-inline-end: 0; width: min(460px, 95vw);
-      background: var(--surface); border-inline-start: 1px solid var(--line);
-      box-shadow: var(--shadow); z-index: 120; padding: 20px;
-      overflow-y: auto; transform: translateX(105%);
-      transition: transform 240ms var(--ease);
+      position: fixed; inset-block: 0; inset-inline-start: auto; inset-inline-end: 0; margin: 0;
+      width: min(460px, 95vw); max-width: none; height: 100dvh; max-height: none; color: var(--ink);
+      background: var(--surface); border: 0; border-inline-start: 1px solid var(--line);
+      box-shadow: var(--shadow); z-index: 120; padding: 20px; overflow-y: auto;
+      transform: translateX(105%);
+      transition: transform 240ms var(--ease), display 240ms allow-discrete;
     }}
     [dir="rtl"] .spec-drawer {{ transform: translateX(-105%); }}
-    .spec-drawer.open {{ transform: translateX(0); }}
+    .spec-drawer[open] {{ transform: translateX(0); }}
+    @starting-style {{ .spec-drawer[open] {{ transform: translateX(105%); }} [dir="rtl"] .spec-drawer[open] {{ transform: translateX(-105%); }} }}
     .swatch-row {{ display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 12px; }}
     .swatch-chip {{ width: 22px; height: 22px; border-radius: 6px; border: 1px solid var(--line); flex-shrink: 0; }}
     .spec-kv {{ display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 12px; }}
@@ -786,7 +789,7 @@ def render_demo_html(sys_obj: dict) -> str:
 
   {views_html}
 
-  <aside class="spec-drawer" id="specDrawer" aria-label="Engineering Specifications">
+  <dialog class="spec-drawer" id="specDrawer" aria-label="Engineering Specifications">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
       {_bi("القياسات والمواصفات الهندسية", "Engineering Specifications", "strong")}
       {_icon_btn("x", "إغلاق", "Close", "tool-btn", "toggleDrawer()")}
@@ -805,7 +808,7 @@ def render_demo_html(sys_obj: dict) -> str:
       <button type="button" class="btn-ghost" onclick="exportW3CJson()" data-ar="تحميل رموز التصميم" data-en="Download Tokens JSON">Download Tokens JSON</button>
       <button type="button" class="btn-ghost" onclick="exportTailwind()" data-ar="نسخ إعدادات تايلويند" data-en="Copy Tailwind Theme">Copy Tailwind Theme</button>
     </div>
-  </aside>
+  </dialog>
 
   <div class="toast-bar" id="toastBar" role="status" aria-live="polite"></div>
 
@@ -852,9 +855,20 @@ def render_demo_html(sys_obj: dict) -> str:
       }});
       window.scrollTo({{ top: 0, behavior: "smooth" }});
     }}
+    let drawerOpener = null;
     function toggleDrawer() {{
-      document.getElementById("specDrawer").classList.toggle("open");
+      const d = document.getElementById("specDrawer");
+      if (d.open) {{ d.close(); return; }}
+      drawerOpener = document.activeElement;
+      if (d.show) d.show(); else d.setAttribute("open", "");
     }}
+    document.getElementById("specDrawer").addEventListener("close", () => {{
+      if (drawerOpener && drawerOpener.focus) drawerOpener.focus();
+    }});
+    document.addEventListener("keydown", (e) => {{
+      const d = document.getElementById("specDrawer");
+      if (e.key === "Escape" && d.open) d.close();
+    }});
     let motionFlip = false;
     function triggerMotionSample() {{
       const box = document.getElementById("motionBox");
