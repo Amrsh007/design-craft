@@ -7,7 +7,7 @@ description: UI/UX design engineering for apps, websites, desktop software, dash
 
 ## Priority & Escape Hatch
 - **Priority:** `Direct user request > Project rules and tokens (DESIGN.md, theme files) > This skill`.
-- **Escape Hatch:** If the user wants speed, skip exploration and output the deliverable.
+- **Escape Hatch:** If the user wants speed, output the deliverable directly.
 
 ## Activation & Language Gate
 - Auto-activates on full design or explicit **redesign** tasks in any domain.
@@ -24,7 +24,7 @@ description: UI/UX design engineering for apps, websites, desktop software, dash
 
 ## Environment Modes
 - **Tool-enabled:** Deliver code first, then verify with `validate_ui.py`. Run `python3 <skill-dir>/scripts/<name>.py`.
-- **Tool-less:** Start with the deliverable and a self-contained HTML/CSS preview.
+- **Tool-less:** Deliver a self-contained HTML/CSS preview.
 
 ## Progressive Disclosure (load only when needed)
 | Need | File |
@@ -37,6 +37,7 @@ description: UI/UX design engineering for apps, websites, desktop software, dash
 | 35 style systems (tokens & specs) | `references/06-style-systems-index.md`, `references/catalog-data.json` |
 | Arabic & RTL: bidi, digits, fonts, mirroring | `references/07-arabic-rtl.md` |
 | Icons: sizes, RTL, Lucide, app icons | `references/08-icon-system.md` |
+| Platform targets, desktop, TV | `references/10-platform-conventions.md` |
 | States, screens, landing, charts, frames | `references/09-patterns-screens.md`, `showcase/library/` |
 | Review passes (critique, audit, polish, stress) | `commands/` |
 | Templates: deliverables, `DESIGN.md`, `PRODUCT.md` | `templates/` |

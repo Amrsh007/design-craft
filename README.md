@@ -90,8 +90,8 @@ Most AI design skills are one long prompt of style opinions. `design-craft` keep
 | **Bilingual RTL/LTR** | English only or broken RTL | **English LTR and Arabic RTL** on every page and demo, plus an Arabic reference (bidi isolation, digits, Hijri dates, Arabic fonts, mirroring, forms) and 4 Arabic-first demos |
 | **Icons** | Emoji or "use any icon library" | **168 Lucide icons (ISC)** with Arabic keywords and an RTL mirror flag per icon, plus `scripts/icons.py` |
 | **Exports** | Copy-paste snippets | **CSS `:root`, W3C design tokens, Tailwind 4 `@theme`, Flutter `ThemeData`, Qt/PySide6 QSS, Jetpack Compose, SwiftUI, `DESIGN.md`, multi-page HTML** |
-| **Patterns** | Generic advice | **Pattern library:** six screen states, nine common screens, 12 landing shapes, device frames, a store-screenshot template, charts and desktop density, Arabic first |
-| **Workflow** | One prompt | **Nine commands** (brief, extract, critique, audit, polish, harden, stress, quieter, bolder), a check after every HTML/CSS edit, a GitHub Action with SARIF output, and fixed eval briefs |
+| **Patterns** | Generic advice | **Pattern library:** six screen states, nine common screens, 12 landing shapes, device frames, a store-screenshot template, charts, desktop density and a TV screen with arrow-key focus, Arabic first, plus platform targets for iOS, Android, Windows, macOS, web and TV |
+| **Workflow** | One prompt | **Twelve commands** (brief, extract, adapt, clarify, heuristic, critique, audit, polish, harden, stress, quieter, bolder), a check after every HTML/CSS edit, a GitHub Action with SARIF output, and fixed eval briefs |
 
 ---
 
@@ -167,8 +167,8 @@ When the skill is installed elsewhere, run the scripts from its folder, e.g. `py
 
 ## Pattern Library, Commands and CI
 
-- **Pattern library** (`showcase/library/`, rules in `references/09-patterns-screens.md`): screen states, common screens (sign-in, onboarding, paywall, settings, data table, form, command palette, notifications, checkout), 12 landing-page shapes, device frames, a 1320×2868 store-screenshot template with `?export=ar|en`, colour-blind-safe charts, desktop patterns and the icon gallery.
-- **Review commands** (`commands/`): `brief` writes `PRODUCT.md` from what the project shows, `extract` turns existing CSS into draft tokens (`scripts/extract_tokens.py`), `critique` scores five axes, `audit` lists P0–P2, `polish`, `harden`, `stress` (worst-case Arabic and English data from `templates/stress-data.json`), `quieter` and `bolder`. They read `PRODUCT.md` first (`templates/product-md-template.md`).
+- **Pattern library** (`showcase/library/`, rules in `references/09-patterns-screens.md`): screen states, common screens (sign-in, onboarding, paywall, settings, data table, form, command palette, notifications, checkout), 12 landing-page shapes, device frames, a 1320×2868 store-screenshot template with `?export=ar|en`, colour-blind-safe charts, desktop patterns, a TV screen you can drive with the arrow keys (rules in `references/10-platform-conventions.md`) and the icon gallery.
+- **Review commands** (`commands/`): `brief` writes `PRODUCT.md` from what the project shows, `extract` turns existing CSS into draft tokens (`scripts/extract_tokens.py`), `adapt` carries a design to another platform, `clarify` rewrites UI copy in Arabic and English, `heuristic` walks Nielsen's ten heuristics, `critique` scores five axes, `audit` lists P0–P2, `polish`, `harden`, `stress` (worst-case Arabic and English data from `templates/stress-data.json`), `quieter` and `bolder`. They read `PRODUCT.md` first (`templates/product-md-template.md`).
 - **After-edit check** (`hooks/`): in agents that support edit hooks, every HTML or CSS file the agent writes is audited and the findings go straight back to it.
 - **GitHub Action** (`action.yml`):
 
@@ -249,9 +249,9 @@ design-craft/
 - **4 نماذج عربية أولاً (`showcase/arabic/`):** لوحة تحكم اشتراكات، خدمة حكومية لتجديد الهوية، متجر، وتطبيق مواقيت صلاة وأذكار بالأرقام الهندية.
 - **أيقونات:** `168` أيقونة من `Lucide` (رخصة `ISC`) بكلمات بحث عربية وإنجليزية وعلامة لكل أيقونة تقول هل تُعكس في الواجهة العربية، مع `scripts/icons.py`.
 - **تصدير `DESIGN.md`:** يحوّل النمط المختار إلى ملف `DESIGN.md` بصيغة Google القابلة للفحص (`scripts/export_design_md.py`) ليبقى مرجع الرموز ثابتاً بين الجلسات.
-- **مكتبة أنماط (`showcase/library/`):** حالات الشاشة الست، شاشات شائعة (دخول، تعريف، اشتراك، إعدادات، جدول، نموذج، لوحة أوامر، إشعارات، دفع)، 12 شكلاً لصفحات الهبوط، إطارات أجهزة، قالب لقطات متجر بمقاس 1320×2868، رسوم بيانية بألوان آمنة لعمى الألوان، وأنماط سطح المكتب.
+- **مكتبة أنماط (`showcase/library/`):** حالات الشاشة الست، شاشات شائعة (دخول، تعريف، اشتراك، إعدادات، جدول، نموذج، لوحة أوامر، إشعارات، دفع)، 12 شكلاً لصفحات الهبوط، إطارات أجهزة، قالب لقطات متجر بمقاس 1320×2868، رسوم بيانية بألوان آمنة لعمى الألوان، أنماط سطح المكتب، وشاشة تلفاز تتنقل فيها بالأسهم مع مقاسات كل منصة في `references/10-platform-conventions.md`.
 - **تصدير الرموز لمنصات أخرى (`scripts/export_tokens.py`):** `Flutter` و`Qt/PySide6 QSS` و`Jetpack Compose` و`SwiftUI` و`Tailwind 4` ورموز W3C.
-- **أوامر مراجعة (`commands/`):** كتابة `PRODUCT.md`، استخراج الألوان والمسافات من CSS الموجود كمسودة رموز، نقد بخمسة محاور، فحص، تلميع، تقوية الحالات، اختبار ببيانات عربية وإنجليزية صعبة، تهدئة، وجرأة أكثر.
+- **أوامر مراجعة (`commands/`):** كتابة `PRODUCT.md`، استخراج الألوان والمسافات من CSS الموجود كمسودة رموز، نقل التصميم إلى منصة أخرى، تحسين نصوص الواجهة، مراجعة بمبادئ نيلسن العشرة، نقد بخمسة محاور، فحص، تلميع، تقوية الحالات، اختبار ببيانات عربية وإنجليزية صعبة، تهدئة، وجرأة أكثر.
 - **فحص بعد كل تعديل وفي CI:** في الوكلاء التي تدعم ذلك يُفحص كل ملف HTML أو CSS بعد كتابته، و`action.yml` يشغّل الفحص على GitHub مع مخرجات SARIF، ولكل قاعدة رقم يمكن تجاهله بسبب مكتوب.
 - **العمل مع [`vibe-kit`](https://github.com/Amrsh007/vibe-kit):** عند تثبيت المهارتين تتولى `design-craft` التصميم البصري، وتتولى `vibe-kit` الهندسة ومراجعة المتاجر والإطلاق.
 

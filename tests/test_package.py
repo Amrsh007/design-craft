@@ -10,7 +10,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-COMMANDS = ["brief", "extract", "critique", "audit", "polish", "harden", "stress", "quieter", "bolder"]
+COMMANDS = ["brief", "extract", "adapt", "clarify", "heuristic", "critique", "audit", "polish", "harden", "stress", "quieter", "bolder"]
 
 
 class Commands(unittest.TestCase):
@@ -79,6 +79,23 @@ class Library(unittest.TestCase):
             with self.subTest(page=href):
                 self.assertTrue((ROOT / "showcase" / "library" / href).exists())
                 self.assertIn(f'href="{href}"', index)
+
+    def test_tv_page_has_one_roving_focus_and_safe_margin(self):
+        page = (ROOT / "showcase" / "library" / "tv.html").read_text(encoding="utf-8")
+        self.assertEqual(page.count('tabindex="-1"'), 8)
+        self.assertIn("scale(1.05)", page)
+        self.assertIn("prefers-reduced-motion", page)
+
+
+class PlatformReference(unittest.TestCase):
+    def test_platform_numbers_match_the_prompts(self):
+        ref = (ROOT / "references" / "10-platform-conventions.md").read_text(encoding="utf-8")
+        for value in ("44×44 pt", "48×48 dp", "40×40 epx", "28×28 pt", "24×24 px", "66×66 pt", "960×540 dp"):
+            self.assertIn(value, ref)
+        for prompt in ("system-prompt-en.md", "system-prompt-ar.md"):
+            text = (ROOT / "platforms" / prompt).read_text(encoding="utf-8")
+            for value in ("`48dp`", "`40epx`", "`1.05×`"):
+                self.assertIn(value, text, prompt)
 
 
 if __name__ == "__main__":
