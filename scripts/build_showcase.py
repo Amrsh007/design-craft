@@ -5,6 +5,7 @@ Builds the design-craft showcase:
   - 8 category pages (overview + 7 categories), every design rendered live from its own tokens
   - Multi-Page Design Generator & Exporter (`generator.html`: HTML, CSS, Tailwind config, design-token JSON)
   - Arabic / English switching across all pages, controls, options and demos
+  - 4 Arabic-first demos in `showcase/arabic/` (written by `arabic_demos.py`)
 
 Everything is generated from `references/catalog-data.json`; no external images or media are used.
 The open-licensed fonts each system names load from the Google Fonts CDN (`display=swap`, see
@@ -21,6 +22,7 @@ from pathlib import Path
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPT_DIR))
+import arabic_demos  # noqa: E402
 import full_demos  # noqa: E402
 from font_links import font_href, font_link_tags  # noqa: E402
 
@@ -547,6 +549,7 @@ def render_nav(active_slug: str, meta: dict) -> str:
     gen_cls = "cat-pill active" if active_slug == "generator" else "cat-pill"
     links.append('<span class="nav-sep" aria-hidden="true"></span>')
     links.append(f'<a class="{gen_cls}" href="generator.html" data-ar="المولّد" data-en="Generator">Generator</a>')
+    links.append('<a class="cat-pill" href="arabic/index.html" data-ar="نماذج عربية أولاً" data-en="Arabic-first demos">Arabic-first demos</a>')
     return "\n".join(links)
 
 
@@ -1013,13 +1016,15 @@ def build_generator_page(systems: list, meta: dict):
 def main():
     systems = json.loads((REFS / "catalog-data.json").read_text(encoding="utf-8"))
     demo_count = full_demos.generate_all_demos(systems, SHOWCASE / "demos")
+    arabic_count = arabic_demos.generate_all()
     meta = {"sys_count": len(systems)}
     build_category_pages(systems, meta)
     build_generator_page(systems, meta)
     print(
         f"design-craft showcase built:\n"
         f"  - {demo_count} multi-page interactive demos ({demo_count * 5} live pages) in {SHOWCASE / 'demos'}\n"
-        f"  - {len(CATEGORIES) + 1} showcase pages (category pages + generator)"
+        f"  - {len(CATEGORIES) + 1} showcase pages (category pages + generator)\n"
+        f"  - {arabic_count} Arabic-first demos in {SHOWCASE / 'arabic'}"
     )
 
 

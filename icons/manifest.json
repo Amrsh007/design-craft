@@ -1,0 +1,2719 @@
+{
+ "source": "Lucide icons, https://lucide.dev",
+ "version": "1.91.0",
+ "license": "ISC (plus MIT for the Feather-derived icons); see LICENSE-lucide.txt",
+ "grid": {
+  "viewBox": "0 0 24 24",
+  "stroke": "currentColor",
+  "stroke-width": 2
+ },
+ "rtl_values": {
+  "mirror": "flip with scaleX(-1) in RTL: the icon points along reading direction",
+  "keep": "never flip: clocks, media play, checkmarks, logos, real-world objects"
+ },
+ "count": 168,
+ "icons": [
+  {
+   "name": "activity",
+   "category": "data",
+   "rtl": "keep",
+   "keywords_en": [
+    "action",
+    "activity",
+    "exercise",
+    "fitness",
+    "motion",
+    "movement",
+    "pulse"
+   ],
+   "keywords_ar": [
+    "نشاط"
+   ],
+   "file": "lucide/activity.svg"
+  },
+  {
+   "name": "alarm-clock",
+   "category": "time",
+   "rtl": "keep",
+   "keywords_en": [
+    "alarm",
+    "morning",
+    "reminder"
+   ],
+   "keywords_ar": [
+    "منبه",
+    "تذكير"
+   ],
+   "file": "lucide/alarm-clock.svg"
+  },
+  {
+   "name": "arrow-down",
+   "category": "navigation",
+   "rtl": "keep",
+   "keywords_en": [
+    "backwards",
+    "bottom",
+    "down",
+    "reverse"
+   ],
+   "keywords_ar": [
+    "أسفل",
+    "سهم"
+   ],
+   "file": "lucide/arrow-down.svg"
+  },
+  {
+   "name": "arrow-left",
+   "category": "navigation",
+   "rtl": "mirror",
+   "keywords_en": [
+    "back",
+    "previous"
+   ],
+   "keywords_ar": [
+    "رجوع",
+    "السابق",
+    "سهم"
+   ],
+   "file": "lucide/arrow-left.svg"
+  },
+  {
+   "name": "arrow-left-right",
+   "category": "finance",
+   "rtl": "keep",
+   "keywords_en": [
+    "2-way",
+    "bidirectional",
+    "exchange",
+    "swap",
+    "switch",
+    "transaction",
+    "transfer",
+    "two-way"
+   ],
+   "keywords_ar": [
+    "تحويل"
+   ],
+   "file": "lucide/arrow-left-right.svg"
+  },
+  {
+   "name": "arrow-right",
+   "category": "navigation",
+   "rtl": "mirror",
+   "keywords_en": [
+    "forward",
+    "next"
+   ],
+   "keywords_ar": [
+    "التالي",
+    "تقدم",
+    "سهم"
+   ],
+   "file": "lucide/arrow-right.svg"
+  },
+  {
+   "name": "arrow-up",
+   "category": "navigation",
+   "rtl": "keep",
+   "keywords_en": [
+    "forward",
+    "top",
+    "up"
+   ],
+   "keywords_ar": [
+    "أعلى",
+    "سهم"
+   ],
+   "file": "lucide/arrow-up.svg"
+  },
+  {
+   "name": "arrow-up-down",
+   "category": "actions",
+   "rtl": "keep",
+   "keywords_en": [
+    "2-way",
+    "bidirectional",
+    "network",
+    "sort",
+    "swap",
+    "switch",
+    "two-way"
+   ],
+   "keywords_ar": [
+    "ترتيب",
+    "فرز"
+   ],
+   "file": "lucide/arrow-up-down.svg"
+  },
+  {
+   "name": "arrow-up-right",
+   "category": "navigation",
+   "rtl": "mirror",
+   "keywords_en": [
+    "link",
+    "open",
+    "out"
+   ],
+   "keywords_ar": [
+    "فتح",
+    "خارجي",
+    "سهم"
+   ],
+   "file": "lucide/arrow-up-right.svg"
+  },
+  {
+   "name": "at-sign",
+   "category": "communication",
+   "rtl": "keep",
+   "keywords_en": [
+    "at",
+    "email",
+    "mention",
+    "message"
+   ],
+   "keywords_ar": [
+    "إشارة"
+   ],
+   "file": "lucide/at-sign.svg"
+  },
+  {
+   "name": "badge-check",
+   "category": "status",
+   "rtl": "keep",
+   "keywords_en": [
+    "exclusive",
+    "guarantee",
+    "premium",
+    "pro",
+    "verified",
+    "vip",
+    "warranty"
+   ],
+   "keywords_ar": [
+    "موثّق"
+   ],
+   "file": "lucide/badge-check.svg"
+  },
+  {
+   "name": "ban",
+   "category": "status",
+   "rtl": "keep",
+   "keywords_en": [
+    "blocked",
+    "cancel",
+    "error",
+    "forbidden",
+    "no",
+    "prohibited",
+    "stop"
+   ],
+   "keywords_ar": [
+    "محظور"
+   ],
+   "file": "lucide/ban.svg"
+  },
+  {
+   "name": "banknote",
+   "category": "finance",
+   "rtl": "keep",
+   "keywords_en": [
+    "bill",
+    "cash",
+    "currency",
+    "funds",
+    "money",
+    "payment"
+   ],
+   "keywords_ar": [
+    "نقد"
+   ],
+   "file": "lucide/banknote.svg"
+  },
+  {
+   "name": "battery-medium",
+   "category": "devices",
+   "rtl": "keep",
+   "keywords_en": [
+    "battery"
+   ],
+   "keywords_ar": [
+    "بطارية"
+   ],
+   "file": "lucide/battery-medium.svg"
+  },
+  {
+   "name": "bell",
+   "category": "status",
+   "rtl": "keep",
+   "keywords_en": [
+    "alarm",
+    "notification",
+    "reminder",
+    "sound"
+   ],
+   "keywords_ar": [
+    "إشعارات",
+    "تنبيهات"
+   ],
+   "file": "lucide/bell.svg"
+  },
+  {
+   "name": "bell-off",
+   "category": "status",
+   "rtl": "keep",
+   "keywords_en": [
+    "mute",
+    "silent"
+   ],
+   "keywords_ar": [
+    "كتم",
+    "الإشعارات"
+   ],
+   "file": "lucide/bell-off.svg"
+  },
+  {
+   "name": "book-open",
+   "category": "files",
+   "rtl": "keep",
+   "keywords_en": [
+    "blank",
+    "book",
+    "pages",
+    "plain",
+    "quran",
+    "read",
+    "revealed",
+    "screenplay"
+   ],
+   "keywords_ar": [
+    "كتاب",
+    "قراءة",
+    "مصحف"
+   ],
+   "file": "lucide/book-open.svg"
+  },
+  {
+   "name": "bookmark",
+   "category": "files",
+   "rtl": "keep",
+   "keywords_en": [
+    "attachment",
+    "favorite",
+    "favourite",
+    "label",
+    "mark",
+    "save"
+   ],
+   "keywords_ar": [
+    "حفظ",
+    "علامة"
+   ],
+   "file": "lucide/bookmark.svg"
+  },
+  {
+   "name": "building-complex",
+   "category": "places",
+   "rtl": "keep",
+   "keywords_en": [
+    "business",
+    "city",
+    "company",
+    "enterprise",
+    "office",
+    "skyscraper"
+   ],
+   "keywords_ar": [
+    "شركة",
+    "مبنى"
+   ],
+   "file": "lucide/building-complex.svg"
+  },
+  {
+   "name": "calendar",
+   "category": "time",
+   "rtl": "keep",
+   "keywords_en": [
+    "date",
+    "day",
+    "event",
+    "month",
+    "timestamp",
+    "year"
+   ],
+   "keywords_ar": [
+    "التقويم",
+    "تاريخ"
+   ],
+   "file": "lucide/calendar.svg"
+  },
+  {
+   "name": "calendar-check",
+   "category": "time",
+   "rtl": "keep",
+   "keywords_en": [
+    "appointment",
+    "booked",
+    "schedule",
+    "subscribe",
+    "today"
+   ],
+   "keywords_ar": [
+    "موعد",
+    "محجوز"
+   ],
+   "file": "lucide/calendar-check.svg"
+  },
+  {
+   "name": "calendar-days",
+   "category": "time",
+   "rtl": "keep",
+   "keywords_en": [
+    "schedule",
+    "week",
+    "weekly"
+   ],
+   "keywords_ar": [
+    "جدول",
+    "مواعيد"
+   ],
+   "file": "lucide/calendar-days.svg"
+  },
+  {
+   "name": "camera",
+   "category": "media",
+   "rtl": "keep",
+   "keywords_en": [
+    "capture",
+    "focus",
+    "lens",
+    "photo",
+    "photography",
+    "shot",
+    "visual"
+   ],
+   "keywords_ar": [
+    "كاميرا"
+   ],
+   "file": "lucide/camera.svg"
+  },
+  {
+   "name": "chart-column",
+   "category": "data",
+   "rtl": "keep",
+   "keywords_en": [
+    "bar",
+    "categorical",
+    "chart",
+    "comparison"
+   ],
+   "keywords_ar": [
+    "رسم",
+    "أعمدة"
+   ],
+   "file": "lucide/chart-column.svg"
+  },
+  {
+   "name": "chart-line",
+   "category": "data",
+   "rtl": "keep",
+   "keywords_en": [
+    "chart",
+    "line",
+    "trend"
+   ],
+   "keywords_ar": [
+    "رسم",
+    "خطي"
+   ],
+   "file": "lucide/chart-line.svg"
+  },
+  {
+   "name": "chart-pie",
+   "category": "data",
+   "rtl": "keep",
+   "keywords_en": [
+    "pie",
+    "share"
+   ],
+   "keywords_ar": [
+    "رسم",
+    "دائري"
+   ],
+   "file": "lucide/chart-pie.svg"
+  },
+  {
+   "name": "check",
+   "category": "actions",
+   "rtl": "keep",
+   "keywords_en": [
+    "confirm",
+    "done"
+   ],
+   "keywords_ar": [
+    "تم",
+    "تأكيد"
+   ],
+   "file": "lucide/check.svg"
+  },
+  {
+   "name": "chevron-down",
+   "category": "navigation",
+   "rtl": "keep",
+   "keywords_en": [
+    "backwards",
+    "dropdown",
+    "expand",
+    "reverse",
+    "slow"
+   ],
+   "keywords_ar": [
+    "توسيع",
+    "قائمة",
+    "منسدلة"
+   ],
+   "file": "lucide/chevron-down.svg"
+  },
+  {
+   "name": "chevron-left",
+   "category": "navigation",
+   "rtl": "mirror",
+   "keywords_en": [
+    "back",
+    "fewer",
+    "less than",
+    "menu",
+    "previous"
+   ],
+   "keywords_ar": [
+    "رجوع",
+    "السابق"
+   ],
+   "file": "lucide/chevron-left.svg"
+  },
+  {
+   "name": "chevron-right",
+   "category": "navigation",
+   "rtl": "mirror",
+   "keywords_en": [
+    "code",
+    "coding",
+    "disclosure",
+    "forward",
+    "greater",
+    "menu",
+    "more than",
+    "next"
+   ],
+   "keywords_ar": [
+    "التالي",
+    "تفاصيل"
+   ],
+   "file": "lucide/chevron-right.svg"
+  },
+  {
+   "name": "chevron-up",
+   "category": "navigation",
+   "rtl": "keep",
+   "keywords_en": [
+    "caret",
+    "collapse",
+    "control",
+    "ctrl",
+    "keyboard",
+    "mac",
+    "superscript",
+    "up"
+   ],
+   "keywords_ar": [
+    "طي",
+    "أعلى"
+   ],
+   "file": "lucide/chevron-up.svg"
+  },
+  {
+   "name": "chevrons-left",
+   "category": "navigation",
+   "rtl": "mirror",
+   "keywords_en": [
+    "corner",
+    "first",
+    "rewind",
+    "turn"
+   ],
+   "keywords_ar": [
+    "الأول",
+    "بداية"
+   ],
+   "file": "lucide/chevrons-left.svg"
+  },
+  {
+   "name": "chevrons-right",
+   "category": "navigation",
+   "rtl": "mirror",
+   "keywords_en": [
+    "corner",
+    "last",
+    "skip",
+    "turn"
+   ],
+   "keywords_ar": [
+    "الأخير",
+    "نهاية"
+   ],
+   "file": "lucide/chevrons-right.svg"
+  },
+  {
+   "name": "circle-check",
+   "category": "status",
+   "rtl": "keep",
+   "keywords_en": [
+    "success"
+   ],
+   "keywords_ar": [
+    "نجاح"
+   ],
+   "file": "lucide/circle-check.svg"
+  },
+  {
+   "name": "circle-exclamation-point",
+   "category": "status",
+   "rtl": "keep",
+   "keywords_en": [
+    "error",
+    "warning"
+   ],
+   "keywords_ar": [
+    "خطأ",
+    "تنبيه"
+   ],
+   "file": "lucide/circle-exclamation-point.svg"
+  },
+  {
+   "name": "circle-question-mark",
+   "category": "status",
+   "rtl": "keep",
+   "keywords_en": [
+    "help",
+    "question"
+   ],
+   "keywords_ar": [
+    "مساعدة",
+    "سؤال"
+   ],
+   "file": "lucide/circle-question-mark.svg"
+  },
+  {
+   "name": "circle-x",
+   "category": "status",
+   "rtl": "keep",
+   "keywords_en": [
+    "failed",
+    "failure",
+    "incorrect",
+    "linter",
+    "mistake",
+    "multiply",
+    "wrong"
+   ],
+   "keywords_ar": [
+    "فشل"
+   ],
+   "file": "lucide/circle-x.svg"
+  },
+  {
+   "name": "clipboard",
+   "category": "actions",
+   "rtl": "keep",
+   "keywords_en": [
+    "copy",
+    "paste"
+   ],
+   "keywords_ar": [
+    "لصق",
+    "حافظة"
+   ],
+   "file": "lucide/clipboard.svg"
+  },
+  {
+   "name": "clock",
+   "category": "time",
+   "rtl": "keep",
+   "keywords_en": [
+    "alarm",
+    "time"
+   ],
+   "keywords_ar": [
+    "الوقت",
+    "ساعة"
+   ],
+   "file": "lucide/clock.svg"
+  },
+  {
+   "name": "cloud",
+   "category": "devices",
+   "rtl": "keep",
+   "keywords_en": [
+    "cloud",
+    "sync",
+    "weather"
+   ],
+   "keywords_ar": [
+    "سحابة"
+   ],
+   "file": "lucide/cloud.svg"
+  },
+  {
+   "name": "compass",
+   "category": "places",
+   "rtl": "keep",
+   "keywords_en": [
+    "browser",
+    "direction",
+    "east",
+    "north",
+    "qibla",
+    "south",
+    "west"
+   ],
+   "keywords_ar": [
+    "بوصلة",
+    "قبلة",
+    "اتجاه"
+   ],
+   "file": "lucide/compass.svg"
+  },
+  {
+   "name": "contact",
+   "category": "people",
+   "rtl": "keep",
+   "keywords_en": [
+    "acquaintance",
+    "contacts",
+    "family",
+    "friend",
+    "listing",
+    "person",
+    "user"
+   ],
+   "keywords_ar": [
+    "جهات",
+    "الاتصال"
+   ],
+   "file": "lucide/contact.svg"
+  },
+  {
+   "name": "copy",
+   "category": "actions",
+   "rtl": "keep",
+   "keywords_en": [
+    "clone",
+    "duplicate",
+    "multiple"
+   ],
+   "keywords_ar": [
+    "نسخ"
+   ],
+   "file": "lucide/copy.svg"
+  },
+  {
+   "name": "corner-down-left",
+   "category": "navigation",
+   "rtl": "mirror",
+   "keywords_en": [
+    "arrow",
+    "enter",
+    "return"
+   ],
+   "keywords_ar": [
+    "إدخال",
+    "رجوع"
+   ],
+   "file": "lucide/corner-down-left.svg"
+  },
+  {
+   "name": "credit-card",
+   "category": "finance",
+   "rtl": "keep",
+   "keywords_en": [
+    "bank",
+    "card",
+    "cashier",
+    "cc",
+    "merchant",
+    "payment",
+    "purchase"
+   ],
+   "keywords_ar": [
+    "بطاقة",
+    "دفع"
+   ],
+   "file": "lucide/credit-card.svg"
+  },
+  {
+   "name": "database",
+   "category": "data",
+   "rtl": "keep",
+   "keywords_en": [
+    "bytes",
+    "container",
+    "memory",
+    "pot",
+    "storage",
+    "tin"
+   ],
+   "keywords_ar": [
+    "قاعدة",
+    "بيانات"
+   ],
+   "file": "lucide/database.svg"
+  },
+  {
+   "name": "download",
+   "category": "actions",
+   "rtl": "keep",
+   "keywords_en": [
+    "export",
+    "import",
+    "install",
+    "installation",
+    "pull",
+    "save"
+   ],
+   "keywords_ar": [
+    "تنزيل",
+    "تحميل"
+   ],
+   "file": "lucide/download.svg"
+  },
+  {
+   "name": "ellipsis",
+   "category": "actions",
+   "rtl": "keep",
+   "keywords_en": [
+    "et cetera",
+    "etc",
+    "loader",
+    "loading",
+    "more",
+    "pending",
+    "progress"
+   ],
+   "keywords_ar": [
+    "المزيد"
+   ],
+   "file": "lucide/ellipsis.svg"
+  },
+  {
+   "name": "ellipsis-vertical",
+   "category": "actions",
+   "rtl": "keep",
+   "keywords_en": [
+    "extra",
+    "further",
+    "menu",
+    "more",
+    "options",
+    "overflow",
+    "spread"
+   ],
+   "keywords_ar": [
+    "المزيد"
+   ],
+   "file": "lucide/ellipsis-vertical.svg"
+  },
+  {
+   "name": "external-link",
+   "category": "navigation",
+   "rtl": "keep",
+   "keywords_en": [
+    "new",
+    "open",
+    "outbound",
+    "redirect",
+    "share",
+    "tab"
+   ],
+   "keywords_ar": [
+    "فتح",
+    "في",
+    "نافذة"
+   ],
+   "file": "lucide/external-link.svg"
+  },
+  {
+   "name": "eye",
+   "category": "actions",
+   "rtl": "keep",
+   "keywords_en": [
+    "expose",
+    "reveal",
+    "see",
+    "show",
+    "view",
+    "watch"
+   ],
+   "keywords_ar": [
+    "عرض",
+    "إظهار"
+   ],
+   "file": "lucide/eye.svg"
+  },
+  {
+   "name": "eye-off",
+   "category": "actions",
+   "rtl": "keep",
+   "keywords_en": [
+    "conceal",
+    "hide",
+    "mask"
+   ],
+   "keywords_ar": [
+    "إخفاء"
+   ],
+   "file": "lucide/eye-off.svg"
+  },
+  {
+   "name": "file",
+   "category": "files",
+   "rtl": "keep",
+   "keywords_en": [
+    "document"
+   ],
+   "keywords_ar": [
+    "ملف"
+   ],
+   "file": "lucide/file.svg"
+  },
+  {
+   "name": "file-check",
+   "category": "files",
+   "rtl": "keep",
+   "keywords_en": [
+    "approved",
+    "document"
+   ],
+   "keywords_ar": [
+    "مستند",
+    "معتمد"
+   ],
+   "file": "lucide/file-check.svg"
+  },
+  {
+   "name": "file-text",
+   "category": "files",
+   "rtl": "keep",
+   "keywords_en": [
+    "data",
+    "doc",
+    "document",
+    "docx",
+    "pdf",
+    "text",
+    "txt",
+    "word"
+   ],
+   "keywords_ar": [
+    "مستند"
+   ],
+   "file": "lucide/file-text.svg"
+  },
+  {
+   "name": "files",
+   "category": "files",
+   "rtl": "keep",
+   "keywords_en": [
+    "copy",
+    "documents",
+    "multiple"
+   ],
+   "keywords_ar": [
+    "ملفات"
+   ],
+   "file": "lucide/files.svg"
+  },
+  {
+   "name": "fingerprint-pattern",
+   "category": "devices",
+   "rtl": "keep",
+   "keywords_en": [
+    "2fa",
+    "authentication",
+    "biometric",
+    "identity",
+    "security"
+   ],
+   "keywords_ar": [
+    "بصمة"
+   ],
+   "file": "lucide/fingerprint-pattern.svg"
+  },
+  {
+   "name": "folder",
+   "category": "files",
+   "rtl": "keep",
+   "keywords_en": [
+    "directory",
+    "folder"
+   ],
+   "keywords_ar": [
+    "مجلد"
+   ],
+   "file": "lucide/folder.svg"
+  },
+  {
+   "name": "folder-open",
+   "category": "files",
+   "rtl": "keep",
+   "keywords_en": [
+    "folder",
+    "open"
+   ],
+   "keywords_ar": [
+    "مجلد",
+    "مفتوح"
+   ],
+   "file": "lucide/folder-open.svg"
+  },
+  {
+   "name": "forward",
+   "category": "actions",
+   "rtl": "mirror",
+   "keywords_en": [
+    "email",
+    "forward",
+    "message",
+    "redirect",
+    "send",
+    "share"
+   ],
+   "keywords_ar": [
+    "إعادة",
+    "توجيه"
+   ],
+   "file": "lucide/forward.svg"
+  },
+  {
+   "name": "funnel",
+   "category": "actions",
+   "rtl": "keep",
+   "keywords_en": [
+    "filter",
+    "hopper"
+   ],
+   "keywords_ar": [
+    "تصفية",
+    "فلتر"
+   ],
+   "file": "lucide/funnel.svg"
+  },
+  {
+   "name": "gauge",
+   "category": "data",
+   "rtl": "keep",
+   "keywords_en": [
+    "dashboard",
+    "dial",
+    "measure",
+    "meter",
+    "performance",
+    "pressure",
+    "speed"
+   ],
+   "keywords_ar": [
+    "أداء"
+   ],
+   "file": "lucide/gauge.svg"
+  },
+  {
+   "name": "globe",
+   "category": "places",
+   "rtl": "keep",
+   "keywords_en": [
+    "browser",
+    "country",
+    "language",
+    "location",
+    "translate",
+    "web",
+    "world"
+   ],
+   "keywords_ar": [
+    "عالم",
+    "موقع"
+   ],
+   "file": "lucide/globe.svg"
+  },
+  {
+   "name": "hand-coins",
+   "category": "finance",
+   "rtl": "keep",
+   "keywords_en": [
+    "banking",
+    "charity",
+    "donate",
+    "finance",
+    "money",
+    "mortgage",
+    "offers",
+    "savings",
+    "zakat"
+   ],
+   "keywords_ar": [
+    "تبرع",
+    "زكاة",
+    "صدقة"
+   ],
+   "file": "lucide/hand-coins.svg"
+  },
+  {
+   "name": "headphones",
+   "category": "media",
+   "rtl": "keep",
+   "keywords_en": [
+    "audio",
+    "listen",
+    "music",
+    "sound"
+   ],
+   "keywords_ar": [
+    "استماع"
+   ],
+   "file": "lucide/headphones.svg"
+  },
+  {
+   "name": "heart",
+   "category": "places",
+   "rtl": "keep",
+   "keywords_en": [
+    "cards",
+    "emotion",
+    "favorite",
+    "like",
+    "playing",
+    "suit"
+   ],
+   "keywords_ar": [
+    "إعجاب"
+   ],
+   "file": "lucide/heart.svg"
+  },
+  {
+   "name": "hourglass",
+   "category": "time",
+   "rtl": "keep",
+   "keywords_en": [
+    "sandglass",
+    "waiting"
+   ],
+   "keywords_ar": [
+    "انتظار"
+   ],
+   "file": "lucide/hourglass.svg"
+  },
+  {
+   "name": "house",
+   "category": "navigation",
+   "rtl": "keep",
+   "keywords_en": [
+    "architecture",
+    "building",
+    "home",
+    "homepage",
+    "living",
+    "residence"
+   ],
+   "keywords_ar": [
+    "الرئيسية",
+    "بيت"
+   ],
+   "file": "lucide/house.svg"
+  },
+  {
+   "name": "id-card",
+   "category": "people",
+   "rtl": "keep",
+   "keywords_en": [
+    "authentication",
+    "badge",
+    "card",
+    "id",
+    "identity",
+    "national",
+    "secure"
+   ],
+   "keywords_ar": [
+    "هوية",
+    "بطاقة"
+   ],
+   "file": "lucide/id-card.svg"
+  },
+  {
+   "name": "image",
+   "category": "files",
+   "rtl": "keep",
+   "keywords_en": [
+    "photo",
+    "picture"
+   ],
+   "keywords_ar": [
+    "صورة"
+   ],
+   "file": "lucide/image.svg"
+  },
+  {
+   "name": "inbox",
+   "category": "communication",
+   "rtl": "keep",
+   "keywords_en": [
+    "email",
+    "inbox"
+   ],
+   "keywords_ar": [
+    "صندوق",
+    "الوارد"
+   ],
+   "file": "lucide/inbox.svg"
+  },
+  {
+   "name": "info",
+   "category": "status",
+   "rtl": "keep",
+   "keywords_en": [
+    "about",
+    "advice",
+    "clue",
+    "details",
+    "help",
+    "hint",
+    "information"
+   ],
+   "keywords_ar": [
+    "معلومات"
+   ],
+   "file": "lucide/info.svg"
+  },
+  {
+   "name": "key-round",
+   "category": "devices",
+   "rtl": "keep",
+   "keywords_en": [
+    "key",
+    "password"
+   ],
+   "keywords_ar": [
+    "مفتاح",
+    "كلمة",
+    "مرور"
+   ],
+   "file": "lucide/key-round.svg"
+  },
+  {
+   "name": "landmark",
+   "category": "finance",
+   "rtl": "keep",
+   "keywords_en": [
+    "bank",
+    "building",
+    "capitol",
+    "finance",
+    "government",
+    "money",
+    "museum"
+   ],
+   "keywords_ar": [
+    "بنك",
+    "جهة",
+    "حكومية"
+   ],
+   "file": "lucide/landmark.svg"
+  },
+  {
+   "name": "languages",
+   "category": "files",
+   "rtl": "keep",
+   "keywords_en": [
+    "language",
+    "translate"
+   ],
+   "keywords_ar": [
+    "اللغة",
+    "ترجمة"
+   ],
+   "file": "lucide/languages.svg"
+  },
+  {
+   "name": "laptop",
+   "category": "devices",
+   "rtl": "keep",
+   "keywords_en": [
+    "computer",
+    "remote",
+    "screen"
+   ],
+   "keywords_ar": [
+    "حاسوب"
+   ],
+   "file": "lucide/laptop.svg"
+  },
+  {
+   "name": "layout-dashboard",
+   "category": "navigation",
+   "rtl": "keep",
+   "keywords_en": [
+    "brick",
+    "dashboard",
+    "masonry"
+   ],
+   "keywords_ar": [
+    "لوحة",
+    "التحكم"
+   ],
+   "file": "lucide/layout-dashboard.svg"
+  },
+  {
+   "name": "layout-grid",
+   "category": "navigation",
+   "rtl": "keep",
+   "keywords_en": [
+    "app",
+    "apps",
+    "block",
+    "grid",
+    "home",
+    "menu",
+    "start"
+   ],
+   "keywords_ar": [
+    "شبكة",
+    "تطبيقات"
+   ],
+   "file": "lucide/layout-grid.svg"
+  },
+  {
+   "name": "link",
+   "category": "actions",
+   "rtl": "keep",
+   "keywords_en": [
+    "chain",
+    "http",
+    "https",
+    "url",
+    "website",
+    "www"
+   ],
+   "keywords_ar": [
+    "رابط"
+   ],
+   "file": "lucide/link.svg"
+  },
+  {
+   "name": "list",
+   "category": "data",
+   "rtl": "mirror",
+   "keywords_en": [
+    "bullets",
+    "list",
+    "options"
+   ],
+   "keywords_ar": [
+    "قائمة"
+   ],
+   "file": "lucide/list.svg"
+  },
+  {
+   "name": "list-checks",
+   "category": "data",
+   "rtl": "mirror",
+   "keywords_en": [
+    "checklist",
+    "items",
+    "pending",
+    "tasks"
+   ],
+   "keywords_ar": [
+    "مهام"
+   ],
+   "file": "lucide/list-checks.svg"
+  },
+  {
+   "name": "list-ordered",
+   "category": "data",
+   "rtl": "mirror",
+   "keywords_en": [
+    "list",
+    "numbered",
+    "order",
+    "queue"
+   ],
+   "keywords_ar": [
+    "قائمة",
+    "مرقمة"
+   ],
+   "file": "lucide/list-ordered.svg"
+  },
+  {
+   "name": "loader-circle",
+   "category": "status",
+   "rtl": "keep",
+   "keywords_en": [
+    "circle",
+    "loading",
+    "spinner"
+   ],
+   "keywords_ar": [
+    "تحميل"
+   ],
+   "file": "lucide/loader-circle.svg"
+  },
+  {
+   "name": "lock",
+   "category": "actions",
+   "rtl": "keep",
+   "keywords_en": [
+    "admin",
+    "locked",
+    "secure"
+   ],
+   "keywords_ar": [
+    "قفل",
+    "آمن"
+   ],
+   "file": "lucide/lock.svg"
+  },
+  {
+   "name": "lock-open",
+   "category": "actions",
+   "rtl": "keep",
+   "keywords_en": [
+    "unlocked"
+   ],
+   "keywords_ar": [
+    "فتح",
+    "القفل"
+   ],
+   "file": "lucide/lock-open.svg"
+  },
+  {
+   "name": "log-in",
+   "category": "navigation",
+   "rtl": "mirror",
+   "keywords_en": [
+    "arrow",
+    "auth",
+    "enter",
+    "in",
+    "sign",
+    "sign in"
+   ],
+   "keywords_ar": [
+    "تسجيل",
+    "الدخول"
+   ],
+   "file": "lucide/log-in.svg"
+  },
+  {
+   "name": "log-out",
+   "category": "navigation",
+   "rtl": "mirror",
+   "keywords_en": [
+    "arrow",
+    "auth",
+    "exit",
+    "out",
+    "quit",
+    "sign",
+    "sign out"
+   ],
+   "keywords_ar": [
+    "تسجيل",
+    "الخروج"
+   ],
+   "file": "lucide/log-out.svg"
+  },
+  {
+   "name": "mail",
+   "category": "communication",
+   "rtl": "keep",
+   "keywords_en": [
+    "email",
+    "letter",
+    "message",
+    "unread"
+   ],
+   "keywords_ar": [
+    "بريد"
+   ],
+   "file": "lucide/mail.svg"
+  },
+  {
+   "name": "map",
+   "category": "places",
+   "rtl": "keep",
+   "keywords_en": [
+    "location",
+    "map",
+    "navigation",
+    "travel"
+   ],
+   "keywords_ar": [
+    "خريطة"
+   ],
+   "file": "lucide/map.svg"
+  },
+  {
+   "name": "map-pin",
+   "category": "places",
+   "rtl": "keep",
+   "keywords_en": [
+    "drop",
+    "location",
+    "marker",
+    "waypoint"
+   ],
+   "keywords_ar": [
+    "الموقع"
+   ],
+   "file": "lucide/map-pin.svg"
+  },
+  {
+   "name": "maximize-2",
+   "category": "actions",
+   "rtl": "keep",
+   "keywords_en": [
+    "arrows",
+    "expand",
+    "fullscreen"
+   ],
+   "keywords_ar": [
+    "ملء",
+    "الشاشة"
+   ],
+   "file": "lucide/maximize-2.svg"
+  },
+  {
+   "name": "megaphone",
+   "category": "communication",
+   "rtl": "mirror",
+   "keywords_en": [
+    "advertisement",
+    "alert",
+    "announcement",
+    "attention",
+    "loudspeaker",
+    "megaphone"
+   ],
+   "keywords_ar": [
+    "إعلان"
+   ],
+   "file": "lucide/megaphone.svg"
+  },
+  {
+   "name": "menu",
+   "category": "navigation",
+   "rtl": "keep",
+   "keywords_en": [
+    "bars",
+    "hamburger",
+    "menu",
+    "navigation",
+    "options"
+   ],
+   "keywords_ar": [
+    "القائمة"
+   ],
+   "file": "lucide/menu.svg"
+  },
+  {
+   "name": "message-circle",
+   "category": "communication",
+   "rtl": "keep",
+   "keywords_en": [
+    "chat",
+    "comment",
+    "conversation",
+    "dialog",
+    "feedback",
+    "speech bubble"
+   ],
+   "keywords_ar": [
+    "محادثة"
+   ],
+   "file": "lucide/message-circle.svg"
+  },
+  {
+   "name": "message-square",
+   "category": "communication",
+   "rtl": "keep",
+   "keywords_en": [
+    "chat",
+    "comment",
+    "conversation",
+    "dialog",
+    "feedback",
+    "speech bubble"
+   ],
+   "keywords_ar": [
+    "تعليق"
+   ],
+   "file": "lucide/message-square.svg"
+  },
+  {
+   "name": "mic",
+   "category": "media",
+   "rtl": "keep",
+   "keywords_en": [
+    "listen",
+    "microphone",
+    "podcast",
+    "radio",
+    "record",
+    "sound"
+   ],
+   "keywords_ar": [
+    "ميكروفون",
+    "تسجيل"
+   ],
+   "file": "lucide/mic.svg"
+  },
+  {
+   "name": "minimize-2",
+   "category": "actions",
+   "rtl": "keep",
+   "keywords_en": [
+    "arrows",
+    "exit",
+    "fullscreen"
+   ],
+   "keywords_ar": [
+    "تصغير"
+   ],
+   "file": "lucide/minimize-2.svg"
+  },
+  {
+   "name": "minus",
+   "category": "actions",
+   "rtl": "keep",
+   "keywords_en": [
+    "calculate",
+    "decrease",
+    "decrement",
+    "divider",
+    "line",
+    "negative",
+    "remove",
+    "subtract"
+   ],
+   "keywords_ar": [
+    "إنقاص",
+    "طرح"
+   ],
+   "file": "lucide/minus.svg"
+  },
+  {
+   "name": "monitor",
+   "category": "devices",
+   "rtl": "keep",
+   "keywords_en": [
+    "computer",
+    "desktop",
+    "display",
+    "external display",
+    "screen",
+    "tv"
+   ],
+   "keywords_ar": [
+    "شاشة"
+   ],
+   "file": "lucide/monitor.svg"
+  },
+  {
+   "name": "moon",
+   "category": "places",
+   "rtl": "keep",
+   "keywords_en": [
+    "dark",
+    "mode",
+    "night"
+   ],
+   "keywords_ar": [
+    "قمر",
+    "ليل"
+   ],
+   "file": "lucide/moon.svg"
+  },
+  {
+   "name": "move-left",
+   "category": "navigation",
+   "rtl": "mirror",
+   "keywords_en": [
+    "back",
+    "left",
+    "swipe"
+   ],
+   "keywords_ar": [
+    "سحب"
+   ],
+   "file": "lucide/move-left.svg"
+  },
+  {
+   "name": "move-right",
+   "category": "navigation",
+   "rtl": "mirror",
+   "keywords_en": [
+    "right",
+    "swipe",
+    "trend flat"
+   ],
+   "keywords_ar": [
+    "سحب"
+   ],
+   "file": "lucide/move-right.svg"
+  },
+  {
+   "name": "navigation",
+   "category": "places",
+   "rtl": "keep",
+   "keywords_en": [
+    "gps",
+    "location",
+    "navigate",
+    "travel"
+   ],
+   "keywords_ar": [
+    "ملاحة"
+   ],
+   "file": "lucide/navigation.svg"
+  },
+  {
+   "name": "newspaper",
+   "category": "files",
+   "rtl": "keep",
+   "keywords_en": [
+    "article",
+    "feed",
+    "headline",
+    "home",
+    "magazine",
+    "news"
+   ],
+   "keywords_ar": [
+    "أخبار"
+   ],
+   "file": "lucide/newspaper.svg"
+  },
+  {
+   "name": "package",
+   "category": "commerce",
+   "rtl": "keep",
+   "keywords_en": [
+    "box",
+    "container",
+    "delivery",
+    "order",
+    "parcel",
+    "sealed",
+    "storage",
+    "undelivered"
+   ],
+   "keywords_ar": [
+    "طلب",
+    "طرد"
+   ],
+   "file": "lucide/package.svg"
+  },
+  {
+   "name": "panel-left",
+   "category": "navigation",
+   "rtl": "mirror",
+   "keywords_en": [
+    "drawer",
+    "primary",
+    "sidebar"
+   ],
+   "keywords_ar": [
+    "الشريط",
+    "الجانبي"
+   ],
+   "file": "lucide/panel-left.svg"
+  },
+  {
+   "name": "panel-right",
+   "category": "navigation",
+   "rtl": "mirror",
+   "keywords_en": [
+    "drawer",
+    "inspector",
+    "secondary",
+    "sidebar"
+   ],
+   "keywords_ar": [
+    "لوحة",
+    "جانبية"
+   ],
+   "file": "lucide/panel-right.svg"
+  },
+  {
+   "name": "paperclip",
+   "category": "actions",
+   "rtl": "keep",
+   "keywords_en": [
+    "attach",
+    "attachment",
+    "file"
+   ],
+   "keywords_ar": [
+    "إرفاق",
+    "مرفق"
+   ],
+   "file": "lucide/paperclip.svg"
+  },
+  {
+   "name": "pause",
+   "category": "media",
+   "rtl": "keep",
+   "keywords_en": [
+    "music",
+    "pause"
+   ],
+   "keywords_ar": [
+    "إيقاف",
+    "مؤقت"
+   ],
+   "file": "lucide/pause.svg"
+  },
+  {
+   "name": "pencil",
+   "category": "actions",
+   "rtl": "keep",
+   "keywords_en": [
+    "artist",
+    "edit",
+    "rubber",
+    "stationery"
+   ],
+   "keywords_ar": [
+    "تعديل",
+    "تحرير"
+   ],
+   "file": "lucide/pencil.svg"
+  },
+  {
+   "name": "percent",
+   "category": "finance",
+   "rtl": "keep",
+   "keywords_en": [
+    "modulo",
+    "modulus",
+    "rate",
+    "remainder"
+   ],
+   "keywords_ar": [
+    "نسبة"
+   ],
+   "file": "lucide/percent.svg"
+  },
+  {
+   "name": "phone",
+   "category": "communication",
+   "rtl": "keep",
+   "keywords_en": [
+    "call"
+   ],
+   "keywords_ar": [
+    "اتصال",
+    "هاتف"
+   ],
+   "file": "lucide/phone.svg"
+  },
+  {
+   "name": "piggy-bank",
+   "category": "finance",
+   "rtl": "keep",
+   "keywords_en": [
+    "budget",
+    "money",
+    "savings"
+   ],
+   "keywords_ar": [
+    "ادخار"
+   ],
+   "file": "lucide/piggy-bank.svg"
+  },
+  {
+   "name": "play",
+   "category": "media",
+   "rtl": "keep",
+   "keywords_en": [
+    "audio",
+    "music",
+    "play",
+    "video"
+   ],
+   "keywords_ar": [
+    "تشغيل"
+   ],
+   "file": "lucide/play.svg"
+  },
+  {
+   "name": "plus",
+   "category": "actions",
+   "rtl": "keep",
+   "keywords_en": [
+    "add",
+    "aim",
+    "calculate",
+    "create",
+    "crosshair",
+    "new",
+    "positive",
+    "target",
+    "toolbar"
+   ],
+   "keywords_ar": [
+    "إضافة",
+    "جديد"
+   ],
+   "file": "lucide/plus.svg"
+  },
+  {
+   "name": "printer",
+   "category": "actions",
+   "rtl": "keep",
+   "keywords_en": [
+    "device",
+    "fax",
+    "office",
+    "print"
+   ],
+   "keywords_ar": [
+    "طباعة"
+   ],
+   "file": "lucide/printer.svg"
+  },
+  {
+   "name": "qr-code",
+   "category": "actions",
+   "rtl": "keep",
+   "keywords_en": [
+    "barcode",
+    "digital",
+    "information",
+    "link",
+    "scan",
+    "url"
+   ],
+   "keywords_ar": [
+    "رمز",
+    "استجابة",
+    "سريعة"
+   ],
+   "file": "lucide/qr-code.svg"
+  },
+  {
+   "name": "quote",
+   "category": "files",
+   "rtl": "keep",
+   "keywords_en": [
+    "quotation"
+   ],
+   "keywords_ar": [
+    "اقتباس"
+   ],
+   "file": "lucide/quote.svg"
+  },
+  {
+   "name": "receipt",
+   "category": "finance",
+   "rtl": "keep",
+   "keywords_en": [
+    "bill",
+    "check",
+    "counterfoil",
+    "currency",
+    "invoice",
+    "slip",
+    "voucher"
+   ],
+   "keywords_ar": [
+    "فاتورة",
+    "إيصال"
+   ],
+   "file": "lucide/receipt.svg"
+  },
+  {
+   "name": "redo-2",
+   "category": "actions",
+   "rtl": "mirror",
+   "keywords_en": [
+    "redo"
+   ],
+   "keywords_ar": [
+    "إعادة"
+   ],
+   "file": "lucide/redo-2.svg"
+  },
+  {
+   "name": "refresh-cw",
+   "category": "actions",
+   "rtl": "keep",
+   "keywords_en": [
+    "arrows",
+    "circular",
+    "reload",
+    "rotate",
+    "sync"
+   ],
+   "keywords_ar": [
+    "تحديث"
+   ],
+   "file": "lucide/refresh-cw.svg"
+  },
+  {
+   "name": "reply",
+   "category": "actions",
+   "rtl": "mirror",
+   "keywords_en": [
+    "email",
+    "respond"
+   ],
+   "keywords_ar": [
+    "رد"
+   ],
+   "file": "lucide/reply.svg"
+  },
+  {
+   "name": "rotate-ccw",
+   "category": "actions",
+   "rtl": "keep",
+   "keywords_en": [
+    "arrow",
+    "counter-clockwise",
+    "left",
+    "reload",
+    "rerun",
+    "reset",
+    "restart"
+   ],
+   "keywords_ar": [
+    "إعادة",
+    "ضبط"
+   ],
+   "file": "lucide/rotate-ccw.svg"
+  },
+  {
+   "name": "rotate-ccw-clock",
+   "category": "time",
+   "rtl": "keep",
+   "keywords_en": [
+    "ccw",
+    "changelog",
+    "past",
+    "recent",
+    "release notes",
+    "time machine",
+    "timeline",
+    "version"
+   ],
+   "keywords_ar": [
+    "السجل"
+   ],
+   "file": "lucide/rotate-ccw-clock.svg"
+  },
+  {
+   "name": "scan-line",
+   "category": "actions",
+   "rtl": "keep",
+   "keywords_en": [
+    "barcode",
+    "buy",
+    "cart",
+    "product",
+    "purchase",
+    "scan",
+    "till",
+    "transaction"
+   ],
+   "keywords_ar": [
+    "مسح",
+    "ضوئي"
+   ],
+   "file": "lucide/scan-line.svg"
+  },
+  {
+   "name": "search",
+   "category": "actions",
+   "rtl": "keep",
+   "keywords_en": [
+    "enlarge",
+    "find"
+   ],
+   "keywords_ar": [
+    "بحث"
+   ],
+   "file": "lucide/search.svg"
+  },
+  {
+   "name": "send",
+   "category": "actions",
+   "rtl": "mirror",
+   "keywords_en": [
+    "email",
+    "mail",
+    "message",
+    "paper aeroplane",
+    "paper airplane",
+    "submit"
+   ],
+   "keywords_ar": [
+    "إرسال"
+   ],
+   "file": "lucide/send.svg"
+  },
+  {
+   "name": "settings",
+   "category": "actions",
+   "rtl": "keep",
+   "keywords_en": [
+    "gear",
+    "preferences"
+   ],
+   "keywords_ar": [
+    "الإعدادات"
+   ],
+   "file": "lucide/settings.svg"
+  },
+  {
+   "name": "share-2",
+   "category": "actions",
+   "rtl": "keep",
+   "keywords_en": [
+    "share"
+   ],
+   "keywords_ar": [
+    "مشاركة"
+   ],
+   "file": "lucide/share-2.svg"
+  },
+  {
+   "name": "shield-check",
+   "category": "status",
+   "rtl": "keep",
+   "keywords_en": [
+    "active",
+    "blocked",
+    "defended",
+    "guarded",
+    "prevented",
+    "protected",
+    "secure",
+    "secured"
+   ],
+   "keywords_ar": [
+    "حماية"
+   ],
+   "file": "lucide/shield-check.svg"
+  },
+  {
+   "name": "shopping-bag",
+   "category": "commerce",
+   "rtl": "keep",
+   "keywords_en": [
+    "bag",
+    "cart",
+    "ecommerce",
+    "purchase",
+    "store"
+   ],
+   "keywords_ar": [
+    "حقيبة",
+    "متجر"
+   ],
+   "file": "lucide/shopping-bag.svg"
+  },
+  {
+   "name": "shopping-cart",
+   "category": "commerce",
+   "rtl": "mirror",
+   "keywords_en": [
+    "basket",
+    "cart",
+    "e-commerce",
+    "purchase",
+    "store",
+    "trolley"
+   ],
+   "keywords_ar": [
+    "السلة"
+   ],
+   "file": "lucide/shopping-cart.svg"
+  },
+  {
+   "name": "signature",
+   "category": "files",
+   "rtl": "keep",
+   "keywords_en": [
+    "autograph",
+    "contract",
+    "format",
+    "handwriting",
+    "input",
+    "sign",
+    "text"
+   ],
+   "keywords_ar": [
+    "توقيع"
+   ],
+   "file": "lucide/signature.svg"
+  },
+  {
+   "name": "skip-back",
+   "category": "media",
+   "rtl": "keep",
+   "keywords_en": [
+    "arrow",
+    "music",
+    "previous",
+    "track"
+   ],
+   "keywords_ar": [
+    "السابق"
+   ],
+   "file": "lucide/skip-back.svg"
+  },
+  {
+   "name": "skip-forward",
+   "category": "media",
+   "rtl": "keep",
+   "keywords_en": [
+    "arrow",
+    "music",
+    "next",
+    "skip",
+    "track"
+   ],
+   "keywords_ar": [
+    "التالي"
+   ],
+   "file": "lucide/skip-forward.svg"
+  },
+  {
+   "name": "sliders-horizontal",
+   "category": "actions",
+   "rtl": "keep",
+   "keywords_en": [
+    "adjust",
+    "controls",
+    "filters",
+    "options",
+    "settings"
+   ],
+   "keywords_ar": [
+    "خيارات",
+    "ضبط"
+   ],
+   "file": "lucide/sliders-horizontal.svg"
+  },
+  {
+   "name": "smartphone",
+   "category": "devices",
+   "rtl": "keep",
+   "keywords_en": [
+    "cellphone",
+    "device",
+    "display",
+    "mobile",
+    "phone",
+    "screen"
+   ],
+   "keywords_ar": [
+    "جوال"
+   ],
+   "file": "lucide/smartphone.svg"
+  },
+  {
+   "name": "star",
+   "category": "places",
+   "rtl": "keep",
+   "keywords_en": [
+    "favorite",
+    "rating"
+   ],
+   "keywords_ar": [
+    "مفضلة",
+    "تقييم"
+   ],
+   "file": "lucide/star.svg"
+  },
+  {
+   "name": "star-half",
+   "category": "places",
+   "rtl": "mirror",
+   "keywords_en": [
+    "half",
+    "rating"
+   ],
+   "keywords_ar": [
+    "نصف",
+    "نجمة"
+   ],
+   "file": "lucide/star-half.svg"
+  },
+  {
+   "name": "store",
+   "category": "commerce",
+   "rtl": "keep",
+   "keywords_en": [
+    "boutique",
+    "building",
+    "sell",
+    "shop",
+    "stand",
+    "supermarket"
+   ],
+   "keywords_ar": [
+    "متجر"
+   ],
+   "file": "lucide/store.svg"
+  },
+  {
+   "name": "sun",
+   "category": "places",
+   "rtl": "keep",
+   "keywords_en": [
+    "brightness",
+    "day",
+    "light",
+    "mode",
+    "summer",
+    "weather"
+   ],
+   "keywords_ar": [
+    "شمس",
+    "نهار"
+   ],
+   "file": "lucide/sun.svg"
+  },
+  {
+   "name": "sunrise",
+   "category": "places",
+   "rtl": "keep",
+   "keywords_en": [
+    "day",
+    "fajr",
+    "morning",
+    "sunrise",
+    "time",
+    "weather"
+   ],
+   "keywords_ar": [
+    "شروق",
+    "فجر"
+   ],
+   "file": "lucide/sunrise.svg"
+  },
+  {
+   "name": "sunset",
+   "category": "places",
+   "rtl": "keep",
+   "keywords_en": [
+    "evening",
+    "maghrib",
+    "night",
+    "sunset",
+    "time",
+    "weather"
+   ],
+   "keywords_ar": [
+    "غروب",
+    "مغرب"
+   ],
+   "file": "lucide/sunset.svg"
+  },
+  {
+   "name": "table",
+   "category": "data",
+   "rtl": "keep",
+   "keywords_en": [
+    "csv",
+    "excel",
+    "grid",
+    "spreadsheet",
+    "table",
+    "xls",
+    "xlsx"
+   ],
+   "keywords_ar": [
+    "جدول"
+   ],
+   "file": "lucide/table.svg"
+  },
+  {
+   "name": "tag",
+   "category": "commerce",
+   "rtl": "keep",
+   "keywords_en": [
+    "badge",
+    "label",
+    "mark",
+    "price",
+    "sell",
+    "selling",
+    "ticket"
+   ],
+   "keywords_ar": [
+    "سعر",
+    "وسم"
+   ],
+   "file": "lucide/tag.svg"
+  },
+  {
+   "name": "ticket-percent",
+   "category": "commerce",
+   "rtl": "keep",
+   "keywords_en": [
+    "book",
+    "coupon",
+    "discount",
+    "purchase"
+   ],
+   "keywords_ar": [
+    "كوبون",
+    "خصم"
+   ],
+   "file": "lucide/ticket-percent.svg"
+  },
+  {
+   "name": "timer",
+   "category": "time",
+   "rtl": "keep",
+   "keywords_en": [
+    "countdown",
+    "stopwatch"
+   ],
+   "keywords_ar": [
+    "مؤقت"
+   ],
+   "file": "lucide/timer.svg"
+  },
+  {
+   "name": "trash",
+   "category": "actions",
+   "rtl": "keep",
+   "keywords_en": [
+    "bin",
+    "cleanup",
+    "delete",
+    "deletion",
+    "empty",
+    "garbage",
+    "junk",
+    "remove"
+   ],
+   "keywords_ar": [
+    "حذف"
+   ],
+   "file": "lucide/trash.svg"
+  },
+  {
+   "name": "trending-down",
+   "category": "data",
+   "rtl": "keep",
+   "keywords_en": [
+    "decline",
+    "decrease"
+   ],
+   "keywords_ar": [
+    "انخفاض"
+   ],
+   "file": "lucide/trending-down.svg"
+  },
+  {
+   "name": "trending-up",
+   "category": "data",
+   "rtl": "keep",
+   "keywords_en": [
+    "growth",
+    "increase"
+   ],
+   "keywords_ar": [
+    "ارتفاع",
+    "نمو"
+   ],
+   "file": "lucide/trending-up.svg"
+  },
+  {
+   "name": "triangle-exclamation-point",
+   "category": "status",
+   "rtl": "keep",
+   "keywords_en": [
+    "caution",
+    "linter",
+    "warning"
+   ],
+   "keywords_ar": [
+    "تحذير"
+   ],
+   "file": "lucide/triangle-exclamation-point.svg"
+  },
+  {
+   "name": "truck",
+   "category": "commerce",
+   "rtl": "mirror",
+   "keywords_en": [
+    "delivery",
+    "haulage",
+    "lorry",
+    "shipping",
+    "van"
+   ],
+   "keywords_ar": [
+    "شحن",
+    "توصيل"
+   ],
+   "file": "lucide/truck.svg"
+  },
+  {
+   "name": "type",
+   "category": "files",
+   "rtl": "keep",
+   "keywords_en": [
+    "font",
+    "text"
+   ],
+   "keywords_ar": [
+    "خط",
+    "نص"
+   ],
+   "file": "lucide/type.svg"
+  },
+  {
+   "name": "undo-2",
+   "category": "actions",
+   "rtl": "mirror",
+   "keywords_en": [
+    "back",
+    "direction",
+    "return",
+    "reverse",
+    "revert",
+    "u-turn",
+    "undo"
+   ],
+   "keywords_ar": [
+    "تراجع"
+   ],
+   "file": "lucide/undo-2.svg"
+  },
+  {
+   "name": "upload",
+   "category": "actions",
+   "rtl": "keep",
+   "keywords_en": [
+    "file",
+    "import"
+   ],
+   "keywords_ar": [
+    "رفع"
+   ],
+   "file": "lucide/upload.svg"
+  },
+  {
+   "name": "user",
+   "category": "people",
+   "rtl": "keep",
+   "keywords_en": [
+    "account",
+    "profile"
+   ],
+   "keywords_ar": [
+    "المستخدم",
+    "حساب"
+   ],
+   "file": "lucide/user.svg"
+  },
+  {
+   "name": "user-plus",
+   "category": "people",
+   "rtl": "keep",
+   "keywords_en": [
+    "add",
+    "follow",
+    "invitation",
+    "invite",
+    "subscribe"
+   ],
+   "keywords_ar": [
+    "دعوة",
+    "إضافة"
+   ],
+   "file": "lucide/user-plus.svg"
+  },
+  {
+   "name": "user-round-check",
+   "category": "people",
+   "rtl": "keep",
+   "keywords_en": [
+    "approved",
+    "followed",
+    "member",
+    "subscribed"
+   ],
+   "keywords_ar": [
+    "عضو",
+    "موثق"
+   ],
+   "file": "lucide/user-round-check.svg"
+  },
+  {
+   "name": "users",
+   "category": "people",
+   "rtl": "keep",
+   "keywords_en": [
+    "group",
+    "team"
+   ],
+   "keywords_ar": [
+    "فريق",
+    "مجموعة"
+   ],
+   "file": "lucide/users.svg"
+  },
+  {
+   "name": "video",
+   "category": "communication",
+   "rtl": "keep",
+   "keywords_en": [
+    "call",
+    "camcorder",
+    "camera",
+    "film",
+    "motion picture",
+    "movie",
+    "recording",
+    "video"
+   ],
+   "keywords_ar": [
+    "مكالمة",
+    "فيديو"
+   ],
+   "file": "lucide/video.svg"
+  },
+  {
+   "name": "volume-2",
+   "category": "media",
+   "rtl": "mirror",
+   "keywords_en": [
+    "on",
+    "sound"
+   ],
+   "keywords_ar": [
+    "الصوت"
+   ],
+   "file": "lucide/volume-2.svg"
+  },
+  {
+   "name": "volume-x",
+   "category": "media",
+   "rtl": "mirror",
+   "keywords_en": [
+    "mute"
+   ],
+   "keywords_ar": [
+    "كتم"
+   ],
+   "file": "lucide/volume-x.svg"
+  },
+  {
+   "name": "wallet",
+   "category": "finance",
+   "rtl": "keep",
+   "keywords_en": [
+    "balance",
+    "budget",
+    "finance",
+    "money",
+    "pocket",
+    "wallet"
+   ],
+   "keywords_ar": [
+    "محفظة",
+    "رصيد"
+   ],
+   "file": "lucide/wallet.svg"
+  },
+  {
+   "name": "wifi",
+   "category": "devices",
+   "rtl": "keep",
+   "keywords_en": [
+    "connection",
+    "network",
+    "online",
+    "signal",
+    "wireless"
+   ],
+   "keywords_ar": [
+    "شبكة",
+    "متصل"
+   ],
+   "file": "lucide/wifi.svg"
+  },
+  {
+   "name": "wifi-off",
+   "category": "status",
+   "rtl": "keep",
+   "keywords_en": [
+    "disconnected",
+    "offline"
+   ],
+   "keywords_ar": [
+    "غير",
+    "متصل"
+   ],
+   "file": "lucide/wifi-off.svg"
+  },
+  {
+   "name": "x",
+   "category": "actions",
+   "rtl": "keep",
+   "keywords_en": [
+    "close",
+    "dismiss",
+    "math",
+    "multiplication",
+    "multiply"
+   ],
+   "keywords_ar": [
+    "إغلاق",
+    "إلغاء"
+   ],
+   "file": "lucide/x.svg"
+  },
+  {
+   "name": "zoom-in",
+   "category": "actions",
+   "rtl": "keep",
+   "keywords_en": [
+    "magnify",
+    "magnifying glass"
+   ],
+   "keywords_ar": [
+    "تكبير"
+   ],
+   "file": "lucide/zoom-in.svg"
+  },
+  {
+   "name": "zoom-out",
+   "category": "actions",
+   "rtl": "keep",
+   "keywords_en": [
+    "magnifying glass",
+    "reduce"
+   ],
+   "keywords_ar": [
+    "تصغير"
+   ],
+   "file": "lucide/zoom-out.svg"
+  }
+ ]
+}

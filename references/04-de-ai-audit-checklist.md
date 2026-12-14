@@ -1,12 +1,12 @@
 # 04 — De-AI Audit Checklist, P0–P2 Triage & Stress Tests
 
-## 1. The 12 "AI-Generated Slop" Telltales (And Fixes)
+## 1. The 13 "AI-Generated Slop" Telltales (And Fixes)
 | # | AI Slop Symptom | Mandatory Fix |
 |---|---|---|
 | 1 | Purple→blue gradients & decorative glowing hero blobs | Flat, deliberate single accent (`10%`); put color in the actual product UI |
 | 2 | 3 identical feature cards (rounded icon box + heading + 2 lines) | Break symmetry with Bento (`2fr 1fr`), 1 hero metric + 3 secondary, or real product preview |
 | 3 | Nested cards inside cards (`card > card > card`) | Flatten hierarchy with spacing, hairline `1px` borders, or subtle surface steps |
-| 4 | Emoji used as UI icons (`🚀 ✨ 🔥`) | Single consistent open-source vector icon set with uniform stroke weight |
+| 4 | Emoji used as UI icons (`🚀 ✨ 🔥`) | Single consistent open-source vector icon set with uniform stroke weight (the bundled Lucide subset in `icons/`, see `icons/README.md`) |
 | 5 | Heavy uniform drop shadows (`16px` / `25%` black) on everything | Shadows ONLY on truly floating layers; 2-layer subtle elevation elsewhere |
 | 6 | Multiple competing Primary buttons on one screen | Exactly **1 Primary CTA** per view; demote secondary actions to outline or text link |
 | 7 | Generic copy & fake stats (`10K+ users`, `99.9%`, `Welcome back, Jordan`) | Specific outcome headline (fails competitor-swap test), real named proof, date ranges + sparklines |
@@ -15,6 +15,7 @@
 | 10 | Decorative section numbers (`01. 02.`), eyebrows above every heading, arrows on every button | Strip non-functional ornament; keep numbers only for genuine sequential steps |
 | 11 | Bouncy/springy entrance animations on every block | Smooth ease-out (`cubic-bezier(.16,1,.3,1)`), no bounce; fast & calm settling |
 | 12 | Gray text on colored backgrounds or `opacity: 0.5` disabled buttons | Use dark/light high-contrast ink (`≥ 4.5:1`) and explicit semantic state tokens |
+| 13 | Model default taste: the same look whatever the brief (warm cream background + serif display + terracotta accent, or Inter + slate + `rounded-2xl` on everything, or dark mode + neon accent) | Derive the palette, type and radius from the product, audience and brand before styling; if the result could ship for an unrelated product unchanged, pick a different direction from `06` or the board |
 
 ## 2. P0 / P1 / P2 Redesign Audit Protocol
 When auditing an existing UI before redesigning, classify every finding by severity:

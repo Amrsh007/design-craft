@@ -159,7 +159,8 @@ def _base_css(sys_obj: dict) -> str:
     }}
     table.dc-tbl {{ width: 100%; border-collapse: collapse; font-size: 13px; }}
     table.dc-tbl th, table.dc-tbl td {{ padding: 12px 10px; border-bottom: 1px solid var(--line); text-align: start; }}
-    table.dc-tbl th {{ color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; }}
+    table.dc-tbl th {{ color: var(--muted); font-size: 11px; }}
+    :lang(en) table.dc-tbl th {{ text-transform: uppercase; letter-spacing: 0.05em; }}
 
     .spec-drawer {{
       position: fixed; inset-block: 0; inset-inline-end: 0; width: min(460px, 95vw);

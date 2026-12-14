@@ -5,10 +5,11 @@ Deterministic validator for the design-craft skill AND generated UI/HTML/CSS fil
 Usage:
   python validate_ui.py --skill                      # Validate skill engineering standards
   python validate_ui.py --ui path/to/file.html       # Audit an HTML/CSS UI file against design-craft rules
-  python validate_ui.py --all                        # Validate skill + showcase pages + showcase/demos
+  python validate_ui.py --all                        # Validate skill + showcase pages, demos and Arabic demos
 
 The UI audit also measures WCAG 2 contrast for the :root colour tokens (and every
 [data-theme=...] override) and the declared heights of buttons, links, tabs and fields.
+Pages with lang="ar" or dir="rtl" also get the RTL checks from references/07-arabic-rtl.md §10.
 """
 
 import argparse
@@ -254,6 +255,74 @@ def check_tap_targets(css: str, markup: str) -> list[dict]:
     return [{"level": "WARN", "check": "Tap targets", "detail": f"Under {TAP_TARGET_MIN}px: {listed}{more}"}]
 
 
+
+# ---------------------------------------------------------------------------------------------
+# Arabic / RTL checks (references/07-arabic-rtl.md §10), for pages whose <html> is Arabic or RTL
+# ---------------------------------------------------------------------------------------------
+HTML_TAG_RE = re.compile(r"<html\b([^>]*)>", re.I)
+CSS_RULE_RE = re.compile(r"([^{}]+)\{([^{}]*)\}")
+PHYSICAL_PROP_RE = re.compile(
+    r"(?:^|;)\s*(?:(?:margin|padding|border)-(?:left|right)(?:-[a-z]+)?|left|right|"
+    r"border-(?:top|bottom)-(?:left|right)-radius)\s*:"
+    r"|(?:^|;)\s*(?:text-align|float|clear)\s*:\s*(?:left|right)\b",
+    re.I,
+)
+TRACKING_RE = re.compile(r"(?:^|;)\s*letter-spacing\s*:\s*(?!0(?:\.0+)?(?:em|px|rem)?\s*(?:;|$)|normal)[^;]+", re.I)
+UPPERCASE_RE = re.compile(r"(?:^|;)\s*text-transform\s*:\s*uppercase", re.I)
+MIRROR_RE = re.compile(r"scaleX\(\s*-1\s*\)|scale\(\s*-1\s*,\s*1\s*\)", re.I)
+# Selectors that already say which direction or script they are for are left alone.
+SCOPED_SELECTOR_RE = re.compile(r"\[dir|:dir\(|:lang\((?!ar)|\[lang=\"?(?!ar)", re.I)
+ICON_SELECTOR_RE = re.compile(r"icon|svg|chevron|arrow|caret|flip|mirror", re.I)
+
+
+def _html_attrs(content: str) -> tuple[str, str]:
+    m = HTML_TAG_RE.search(content)
+    attrs = m.group(1) if m else ""
+    lang = re.search(r"\blang=[\"']?([\w-]+)", attrs, re.I)
+    direction = re.search(r"\bdir=[\"']?(\w+)", attrs, re.I)
+    return (lang.group(1).lower() if lang else ""), (direction.group(1).lower() if direction else "")
+
+
+def check_rtl(content: str, css: str) -> list[dict]:
+    lang, direction = _html_attrs(content)
+    if not (lang.startswith("ar") or direction == "rtl"):
+        return []
+    issues = []
+    if lang and direction:
+        issues.append({"level": "PASS", "check": "RTL root attributes", "detail": f'lang="{lang}" dir="{direction}"'})
+    elif lang.startswith("ar"):
+        issues.append({"level": "FAIL", "check": "RTL root attributes", "detail": 'lang="ar" without dir="rtl": layout stays left-to-right'})
+    else:
+        issues.append({"level": "WARN", "check": "RTL root attributes", "detail": 'dir="rtl" without lang: fonts, voice and :lang() rules miss Arabic'})
+
+    physical, tracking, uppercase, mirrored = [], [], [], []
+    for selector, body in CSS_RULE_RE.findall(css):
+        sel = " ".join(selector.split())
+        if sel.startswith("@") or ":root" in sel or SCOPED_SELECTOR_RE.search(sel):
+            continue
+        if PHYSICAL_PROP_RE.search(body):
+            physical.append(sel)
+        if TRACKING_RE.search(body):
+            tracking.append(sel)
+        if UPPERCASE_RE.search(body):
+            uppercase.append(sel)
+        if MIRROR_RE.search(body) and not ICON_SELECTOR_RE.search(sel):
+            mirrored.append(sel)
+
+    def report(name, hits, fix):
+        if hits:
+            sample = ", ".join(hits[:3]) + (" …" if len(hits) > 3 else "")
+            issues.append({"level": "WARN", "check": name, "detail": f"{len(hits)} rule(s): {sample}; {fix}"})
+        else:
+            issues.append({"level": "PASS", "check": name, "detail": "Clean"})
+
+    report("RTL logical properties", physical, "use margin-inline-*, inset-inline-*, text-align: start")
+    report("Arabic letter-spacing", tracking, "connected Arabic letters take no tracking; scope it to :lang(en)")
+    report("Arabic uppercase", uppercase, "Arabic has no case; scope uppercase to :lang(en)")
+    report("RTL mirroring scope", mirrored, "flip direction icons only, never containers")
+    return issues
+
+
 def validate_skill() -> list[dict]:
     issues = []
     skill_md = SKILL_ROOT / "SKILL.md"
@@ -299,13 +368,38 @@ def validate_skill() -> list[dict]:
             issues.append({"level": "PASS", "check": "description has no workflow leaks", "detail": "Clean"})
 
     # Check referenced files exist
-    for rel in re.findall(r"`((?:references|templates|scripts|showcase|platforms)/[^`\s,]+)`", body):
+    for rel in re.findall(r"`((?:references|templates|scripts|showcase|platforms|icons)/[^`\s,]+)`", body):
         if not (SKILL_ROOT / rel).exists():
             issues.append({"level": "FAIL", "check": f"Link {rel}", "detail": "File does not exist"})
         else:
             issues.append({"level": "PASS", "check": f"Link {rel}", "detail": "Exists"})
 
+    issues.append(check_icon_set())
     return issues
+
+
+def check_icon_set() -> dict:
+    """Every icon in icons/manifest.json exists, has a valid rtl flag, and the licence ships with it."""
+    icon_root = SKILL_ROOT / "icons"
+    manifest_path = icon_root / "manifest.json"
+    if not manifest_path.exists():
+        return {"level": "WARN", "check": "Icon set", "detail": "icons/manifest.json not found"}
+    problems = []
+    if not (icon_root / "LICENSE-lucide.txt").exists():
+        problems.append("LICENSE-lucide.txt missing")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    for entry in manifest.get("icons", []):
+        if not (icon_root / entry.get("file", "")).exists():
+            problems.append(f"{entry.get('name')}: file missing")
+        if entry.get("rtl") not in ("mirror", "keep"):
+            problems.append(f"{entry.get('name')}: rtl must be mirror or keep")
+        if not entry.get("keywords_ar"):
+            problems.append(f"{entry.get('name')}: no Arabic keywords")
+    if problems:
+        return {"level": "FAIL", "check": "Icon set", "detail": "; ".join(problems[:5])}
+    count = len(manifest.get("icons", []))
+    mirrored = sum(1 for e in manifest["icons"] if e["rtl"] == "mirror")
+    return {"level": "PASS", "check": "Icon set", "detail": f"{count} icons, {mirrored} flip in RTL, licence present"}
 
 
 # Patterns that must never ship in this public repository.
@@ -442,6 +536,9 @@ def audit_ui_file(path: Path) -> list[dict]:
     issues.extend(check_contrast(css_all))
     issues.extend(check_tap_targets(css_all, markup))
 
+    # 13. Arabic / RTL rules (only for pages whose <html> is Arabic or RTL).
+    issues.extend(check_rtl(content, css_all))
+
     return issues
 
 
@@ -473,7 +570,7 @@ def main():
     parser = argparse.ArgumentParser(description="Deterministic validator for design-craft skill and UI files")
     parser.add_argument("--skill", action="store_true", help="Validate SKILL.md and skill folder")
     parser.add_argument("--ui", type=str, help="Audit a specific HTML/CSS file")
-    parser.add_argument("--all", action="store_true", help="Validate skill, showcase/*.html and showcase/demos/*.html")
+    parser.add_argument("--all", action="store_true", help="Validate skill, showcase/*.html, showcase/demos/*.html and showcase/arabic/*.html")
     args = parser.parse_args()
 
     total_fails = 0
@@ -486,8 +583,9 @@ def main():
     if args.all:
         showcase_dir = SKILL_ROOT / "showcase"
         if showcase_dir.exists():
-            # Hub pages + the 35 multi-page demos.
-            pages = sorted(showcase_dir.glob("*.html")) + sorted((showcase_dir / "demos").glob("*.html"))
+            # Hub pages, the 35 multi-page demos and the Arabic-first demos.
+            pages = (sorted(showcase_dir.glob("*.html")) + sorted((showcase_dir / "demos").glob("*.html"))
+                     + sorted((showcase_dir / "arabic").glob("*.html")))
             print()
             for page in pages:
                 rel = page.relative_to(showcase_dir).as_posix()

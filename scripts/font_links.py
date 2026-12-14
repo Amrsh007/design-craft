@@ -20,6 +20,8 @@ FONT_CDN = "https://fonts.googleapis.com/css2"
 
 FONT_WEIGHTS = {
     "Albert Sans": (400, 500, 600, 700, 800),
+    "Almarai": (400, 700, 800),
+    "Amiri": (400, 700),
     "Archivo": (400, 500, 600, 700, 800),
     "Bricolage Grotesque": (400, 500, 600, 700, 800),
     "DM Sans": (400, 500, 600, 700, 800),
@@ -38,10 +40,14 @@ FONT_WEIGHTS = {
     "Literata": (400, 500, 600, 700, 800),
     "Manrope": (400, 500, 600, 700, 800),
     "Newsreader": (400, 500, 600, 700, 800),
+    "Noto Kufi Arabic": (400, 500, 600, 700, 800),
+    "Noto Naskh Arabic": (400, 500, 600, 700),
+    "Noto Sans Arabic": (400, 500, 600, 700, 800),
     "Nunito": (400, 500, 600, 700, 800),
     "Onest": (400, 500, 600, 700, 800),
     "Plus Jakarta Sans": (400, 500, 600, 700, 800),
     "Public Sans": (400, 500, 600, 700, 800),
+    "Readex Pro": (400, 500, 600, 700),
     "Red Hat Display": (400, 500, 600, 700, 800),
     "Red Hat Text": (400, 500, 600, 700),
     "Schibsted Grotesk": (400, 500, 600, 700, 800),

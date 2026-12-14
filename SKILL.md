@@ -10,7 +10,7 @@ description: UI/UX design engineering for apps, websites, desktop software, dash
 - **Escape Hatch:** If the user wants speed or brevity, skip exploration and output the deliverable.
 
 ## Activation & Language Gate
-- Auto-activates on full design or explicit **redesign** tasks in any domain (apps, websites, desktop, dashboards, components, icons, branding).
+- Auto-activates on full design or explicit **redesign** tasks in any domain.
 - Skip small isolated tweaks unless called via `/design-craft`.
 - **Language:** Match the user's language. Ask *Arabic, English, or Bilingual?* only when unclear.
 - **With `vibe-kit`:** this skill owns visual design; vibe-kit owns engineering and store review.
@@ -23,18 +23,19 @@ description: UI/UX design engineering for apps, websites, desktop software, dash
 5. **Audit:** Run the De-AI checklist and deterministic check (`scripts/validate_ui.py`).
 
 ## Environment Modes
-- **Tool-enabled:** Deliver the requested code/spec first, build a board only for step 2, and verify with `validate_ui.py`. Run scripts from this skill's folder: `python3 <skill-dir>/scripts/<name>.py`.
+- **Tool-enabled:** Deliver the code/spec first, a board only for step 2, then verify with `validate_ui.py`. Run scripts as `python3 <skill-dir>/scripts/<name>.py`.
 - **Tool-less (any chat model):** Start with the ready deliverable and a self-contained HTML/CSS preview.
 
 ## Progressive Disclosure (load only when needed)
 | Need | File |
 |---|---|
-| Optical math, concentric radius, grids, RTL | `references/01-geometry-optical-math.md` |
+| Optical math, concentric radius, grids | `references/01-geometry-optical-math.md` |
 | Color, OKLCH, WCAG, dark mode, type | `references/02-color-type-darkmode.md` |
 | Motion, states, touch & a11y | `references/03-motion-states-a11y.md` |
 | De-AI checklist, P0–P2 audit | `references/04-de-ai-audit-checklist.md` |
 | Apps, Web, Desktop, Dashboards, Icons, Print | `references/05-domains-apps-web-desktop-icons.md` |
-| 35 original style systems (tokens & specs) | `references/06-style-systems-index.md`, `references/catalog-data.json` |
-| Bilingual output templates | `templates/design-deliverable-ar.md`, `-en.md` |
-| `DESIGN.md` export | `scripts/export_design_md.py`, `templates/design-md-template.md` |
-| HTML showcase & redesign generator | `scripts/build_showcase.py`, `scripts/generate_design_board.py` |
+| 35 style systems (tokens & specs) | `references/06-style-systems-index.md`, `references/catalog-data.json` |
+| Arabic & RTL: bidi, digits, fonts, mirroring | `references/07-arabic-rtl.md` |
+| Icon set (Lucide, RTL flags) | `icons/manifest.json`, `scripts/icons.py` |
+| Templates: deliverables, `DESIGN.md` | `templates/design-deliverable-ar.md`, `-en.md`, `templates/design-md-template.md` |
+| Showcase & redesign generator | `scripts/build_showcase.py`, `scripts/generate_design_board.py` |

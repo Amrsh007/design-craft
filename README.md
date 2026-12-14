@@ -2,11 +2,11 @@
 
 # Design Craft (`design-craft`)
 
-**A UI/UX design engineering skill for AI agents, with 35 original multi-page design systems (175 live pages), a redesign board generator and a deterministic UI auditor.**
+**A UI/UX design engineering skill for AI agents, with 35 original multi-page design systems (175 live pages), 4 Arabic-first product demos, a 168-icon Lucide set with RTL flags, a redesign board generator and a deterministic UI auditor.**
 
 [**Live Showcase**](https://amrsh007.github.io/design-craft/) · [English](#why-design-craft) · [Screenshots](#visual-showcase) · [Installation](#installation) · [العربية](#arabic)
 
-`35 systems` · `175 live pages` · `350-word core` · `English LTR + Arabic RTL` · `MIT License`
+`35 systems` · `175 live pages` · `4 Arabic-first demos` · `168 icons` · `350-word core` · `English LTR + Arabic RTL` · `MIT License`
 
 <br />
 
@@ -86,8 +86,9 @@ Most AI design skills are one long prompt of style opinions. `design-craft` keep
 | **Live interactive systems** | Text descriptions only | **35 multi-page HTML systems (`175` live pages)** |
 | **Concrete rules** | Adjectives ("clean", "modern") | Concentric radii, 4/8pt grids, 60/30/10 palettes, motion timings, tap targets, WCAG contrast |
 | **Pre-code exploration** | Jumps straight into one UI | **HTML redesign direction board** ranked against the product brief |
-| **Deterministic verification** | None | **`scripts/validate_ui.py`** catches raw hex leaks, emoji icons, missing focus/motion/hover guards, WCAG contrast failures in the colour tokens and tap targets under 44px |
-| **Bilingual RTL/LTR** | English only or broken RTL | **English LTR and Arabic RTL** on every page and demo |
+| **Deterministic verification** | None | **`scripts/validate_ui.py`** catches raw hex leaks, emoji icons, missing focus/motion/hover guards, WCAG contrast failures in the colour tokens, tap targets under 44px, and on Arabic pages physical left/right properties, tracking or caps on Arabic text and mirrored containers |
+| **Bilingual RTL/LTR** | English only or broken RTL | **English LTR and Arabic RTL** on every page and demo, plus an Arabic reference (bidi isolation, digits, Hijri dates, Arabic fonts, mirroring, forms) and 4 Arabic-first demos |
+| **Icons** | Emoji or "use any icon library" | **168 Lucide icons (ISC)** with Arabic keywords and an RTL mirror flag per icon, plus `scripts/icons.py` |
 | **Exports** | Copy-paste snippets | **CSS `:root`, design-token JSON, Tailwind config, multi-page HTML** |
 
 ---
@@ -100,7 +101,6 @@ Most AI design skills are one long prompt of style opinions. `design-craft` keep
 |---|---|
 | **Agent skills CLI** | `npx skills add Amrsh007/design-craft` |
 | **Antigravity** | Copy this folder to `~/.gemini/config/skills/design-craft` |
-| **Claude Code** | Copy this folder to `~/.claude/skills/design-craft` |
 | **OpenAI Codex** | Copy this folder to `~/.codex/skills/design-craft` |
 | **Cursor** | Copy `platforms/cursor-rule.mdc` to `.cursor/rules/design-craft.mdc` |
 | **ChatGPT / Gemini** | Paste `platforms/system-prompt-en.md` or `platforms/system-prompt-ar.md` into the custom instructions |
@@ -118,19 +118,23 @@ python3 scripts/generate_design_board.py --title "Sample Wallet" --brief "Arabic
 # 2) Audit any generated HTML/CSS file against the design-craft guardrails
 python3 scripts/validate_ui.py --ui board.html
 
-# 3) Audit the skill, the showcase pages and all 35 demos
+# 3) Audit the skill, the showcase pages, the 35 demos and the Arabic demos
 python3 scripts/validate_ui.py --all
 
-# 4) Rebuild the showcase (8 category pages, the generator and the 35 demos)
+# 4) Rebuild the showcase (8 category pages, the generator, the 35 demos and the Arabic demos)
 python3 scripts/build_showcase.py
 
 # 5) Export a chosen style as DESIGN.md for coding agents, then lint it
 python3 scripts/export_design_md.py --list
 python3 scripts/export_design_md.py --style ember-paper --out DESIGN.md
 npx @google/design.md lint DESIGN.md
+
+# 6) Find an icon (English or Arabic) and print inline SVG with the RTL class
+python3 scripts/icons.py search cart
+python3 scripts/icons.py svg shopping-cart --size 20 --label "السلة"
 ```
 
-When the skill is installed elsewhere, run the scripts from its folder, e.g. `python3 ~/.claude/skills/design-craft/scripts/validate_ui.py --all` (on Windows use `py`). Python 3.10 or newer, standard library only.
+When the skill is installed elsewhere, run the scripts from its folder, e.g. `python3 ~/.gemini/config/skills/design-craft/scripts/validate_ui.py --all` (on Windows use `py`). Python 3.10 or newer, standard library only.
 
 ---
 
@@ -148,20 +152,27 @@ design-craft/
 ├── SKILL.md                             # 350-word core + 36-word activation description
 ├── docs/screenshots/                    # Screenshots of the showcase and demos
 ├── references/
-│   ├── 01-geometry-optical-math.md      # Concentric radii, 4/8pt grids, optical offsets, RTL
+│   ├── 01-geometry-optical-math.md      # Concentric radii, 4/8pt grids, optical offsets, RTL basics
 │   ├── 02-color-type-darkmode.md        # 60/30/10, tinted neutrals, OKLCH, WCAG, typography
 │   ├── 03-motion-states-a11y.md         # Curves, springs, full state matrix, touch & a11y
 │   ├── 04-de-ai-audit-checklist.md      # AI-slop telltales, P0–P2 audit, stress tests
 │   ├── 05-domains-apps-web-desktop-icons.md
 │   ├── 06-style-systems-index.md        # Index of the 35 original style systems
+│   ├── 07-arabic-rtl.md                 # Bidi, digits, Hijri dates, Arabic type, mirroring, forms, stress data
 │   └── catalog-data.json                # Tokens and engineering specs of the 35 systems
 ├── showcase/                            # Static HTML showcase, generated
 │   ├── index.html + 7 category pages    # The Style Library
 │   ├── generator.html                   # 4-page design generator & token exporter
-│   └── demos/*.html                     # 35 multi-page interactive systems (175 live pages)
+│   ├── demos/*.html                     # 35 multi-page interactive systems (175 live pages)
+│   └── arabic/*.html                    # 4 Arabic-first demos: dashboard, gov service, store, prayer app
+├── icons/
+│   ├── lucide/*.svg                     # 168 Lucide icons (ISC licence in LICENSE-lucide.txt)
+│   └── manifest.json                    # Category, EN/AR keywords and RTL mirror flag per icon
 ├── scripts/
 │   ├── build_showcase.py                # Builds showcase/ from catalog-data.json
 │   ├── full_demos.py                    # Writes the 35 demos
+│   ├── arabic_demos.py                  # Writes the Arabic-first demos
+│   ├── icons.py                         # Searches the icon set, prints inline SVG
 │   ├── generate_design_board.py         # Redesign direction boards
 │   ├── font_links.py                    # Google Fonts links for the generated pages
 │   ├── export_design_md.py              # Exports a style system as DESIGN.md
@@ -169,7 +180,7 @@ design-craft/
 ├── templates/                           # Bilingual deliverable templates (EN + AR) + DESIGN.md template
 ├── platforms/                           # Cursor rule + tool-less ChatGPT/Gemini system prompts
 └── .github/workflows/
-    ├── validate.yml                     # Runs the validator and DESIGN.md export on every push and PR
+    ├── validate.yml                     # Validator, showcase freshness check and DESIGN.md export on every push and PR
     └── pages.yml                        # Deploys showcase/ to GitHub Pages on every push to main
 ```
 
@@ -181,13 +192,16 @@ design-craft/
 
 ## نبذة بالعربية (`design-craft`)
 
-مهارة لهندسة تصميم الواجهات تعمل مع أي نموذج أو وكيل ذكاء اصطناعي: وكلاء البرمجة (`Antigravity`, `Claude Code`, `Codex`, `Cursor` وغيرها) ومنصات الدردشة (`ChatGPT`, `Gemini` وغيرها)، وكل ما فيها عمل أصلي مكتوب لها (**رخصة MIT**).
+مهارة لهندسة تصميم الواجهات تعمل مع أي نموذج أو وكيل ذكاء اصطناعي: وكلاء البرمجة (`Antigravity`, `Codex`, `Cursor` وغيرها) ومنصات الدردشة (`ChatGPT`, `Gemini` وغيرها)، وكل ما فيها عمل أصلي مكتوب لها (**رخصة MIT**).
 
 **المعرض المباشر:** [https://amrsh007.github.io/design-craft/](https://amrsh007.github.io/design-craft/)
 
 - **نواة خفيفة (`SKILL.md`):** `350` كلمة فقط، تتفعّل تلقائياً لمهام التصميم الكامل وإعادة التصميم وتتخطّى التعديلات الصغيرة، مع دعم كامل للعربية (`RTL`) والإنجليزية (`LTR`).
 - **35 نظام تصميم أصلي متعدد الصفحات (`175` صفحة تفاعلية):** تطبيقات الجوال والمواقع ولوحات التحكم وبرامج سطح المكتب والمكوّنات والهويات والأيقونات والحركة، مع تصدير فوري لمتغيرات `CSS` ورموز التصميم `JSON` وإعدادات `Tailwind`.
 - **أدوات حتمية:** مولّد لوحات مقارنة لإعادة التصميم (`scripts/generate_design_board.py`) وسكربت فحص للواجهات (`scripts/validate_ui.py`) يكشف الألوان الخام خارج `:root` وأيقونات الإيموجي وغياب حالات التركيز وتقليل الحركة، ويقيس تباين ألوان الـ tokens حسب WCAG وأهداف اللمس الأصغر من 44px.
+- **مرجع عربي كامل (`references/07-arabic-rtl.md`):** عزل الأرقام والرموز اللاتينية داخل النص العربي، الأرقام الغربية والهندية، التاريخ الهجري، الخطوط العربية المفتوحة ونسب أحجامها، ما يُعكس وما لا يُعكس، النماذج والبحث، وبيانات اختبار عربية. والفاحص يكشف تلقائياً `left`/`right` وتباعد الأحرف والأحرف الكبيرة على النص العربي.
+- **4 نماذج عربية أولاً (`showcase/arabic/`):** لوحة تحكم اشتراكات، خدمة حكومية لتجديد الهوية، متجر، وتطبيق مواقيت صلاة وأذكار بالأرقام الهندية.
+- **أيقونات:** `168` أيقونة من `Lucide` (رخصة `ISC`) بكلمات بحث عربية وإنجليزية وعلامة لكل أيقونة تقول هل تُعكس في الواجهة العربية، مع `scripts/icons.py`.
 - **تصدير `DESIGN.md`:** يحوّل النمط المختار إلى ملف `DESIGN.md` بصيغة Google القابلة للفحص (`scripts/export_design_md.py`) ليبقى مرجع الرموز ثابتاً بين الجلسات.
 - **العمل مع [`vibe-kit`](https://github.com/Amrsh007/vibe-kit):** عند تثبيت المهارتين تتولى `design-craft` التصميم البصري، وتتولى `vibe-kit` الهندسة ومراجعة المتاجر والإطلاق.
 
