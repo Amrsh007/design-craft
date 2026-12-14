@@ -95,6 +95,19 @@ TEXT_CONTRAST_PAIRS = [
     ("--code-ink", "--code-bg", 4.5, "code text"),
 ]
 UI_CONTRAST_MIN = 3.0  # focus rings, UI borders and icons (WCAG 1.4.11)
+# Quieter text tokens (tags, captions, placeholders) are text too, so they need 4.5:1 as well.
+# They are only checked when the file paints text with them: `color: var(--faint)`.
+TERTIARY_TEXT_RE = re.compile(
+    r"--(?:faint|subtle|tertiary|hint|caption|placeholder|muted-2|text-(?:secondary|tertiary|muted|subtle))(?![\w-])")
+
+
+def tertiary_text_pairs(css: str) -> list[tuple]:
+    """Extra (fg, bg, minimum, role) pairs for quiet text tokens the file uses as a text colour."""
+    used = set()
+    for name in re.findall(r"(?<![\w-])color\s*:\s*var\(\s*(--[\w-]+)", css):
+        if TERTIARY_TEXT_RE.fullmatch(name):
+            used.add(name)
+    return [(name, bg, 4.5, "quiet text") for name in sorted(used) for bg in ("--bg", "--surface")]
 
 
 def parse_color(value: str, tokens: dict, depth: int = 0):
@@ -220,10 +233,11 @@ def check_contrast(css: str) -> list[dict]:
         themes.append((f" [{theme}]", {**root, **override}))
 
     ring = focus_ring_token(css)
+    pairs = TEXT_CONTRAST_PAIRS + tertiary_text_pairs(css)
     fails, warns, checked = [], [], 0
     lowest_lc = None  # (|Lc|, label) of the weakest reading-text pair, for the APCA note
     for theme, tokens in themes:
-        for fg_name, bg_name, minimum, role in TEXT_CONTRAST_PAIRS:
+        for fg_name, bg_name, minimum, role in pairs:
             ratio = _pair_ratio(tokens, fg_name, bg_name) if fg_name in tokens and bg_name in tokens else None
             if ratio is None:
                 continue

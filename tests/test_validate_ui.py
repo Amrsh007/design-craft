@@ -1,6 +1,7 @@
 """Unit tests for validate_ui.py rules. Run: python3 -m unittest discover -s tests"""
 
 import json
+import re
 import subprocess
 import sys
 import unittest
@@ -84,6 +85,16 @@ class ScoreAndApca(unittest.TestCase):
         self.assertIn("lowest APCA Lc", detail)
         self.assertIn("--muted on --bg", detail)
 
+    def test_quiet_text_token_is_checked_only_when_used_as_text(self):
+        tokens = ":root{--bg:#f6f6f4;--surface:#fdfdfc;--ink:#18181a;--muted:#5c5d62;--faint:#a5a7ad}"
+        self.assertEqual(validate_ui.check_contrast(tokens)[0]["level"], "PASS")
+        failing = validate_ui.check_contrast(tokens + ".tag{color:var(--faint)}")[0]
+        self.assertEqual(failing["level"], "FAIL")
+        self.assertIn("--faint on --bg", failing["detail"])
+        self.assertIn("quiet text", failing["detail"])
+        fixed = tokens.replace("#a5a7ad", "#696b72") + ".tag{color:var(--faint)}"
+        self.assertEqual(validate_ui.check_contrast(fixed)[0]["level"], "PASS")
+
 
 class Showcase(unittest.TestCase):
     def test_showcase_pages_have_no_findings(self):
@@ -92,6 +103,14 @@ class Showcase(unittest.TestCase):
         for page in pages:
             bad = [f"{it.get('id')} {it['detail']}" for it in validate_ui.audit_ui_file(page) if it["level"] in ("WARN", "FAIL")]
             self.assertEqual(bad, [], page.name)
+
+    def test_showcase_secondary_text_reaches_apca_60(self):
+        # Every page's weakest --ink/--muted pair, in every theme, stays at APCA Lc 60 or more.
+        for page in validate_ui.collect_ui_paths([str(ROOT / "showcase")]):
+            for item in validate_ui.audit_ui_file(page):
+                found = re.search(r"lowest APCA Lc (\d+) for (\S+ on \S+(?: \[\w+\])?)", item.get("detail", ""))
+                if found:
+                    self.assertGreaterEqual(int(found.group(1)), validate_ui.APCA_MIN_LC, f"{page.name}: {found.group(2)}")
 
 
 if __name__ == "__main__":
