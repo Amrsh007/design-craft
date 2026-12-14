@@ -15,3 +15,6 @@ Start a redesign from what `$ARGUMENTS` (or the project's styles) already uses, 
    for a `:root` block), then replace the draft note with the reason for each choice.
 4. Propose, do not apply: list which near duplicates to merge and which off-grid values to snap, with the
    value each one becomes. Change product files only if the user asks, then run `audit`.
+5. If the extracted colours fail contrast or there are none worth keeping, build a fresh set from the
+   confirmed accent: `python3 <skill-dir>/scripts/palette.py "<accent>" --format report`, and show which
+   tokens it changed and why before using it.

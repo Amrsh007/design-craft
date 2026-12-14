@@ -13,6 +13,8 @@ sys.path.insert(0, str(SCRIPTS))
 
 import export_tokens  # noqa: E402
 import extract_tokens  # noqa: E402
+import palette  # noqa: E402
+import validate_ui  # noqa: E402
 
 
 def run(*args):
@@ -81,6 +83,40 @@ class ExtractTokens(unittest.TestCase):
                 self.assertIn(marker, out.stdout)
         data = json.loads(run(SCRIPTS / "extract_tokens.py", self.FIX, "--format", "json").stdout)
         self.assertEqual(data["files"], 1)
+
+
+class Palette(unittest.TestCase):
+    BRANDS = ["#1F7A6D", "#FACC15", "#7C3AED", "#E11D48", "#000000", "#FFFFFF",
+              "oklch(0.55 0.15 250)", "hsl(30 90% 45%)", "rgb(0, 120, 255)"]
+
+    def test_every_brand_gives_a_passing_set_in_every_scheme(self):
+        for brand in self.BRANDS:
+            sets = palette.build(brand)
+            for scheme in ("attribute", "class", "media"):
+                verdict = validate_ui.check_contrast(palette.to_css(sets, scheme))[0]
+                self.assertEqual(verdict["level"], "PASS", f"{brand} {scheme}: {verdict['detail']}")
+
+    def test_reading_text_and_button_labels_meet_apca(self):
+        for brand in self.BRANDS:
+            for theme, t in palette.build(brand).items():
+                for ground in ("bg", "surface", "surface-2"):
+                    self.assertGreaterEqual(abs(validate_ui.apca_lc(t["ink"], t[ground])), 90, f"{brand} {theme} ink")
+                    self.assertGreaterEqual(abs(validate_ui.apca_lc(t["muted"], t[ground])), 63, f"{brand} {theme} muted")
+                self.assertGreaterEqual(abs(validate_ui.apca_lc(t["accent-ink"], t["accent"])), 60, f"{brand} {theme} label")
+
+    def test_brand_hue_is_kept(self):
+        light = palette.build("#1F7A6D")["light"]
+        self.assertEqual(palette.hexa(light["accent"]), "#1F7A6D")  # already passes, so left alone
+        hue = palette.to_oklch((0x1F, 0x7A, 0x6D))[2]
+        self.assertLess(abs(palette.to_oklch(light["accent-text"])[2] - hue), 4)
+
+    def test_cli(self):
+        out = run(SCRIPTS / "palette.py", "#2F5B8F", "--format", "json")
+        self.assertEqual(out.returncode, 0, out.stderr)
+        data = json.loads(out.stdout)
+        self.assertEqual(sorted(data), ["dark", "light"])
+        self.assertIn("--accent-ink", data["dark"])
+        self.assertEqual(run(SCRIPTS / "palette.py", "not-a-colour").returncode, 2)
 
 
 class StyleSearch(unittest.TestCase):

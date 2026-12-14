@@ -154,6 +154,11 @@ python3 scripts/validate_ui.py --rules
 # 11) Start a redesign from the styles a product already has: roles, drift, off-grid spacing
 python3 scripts/extract_tokens.py src/styles/
 python3 scripts/extract_tokens.py src/ --format design-md --out DESIGN.md
+
+# 12) No palette yet: light and dark tokens from one brand colour, every text pair solved for
+#     WCAG and APCA (hue kept, only lightness moved), then checked by the validator
+python3 scripts/palette.py "#1F7A6D"
+python3 scripts/palette.py "oklch(0.55 0.15 250)" --scheme media --format report
 ```
 
 A finding you mean to keep can be silenced in the file with a reason, for example
@@ -252,6 +257,7 @@ design-craft/
 - **تصدير `DESIGN.md`:** يحوّل النمط المختار إلى ملف `DESIGN.md` بصيغة Google القابلة للفحص (`scripts/export_design_md.py`) ليبقى مرجع الرموز ثابتاً بين الجلسات.
 - **مكتبة أنماط (`showcase/library/`):** حالات الشاشة الست، شاشات شائعة (دخول، تعريف، اشتراك، إعدادات، جدول، نموذج، لوحة أوامر، إشعارات، دفع)، 12 شكلاً لصفحات الهبوط، إطارات أجهزة، قالب لقطات متجر بمقاس 1320×2868، رسوم بيانية بألوان آمنة لعمى الألوان، أنماط سطح المكتب، وشاشة تلفاز تتنقل فيها بالأسهم مع مقاسات كل منصة في `references/10-platform-conventions.md`.
 - **مفاتيح الأسلوب:** الكثافة والحركة والشخصية من 0 إلى 100 في `PRODUCT.md`، وكل قيمة تقابلها رموز محددة (`references/11-style-dials.md`).
+- **لوحة ألوان من لون واحد (`scripts/palette.py`):** تعطيه لون العلامة فيبني tokens كاملة للوضعين الفاتح والداكن، وكل زوج نص فيها ناجح في WCAG و APCA مع الحفاظ على درجة اللون.
 - **تصدير الرموز لمنصات أخرى (`scripts/export_tokens.py`):** `Flutter` و`Qt/PySide6 QSS` و`Jetpack Compose` و`SwiftUI` و`Tailwind 4` ورموز W3C.
 - **أوامر مراجعة (`commands/`):** كتابة `PRODUCT.md`، استخراج الألوان والمسافات من CSS الموجود كمسودة رموز، نقل التصميم إلى منصة أخرى، تحسين نصوص الواجهة، مراجعة بمبادئ نيلسن العشرة، نقد بخمسة محاور، فحص، تلميع، تقوية الحالات، اختبار ببيانات عربية وإنجليزية صعبة، تهدئة، وجرأة أكثر.
 - **فحص بعد كل تعديل وفي CI:** في الوكلاء التي تدعم ذلك يُفحص كل ملف HTML أو CSS بعد كتابته، و`action.yml` يشغّل الفحص على GitHub مع مخرجات SARIF، ولكل قاعدة رقم يمكن تجاهله بسبب مكتوب.
