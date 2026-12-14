@@ -1,0 +1,32 @@
+{
+  "_about": "Worst-case sample values for the stress command. All names and numbers are invented.",
+  "names": {
+    "ar": ["عبدالرحمن بن عبدالعزيز بن محمد آل عبداللطيف", "ع", "مؤسسة الخدمات اللوجستية المتكاملة للتجارة والمقاولات المحدودة"],
+    "en": ["Maximilian Alexander von Hohenberg-Lichtenstein", "Al", "Integrated Logistics, Trading & Contracting Services Holding Ltd."]
+  },
+  "unbroken": {
+    "ar": "والمستشفياتوالمراكزالصحيةوالعياداتالخاصة",
+    "en": "Donaudampfschifffahrtsgesellschaftskapitän",
+    "url": "https://example.com/a/very/long/path/that/never/breaks/on/its/own/and/keeps/going?ref=campaign_2026_q4"
+  },
+  "mixed_bidi": [
+    "طلب رقم #INV-2026-00481 بقيمة 1,250.75 SAR",
+    "حدّث تطبيق iOS 19.2 ثم أعد تشغيل Wi-Fi",
+    "Meeting with سارة at 10:30 (GMT+3)",
+    "البريد: sara.alharbi+invoices@example.co.sa"
+  ],
+  "numbers": {
+    "large": 1234567890.5,
+    "negative": -48250.75,
+    "zero": 0,
+    "percent_over": 312.4,
+    "arabic_indic_sample": "١٢٣٬٤٥٦٫٧٨"
+  },
+  "empty": { "string": "", "list": [], "null": null },
+  "list_lengths": [0, 1, 3, 250],
+  "dates": { "ar": "الأربعاء، 31 ديسمبر 2026", "en": "Wednesday, December 31, 2026" },
+  "buttons": {
+    "ar": ["إرسال طلب الاسترداد والمتابعة إلى الدفع", "حفظ"],
+    "en": ["Submit the refund request and continue to payment", "OK"]
+  }
+}
