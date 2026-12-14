@@ -99,7 +99,7 @@ SHARED_CSS = """
   --surface-2: #EFEFE9;
   --ink: #18181A;
   --muted: #5C5D62;
-  --faint: #84868D;
+  --faint: #696B72;
   --line: #E4E4DE;
   --line-strong: #CECEC6;
   --accent: #1F7A6D;
@@ -126,8 +126,8 @@ SHARED_CSS = """
   --surface: #141417;
   --surface-2: #1C1C20;
   --ink: #EFEFEB;
-  --muted: #9A9AA0;
-  --faint: #6E6F76;
+  --muted: #B9B9BF;
+  --faint: #8A8B92;
   --line: #25252A;
   --line-strong: #37373F;
   --accent: #4FC3B0;

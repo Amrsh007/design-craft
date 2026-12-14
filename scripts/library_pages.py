@@ -29,7 +29,7 @@ FONT_MONO = '"IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace'
 TOKENS_LIGHT = dict(bg="#F5F4F0", surface="#FDFCFA", surface_2="#ECEAE4", ink="#181713", muted="#5A574F",
                     line="#E0DDD5", accent="#2F5B8F", accent_ink="#F6F9FD", accent_text="#2B5585",
                     accent_soft="#E4ECF5", success="#1E6A43", danger="#A8281D", warn="#835700")
-TOKENS_DARK = dict(bg="#101112", surface="#17181A", surface_2="#202225", ink="#ECEBE7", muted="#A3A29C",
+TOKENS_DARK = dict(bg="#101112", surface="#17181A", surface_2="#202225", ink="#ECEBE7", muted="#BCBBB5",
                    line="#2C2E32", accent="#8DB6E8", accent_ink="#0C1A2B", accent_text="#9CC0EC",
                    accent_soft="#1B2735", success="#74CF9C", danger="#FF8D80", warn="#E5B964")
 
