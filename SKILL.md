@@ -16,7 +16,7 @@ description: UI/UX design engineering for apps, websites, desktop software, dash
 - **With `vibe-kit`:** this skill owns visual design; vibe-kit owns engineering and store review.
 
 ## 5-Step Design Workflow
-1. **Frame:** Read `PRODUCT.md` (with dials) if present; state user, one primary action, worst-case state. Ask at most once.
+1. **Frame:** Read `PRODUCT.md` (with dials) if present; state user, one primary action, worst-case state. Ask at most once. Named field: `scripts/sector_brief.py`.
 2. **Explore Visually:** For redesigns or style choice only, generate a 4-direction board with `scripts/generate_design_board.py` (search: `scripts/query_styles.py`).
 3. **Lock Tokens:** Reuse `DESIGN.md` or theme tokens (existing CSS: `scripts/extract_tokens.py`); otherwise define semantic tokens (brand palette: `scripts/palette.py`, modular type scale, `4/8pt` spacing, concentric radii, motion curves) and export with `scripts/export_design_md.py` or `scripts/export_tokens.py` (Flutter, Qt, Compose, SwiftUI, Tailwind). Never scatter raw hex.
 4. **Build Core + Stress:** Design **Home + Busiest Screen** with every state (focus, loading, empty, error, offline, dark, RTL).
@@ -38,8 +38,7 @@ description: UI/UX design engineering for apps, websites, desktop software, dash
 | Arabic & RTL | `references/07-arabic-rtl.md` |
 | Icons: sizes, RTL, Lucide, app icons | `references/08-icon-system.md` |
 | Platform targets, desktop, TV | `references/10-platform-conventions.md` |
-| Style dials | `references/11-style-dials.md` |
-| Native CSS over scripts | `references/12-modern-css.md` |
+| Style dials; native CSS | `references/11-style-dials.md`, `references/12-modern-css.md` |
+| Sector references | `references/13-site-database.md`, `references/14-sector-intelligence.md` |
 | States, screens, landing, charts, frames | `references/09-patterns-screens.md`, `showcase/library/` |
-| Review and workflow commands | `commands/` |
-| Templates | `templates/` |
+| Commands, templates | `commands/`, `templates/` |

@@ -2,11 +2,11 @@
 
 # Design Craft (`design-craft`)
 
-**A UI/UX design engineering skill for AI agents, with 35 original multi-page design systems (175 live pages), 4 Arabic-first product demos, a pattern library, a 277-icon Lucide set with RTL flags, token exports for web, Flutter, Qt, Compose and SwiftUI, and a deterministic UI auditor that runs in CI and after every edit.**
+**A UI/UX design engineering skill for AI agents, with 35 original multi-page design systems (175 live pages), 4 Arabic-first product demos, a pattern library, a 277-icon Lucide set with RTL flags, token exports for web, Flutter, Qt, Compose and SwiftUI, and a database of 100 real websites in 14 sectors with tokens measured from their published design systems, and a deterministic UI auditor that runs in CI and after every edit.**
 
 [**Live Showcase**](https://amrsh007.github.io/design-craft/) · [English](#why-design-craft) · [Screenshots](#visual-showcase) · [Installation](#installation) · [العربية](#arabic)
 
-`35 systems` · `175 live pages` · `4 Arabic-first demos` · `10 pattern pages` · `277 icons` · `28 audit rules` · `350-word core` · `English LTR + Arabic RTL` · `MIT License`
+`35 systems` · `175 live pages` · `4 Arabic-first demos` · `10 pattern pages` · `277 icons` · `100 reference sites` · `28 audit rules` · `350-word core` · `English LTR + Arabic RTL` · `MIT License`
 
 <br />
 
@@ -22,7 +22,7 @@
 
 ---
 
-> **Original work.** Every design system, token set, demo page, screenshot and script in this repository was written for `design-craft`. Fonts named in the systems are open-licensed families or the platform's own system font. The open-licensed ones load from the Google Fonts CDN with `display=swap`, so offline pages fall back to the system fonts in each stack. No external images, videos or media are used.
+> **Original work.** Every design system, token set, demo page, screenshot and script in this repository was written for `design-craft`. Fonts named in the systems are open-licensed families or the platform's own system font. The open-licensed ones load from the Google Fonts CDN with `display=swap`, so offline pages fall back to the system fonts in each stack. No external images, videos or media are used. The site database in `data/` keeps only URLs, our own descriptions and numbers measured from third-party design-system packages (each pinned by version, sha512 and licence in `data/sources/packages.lock.json`); it stores no third-party screenshots, logos, icons, fonts or images.
 
 ---
 
@@ -163,6 +163,21 @@ python3 scripts/extract_tokens.py src/ --format design-md --out DESIGN.md
 #     WCAG and APCA (hue kept, only lightness moved), then checked by the validator
 python3 scripts/palette.py "#1F7A6D"
 python3 scripts/palette.py "oklch(0.55 0.15 250)" --scheme media --format report
+
+# 13) Real-site references: search, compare and rank the 100-site database
+python3 scripts/sitedb.py validate
+python3 scripts/sitedb.py search --sector health --geometry soft
+python3 scripts/sitedb.py search --brief "تطبيق مواعيد مستشفى"
+python3 scripts/sitedb.py compare nhs va-gov
+python3 scripts/sitedb.py sector space
+
+# 14) From a request to three original directions, using the sector's measured references
+python3 scripts/sector_brief.py "hospital appointment booking app"
+python3 scripts/sector_brief.py "تطبيق لنادي كرة قدم" --lang ar --html brief.html
+
+# 15) Icons by subject area (18 areas, Arabic and English names)
+python3 scripts/icons.py domains
+python3 scripts/icons.py list --domain medical
 ```
 
 A finding you mean to keep can be silenced in the file with a reason, for example
@@ -195,6 +210,18 @@ When the skill is installed elsewhere, run the scripts from its folder, e.g. `py
 
 ---
 
+## Site Design Database and Design Intelligence
+
+- **100 real websites in 14 sectors** (`data/sites/`): sports, media, health, industry, engineering, science, earth science, space, technology, finance, education, government, commerce and culture, each with sources, a reason it was picked in Arabic and English, and its public design system when it has one.
+- **How deep each one goes, said plainly:** 46 are *measured* from their published npm design-system packages at a locked version (colours and their contrast, type families and sizes, scale ratio, spacing, radius, shadow, motion, breakpoints); 46 have their home page structure read as text (navigation, sections, features, languages); 8 could not be read (a block, robots.txt, a CAPTCHA or a script-only page) and say so. Nothing was guessed and no block was bypassed.
+- **Confidence on every value:** `Verified`, `Measured`, `Inferred` or `Unavailable`. Scores use the weights from the brief, but visual quality, UX and performance need a live review, so a site is scored only on the points that could be checked and never gets a made-up total out of 100.
+- **`scripts/sitedb.py`** (standard library): `validate`, `build` (SQLite index), `search` with 14 filters and nearest-colour search, `show`, `compare`, `rank`, `sector`, `icons`, `export`, `report`, `measure` and `check-links`. Method and limits: [`references/13-site-database.md`](references/13-site-database.md).
+- **`scripts/sector_brief.py`**: reads a request in Arabic or English, picks the sector, lists the best references, sums up what their measured systems share, and builds three original directions whose brand hues stay at least 20° away from every reference accent, with light and dark tokens that pass the auditor. Workflow: [`references/14-sector-intelligence.md`](references/14-sector-intelligence.md).
+- **Design intelligence pages** (`showcase/intelligence/`): a site directory, industry library, design-systems explorer, colour, type, geometry, components, icons and motion explorers, galleries of original dashboard, science, medical, industrial, sports and Arabic samples, a comparison tool and one report per site, all with filters and in light and dark.
+- **Optional local captures:** `scripts/capture_site.py` uses Playwright when it is installed, reads robots.txt first and writes only to the ignored `local-captures/` folder.
+
+---
+
 ## Pairing with `vibe-kit`
 
 [`vibe-kit`](https://github.com/Amrsh007/vibe-kit) is a companion skill for app engineering, security, AI cost, store review and launch. With both installed, `design-craft` owns visual design and exports the chosen style as `DESIGN.md`; `vibe-kit` reads that file and keeps only its store-review UI gates and motion limits.
@@ -216,12 +243,23 @@ design-craft/
 │   ├── 05-domains-apps-web-desktop-icons.md
 │   ├── 06-style-systems-index.md        # Index of the 35 original style systems
 │   ├── 07-arabic-rtl.md                 # Bidi, digits, Hijri dates, Arabic type, mirroring, forms, stress data
+│   ├── 13-site-database.md              # The 100-site database: method, confidence, scores, sitedb commands
+│   ├── 14-sector-intelligence.md        # From a request to sector references and original directions
 │   └── catalog-data.json                # Tokens and engineering specs of the 35 systems
 ├── showcase/                            # Static HTML showcase, generated
 │   ├── index.html + 7 category pages    # The Style Library
 │   ├── generator.html                   # 4-page design generator & token exporter
 │   ├── demos/*.html                     # 35 multi-page interactive systems (175 live pages)
-│   └── arabic/*.html                    # 4 Arabic-first demos: dashboard, gov service, store, prayer app
+│   ├── arabic/*.html                    # 4 Arabic-first demos: dashboard, gov service, store, prayer app
+│   └── intelligence/*.html              # 12 design intelligence pages: directory, explorers, galleries, reports
+├── data/
+│   ├── sites/<sector>/*.json            # 100 sites with sources and analysis depth
+│   ├── measurements/*.json              # Tokens measured from 46 published design-system packages
+│   ├── pages/*.json                     # Home page structure of 54 sites (or why it was unavailable)
+│   ├── sources/                         # Measured packages and their lock file (version, sha512, licence)
+│   ├── schema/*.schema.json             # JSON Schemas for sites, measurements, pages and captures
+│   ├── taxonomy.json, sectors.json      # Sectors, confidence labels, 18 icon subject areas, sector guidance
+│   └── reports/                         # Generated coverage and score tables
 ├── icons/
 │   ├── lucide/*.svg                     # 277 Lucide icons (ISC licence in LICENSE-lucide.txt)
 │   └── manifest.json                    # Category, EN/AR keywords and RTL mirror flag per icon
@@ -229,7 +267,11 @@ design-craft/
 │   ├── build_showcase.py                # Builds showcase/ from catalog-data.json
 │   ├── full_demos.py                    # Writes the 35 demos
 │   ├── arabic_demos.py                  # Writes the Arabic-first demos
-│   ├── icons.py                         # Searches the icon set, prints inline SVG
+│   ├── icons.py                         # Searches the icon set by word or subject area, prints inline SVG
+│   ├── sitedb.py + dbkit/               # Site database: validate, search, compare, rank, measure, report
+│   ├── sector_brief.py                  # Sector references and three original directions from a request
+│   ├── intelligence_pages.py            # Writes showcase/intelligence/
+│   ├── capture_site.py                  # Optional Playwright captures to the ignored local-captures/
 │   ├── generate_design_board.py         # Redesign direction boards
 │   ├── font_links.py                    # Google Fonts links for the generated pages
 │   ├── export_design_md.py              # Exports a style system as DESIGN.md
@@ -258,6 +300,8 @@ design-craft/
 - **أدوات حتمية:** مولّد لوحات مقارنة لإعادة التصميم (`scripts/generate_design_board.py`) وسكربت فحص للواجهات (`scripts/validate_ui.py`) يكشف الألوان الخام خارج `:root` وأيقونات الإيموجي وغياب حالات التركيز وتقليل الحركة، ويقيس تباين ألوان الـ tokens حسب WCAG وأهداف اللمس الأصغر من 44px.
 - **مرجع عربي كامل (`references/07-arabic-rtl.md`):** عزل الأرقام والرموز اللاتينية داخل النص العربي، الأرقام الغربية والهندية، التاريخ الهجري، الخطوط العربية المفتوحة ونسب أحجامها، ما يُعكس وما لا يُعكس، النماذج والبحث، وبيانات اختبار عربية. والفاحص يكشف تلقائياً `left`/`right` وتباعد الأحرف والأحرف الكبيرة على النص العربي.
 - **4 نماذج عربية أولاً (`showcase/arabic/`):** لوحة تحكم اشتراكات، خدمة حكومية لتجديد الهوية، متجر، وتطبيق مواقيت صلاة وأذكار بالأرقام الهندية.
+- **قاعدة بيانات تصميم لـ100 موقع حقيقي في 14 قطاعاً (`data/`):** 46 موقعاً قِيست من حزم أنظمة تصميمها المنشورة بنسخ مقفلة (ألوان وتباين وخطوط ومسافات وزوايا وحركة)، و46 قُرئت بنية صفحتها الرئيسية، و8 لم نصل إليها فسُجّلت "غير متاحة" مع السبب. لكل قيمة درجة ثقة، ولا درجة مخترعة من 100. الأداة `scripts/sitedb.py` تبحث وتقارن وترتب (`references/13-site-database.md`).
+- **موجز القطاع (`scripts/sector_brief.py`):** تكتب طلبك بالعربية أو الإنجليزية فيحدد القطاع ويختار المراجع ويلخّص ما تشترك فيه، ثم يبني ثلاثة اتجاهات أصلية بألوان بعيدة عن ألوان المراجع وناجحة في الفحص (`references/14-sector-intelligence.md`). وصفحات `showcase/intelligence/` تعرض الدليل والمستكشفات والمعارض والتقارير.
 - **أيقونات:** `277` أيقونة من `Lucide` في 18 مجالاً (رخصة `ISC`) بكلمات بحث عربية وإنجليزية وعلامة لكل أيقونة تقول هل تُعكس في الواجهة العربية، مع `scripts/icons.py`.
 - **تصدير `DESIGN.md`:** يحوّل النمط المختار إلى ملف `DESIGN.md` بصيغة Google القابلة للفحص (`scripts/export_design_md.py`) ليبقى مرجع الرموز ثابتاً بين الجلسات، ومع `--brand` و`--mode` تُبنى ألوانه من لون علامتك للوضع الفاتح أو الداكن.
 - **مكتبة أنماط (`showcase/library/`):** حالات الشاشة الست، شاشات شائعة (دخول، تعريف، اشتراك، إعدادات، جدول، نموذج، لوحة أوامر، إشعارات، دفع)، 12 شكلاً لصفحات الهبوط، إطارات أجهزة، قالب لقطات متجر بمقاس 1320×2868، رسوم بيانية بألوان آمنة لعمى الألوان، أنماط سطح المكتب، نوافذ وقوائم أصلية بـ dialog وpopover وdetails دون مكتبة، وشاشة تلفاز تتنقل فيها بالأسهم مع مقاسات كل منصة في `references/10-platform-conventions.md`.
@@ -275,7 +319,7 @@ design-craft/
 
 ## Changelog
 
-What changed in each version is in [CHANGELOG.md](./CHANGELOG.md). The current version is 1.4.0.
+What changed in each version is in [CHANGELOG.md](./CHANGELOG.md). The current version is 1.5.0.
 
 ## License
 
