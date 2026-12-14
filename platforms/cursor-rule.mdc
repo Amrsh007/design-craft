@@ -13,3 +13,4 @@ alwaysApply: false
   3. Lock semantic `:root` CSS tokens first (zero raw hex leaks outside `:root`, 60/30/10 tinted palette, 4/8pt spacing, concentric radii).
   4. Build **Home + Busiest Screen** with all mandatory states (`loading`, `empty`, `error`, `offline`, `dark`, `responsive 360–440pt`, `RTL` logical properties, `@media (hover: hover)`, `:focus-visible`, `prefers-reduced-motion`).
   5. Audit generated HTML/CSS with `python scripts/validate_ui.py --ui <file.html>`.
+  6. For Arabic or bilingual UI, read `references/07-arabic-rtl.md`; for icons, use the Lucide subset in `icons/` (`python scripts/icons.py search <word>`).

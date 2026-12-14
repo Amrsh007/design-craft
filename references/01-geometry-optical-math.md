@@ -53,6 +53,7 @@ Inner and outer corners should share the same center to avoid pinched or bloated
   - Use `100dvh` (not `100vh`) on mobile; `tabular-nums` for live numbers/prices/timers.
 
 ## 5. Arabic & RTL Geometry Rules
+The basics below; `07-arabic-rtl.md` has bidi isolation, digits and dates, Arabic fonts, the full mirror table, forms and stress data.
 - **Logical Properties Everywhere:** Use `margin-inline`, `padding-inline`, `inset-inline-start`, `border-start-start-radius`, `text-align: start` instead of `left`/`right`.
 - **Directional Mirroring:** Flip navigation chevrons, back arrows, progress fills, and hold-to-confirm sweeps in RTL; **do NOT flip** clocks, media play/pause buttons, or checkmarks.
 - **Arabic Typography Adjustment:** Arabic scripts have taller ascenders/descenders and smaller apparent x-height than Latin. Increase Arabic body size by `+1–2px` relative to Latin and set `line-height: 1.65–1.8` (`letter-spacing: 0` — NEVER add positive tracking to connected Arabic glyphs!).
