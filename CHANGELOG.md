@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- **Review fixes:** BBC's type families were missed (template literals) and its colour harmony was claimed with no colours; both fixed, and `sitedb.py validate` now rejects labels that have no measurement behind them (#25).
+- **18 more sites (118 in all):** 11 newly measured design systems from less obvious public sources: GC Design System (Canada), DSFR (France), the Scottish Government, GOV.IE, Nav and Skatteetaten (Norway), British Columbia, the UK Office for National Statistics, the World Food Programme, the DHIS2 health platform and Decathlon's open Vitamin system. USAGov and six museums and libraries, including the Museum of Islamic Art in Doha and the Bibliotheca Alexandrina, have their home page structure (#27).
+- **Sharper measurement:** colours kept as separate channel variables now resolve; status colours are the strong hue, not a pale tint, grey text or a token named for another hue; page background and borders skip status tokens; a measured site with an unread page no longer stops the report; showcase counts come from the data (#27).
+- **Research notes:** `references/15-research-notes.md` cites eight sources read for it, from a Nature Communications paper and WCAG 2.2 to a Leiden PhD thesis on Arabic legibility, with where they disagree and what design-craft does with each (#28).
+- **Cross-sector ideas:** `sector_brief.py --remix culture,sports` or `--seed 7` adds three patterns that real sites in other sectors use and the chosen sector does not, repeatable by seed (#28).
+
 ## 1.5.0
 
 - **Site design database:** 100 real websites in 14 sectors with sources and Arabic and English notes; tokens measured from 46 published design-system packages pinned by version and sha512; home page structure for 46 more; 8 recorded as unavailable with the reason. Every value carries `Verified`, `Measured`, `Inferred` or `Unavailable`, and scores count only the points that could be checked. JSON Schemas, a SQLite index and `scripts/sitedb.py` with validate, search, compare, rank, sector, icons, export, report, measure and link checks, checked in CI (#21).
