@@ -151,7 +151,8 @@ python3 scripts/app_icon_kit.py --svg logo.svg --bg "#1F5D3A" --out icons/ --nam
 python3 scripts/validate_ui.py --ui src/ --format sarif --output design.sarif --strict
 python3 scripts/validate_ui.py --rules
 
-# 11) Start a redesign from the styles a product already has: roles, drift, off-grid spacing
+# 11) Start a redesign from the styles a product already has: roles, drift, off-grid spacing,
+#     and the dark theme's roles kept apart (prefers-color-scheme, data-theme, .dark, light-dark())
 python3 scripts/extract_tokens.py src/styles/
 python3 scripts/extract_tokens.py src/ --format design-md --out DESIGN.md
 
@@ -175,7 +176,7 @@ When the skill is installed elsewhere, run the scripts from its folder, e.g. `py
 - **Pattern library** (`showcase/library/`, rules in `references/09-patterns-screens.md`): screen states, common screens (sign-in, onboarding, paywall, settings, data table, form, command palette, notifications, checkout), 12 landing-page shapes, device frames, a 1320×2868 store-screenshot template with `?export=ar|en`, colour-blind-safe charts, desktop patterns, native overlays (`<dialog>`, `popover` and `<details>` with no library), a TV screen you can drive with the arrow keys (rules in `references/10-platform-conventions.md`) and the icon gallery.
 - **Style dials** (`references/11-style-dials.md`): density, motion and character from 0 to 100 in `PRODUCT.md`, each mapped to the exact tokens it changes, so "calmer" or "bolder" becomes a checkable change.
 - **Native CSS first** (`references/12-modern-css.md`): what the browser now does without a script (container queries, `:has()`, `<dialog>`, popovers, anchor positioning, view transitions, scroll-driven animation, `field-sizing`), each with its Baseline status from December 2026 and a fallback.
-- **Review commands** (`commands/`): `brief` writes `PRODUCT.md` from what the project shows, `extract` turns existing CSS into draft tokens (`scripts/extract_tokens.py`), `adapt` carries a design to another platform, `clarify` rewrites UI copy in Arabic and English, `heuristic` walks Nielsen's ten heuristics, `critique` scores five axes, `audit` lists P0–P2, `polish`, `harden`, `stress` (worst-case Arabic and English data from `templates/stress-data.json`), `quieter` and `bolder`. They read `PRODUCT.md` first (`templates/product-md-template.md`).
+- **Review commands** (`commands/`): `brief` writes `PRODUCT.md` from what the project shows, `extract` turns existing CSS into draft tokens, light and dark (`scripts/extract_tokens.py`), `adapt` carries a design to another platform, `clarify` rewrites UI copy in Arabic and English, `heuristic` walks Nielsen's ten heuristics, `critique` scores five axes, `audit` lists P0–P2, `polish`, `harden`, `stress` (worst-case Arabic and English data from `templates/stress-data.json`), `quieter` and `bolder`. They read `PRODUCT.md` first (`templates/product-md-template.md`).
 - **After-edit check** (`hooks/`): in agents that support edit hooks, every HTML or CSS file the agent writes is audited and the findings go straight back to it.
 - **GitHub Action** (`action.yml`):
 
@@ -261,7 +262,7 @@ design-craft/
 - **CSS الحديث أولاً:** مرجع لما يفعله المتصفح اليوم دون JavaScript (استعلامات الحاويات و`:has()` و`<dialog>` والنوافذ المنبثقة وتثبيت العناصر وانتقالات الصفحات والحركة المرتبطة بالتمرير)، مع حالة الدعم في ديسمبر 2026 وبديل لكل ميزة (`references/12-modern-css.md`).
 - **لوحة ألوان من لون واحد (`scripts/palette.py`):** تعطيه لون العلامة فيبني tokens كاملة للوضعين الفاتح والداكن، وكل زوج نص فيها ناجح في WCAG و APCA مع الحفاظ على درجة اللون.
 - **تصدير الرموز لمنصات أخرى (`scripts/export_tokens.py`):** `Flutter` و`Qt/PySide6 QSS` و`Jetpack Compose` و`SwiftUI` و`Tailwind 4` ورموز W3C.
-- **أوامر مراجعة (`commands/`):** كتابة `PRODUCT.md`، استخراج الألوان والمسافات من CSS الموجود كمسودة رموز، نقل التصميم إلى منصة أخرى، تحسين نصوص الواجهة، مراجعة بمبادئ نيلسن العشرة، نقد بخمسة محاور، فحص، تلميع، تقوية الحالات، اختبار ببيانات عربية وإنجليزية صعبة، تهدئة، وجرأة أكثر.
+- **أوامر مراجعة (`commands/`):** كتابة `PRODUCT.md`، استخراج الألوان والمسافات من CSS الموجود كمسودة رموز (مع ألوان الوضع الداكن على حدة)، نقل التصميم إلى منصة أخرى، تحسين نصوص الواجهة، مراجعة بمبادئ نيلسن العشرة، نقد بخمسة محاور، فحص، تلميع، تقوية الحالات، اختبار ببيانات عربية وإنجليزية صعبة، تهدئة، وجرأة أكثر.
 - **فحص بعد كل تعديل وفي CI:** في الوكلاء التي تدعم ذلك يُفحص كل ملف HTML أو CSS بعد كتابته، و`action.yml` يشغّل الفحص على GitHub مع مخرجات SARIF، ولكل قاعدة رقم يمكن تجاهله بسبب مكتوب.
 - **العمل مع [`vibe-kit`](https://github.com/Amrsh007/vibe-kit):** عند تثبيت المهارتين تتولى `design-craft` التصميم البصري، وتتولى `vibe-kit` الهندسة ومراجعة المتاجر والإطلاق.
 

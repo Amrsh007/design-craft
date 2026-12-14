@@ -84,6 +84,39 @@ class ExtractTokens(unittest.TestCase):
         data = json.loads(run(SCRIPTS / "extract_tokens.py", self.FIX, "--format", "json").stdout)
         self.assertEqual(data["files"], 1)
 
+    def test_dark_theme_is_kept_apart(self):
+        sheets = {
+            "media": ":root{--bg:#FAFAF7;--text:#1B1C1E;--primary:#1F5D3A}"
+                     "@media (prefers-color-scheme: dark){:root{--bg:#111214;--text:#ECEDEE;--primary:#7CC79A}}"
+                     "@media (min-width: 600px){.card{background:#FFFFFF}}",
+            "attribute": "body{background:#F7F7F5;color:#202124}.btn{background:#0B57D0;color:#FFFFFF}"
+                         "[data-theme=\"dark\"] body{background:#121212;color:#E8E8E8}"
+                         "[data-theme=\"dark\"] .btn{background:#A8C7FA;color:#062E6F}",
+            "light-dark": ":root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#0F1012);"
+                          "--ink:light-dark(#111111,#EEEEEE);--accent:light-dark(oklch(0.5 0.15 250),oklch(0.75 0.12 250))}",
+        }
+        expect = {"media": ("#FAFAF7", "#111214", "#1B1C1E", "#ECEDEE"),
+                  "attribute": ("#F7F7F5", "#121212", "#202124", "#E8E8E8"),
+                  "light-dark": ("#FFFFFF", "#0F1012", "#111111", "#EEEEEE")}
+        for how, css in sheets.items():
+            with self.subTest(how=how), tempfile.TemporaryDirectory() as tmp:
+                (Path(tmp) / "a.css").write_text(css, encoding="utf-8")
+                r = extract_tokens.analyse([tmp])
+                bg, dark_bg, ink, dark_ink = expect[how]
+                self.assertEqual(r["dark_mechanism"], how)
+                self.assertEqual((r["roles"]["--bg"], r["dark_roles"]["--bg"]), (bg, dark_bg))
+                self.assertEqual((r["roles"]["--ink"], r["dark_roles"]["--ink"]), (ink, dark_ink))
+                light = {p["hex"] for p in r["palette"]}
+                self.assertNotIn(dark_bg, light)  # dark colours stay out of the light palette
+                out = extract_tokens.to_css(r)
+                self.assertIn({"media": "@media (prefers-color-scheme: dark)", "attribute": '[data-theme="dark"] {',
+                               "light-dark": "@media (prefers-color-scheme: dark)"}[how], out)
+
+    def test_no_dark_rules_means_no_dark_roles(self):
+        r = extract_tokens.analyse([str(self.FIX)])
+        self.assertEqual(r["dark_roles"], {})
+        self.assertNotIn("dark", extract_tokens.to_css(r))
+
 
 class Palette(unittest.TestCase):
     BRANDS = ["#1F7A6D", "#FACC15", "#7C3AED", "#E11D48", "#000000", "#FFFFFF",
