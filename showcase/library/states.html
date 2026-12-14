@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Screen states — design-craft library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap">
+  <style>
+:root {
+  --bg: #F5F4F0;
+  --surface: #FDFCFA;
+  --surface-2: #ECEAE4;
+  --ink: #181713;
+  --muted: #5A574F;
+  --line: #E0DDD5;
+  --accent: #2F5B8F;
+  --accent-ink: #F6F9FD;
+  --accent-text: #2B5585;
+  --accent-soft: #E4ECF5;
+  --success: #1E6A43;
+  --danger: #A8281D;
+  --warn: #835700;
+  --font-ui: "IBM Plex Sans Arabic", "IBM Plex Sans", system-ui, "Segoe UI", Tahoma, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --focus-ring: var(--accent-text);
+  --r-sm: 8px; --r-md: 12px; --r-lg: 16px;
+  --ease: cubic-bezier(.16,1,.3,1);
+}
+[data-theme="dark"] {
+  --bg: #101112;
+  --surface: #17181A;
+  --surface-2: #202225;
+  --ink: #ECEBE7;
+  --muted: #A3A29C;
+  --line: #2C2E32;
+  --accent: #8DB6E8;
+  --accent-ink: #0C1A2B;
+  --accent-text: #9CC0EC;
+  --accent-soft: #1B2735;
+  --success: #74CF9C;
+  --danger: #FF8D80;
+  --warn: #E5B964;
+  --focus-ring: var(--accent);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { color-scheme: light dark; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-ui); font-size: 16px;
+  line-height: 1.65; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { line-height: 1.3; margin: 0; font-weight: 700; }
+h1 { font-size: clamp(24px, 3vw, 32px); } h2 { font-size: 20px; } h3 { font-size: 16px; }
+p { margin: 0; }
+bdi { unicode-bidi: isolate; }
+code, .mono { font-family: var(--font-mono); font-size: 13px; }
+.num { font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+.icon { flex: none; vertical-align: -0.2em; }
+[dir="rtl"] .icon--mirror { transform: scaleX(-1); }
+a { color: var(--accent-text); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: var(--r-sm); }
+.wrap { max-width: 1180px; margin-inline: auto; padding-inline: 24px; }
+.topbar { position: sticky; inset-block-start: 0; z-index: 5; background: var(--surface);
+  border-block-end: 1px solid var(--line); }
+.topbar-inner { display: flex; align-items: center; gap: 10px; min-height: 64px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--ink); text-decoration: none; }
+.brand-mark { display: grid; place-items: center; inline-size: 34px; block-size: 34px; border-radius: 9px;
+  background: var(--accent); color: var(--accent-ink); }
+.spacer { flex: 1; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px;
+  padding-inline: 16px; border-radius: var(--r-md); border: 1px solid var(--line); background: var(--surface);
+  color: var(--ink); font: inherit; font-weight: 600; font-size: 15px; cursor: pointer; text-decoration: none;
+  transition: transform .15s var(--ease), background-color .2s var(--ease); }
+.btn:active { transform: scale(.97); }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn-quiet { background: transparent; border-color: transparent; }
+.btn-danger { color: var(--danger); }
+.icon-btn { inline-size: 44px; min-height: 44px; padding: 0; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px; }
+.page-head { padding-block: 36px 20px; display: grid; gap: 8px; }
+.page-head p { color: var(--muted); max-width: 68ch; }
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.label { font-size: 13px; font-weight: 600; color: var(--muted); }
+.field { display: block; inline-size: 100%; min-height: 44px; padding-inline: 12px; border-radius: var(--r-sm);
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; }
+.field[aria-invalid="true"] { border-color: var(--danger); }
+.hint { font-size: 13px; color: var(--muted); }
+.err { font-size: 13px; color: var(--danger); display: flex; gap: 6px; align-items: center; }
+.badge { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px;
+  font-size: 13px; font-weight: 600; background: var(--surface-2); color: var(--muted); }
+.badge-ok { background: var(--accent-soft); color: var(--accent-text); }
+.foot { padding-block: 32px; color: var(--muted); font-size: 14px; }
+.tiles { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.tile { display: grid; gap: 6px; padding: 18px; border-radius: var(--r-lg); border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink); text-decoration: none; }
+.tile .icon { color: var(--accent-text); }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { background: var(--surface-2); }
+  .btn-primary:hover { background: var(--accent); filter: brightness(1.08); }
+  .tile:hover { border-color: var(--accent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+.stack { display: grid; gap: 28px; }
+.mock-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); align-items: start; }
+.mock { display: grid; gap: 14px; padding: 20px; border-radius: var(--r-lg); border: 1px solid var(--line);
+  background: var(--surface); }
+.mock-head { display: grid; gap: 2px; padding-block-end: 12px; border-block-end: 1px solid var(--line); }
+.mock-head strong { font-size: 15px; }
+.mock-head span { font-size: 13px; color: var(--muted); }
+.state { display: grid; justify-items: center; text-align: center; gap: 10px; padding: 24px 12px; }
+.state-icon { display: grid; place-items: center; inline-size: 56px; block-size: 56px; border-radius: 16px;
+  background: var(--accent-soft); color: var(--accent-text); }
+.state-icon.bad { background: var(--surface-2); color: var(--danger); }
+.state p { color: var(--muted); max-inline-size: 34ch; }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.row.end { justify-content: flex-end; }
+.banner { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: var(--r-md);
+  background: var(--surface-2); color: var(--ink); font-size: 14px; }
+.banner .icon { color: var(--warn); }
+.banner.ok .icon { color: var(--success); }
+.sk { display: block; block-size: 12px; border-radius: 6px; background: var(--surface-2);
+  animation: skPulse 1.4s ease-in-out infinite; }
+.sk.lg { block-size: 18px; inline-size: 60%; } .sk.md { inline-size: 85%; } .sk.sm { inline-size: 40%; }
+.sk-avatar { inline-size: 40px; block-size: 40px; border-radius: 50%; background: var(--surface-2); flex: none;
+  animation: skPulse 1.4s ease-in-out infinite; }
+@keyframes skPulse { 50% { opacity: .55; } }
+.field-group { display: grid; gap: 6px; }
+.list { display: grid; }
+.list-row { display: flex; align-items: center; gap: 12px; min-height: 52px; padding-inline: 4px;
+  border-block-end: 1px solid var(--line); }
+.list-row:last-child { border-block-end: 0; }
+.list-row .grow { flex: 1; display: grid; }
+.list-row small { color: var(--muted); font-size: 13px; }
+.switch { position: relative; inline-size: 52px; min-height: 44px; border: 0; background: none; cursor: pointer; padding: 0; }
+.switch::before { content: ""; position: absolute; inset-inline: 0; inset-block-start: 10px; block-size: 24px;
+  border-radius: 999px; background: var(--line); transition: background-color .2s var(--ease); }
+.switch::after { content: ""; position: absolute; inset-block-start: 13px; inset-inline-start: 3px; inline-size: 18px;
+  block-size: 18px; border-radius: 50%; background: var(--surface); transition: transform .2s var(--ease); }
+.switch[aria-checked="true"]::before { background: var(--accent); }
+.switch[aria-checked="true"]::after { transform: translateX(calc(28px * var(--dir))); }
+html[dir="ltr"] { --dir: 1; } html[dir="rtl"] { --dir: -1; }
+.plans { display: grid; gap: 10px; }
+.plan { display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: var(--r-md);
+  border: 1px solid var(--line); cursor: pointer; min-height: 56px; }
+.plan:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.plan .grow { flex: 1; display: grid; }
+.price-main { font-size: 20px; font-weight: 700; }
+.fine { font-size: 13px; color: var(--muted); }
+.dots { display: flex; gap: 6px; justify-content: center; }
+.dots span { inline-size: 8px; block-size: 8px; border-radius: 50%; background: var(--line); }
+.dots span[aria-current="step"] { inline-size: 22px; border-radius: 4px; background: var(--accent); }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-md); }
+table.data { inline-size: 100%; border-collapse: collapse; font-size: 14px; }
+table.data th { position: sticky; inset-block-start: 0; background: var(--surface-2); color: var(--muted);
+  font-weight: 600; text-align: start; padding: 10px 12px; }
+table.data td { padding: 12px; border-block-start: 1px solid var(--line); }
+table.data .n { text-align: end; font-variant-numeric: tabular-nums; }
+.palette { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: var(--bg); }
+.palette-input { display: flex; align-items: center; gap: 10px; padding-inline: 14px; min-height: 52px;
+  border-block-end: 1px solid var(--line); color: var(--muted); }
+.palette-item { display: flex; align-items: center; gap: 10px; padding-inline: 14px; min-height: 44px; }
+.palette-item[aria-selected="true"] { background: var(--accent-soft); color: var(--accent-text); }
+.palette-item .grow { flex: 1; }
+kbd { font-family: var(--font-mono); font-size: 12px; padding: 1px 6px; border-radius: 5px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--muted); }
+.unread { inline-size: 8px; block-size: 8px; border-radius: 50%; background: var(--accent); flex: none; }
+.sum-row { display: flex; justify-content: space-between; padding-block: 6px; font-size: 15px; }
+.sum-row.total { font-weight: 700; font-size: 17px; border-block-start: 1px solid var(--line); padding-block-start: 12px; }
+.full { inline-size: 100%; }
+@media (prefers-reduced-motion: reduce) { .sk, .sk-avatar { animation: none; } }
+
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html"><span class="brand-mark"><svg class="icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></span><span data-ar="مكتبة design-craft" data-en="design-craft library">مكتبة design-craft</span></a>
+      <span class="spacer"></span>
+      <a class="btn btn-quiet" href="index.html"><svg class="icon icon--mirror" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg><span data-ar="المكتبة" data-en="Library">المكتبة</span></a>
+      <button type="button" class="btn" onclick="toggleLang()"><svg class="icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg><span data-ar="English" data-en="العربية">English</span></button>
+      <button type="button" class="btn icon-btn" onclick="toggleTheme()" aria-label="Toggle dark mode"><svg class="icon" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="page-head">
+      <h1 data-ar="حالات الشاشة" data-en="Screen states">حالات الشاشة</h1>
+      <p data-ar="الحالات الست التي تُنسى غالباً. صمّمها مع الشاشة لا بعدها." data-en="The six states that usually get forgotten. Design them with the screen, not after it.">الحالات الست التي تُنسى غالباً. صمّمها مع الشاشة لا بعدها.</p>
+    </div>
+<div class="mock-grid"><article class="mock"><div class="mock-head"><strong data-ar="فارغ" data-en="Empty">فارغ</strong><span data-ar="سطر عن الفائدة وزر واحد يصنع أول عنصر." data-en="One line on the benefit and one button that makes the first item.">سطر عن الفائدة وزر واحد يصنع أول عنصر.</span></div><div class="state"><span class="state-icon"><svg class="icon" aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg></span><h3 data-ar="لا توجد مشاريع بعد" data-en="No projects yet">لا توجد مشاريع بعد</h3><p data-ar="أنشئ أول مشروع لتتابع المهام والمواعيد في مكان واحد." data-en="Create your first project to keep tasks and dates in one place.">أنشئ أول مشروع لتتابع المهام والمواعيد في مكان واحد.</p><div class="row"><button type="button" class="btn btn-primary"><svg class="icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg><span data-ar="مشروع جديد" data-en="New project">مشروع جديد</span></button><button type="button" class="btn btn-quiet"><span data-ar="جرّب بمثال" data-en="Try a sample">جرّب بمثال</span></button></div></div></article><article class="mock"><div class="mock-head"><strong data-ar="خطأ" data-en="Error">خطأ</strong><span data-ar="ماذا حدث، وما الذي يصلحه، وزر إعادة المحاولة." data-en="What happened, what fixes it, and a retry button.">ماذا حدث، وما الذي يصلحه، وزر إعادة المحاولة.</span></div><div class="state"><span class="state-icon bad"><svg class="icon" aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></svg></span><h3 data-ar="تعذّر تحميل الفواتير" data-en="Couldn’t load invoices">تعذّر تحميل الفواتير</h3><p data-ar="الخادم لم يرد خلال 10 ثوانٍ. بياناتك محفوظة؛ أعد المحاولة بعد لحظات." data-en="The server didn’t answer within 10 seconds. Your data is safe; try again in a moment.">الخادم لم يرد خلال 10 ثوانٍ. بياناتك محفوظة؛ أعد المحاولة بعد لحظات.</p><div class="row"><button type="button" class="btn btn-primary"><svg class="icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg><span data-ar="أعد المحاولة" data-en="Try again">أعد المحاولة</span></button><button type="button" class="btn btn-quiet"><span data-ar="حالة الخدمة" data-en="Service status">حالة الخدمة</span></button></div></div></article><article class="mock"><div class="mock-head"><strong data-ar="بلا اتصال" data-en="Offline">بلا اتصال</strong><span data-ar="شريط واضح، والعمل يستمر، وما يُرسل لاحقاً مذكور." data-en="A clear banner, work continues, and what will sync later is named.">شريط واضح، والعمل يستمر، وما يُرسل لاحقاً مذكور.</span></div><div class="banner"><svg class="icon" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h.01"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/><path d="M5 12.859a10 10 0 0 1 5.17-2.69"/><path d="M19 12.859a10 10 0 0 0-2.007-1.523"/><path d="M2 8.82a15 15 0 0 1 4.177-2.643"/><path d="M22 8.82a15 15 0 0 0-11.288-3.764"/><path d="m2 2 20 20"/></svg><span data-ar="أنت غير متصل. سنرسل 3 تعديلات عند عودة الاتصال." data-en="You’re offline. 3 changes will sync when you reconnect.">أنت غير متصل. سنرسل 3 تعديلات عند عودة الاتصال.</span></div><div class="list"><div class="list-row"><svg class="icon" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span class="grow"><span data-ar="عرض سعر المورد" data-en="Supplier quote">عرض سعر المورد</span><small><span data-ar="بانتظار الإرسال" data-en="Waiting to sync">بانتظار الإرسال</span></small></span></div><div class="list-row"><svg class="icon" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span class="grow"><span data-ar="ملاحظات الاجتماع" data-en="Meeting notes">ملاحظات الاجتماع</span><small><span data-ar="محفوظ على الجهاز" data-en="Saved on this device">محفوظ على الجهاز</span></small></span></div></div><div class="banner ok"><svg class="icon" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg><span data-ar="عاد الاتصال، وأُرسلت كل التعديلات." data-en="Back online. All changes synced.">عاد الاتصال، وأُرسلت كل التعديلات.</span></div></article><article class="mock"><div class="mock-head"><strong data-ar="تحميل" data-en="Loading">تحميل</strong><span data-ar="هيكل بشكل المحتوى الحقيقي بعد 300ms، لا دوّامة وحدها." data-en="A skeleton shaped like the real content after 300ms, not a lone spinner.">هيكل بشكل المحتوى الحقيقي بعد 300ms، لا دوّامة وحدها.</span></div><div class="list" aria-busy="true" aria-live="polite"><div class="list-row"><span class="sk-avatar"></span><span class="grow" style="gap:8px"><span class="sk md"></span><span class="sk sm"></span></span></div><div class="list-row"><span class="sk-avatar"></span><span class="grow" style="gap:8px"><span class="sk md"></span><span class="sk sm"></span></span></div><div class="list-row"><span class="sk-avatar"></span><span class="grow" style="gap:8px"><span class="sk md"></span><span class="sk sm"></span></span></div></div><span class="fine" data-ar="جارٍ تحميل الرسائل" data-en="Loading messages">جارٍ تحميل الرسائل</span></article><article class="mock"><div class="mock-head"><strong data-ar="نجاح" data-en="Success">نجاح</strong><span data-ar="ما الذي تم، وما الخطوة التالية، مع رقم يمكن الرجوع إليه." data-en="What’s done, what comes next, and a reference to quote.">ما الذي تم، وما الخطوة التالية، مع رقم يمكن الرجوع إليه.</span></div><div class="state"><span class="state-icon"><svg class="icon" aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg></span><h3 data-ar="تم إرسال الطلب" data-en="Request sent">تم إرسال الطلب</h3><p><span data-ar="رقم الطلب" data-en="Reference">رقم الطلب</span> <bdi class="num">RQ-20481</bdi></p><p data-ar="سيصلك رد على بريدك خلال يومي عمل." data-en="You’ll get a reply by email within two working days.">سيصلك رد على بريدك خلال يومي عمل.</p><div class="row"><button type="button" class="btn btn-primary"><span data-ar="تتبّع الطلب" data-en="Track request">تتبّع الطلب</span></button></div></div></article><article class="mock"><div class="mock-head"><strong data-ar="طلب إذن" data-en="Permission primer">طلب إذن</strong><span data-ar="قبل نافذة النظام: فائدة واحدة وزر محايد واحد." data-en="Before the system dialog: one benefit and one neutral button.">قبل نافذة النظام: فائدة واحدة وزر محايد واحد.</span></div><div class="state"><span class="state-icon"><svg class="icon" aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg></span><h3 data-ar="نذكّرك قبل موعدك بساعة" data-en="We’ll remind you an hour before">نذكّرك قبل موعدك بساعة</h3><p data-ar="سنطلب إذن الإشعارات الآن. يمكنك تغييره لاحقاً من الإعدادات." data-en="We’ll ask for notification access next. You can change it later in Settings.">سنطلب إذن الإشعارات الآن. يمكنك تغييره لاحقاً من الإعدادات.</p><button type="button" class="btn btn-primary full"><span data-ar="متابعة" data-en="Continue">متابعة</span></button></div></article></div>
+  </main>
+  <footer class="wrap foot">
+    <p data-ar="جزء من design-craft. نصوص وبيانات تجريبية للعرض فقط. الأيقونات من Lucide (ISC)." data-en="Part of design-craft. Sample copy and data only. Icons from Lucide (ISC).">جزء من design-craft. نصوص وبيانات تجريبية للعرض فقط. الأيقونات من Lucide (ISC).</p>
+  </footer>
+  <script>
+(function () {
+  var root = document.documentElement;
+  var theme = null, lang = null;
+  try { theme = localStorage.getItem('dc-lib-theme'); lang = localStorage.getItem('dc-lib-lang'); } catch (e) {}
+  if (theme ? theme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches) root.setAttribute('data-theme', 'dark');
+  function applyLang(l) {
+    root.lang = l; root.dir = l === 'ar' ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-ar][data-en]').forEach(function (el) { el.textContent = el.getAttribute('data-' + l); });
+    document.querySelectorAll('[data-ar-label]').forEach(function (el) { el.setAttribute('aria-label', el.getAttribute('data-' + l + '-label')); });
+    document.querySelectorAll('[data-ar-ph]').forEach(function (el) { el.setAttribute('placeholder', el.getAttribute('data-' + l + '-ph')); });
+    document.dispatchEvent(new CustomEvent('dc-lang', { detail: l }));
+  }
+  if (lang === 'en') applyLang('en');
+  window.toggleTheme = function () {
+    var dark = root.getAttribute('data-theme') !== 'dark';
+    if (dark) root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
+    try { localStorage.setItem('dc-lib-theme', dark ? 'dark' : 'light'); } catch (e) {}
+  };
+  window.toggleLang = function () {
+    var next = root.lang === 'ar' ? 'en' : 'ar';
+    applyLang(next);
+    try { localStorage.setItem('dc-lib-lang', next); } catch (e) {}
+  };
+})();
+</script>
+</body>
+</html>

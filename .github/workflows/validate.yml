@@ -4,7 +4,6 @@ on:
   push:
     branches: ["main"]
   pull_request:
-    branches: ["main"]
 
 jobs:
   validate:
@@ -22,6 +21,14 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: Validate the skill, hygiene, showcase and demos
         run: python scripts/validate_ui.py --all
+      - name: Unit tests (rules, output formats, exporters, hook)
+        run: python -m unittest discover -s tests -v
+      - name: Run the reusable action on the showcase (strict)
+        if: matrix.python-version == '3.13'
+        uses: ./
+        with:
+          path: showcase
+          strict: "true"
       - name: Check the generated showcase is up to date
         run: |
           python scripts/build_showcase.py

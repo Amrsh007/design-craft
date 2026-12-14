@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Fixture: ignores</title>
+<!-- dc-ignore DC-019: full-bleed marquee that is clipped on purpose -->
+<!-- dc-ignore DC-018 -->
+<style>
+:root { --bg: #ffffff; --ink: #111111; }
+.marquee { width: 100vw; transition: all .2s; }
+</style>
+</head>
+<body><div class="marquee">Hello</div></body>
+</html>

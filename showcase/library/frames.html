@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Device frames — design-craft library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap">
+  <style>
+:root {
+  --bg: #F5F4F0;
+  --surface: #FDFCFA;
+  --surface-2: #ECEAE4;
+  --ink: #181713;
+  --muted: #5A574F;
+  --line: #E0DDD5;
+  --accent: #2F5B8F;
+  --accent-ink: #F6F9FD;
+  --accent-text: #2B5585;
+  --accent-soft: #E4ECF5;
+  --success: #1E6A43;
+  --danger: #A8281D;
+  --warn: #835700;
+  --font-ui: "IBM Plex Sans Arabic", "IBM Plex Sans", system-ui, "Segoe UI", Tahoma, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --focus-ring: var(--accent-text);
+  --r-sm: 8px; --r-md: 12px; --r-lg: 16px;
+  --ease: cubic-bezier(.16,1,.3,1);
+}
+[data-theme="dark"] {
+  --bg: #101112;
+  --surface: #17181A;
+  --surface-2: #202225;
+  --ink: #ECEBE7;
+  --muted: #A3A29C;
+  --line: #2C2E32;
+  --accent: #8DB6E8;
+  --accent-ink: #0C1A2B;
+  --accent-text: #9CC0EC;
+  --accent-soft: #1B2735;
+  --success: #74CF9C;
+  --danger: #FF8D80;
+  --warn: #E5B964;
+  --focus-ring: var(--accent);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { color-scheme: light dark; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-ui); font-size: 16px;
+  line-height: 1.65; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { line-height: 1.3; margin: 0; font-weight: 700; }
+h1 { font-size: clamp(24px, 3vw, 32px); } h2 { font-size: 20px; } h3 { font-size: 16px; }
+p { margin: 0; }
+bdi { unicode-bidi: isolate; }
+code, .mono { font-family: var(--font-mono); font-size: 13px; }
+.num { font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+.icon { flex: none; vertical-align: -0.2em; }
+[dir="rtl"] .icon--mirror { transform: scaleX(-1); }
+a { color: var(--accent-text); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: var(--r-sm); }
+.wrap { max-width: 1180px; margin-inline: auto; padding-inline: 24px; }
+.topbar { position: sticky; inset-block-start: 0; z-index: 5; background: var(--surface);
+  border-block-end: 1px solid var(--line); }
+.topbar-inner { display: flex; align-items: center; gap: 10px; min-height: 64px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--ink); text-decoration: none; }
+.brand-mark { display: grid; place-items: center; inline-size: 34px; block-size: 34px; border-radius: 9px;
+  background: var(--accent); color: var(--accent-ink); }
+.spacer { flex: 1; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px;
+  padding-inline: 16px; border-radius: var(--r-md); border: 1px solid var(--line); background: var(--surface);
+  color: var(--ink); font: inherit; font-weight: 600; font-size: 15px; cursor: pointer; text-decoration: none;
+  transition: transform .15s var(--ease), background-color .2s var(--ease); }
+.btn:active { transform: scale(.97); }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn-quiet { background: transparent; border-color: transparent; }
+.btn-danger { color: var(--danger); }
+.icon-btn { inline-size: 44px; min-height: 44px; padding: 0; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px; }
+.page-head { padding-block: 36px 20px; display: grid; gap: 8px; }
+.page-head p { color: var(--muted); max-width: 68ch; }
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.label { font-size: 13px; font-weight: 600; color: var(--muted); }
+.field { display: block; inline-size: 100%; min-height: 44px; padding-inline: 12px; border-radius: var(--r-sm);
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; }
+.field[aria-invalid="true"] { border-color: var(--danger); }
+.hint { font-size: 13px; color: var(--muted); }
+.err { font-size: 13px; color: var(--danger); display: flex; gap: 6px; align-items: center; }
+.badge { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px;
+  font-size: 13px; font-weight: 600; background: var(--surface-2); color: var(--muted); }
+.badge-ok { background: var(--accent-soft); color: var(--accent-text); }
+.foot { padding-block: 32px; color: var(--muted); font-size: 14px; }
+.tiles { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.tile { display: grid; gap: 6px; padding: 18px; border-radius: var(--r-lg); border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink); text-decoration: none; }
+.tile .icon { color: var(--accent-text); }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { background: var(--surface-2); }
+  .btn-primary:hover { background: var(--accent); filter: brightness(1.08); }
+  .tile:hover { border-color: var(--accent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+:root { --frame: #1B1C1F; --shadow: rgb(20 20 18 / .28); }
+[data-theme="dark"] { --frame: #34363B; --shadow: rgb(0 0 0 / .55); }
+.frames { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; }
+.frame-cap { display: grid; gap: 8px; justify-items: center; }
+.frame-cap span { color: var(--muted); font-size: 14px; }
+.phone { position: relative; inline-size: 220px; aspect-ratio: 9 / 19.5; border-radius: 36px; padding: 9px;
+  background: var(--frame); box-shadow: 0 18px 40px -18px var(--shadow); }
+.phone .screen { block-size: 100%; border-radius: 28px; background: var(--bg); overflow: hidden; display: grid;
+  grid-template-rows: 36px 1fr; }
+.phone .island { justify-self: center; align-self: center; inline-size: 72px; block-size: 20px; border-radius: 999px; background: var(--frame); }
+.phone.punch .island { inline-size: 12px; block-size: 12px; }
+.phone.punch { border-radius: 28px; } .phone.punch .screen { border-radius: 20px; }
+.screen-body { padding: 12px; display: grid; gap: 8px; align-content: start; }
+.screen-body i { display: block; block-size: 10px; border-radius: 5px; background: var(--surface-2); }
+.screen-body i.a { block-size: 64px; background: var(--accent-soft); }
+.win { inline-size: 340px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); overflow: hidden;
+  box-shadow: 0 16px 40px -20px var(--shadow); }
+.win-bar { display: flex; align-items: center; gap: 8px; block-size: 36px; padding-inline: 12px; border-block-end: 1px solid var(--line);
+  background: var(--surface-2); font-size: 13px; color: var(--muted); }
+.lights { display: flex; gap: 6px; } .lights i { inline-size: 11px; block-size: 11px; border-radius: 50%; background: var(--line); }
+.win.square { border-radius: 8px; } .win-bar .ctrls { margin-inline-start: auto; display: flex; gap: 14px; }
+.win-bar .ctrls i { inline-size: 10px; block-size: 1px; background: var(--muted); }
+.url { flex: 1; block-size: 22px; border-radius: 6px; background: var(--bg); display: flex; align-items: center; padding-inline: 8px; font-size: 12px; }
+.win .screen-body { min-block-size: 180px; }
+
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html"><span class="brand-mark"><svg class="icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></span><span data-ar="مكتبة design-craft" data-en="design-craft library">مكتبة design-craft</span></a>
+      <span class="spacer"></span>
+      <a class="btn btn-quiet" href="index.html"><svg class="icon icon--mirror" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg><span data-ar="المكتبة" data-en="Library">المكتبة</span></a>
+      <button type="button" class="btn" onclick="toggleLang()"><svg class="icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg><span data-ar="English" data-en="العربية">English</span></button>
+      <button type="button" class="btn icon-btn" onclick="toggleTheme()" aria-label="Toggle dark mode"><svg class="icon" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="page-head">
+      <h1 data-ar="إطارات الأجهزة" data-en="Device frames">إطارات الأجهزة</h1>
+      <p data-ar="لعرض الشاشات في العروض وصفحات الهبوط وصور المتجر." data-en="For presenting screens in decks, landing pages and store shots.">لعرض الشاشات في العروض وصفحات الهبوط وصور المتجر.</p>
+    </div>
+<div class="frames"><figure class="frame-cap" style="margin:0"><div class="phone"><div class="screen"><span class="island"></span><div class="screen-body"><i class="a"></i><i></i><i style="inline-size:70%"></i><i></i></div></div></div><span data-ar="هاتف بجزيرة علوية" data-en="Phone, top island">هاتف بجزيرة علوية</span></figure><figure class="frame-cap" style="margin:0"><div class="phone punch"><div class="screen"><span class="island"></span><div class="screen-body"><i class="a"></i><i></i><i style="inline-size:70%"></i><i></i></div></div></div><span data-ar="هاتف بثقب كاميرا" data-en="Phone, punch-hole">هاتف بثقب كاميرا</span></figure><figure class="frame-cap" style="margin:0"><div class="win"><div class="win-bar" dir="ltr"><span class="lights"><i></i><i></i><i></i></span>Window</div><div class="screen-body"><i class="a"></i><i></i><i style="inline-size:70%"></i><i></i></div></div><span data-ar="نافذة بأزرار يسار" data-en="Window, controls on the left">نافذة بأزرار يسار</span></figure><figure class="frame-cap" style="margin:0"><div class="win square"><div class="win-bar" dir="ltr">Window<span class="ctrls"><i></i><i></i><i></i></span></div><div class="screen-body"><i class="a"></i><i></i><i style="inline-size:70%"></i><i></i></div></div><span data-ar="نافذة بأزرار يمين" data-en="Window, controls on the right">نافذة بأزرار يمين</span></figure><figure class="frame-cap" style="margin:0"><div class="win"><div class="win-bar" dir="ltr"><span class="lights"><i></i><i></i><i></i></span><span class="url">example.com</span></div><div class="screen-body"><i class="a"></i><i></i><i style="inline-size:70%"></i><i></i></div></div><span data-ar="متصفح" data-en="Browser">متصفح</span></figure></div><div style="margin-block-start:18px"><p class="fine" data-ar="إطارات عامة بـ CSS فقط، بلا شعارات أو أشكال أجهزة محمية. أزرار النوافذ تبقى بترتيب نظامها حتى في الواجهة العربية." data-en="Generic CSS-only frames, with no logos or protected device shapes. Window controls keep their OS order even in an Arabic UI.">إطارات عامة بـ CSS فقط، بلا شعارات أو أشكال أجهزة محمية. أزرار النوافذ تبقى بترتيب نظامها حتى في الواجهة العربية.</p></div>
+  </main>
+  <footer class="wrap foot">
+    <p data-ar="جزء من design-craft. نصوص وبيانات تجريبية للعرض فقط. الأيقونات من Lucide (ISC)." data-en="Part of design-craft. Sample copy and data only. Icons from Lucide (ISC).">جزء من design-craft. نصوص وبيانات تجريبية للعرض فقط. الأيقونات من Lucide (ISC).</p>
+  </footer>
+  <script>
+(function () {
+  var root = document.documentElement;
+  var theme = null, lang = null;
+  try { theme = localStorage.getItem('dc-lib-theme'); lang = localStorage.getItem('dc-lib-lang'); } catch (e) {}
+  if (theme ? theme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches) root.setAttribute('data-theme', 'dark');
+  function applyLang(l) {
+    root.lang = l; root.dir = l === 'ar' ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-ar][data-en]').forEach(function (el) { el.textContent = el.getAttribute('data-' + l); });
+    document.querySelectorAll('[data-ar-label]').forEach(function (el) { el.setAttribute('aria-label', el.getAttribute('data-' + l + '-label')); });
+    document.querySelectorAll('[data-ar-ph]').forEach(function (el) { el.setAttribute('placeholder', el.getAttribute('data-' + l + '-ph')); });
+    document.dispatchEvent(new CustomEvent('dc-lang', { detail: l }));
+  }
+  if (lang === 'en') applyLang('en');
+  window.toggleTheme = function () {
+    var dark = root.getAttribute('data-theme') !== 'dark';
+    if (dark) root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
+    try { localStorage.setItem('dc-lib-theme', dark ? 'dark' : 'light'); } catch (e) {}
+  };
+  window.toggleLang = function () {
+    var next = root.lang === 'ar' ? 'en' : 'ar';
+    applyLang(next);
+    try { localStorage.setItem('dc-lib-lang', next); } catch (e) {}
+  };
+})();
+</script>
+</body>
+</html>

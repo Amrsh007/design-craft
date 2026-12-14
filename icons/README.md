@@ -7,6 +7,8 @@ Feather; both notices are in [`LICENSE-lucide.txt`](LICENSE-lucide.txt) and must
 - `lucide/*.svg` — the original files, unchanged apart from being on one line.
 - `manifest.json` — name, category, English and Arabic keywords, and an `rtl` flag per icon.
 - `../scripts/icons.py` — search (`search سلة`), list by category, or print inline SVG.
+- `../showcase/library/icons.html` — gallery with search, copy-SVG and RTL preview.
+- `../references/08-icon-system.md` — sizes, accessibility, RTL and the app-icon kit (`../scripts/app_icon_kit.py`).
 
 ## Rules for using them
 - **One set per product.** Don't mix Lucide with another family or with emoji.

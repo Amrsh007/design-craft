@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""
+Claude Code PostToolUse hook: audit an HTML or CSS file right after Claude writes or edits it.
+
+Reads the hook payload on stdin, runs scripts/validate_ui.py on `tool_input.file_path` and, when the
+file has findings, exits with code 2 so Claude sees them and can fix them in the same turn.
+Any other file, or a clean file, exits 0 silently. Set DC_HOOK_LEVEL=fail to report failures only.
+
+Plugin installs wire it up through hooks/hooks.json. For a plain skill copy, add this to
+.claude/settings.json (adjust the path):
+  {"hooks": {"PostToolUse": [{"matcher": "Write|Edit|MultiEdit",
+    "hooks": [{"type": "command", "command": "python3 .claude/skills/design-craft/hooks/validate_on_edit.py", "timeout": 20}]}]}}
+"""
+
+import json
+import os
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+
+UI_SUFFIXES = {".html", ".htm", ".css"}
+
+
+def main() -> int:
+    try:
+        payload = json.load(sys.stdin)
+    except (json.JSONDecodeError, ValueError):
+        return 0
+    tool_input = payload.get("tool_input") or {}
+    file_path = tool_input.get("file_path") or tool_input.get("path") or ""
+    if not file_path or Path(file_path).suffix.lower() not in UI_SUFFIXES:
+        return 0
+    path = Path(file_path)
+    if not path.is_absolute() and payload.get("cwd"):
+        path = Path(payload["cwd"]) / path
+    if not path.exists():
+        return 0
+
+    import validate_ui  # imported late so non-UI edits stay fast
+
+    levels = {"FAIL"} if os.environ.get("DC_HOOK_LEVEL", "").lower() == "fail" else {"FAIL", "WARN"}
+    findings = [it for it in validate_ui.audit_ui_file(path) if it["level"] in levels]
+    if not findings:
+        return 0
+    lines = [f"design-craft found {len(findings)} issue(s) in {path.name}:"]
+    for it in findings:
+        lines.append(f"- [{it['level']}] {it.get('id', '')} {it['check']}: {it['detail']}")
+    lines.append("Fix them, or add `<!-- dc-ignore DC-xxx: reason -->` when a finding is intended.")
+    print("\n".join(lines), file=sys.stderr)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

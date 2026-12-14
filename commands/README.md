@@ -1,0 +1,19 @@
+# Commands
+
+Short slash commands that run one design-craft pass on existing work. Installed as a plugin they appear as
+`/design-craft:critique`, `/design-craft:audit` and so on; copied into a project's `.claude/commands/` they
+appear without the prefix.
+
+| Command | Does | Changes files |
+| --- | --- | --- |
+| `critique` | Scores the design on five axes and names the three fixes that matter most | No |
+| `audit` | Runs the validator and the De-AI checklist, reports P0–P2 | No |
+| `polish` | Fixes P1/P2 details: spacing rhythm, alignment, states, copy | Yes |
+| `harden` | Adds the missing states, a11y, RTL and error handling | Yes |
+| `stress` | Loads worst-case Arabic and English data and fixes what breaks | Yes |
+| `quieter` | Removes visual noise while keeping the hierarchy | Yes |
+| `bolder` | Adds contrast and character without breaking the system | Yes |
+
+`<skill-dir>` in the commands means the folder that holds design-craft's `SKILL.md`.
+Every command follows the same question rule: ask at most once, only when the answer changes the result,
+and otherwise state the assumption and go on.

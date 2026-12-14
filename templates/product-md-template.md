@@ -1,0 +1,31 @@
+# PRODUCT.md
+
+Answer once, keep it short, and keep it next to `DESIGN.md`. Every design-craft command reads it before it
+asks you anything. Leave a line empty rather than guess.
+
+## Who it is for
+- Main user (role, context, device):
+- What they are trying to get done in one sentence:
+- Languages and direction (Arabic first? both?):
+
+## The one primary action
+- On the home screen:
+- On the busiest screen:
+
+## Point of view
+- Three words for how it should feel:
+- Three words it must never feel like:
+- Products or places with the right spirit (for mood only, never to copy):
+
+## Constraints
+- Platforms (web, iOS, Android, desktop):
+- Existing brand: colours, typefaces, logo rules:
+- Accessibility target (WCAG 2.2 AA unless stated):
+- Things that must not change:
+
+## Proof we can show
+- Real numbers, customers or quotes we have permission to use (none is a fine answer):
+
+## Worst case
+- The longest realistic name, number and list this UI must hold:
+- What happens offline or on a slow network:
