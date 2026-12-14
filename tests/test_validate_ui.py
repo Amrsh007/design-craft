@@ -54,6 +54,7 @@ class NewRules(unittest.TestCase):
         markup = '<input class="q" type="search"><button class="chip">x</button><input type="checkbox" class="tick">'
         cases = {
             ".q{font-size:14px}": "WARN",
+            ".q{font: 400 14px/1 sans-serif}": "WARN",
             ".q{font-size:1rem}": "PASS",
             ".q{font-size:16px}@media (min-width: 768px){.q{font-size:14px}}": "PASS",
             ".chip{font-size:12px}.tick{font-size:12px}": "PASS",  # buttons and checkboxes are not text fields

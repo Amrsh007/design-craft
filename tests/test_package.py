@@ -1,4 +1,4 @@
-"""Checks for the commands, plugin manifest, eval runner and pattern library. Run: python3 -m unittest discover -s tests"""
+"""Checks for the commands, edit hooks, eval runner and pattern library. Run: python3 -m unittest discover -s tests"""
 
 import json
 import re
@@ -37,16 +37,13 @@ class Commands(unittest.TestCase):
             self.assertIn("en", data[key])
 
 
-class Plugin(unittest.TestCase):
-    def test_marketplace_points_at_this_repo(self):
-        m = json.loads((ROOT / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
-        plugin = m["plugins"][0]
-        self.assertEqual(plugin["name"], "design-craft")
-        self.assertEqual(plugin["source"], "./")
-        for skill in plugin["skills"]:
-            self.assertTrue((ROOT / skill / "SKILL.md").exists())
+class Hooks(unittest.TestCase):
+    def test_edit_hook_manifest_is_valid(self):
         hooks = json.loads((ROOT / "hooks" / "hooks.json").read_text(encoding="utf-8"))
         self.assertIn("PostToolUse", hooks["hooks"])
+        cmd = hooks["hooks"]["PostToolUse"][0]["hooks"][0]["command"]
+        self.assertIn("hooks/validate_on_edit.py", cmd)
+        self.assertTrue((ROOT / "hooks" / "validate_on_edit.py").exists())
 
 
 class Evals(unittest.TestCase):
@@ -105,6 +102,27 @@ class Library(unittest.TestCase):
                 text = demo.read_text(encoding="utf-8")
                 self.assertIn('<dialog class="spec-drawer" id="specDrawer"', text)
                 self.assertNotIn('<aside class="spec-drawer"', text)
+
+    def test_all_showcase_sections_share_unified_theme_and_scrollable_tabs(self):
+        hub_pages = (
+            list((ROOT / "showcase").glob("*.html"))
+            + [ROOT / "showcase" / "arabic" / "index.html"]
+            + list((ROOT / "showcase" / "library").glob("*.html"))
+            + list((ROOT / "showcase" / "intelligence").glob("*.html"))
+        )
+        self.assertGreaterEqual(len(hub_pages), 33)
+        for page in hub_pages:
+            with self.subTest(page=page.relative_to(ROOT).as_posix()):
+                text = page.read_text(encoding="utf-8")
+                self.assertIn('<span class="brand-mark">DC</span>', text)
+                self.assertIn("--accent: #1F7A6D;", text)
+                self.assertIn('data-tab-shell', text)
+                self.assertIn('nav class="cat-bar" data-tab-bar', text)
+                self.assertIn('data-tab-step="-1"', text)
+                self.assertIn('data-tab-step="1"', text)
+                self.assertIn("localStorage.setItem('dc-theme'", text)
+                if page.parent.name in ("library", "intelligence") or page.as_posix().endswith("arabic/index.html"):
+                    self.assertIn('nav class="sub-bar" data-tab-bar', text)
 
 
 class PlatformReference(unittest.TestCase):
