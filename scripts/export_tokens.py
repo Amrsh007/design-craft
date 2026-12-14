@@ -12,11 +12,16 @@ Usage:
   python3 scripts/export_tokens.py --style ember-paper --format dtcg     --out tokens.json
   python3 scripts/export_tokens.py --style ember-paper --format css
 
+  # Your own brand colour on a style's type, radii and motion, once per mode:
+  python3 scripts/export_tokens.py --style ember-paper --brand "#1F7A6D" --mode light --format flutter --out lib/theme/light.dart
+  python3 scripts/export_tokens.py --style ember-paper --brand "#1F7A6D" --mode dark  --format flutter --out lib/theme/dark.dart
+
 Formats: flutter (ThemeData + ColorScheme), qss (PySide6 / PyQt style sheet), compose (Jetpack
 Compose ColorScheme + Typography + Shapes), swiftui (Color and Font extensions), tailwind4 (CSS-first
 @theme block), dtcg (W3C Design Tokens Community Group JSON), css (:root custom properties).
 
-Every value comes from references/catalog-data.json. Sizes in a clamp() use their largest value,
+Every value comes from references/catalog-data.json, except the colours when --brand is given: those
+come from scripts/palette.py, which solves each text pair for WCAG and APCA from the one brand colour. Sizes in a clamp() use their largest value,
 because native platforms scale text with the user's own setting (Dynamic Type, font scale) instead.
 """
 
@@ -111,6 +116,16 @@ def gather(system: dict) -> dict:
     }
 
 
+def with_brand(d: dict, brand: str, mode: str | None = None) -> dict:
+    """The same style with colours built from one brand colour (scripts/palette.py) for one mode."""
+    from palette import build, hexa  # noqa: E402  (imported here so the catalog path needs nothing extra)
+    mode = mode or d["mode"]
+    tokens = build(brand)[mode]
+    return {**d, "mode": mode, "id": f"{d['id']}, brand {brand}, {mode}",
+            "name": f"{d['name']} {mode.title()}",
+            "colors": {name: hexa(tokens[var[2:]]) for var, name in COLOR_KEYS}}
+
+
 def bezier(curve: str) -> list[float]:
     m = re.match(r"cubic-bezier\(([^)]+)\)", curve)
     return [float(v) for v in m.group(1).split(",")] if m else [0.2, 0.0, 0.0, 1.0]
@@ -149,10 +164,13 @@ def to_flutter(d: dict) -> str:
             f"        {slot}: TextStyle(fontFamily: '{family}', fontSize: {num(s['size'])}, "
             f"height: {num(s['height'])}, letterSpacing: {num(s['tracking'])}, "
             f"fontWeight: FontWeight.w{s['weight']}, color: ink{feats}),")
+    usage = f"MaterialApp(theme: {cls}.theme)"
+    if "brand" in d["id"]:
+        usage = f"MaterialApp({'darkTheme' if dark else 'theme'}: {cls}.theme), next to the other mode's export"
     return f"""// {d['name']} theme exported from design-craft ({d['id']}). Do not edit values by hand:
 // re-export with scripts/export_tokens.py so the app and the design stay in step.
 // Needs Flutter 3.27+ (CardThemeData). Fonts: add '{d['font_display']}' and '{d['font_body']}' to
-// pubspec.yaml, or the platform fallback is used. Use it as MaterialApp(theme: {cls}.theme).
+// pubspec.yaml, or the platform fallback is used. Use it as {usage}.
 import 'dart:ui' show FontFeature;
 import 'package:flutter/material.dart';
 
@@ -549,7 +567,12 @@ def main() -> int:
     ap.add_argument("--format", choices=FORMATS, default="css")
     ap.add_argument("--out", help="Output path (default: stdout)")
     ap.add_argument("--list", action="store_true", help="List style ids")
+    ap.add_argument("--brand", help='Use your brand colour ("#1F7A6D", "oklch(...)") instead of the style\'s colours')
+    ap.add_argument("--mode", choices=["light", "dark"], help="With --brand: which mode to write (default: the style's own)")
     args = ap.parse_args()
+    if args.mode and not args.brand:
+        print("--mode needs --brand: a catalog style ships one mode.", file=sys.stderr)
+        return 2
 
     systems = load_systems()
     if args.list or not args.style:
@@ -560,7 +583,14 @@ def main() -> int:
     if not match:
         print(f"Unknown style '{args.style}'. Run --list.", file=sys.stderr)
         return 2
-    text = WRITERS[args.format](gather(match[0]))
+    data = gather(match[0])
+    if args.brand:
+        try:
+            data = with_brand(data, args.brand, args.mode)
+        except ValueError as e:
+            print(e, file=sys.stderr)
+            return 2
+    text = WRITERS[args.format](data)
     if args.out:
         Path(args.out).parent.mkdir(parents=True, exist_ok=True)
         Path(args.out).write_text(text, encoding="utf-8")
