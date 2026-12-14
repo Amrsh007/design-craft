@@ -24,7 +24,8 @@ class NewRules(unittest.TestCase):
         self.issues = by_id(validate_ui.audit_ui_file(FIX / "bad-landing.html"))
 
     def test_rules_fire(self):
-        for rid in ("DC-018", "DC-019", "DC-020", "DC-021", "DC-022", "DC-023"):
+        for rid in ("DC-018", "DC-019", "DC-020", "DC-021", "DC-022", "DC-023",
+                    "DC-024", "DC-025", "DC-026", "DC-027"):
             with self.subTest(rid=rid):
                 self.assertEqual(self.issues[rid]["level"], "WARN", self.issues[rid]["detail"])
 
@@ -36,6 +37,22 @@ class NewRules(unittest.TestCase):
         issues = {i["check"]: i for i in validate_ui.check_layout_rules(css, "")}
         self.assertEqual(issues["Mobile viewport height"]["level"], "WARN")
         self.assertIn(".sheet", issues["Mobile viewport height"]["detail"])
+
+    def test_markup_names_pass_when_present(self):
+        markup = ('<h1>Settings</h1><h2>Profile</h2><h3>Photo</h3><h2>Billing</h2>'
+                  '<img src="a.png" alt=""><label for="em">Email</label><input id="em" type="email">'
+                  '<label>Name <input name="n"></label><input type="search" aria-label="Search">'
+                  '<input type="hidden" name="t"><button type="submit">Save</button>'
+                  '<dialog aria-labelledby="t1"><h2 id="t1">Delete?</h2></dialog>'
+                  '<script>el.innerHTML = "<h5>x</h5><input>"</script>')
+        issues = {i["check"]: i for i in validate_ui.check_markup_a11y(markup)}
+        for check in ("Form field names", "Heading order", "Image alt text", "Dialog names"):
+            with self.subTest(check=check):
+                self.assertEqual(issues[check]["level"], "PASS", issues[check]["detail"])
+
+    def test_placeholder_is_not_a_name(self):
+        issues = {i["check"]: i for i in validate_ui.check_markup_a11y('<input id="q" placeholder="Search">')}
+        self.assertEqual(issues["Form field names"]["level"], "WARN")
 
     def test_every_finding_has_a_known_id(self):
         known = {rid for rid, _, _ in validate_ui.RULES}

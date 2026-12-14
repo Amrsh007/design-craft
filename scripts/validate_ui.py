@@ -70,6 +70,10 @@ RULES = [
     ("DC-021", "Invented social proof", "No placeholder people, logos or five-star blurbs"),
     ("DC-022", "One primary action", "At most one distinct primary action per section"),
     ("DC-023", "Mobile viewport height", "Full-height panels use dvh/svh, not 100vh alone"),
+    ("DC-024", "Form field names", "Every input, select and textarea has a label or aria-label"),
+    ("DC-025", "Heading order", "Heading levels do not skip on the way down"),
+    ("DC-026", "Image alt text", "Every <img> has an alt attribute (empty for decoration)"),
+    ("DC-027", "Dialog names", "Every dialog has aria-label or aria-labelledby"),
 ]
 RULE_ID = {check: rid for rid, check, _ in RULES}
 IGNORE_RE = re.compile(r"dc-ignore\s+(DC-\d{3})(?:\s*:\s*([^\n*>-][^\n]*?))?\s*(?:-->|\*/|$)", re.I | re.M)
@@ -641,6 +645,67 @@ def check_layout_rules(css: str, markup: str) -> list[dict]:
     return issues
 
 
+UNNAMED_INPUT_TYPES = {"hidden", "submit", "button", "reset", "image"}
+ATTR_RE = re.compile(r"([\w:-]+)(?:\s*=\s*(\"[^\"]*\"|'[^']*'|[^\s\"'>]+))?")
+
+
+def _attrs(text: str) -> dict:
+    return {k.lower(): (v or "").strip("\"'") for k, v in ATTR_RE.findall(text)}
+
+
+def check_markup_a11y(markup: str) -> list[dict]:
+    """Names and structure a screen reader needs, read from the static markup only."""
+    clean = re.sub(r"<(script|style|template)\b.*?</\1>|<!--.*?-->", "", markup, flags=re.S | re.I)
+    tags = [(m.group(1), m.group(2).lower(), _attrs(m.group(3)))
+            for m in re.finditer(r"<(/?)([a-zA-Z][\w-]*)\b([^<>]*)>", clean)]
+    label_for = {a.get("for") for c, t, a in tags if t == "label" and not c and a.get("for")}
+
+    unnamed, depth = [], 0
+    headings, jumps = [], []
+    no_alt, nameless_dialogs = 0, []
+    for closing, tag, a in tags:
+        if tag == "label":
+            depth += -1 if closing else 1
+            depth = max(depth, 0)
+            continue
+        if closing:
+            continue
+        named = any(a.get(k) for k in ("aria-label", "aria-labelledby", "title"))
+        if tag in ("input", "select", "textarea"):
+            if tag == "input" and a.get("type", "text").lower() in UNNAMED_INPUT_TYPES:
+                continue
+            if not (named or depth or a.get("id") in label_for):
+                unnamed.append(a.get("name") or a.get("id") or a.get("placeholder") or tag)
+        elif re.fullmatch(r"h[1-6]", tag):
+            level = int(tag[1])
+            if headings and level > headings[-1] + 1:
+                jumps.append(f"h{headings[-1]} to h{level}")
+            headings.append(level)
+        elif tag == "img" and "alt" not in a:
+            no_alt += 1
+        elif tag == "dialog" or a.get("role") in ("dialog", "alertdialog"):
+            if not (a.get("aria-label") or a.get("aria-labelledby")):
+                nameless_dialogs.append(a.get("id") or tag)
+
+    issues = []
+    issues.append({"level": "WARN", "check": "Form field names",
+                   "detail": f"{len(unnamed)} field(s) with no label: {', '.join(unnamed[:3])}; "
+                             "add <label for>, wrap it in <label>, or give it aria-label (a placeholder is not a name)"}
+                  if unnamed else {"level": "PASS", "check": "Form field names", "detail": "Every field has a name"})
+    issues.append({"level": "WARN", "check": "Heading order",
+                   "detail": f"Heading levels skip: {', '.join(sorted(set(jumps))[:3])}; go down one level at a time "
+                             "and size headings with CSS, not by picking a smaller tag"}
+                  if jumps else {"level": "PASS", "check": "Heading order", "detail": "Heading levels do not skip"})
+    issues.append({"level": "WARN", "check": "Image alt text",
+                   "detail": f"{no_alt} <img> without alt; describe it, or use alt=\"\" when it is decoration"}
+                  if no_alt else {"level": "PASS", "check": "Image alt text", "detail": "Every image has alt"})
+    issues.append({"level": "WARN", "check": "Dialog names",
+                   "detail": f"{len(nameless_dialogs)} dialog(s) with no name: {', '.join(nameless_dialogs[:3])}; "
+                             "point aria-labelledby at its heading"}
+                  if nameless_dialogs else {"level": "PASS", "check": "Dialog names", "detail": "Every dialog has a name"})
+    return issues
+
+
 def validate_skill() -> list[dict]:
     issues = []
     skill_md = SKILL_ROOT / "SKILL.md"
@@ -859,6 +924,10 @@ def audit_ui_file(path: Path) -> list[dict]:
 
     # 14. Layout and copy rules.
     issues.extend(check_layout_rules(css_all, markup))
+
+    # 15. Names and structure for screen readers (HTML only).
+    if markup:
+        issues.extend(check_markup_a11y(markup))
 
     return apply_ignores(issues, content)
 

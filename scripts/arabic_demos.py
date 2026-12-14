@@ -504,7 +504,7 @@ def store() -> str:
 .products { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
 .product { display: flex; flex-direction: column; gap: 8px; padding: 14px; }
 .thumb { aspect-ratio: 4 / 3; border-radius: var(--r-md); background: var(--surface-2); display: grid; place-items: center; color: var(--muted); }
-.name { font-weight: 600; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 3em; }
+.name { font-size: 16px; font-weight: 600; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 3em; }
 .rating { display: flex; align-items: center; gap: 2px; color: var(--warn); font-size: 14px; }
 .rating span { color: var(--muted); margin-inline-start: 6px; }
 .price { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
@@ -540,7 +540,7 @@ def store() -> str:
         cards.append(f"""
         <article class="card product">
           <div class="thumb">{ic("image", 32)}</div>
-          <h3 class="name">{html.escape(name)}</h3>
+          <h2 class="name">{html.escape(name)}</h2>
           <p class="rating" aria-label="التقييم {full}{' ونصف' if half else ''} من 5">{stars(full, half)}<span>({bdi(reviews)})</span></p>
           <p class="price"><strong>{bdi(price)} ر.س</strong>{old_html}</p>
           <p class="ship">{ic("truck", 16)}{ship}</p>

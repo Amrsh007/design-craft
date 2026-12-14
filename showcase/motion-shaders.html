@@ -351,7 +351,7 @@ footer.foot {
     </section>
     
         <div class="filter-row">
-          <input id="searchBox" class="search-input" type="search" placeholder="Search 8 multi-page design systems (e.g., mobile, SaaS, terminal, editorial, glass, dark)..." data-ph-ar="ابحث في 8 نظام تصميم متعدد الصفحات (مثلاً: جوال، داكن، لوحة، تحريري، زجاجي)..." data-ph-en="Search 8 multi-page design systems (e.g., mobile, SaaS, terminal, editorial, glass, dark)..." oninput="filterSystems()">
+          <input id="searchBox" class="search-input" type="search" placeholder="Search 8 multi-page design systems (e.g., mobile, SaaS, terminal, editorial, glass, dark)..." aria-label="Search 8 multi-page design systems (e.g., mobile, SaaS, terminal, editorial, glass, dark)..." data-ph-ar="ابحث في 8 نظام تصميم متعدد الصفحات (مثلاً: جوال، داكن، لوحة، تحريري، زجاجي)..." data-ph-en="Search 8 multi-page design systems (e.g., mobile, SaaS, terminal, editorial, glass, dark)..." oninput="filterSystems()">
           <select id="modeFilter" class="btn" onchange="filterSystems()" aria-label="Filter by theme mode">
             <option value="all" data-ar="كل الأنماط" data-en="All Modes">All Modes</option>
             <option value="light" data-ar="النمط الفاتح" data-en="Light Mode">Light Mode</option>
@@ -643,6 +643,8 @@ function applyLang(lang) {
   });
   document.querySelectorAll('[data-ph-ar][data-ph-en]').forEach(el => {
     el.setAttribute('placeholder', el.getAttribute(isAr ? 'data-ph-ar' : 'data-ph-en'));
+    // A field named only by its placeholder keeps the same words as its accessible name.
+    if (el.hasAttribute('aria-label')) el.setAttribute('aria-label', el.getAttribute(isAr ? 'data-ph-ar' : 'data-ph-en'));
   });
   document.querySelectorAll('[data-title-ar][data-title-en]').forEach(el => {
     el.setAttribute('title', el.getAttribute(isAr ? 'data-title-ar' : 'data-title-en'));
