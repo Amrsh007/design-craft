@@ -39,6 +39,6 @@ description: UI/UX design engineering for apps, websites, desktop software, dash
 | Icons: sizes, RTL, Lucide, app icons | `references/08-icon-system.md` |
 | Platform targets, desktop, TV | `references/10-platform-conventions.md` |
 | Style dials; native CSS | `references/11-style-dials.md`, `references/12-modern-css.md` |
-| Sector references | `references/13-site-database.md`, `references/14-sector-intelligence.md` |
+| Sector references | `references/13-site-database.md`, `references/14-sector-intelligence.md`, `references/15-research-notes.md` |
 | States, screens, landing, charts, frames | `references/09-patterns-screens.md`, `showcase/library/` |
 | Commands, templates | `commands/`, `templates/` |

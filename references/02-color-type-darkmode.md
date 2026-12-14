@@ -31,6 +31,7 @@
 - **Start from one colour:** with only a brand colour, `scripts/palette.py "#1F7A6D"` builds both themes: tinted neutrals, `--ink` at 7:1 and `Lc 90`, `--muted` at 4.5:1 and `Lc 63` on every surface, an accent with a label colour at `Lc 60`, and success, danger and warning text. It keeps the hue and moves only lightness, so the brand still reads as itself. Treat the output as a starting point and tune it by eye. For Flutter, Qt, Compose or SwiftUI, pass the same colour to `scripts/export_tokens.py --brand "#1F7A6D" --mode light|dark`; for a DESIGN.md, `scripts/export_design_md.py` takes the same two options.
 
 ## 4. Mud-Free Gradients (`OKLCH`)
+- **Data colour:** no rainbow or jet ramp for sequential data (uneven lightness invents edges); use a perceptually uniform ramp that still reads in greyscale, never red against green at similar lightness, and name series on the chart rather than in a colour-only legend. Evidence and the one case for a rainbow: `references/15-research-notes.md`.
 - Interpolate in `oklch` (`linear-gradient(in oklch, ...)`) so midpoints stay vibrant instead of turning muddy gray.
 - Keep hue shift `≤ 60°` for calm surfaces and add `2–3%` subtle film grain/noise to eliminate color banding.
 

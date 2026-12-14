@@ -4,6 +4,13 @@
     python3 scripts/sector_brief.py "hospital appointment app"
     python3 scripts/sector_brief.py "تطبيق لنادي كرة قدم" --lang ar --html board.html
     python3 scripts/sector_brief.py "observatory dashboard" --sector space --json
+    python3 scripts/sector_brief.py "tax filing service" --remix culture,sports
+    python3 scripts/sector_brief.py "clinic booking" --seed 7
+
+--remix and --seed add cross-sector ideas: patterns that real sites in other sectors use and no
+site in this sector does (from the site records, so each idea names the sites it comes from).
+--remix names the donor sectors; --seed picks them at random, and the same seed always gives
+the same ideas. The ideas are prompts to think about (Inferred), not findings.
 
 Steps: detect the sector (Arabic or English words, or --sector), pick the best analysed reference
 sites in that sector, summarise what their measured systems share (radius, density, body size, type
@@ -19,6 +26,7 @@ own suggestions (Inferred). Standard library only; no network.
 from __future__ import annotations
 
 import argparse
+import random
 import html
 import json
 import statistics
@@ -161,13 +169,51 @@ def sector_icons(rules: dict, per_domain: int = 6) -> list[dict]:
     return picked
 
 
-def make_brief(text: str, sector: str = "", refs: int = 5) -> dict:
+def cross_pollinate(sector: str, donors: list[str] | None = None, seed: int | None = None, count: int = 3) -> dict:
+    """Patterns other sectors use and this one does not: ordered, then shuffled by the seed."""
+    sites = db.load_sites()
+    sector_ids = [s["id"] for s in db.taxonomy()["sectors"]]
+    unknown = [d for d in donors or [] if d not in sector_ids]
+    if unknown:
+        raise ValueError(f"Unknown sector(s) for --remix: {', '.join(unknown)}. Choose from: {', '.join(sector_ids)}")
+    rng = random.Random(seed)
+    if not donors:
+        others = [x for x in sector_ids if x != sector]
+        donors = rng.sample(others, k=min(2, len(others)))
+    own = {p for s in sites if s["sector"] == sector for p in s["patterns"]}
+    pool: dict[str, list[dict]] = {}
+    for s in sorted(sites, key=lambda x: x["id"]):
+        if s["sector"] in donors and s["sector"] != sector:
+            for p in s["patterns"]:
+                if p not in own:
+                    pool.setdefault(p, []).append(s)
+    # Systematic first: patterns more donor sites share; then randomness breaks ties and adds one wild card.
+    ranked = sorted(pool, key=lambda p: (-len(pool[p]), p))
+    picked = ranked[:max(0, count - 1)]
+    rest = [p for p in ranked if p not in picked]
+    if rest:
+        picked.append(rng.choice(rest))
+    rng.shuffle(picked)
+    ideas = [{
+        "pattern": p, "from_sectors": sorted({s["sector"] for s in pool[p]}),
+        "seen_on": [{"id": s["id"], "name": s["name"], "url": s["url"]} for s in pool[p][:3]],
+        "question_en": f"What would '{p.replace('-', ' ')}' look like for this product, in this sector's tone?",
+        "question_ar": f"كيف يبدو نمط '{p.replace('-', ' ')}' في هذا المنتج، بنبرة هذا القطاع؟",
+        "confidence": "Inferred",
+    } for p in picked]
+    return {"donors": sorted(donors), "seed": seed, "ideas": ideas,
+            "note": "Patterns are labels recorded when each site was picked; study the idea, never copy the site."}
+
+
+def make_brief(text: str, sector: str = "", refs: int = 5, remix: list[str] | None = None,
+               seed: int | None = None) -> dict:
     sector, hits = pick_sector(text, sector)
     rules = db.sector_rules()[sector]
     names = {s["id"]: s for s in db.taxonomy()["sectors"]}
     chosen = references(sector, refs)
     traits = shared_traits(chosen, rules)
-    return {
+    extra = {"cross_pollination": cross_pollinate(sector, remix, seed)} if (remix or seed is not None) else {}
+    return extra | {
         "request": text,
         "sector": {"id": sector, "en": names[sector]["en"], "ar": names[sector]["ar"],
                    "matched_words": dict(hits), "confidence": "Inferred"},
@@ -221,6 +267,16 @@ def to_text(b: dict, lang: str = "en") -> str:
                      f"{d['geometry']}/{d['density']}  radius {d['radius_px']}px  "
                      f"gap to refs {gap}  {d['contrast'].split(';')[0]}")
     lines += ["", ("أيقونات: " if ar else "Icons: ") + ", ".join(i["name"] for i in b["icons"])]
+    cp = b.get("cross_pollination")
+    if cp:
+        lines += ["", (f"أفكار من قطاعات أخرى ({', '.join(cp['donors'])}، مقترحة):" if ar else
+                       f"Ideas from other sectors ({', '.join(cp['donors'])}, Inferred):")]
+        for i in cp["ideas"]:
+            seen = ", ".join(x["name"] for x in i["seen_on"])
+            lines.append(f"  - {i['pattern']:<22} {'مثل' if ar else 'as on'} {seen}")
+            lines.append(f"    {i['question_ar'] if ar else i['question_en']}")
+        if not cp["ideas"]:
+            lines.append("  " + ("لا نمط جديد عند هذه القطاعات." if ar else "These sectors add no pattern this one lacks."))
     return "\n".join(lines) + "\n"
 
 
@@ -349,11 +405,14 @@ def main(argv=None) -> int:
     ap.add_argument("--sector", default="", help="Skip detection and use this sector id")
     ap.add_argument("--refs", type=int, default=5, help="How many reference sites to use (default 5)")
     ap.add_argument("--lang", choices=["ar", "en"], default="en")
+    ap.add_argument("--remix", default="", help="Comma-separated sectors to borrow patterns from")
+    ap.add_argument("--seed", type=int, help="Pick donor sectors and a wild-card pattern at random, repeatably")
     ap.add_argument("--json", action="store_true", help="Print the whole brief as JSON")
     ap.add_argument("--html", help="Also write an HTML preview of the brief to this file")
     args = ap.parse_args(argv)
     try:
-        brief = make_brief(args.request, args.sector, args.refs)
+        remix = [x.strip() for x in args.remix.split(",") if x.strip()] or None
+        brief = make_brief(args.request, args.sector, args.refs, remix, args.seed)
     except ValueError as err:
         print(err, file=sys.stderr)
         return 2
