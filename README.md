@@ -129,6 +129,7 @@ python3 scripts/build_showcase.py
 # 5) Export a chosen style as DESIGN.md for coding agents, then lint it
 python3 scripts/export_design_md.py --list
 python3 scripts/export_design_md.py --style ember-paper --out DESIGN.md
+python3 scripts/export_design_md.py --style ember-paper --brand "#1F7A6D" --mode dark --out DESIGN.md
 npx @google/design.md lint DESIGN.md
 
 # 6) Find an icon (English or Arabic) and print inline SVG with the RTL class
@@ -258,7 +259,7 @@ design-craft/
 - **مرجع عربي كامل (`references/07-arabic-rtl.md`):** عزل الأرقام والرموز اللاتينية داخل النص العربي، الأرقام الغربية والهندية، التاريخ الهجري، الخطوط العربية المفتوحة ونسب أحجامها، ما يُعكس وما لا يُعكس، النماذج والبحث، وبيانات اختبار عربية. والفاحص يكشف تلقائياً `left`/`right` وتباعد الأحرف والأحرف الكبيرة على النص العربي.
 - **4 نماذج عربية أولاً (`showcase/arabic/`):** لوحة تحكم اشتراكات، خدمة حكومية لتجديد الهوية، متجر، وتطبيق مواقيت صلاة وأذكار بالأرقام الهندية.
 - **أيقونات:** `168` أيقونة من `Lucide` (رخصة `ISC`) بكلمات بحث عربية وإنجليزية وعلامة لكل أيقونة تقول هل تُعكس في الواجهة العربية، مع `scripts/icons.py`.
-- **تصدير `DESIGN.md`:** يحوّل النمط المختار إلى ملف `DESIGN.md` بصيغة Google القابلة للفحص (`scripts/export_design_md.py`) ليبقى مرجع الرموز ثابتاً بين الجلسات.
+- **تصدير `DESIGN.md`:** يحوّل النمط المختار إلى ملف `DESIGN.md` بصيغة Google القابلة للفحص (`scripts/export_design_md.py`) ليبقى مرجع الرموز ثابتاً بين الجلسات، ومع `--brand` و`--mode` تُبنى ألوانه من لون علامتك للوضع الفاتح أو الداكن.
 - **مكتبة أنماط (`showcase/library/`):** حالات الشاشة الست، شاشات شائعة (دخول، تعريف، اشتراك، إعدادات، جدول، نموذج، لوحة أوامر، إشعارات، دفع)، 12 شكلاً لصفحات الهبوط، إطارات أجهزة، قالب لقطات متجر بمقاس 1320×2868، رسوم بيانية بألوان آمنة لعمى الألوان، أنماط سطح المكتب، نوافذ وقوائم أصلية بـ dialog وpopover وdetails دون مكتبة، وشاشة تلفاز تتنقل فيها بالأسهم مع مقاسات كل منصة في `references/10-platform-conventions.md`.
 - **مفاتيح الأسلوب:** الكثافة والحركة والشخصية من 0 إلى 100 في `PRODUCT.md`، وكل قيمة تقابلها رموز محددة (`references/11-style-dials.md`).
 - **CSS الحديث أولاً:** مرجع لما يفعله المتصفح اليوم دون JavaScript (استعلامات الحاويات و`:has()` و`<dialog>` والنوافذ المنبثقة وتثبيت العناصر وانتقالات الصفحات والحركة المرتبطة بالتمرير)، مع حالة الدعم في ديسمبر 2026 وبديل لكل ميزة (`references/12-modern-css.md`).

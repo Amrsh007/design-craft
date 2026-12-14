@@ -39,6 +39,8 @@ jobs:
           for id in $(python scripts/export_design_md.py --list | awk '{print $1}'); do
             python scripts/export_design_md.py --style "$id" --out "/tmp/design-md/$id.md"
           done
+          python scripts/export_design_md.py --style ember-paper --brand "#1F7A6D" --mode dark --out /tmp/design-md/brand-dark.md
+          python scripts/export_design_md.py --style swiss-rulebook --brand "#C2410C" --mode light --out /tmp/design-md/brand-light.md
       - name: Lint the exported DESIGN.md files
         if: matrix.python-version == '3.13'
         run: |
