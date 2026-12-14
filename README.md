@@ -6,7 +6,7 @@
 
 [**Live Showcase**](https://amrsh007.github.io/design-craft/) · [English](#why-design-craft) · [Screenshots](#visual-showcase) · [Installation](#installation) · [العربية](#arabic)
 
-`35 systems` · `175 live pages` · `4 Arabic-first demos` · `10 pattern pages` · `168 icons` · `27 audit rules` · `350-word core` · `English LTR + Arabic RTL` · `MIT License`
+`35 systems` · `175 live pages` · `4 Arabic-first demos` · `10 pattern pages` · `168 icons` · `28 audit rules` · `350-word core` · `English LTR + Arabic RTL` · `MIT License`
 
 <br />
 

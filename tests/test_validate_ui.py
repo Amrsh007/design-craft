@@ -25,7 +25,7 @@ class NewRules(unittest.TestCase):
 
     def test_rules_fire(self):
         for rid in ("DC-018", "DC-019", "DC-020", "DC-021", "DC-022", "DC-023",
-                    "DC-024", "DC-025", "DC-026", "DC-027"):
+                    "DC-024", "DC-025", "DC-026", "DC-027", "DC-028"):
             with self.subTest(rid=rid):
                 self.assertEqual(self.issues[rid]["level"], "WARN", self.issues[rid]["detail"])
 
@@ -49,6 +49,19 @@ class NewRules(unittest.TestCase):
         for check in ("Form field names", "Heading order", "Image alt text", "Dialog names"):
             with self.subTest(check=check):
                 self.assertEqual(issues[check]["level"], "PASS", issues[check]["detail"])
+
+    def test_field_text_size(self):
+        markup = '<input class="q" type="search"><button class="chip">x</button><input type="checkbox" class="tick">'
+        cases = {
+            ".q{font-size:14px}": "WARN",
+            ".q{font-size:1rem}": "PASS",
+            ".q{font-size:16px}@media (min-width: 768px){.q{font-size:14px}}": "PASS",
+            ".chip{font-size:12px}.tick{font-size:12px}": "PASS",  # buttons and checkboxes are not text fields
+            "textarea:focus{font-size:0.875rem}": "WARN",
+        }
+        for css, level in cases.items():
+            with self.subTest(css=css):
+                self.assertEqual(validate_ui.check_field_text_size(css, markup)[0]["level"], level)
 
     def test_placeholder_is_not_a_name(self):
         issues = {i["check"]: i for i in validate_ui.check_markup_a11y('<input id="q" placeholder="Search">')}
