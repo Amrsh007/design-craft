@@ -1,0 +1,58 @@
+{
+ "id": "dhis2",
+ "name": "DHIS2",
+ "url": "https://dhis2.org/",
+ "domain": "dhis2.org",
+ "sector": "health",
+ "subsector": "health-information-systems",
+ "country": "NO",
+ "languages": [
+  "en",
+  "fr",
+  "es",
+  "pt"
+ ],
+ "platform": "web",
+ "patterns": [
+  "product-overview",
+  "demo",
+  "newsletter",
+  "multilingual"
+ ],
+ "selection": {
+  "rationale_en": "Open-source health information platform used by ministries of health; its UI library is public.",
+  "rationale_ar": "منصة مفتوحة المصدر لمعلومات الصحة تستخدمها وزارات صحة، ومكتبة واجهتها منشورة.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://dhis2.org/",
+    "label": "Official site"
+   },
+   {
+    "url": "https://github.com/dhis2/ui",
+    "label": "Design system"
+   }
+  ]
+ },
+ "design_system": {
+  "name": "DHIS2 UI",
+  "docs_url": "https://github.com/dhis2/ui",
+  "packages": [
+   "@dhis2/ui-constants"
+  ],
+  "scope": "Constants of the DHIS2 app UI (colours, spacers, elevations, layers), not the marketing site.",
+  "confidence": "Verified",
+  "evidence": "npm registry metadata (package exists; homepage or repository field)"
+ },
+ "analysis": {
+  "depth": "measured",
+  "date": "2026-12-14",
+  "measurement": "data/measurements/dhis2.json",
+  "unavailable": [
+   "live-page-capture",
+   "imagery"
+  ],
+  "pages": "data/pages/dhis2.json"
+ },
+ "metadata_confidence": "Inferred"
+}

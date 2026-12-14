@@ -1,0 +1,33 @@
+{
+ "id": "smithsonian",
+ "url": "https://www.si.edu/",
+ "confidence": "Verified",
+ "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
+ "retrieved_at": "2026-12-13 22:51 UTC",
+ "status": "ok",
+ "top_nav": [
+  "Visit",
+  "What's On",
+  "Explore",
+  "Learn",
+  "Support Us",
+  "About"
+ ],
+ "sections": [
+  "Explore from Anywhere!",
+  "Plan Your Visit",
+  "What interests you?",
+  "Featured",
+  "Membership"
+ ],
+ "features": [
+  "search",
+  "sign-in link",
+  "donate button",
+  "skip links",
+  "newsletter signup",
+  "back-to-top link"
+ ],
+ "language_options": [],
+ "note": "stored copy"
+}

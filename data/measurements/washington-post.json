@@ -68,8 +68,8 @@
   "harmony_confidence": "Inferred",
   "roles": {
    "success": {
-    "hex": "#EEF9EA",
-    "token": "color-light-green600",
+    "hex": "#D5EDCA",
+    "token": "color-light-green500",
     "confidence": "Inferred"
    }
   },

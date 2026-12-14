@@ -1,0 +1,44 @@
+{
+ "id": "canada-ca",
+ "url": "https://www.canada.ca/en.html",
+ "confidence": "Verified",
+ "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
+ "retrieved_at": "2026-12-14 00:03 UTC",
+ "status": "ok",
+ "top_nav": [
+  "Jobs and the workplace",
+  "Immigration and citizenship",
+  "Travel and tourism",
+  "Business and industry",
+  "Benefits",
+  "Health",
+  "Taxes",
+  "Environment and natural resources",
+  "National security and defence",
+  "Culture, history and sport",
+  "Policing, justice and emergencies",
+  "Transport and infrastructure",
+  "Canada and the world",
+  "Money and finances",
+  "Science and innovation",
+  "Manage life events"
+ ],
+ "sections": [
+  "Most requested",
+  "Services and information",
+  "Your government",
+  "Features",
+  "About this site"
+ ],
+ "features": [
+  "search box",
+  "language toggle",
+  "sign-in link",
+  "skip link",
+  "footer sitemap"
+ ],
+ "language_options": [
+  "Français"
+ ],
+ "note": "stored copy; topic list read as top navigation"
+}

@@ -1,0 +1,21 @@
+{
+ "id": "wfp",
+ "url": "https://www.wfp.org/",
+ "confidence": "Verified",
+ "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
+ "retrieved_at": "2026-12-14 22:40 UTC",
+ "status": "ok",
+ "top_nav": [],
+ "sections": [
+  "Building a world without hunger",
+  "Latest news and stories",
+  "Good news",
+  "Make your impact with WFP",
+  "Where we work"
+ ],
+ "features": [
+  "skip link"
+ ],
+ "language_options": [],
+ "note": "stored copy with no retrieval time (time of fetch used); no navigation in the returned text"
+}

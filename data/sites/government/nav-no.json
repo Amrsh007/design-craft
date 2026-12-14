@@ -1,0 +1,57 @@
+{
+ "id": "nav-no",
+ "name": "Nav",
+ "url": "https://www.nav.no/",
+ "domain": "nav.no",
+ "sector": "government",
+ "subsector": "welfare",
+ "country": "NO",
+ "languages": [
+  "no",
+  "en",
+  "se"
+ ],
+ "platform": "web",
+ "patterns": [
+  "audience-split",
+  "service-finder",
+  "chat",
+  "screen-sharing"
+ ],
+ "selection": {
+  "rationale_en": "Norwegian labour and welfare service split by audience, with chat and screen sharing.",
+  "rationale_ar": "هيئة العمل والرعاية النرويجية، مقسومة حسب الجمهور، مع محادثة ومشاركة شاشة.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.nav.no/",
+    "label": "Official site"
+   },
+   {
+    "url": "https://aksel.nav.no/grunnleggende/styling/design-tokens/",
+    "label": "Design system"
+   }
+  ]
+ },
+ "design_system": {
+  "name": "Aksel (Nav design system)",
+  "docs_url": "https://aksel.nav.no/grunnleggende/styling/design-tokens/",
+  "packages": [
+   "@navikt/ds-tokens"
+  ],
+  "scope": "Nav's published design tokens.",
+  "confidence": "Verified",
+  "evidence": "npm registry metadata (package exists; homepage or repository field)"
+ },
+ "analysis": {
+  "depth": "measured",
+  "date": "2026-12-14",
+  "measurement": "data/measurements/nav-no.json",
+  "unavailable": [
+   "live-page-capture",
+   "imagery"
+  ],
+  "pages": "data/pages/nav-no.json"
+ },
+ "metadata_confidence": "Inferred"
+}

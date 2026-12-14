@@ -327,6 +327,9 @@ def collect(folder: Path, include: list[str], exclude: list[str], scale: list[di
 FUNC_LOOKUP_RE = re.compile(r"""^[A-Za-z][\w-]*\(\s*["']?([\w-]+)["']?\s*(?:,\s*\$?[\w-]+\s*)?\)$""")
 
 
+INLINE_VAR_RE = re.compile(r"var\(\s*--([\w-]+)\s*(?:,[^()]*)?\)")
+
+
 def resolve(tokens: list[dict]) -> None:
     """Replace references with the value they point at, up to six hops.
 
@@ -381,6 +384,9 @@ def resolve(tokens: list[dict]) -> None:
                     value, hops = found, hops + 1
                     continue
             break
+        if "var(" in value and value.strip().lower().startswith(("rgb", "hsl", "oklch")):
+            # Colour channels kept in their own variables: hsl(var(--h), var(--s), var(--l)).
+            value = INLINE_VAR_RE.sub(lambda m: index.get(norm_name(m.group(1)), m.group(0)).strip(), value)
         t["value"] = value
 
 
@@ -461,10 +467,34 @@ ROLE_SKIP_RE = re.compile(r"inverse|inverted|reverse|(?:^|-)on-|hover|active|pre
                           r"(?:^|-)(?:white|black)(?:-|$)")
 
 
+STATUS_ROLES = ("success", "warning", "danger", "info")
+_HUE = r"(?:^|[-_$.])(?:%s)(?:[-_\d]|$)"
+HUE_CONFLICT = {"success": re.compile(_HUE % "red|orange|yellow|blue"), "warning": re.compile(_HUE % "green|blue|red|purple"),
+                "danger": re.compile(_HUE % "green|blue|yellow"), "info": re.compile(_HUE % "red|green|orange|yellow")}
+STATUS_NAME_RE = re.compile("|".join(ROLE_PATTERNS[r].pattern for r in STATUS_ROLES))
+
+
 def _candidates(colors: list[dict], role: str) -> list[dict]:
     rx = ROLE_PATTERNS[role]
     cands = [c for c in colors if c["theme"] == "default" and rx.search(c["key"]) and c["alpha"] >= 0.99
              and not ROLE_SKIP_RE.search(c["key"])]
+    if role in STATUS_ROLES:
+        # A status colour is the hue itself, not the grey text that sits on it.
+        cands = [c for c in cands if not C.is_neutral(c["rgb"])] or cands
+        others = [ROLE_PATTERNS[r] for r in STATUS_ROLES if r != role]
+        cands = [c for c in cands if not any(o.search(c["key"]) for o in others)] or cands
+        # Prefer the strong hue that icons and text use over the pale tint behind a message.
+        # A token named for another hue is mislabelled for this role, so it is never taken.
+        cands = [c for c in cands if not HUE_CONFLICT[role].search(c["key"].lower())]
+        # 1.4:1 drops the pale tints and keeps a true yellow.
+        cands = [c for c in cands if C.contrast(c["rgb"], (255, 255, 255)) >= 1.4] or cands
+        if cands and re.search(r"\d{2,}", cands[0]["key"]):
+            # On a numbered ramp the status colour is its most saturated step.
+            ramp = [c for c in cands if re.search(r"\d{2,}", c["key"])]
+            cands = sorted(ramp, key=lambda c: -C.to_oklch(c["rgb"])[1]) + [c for c in cands if c not in ramp]
+    else:
+        # A danger background or a success border is not the page background or border.
+        cands = [c for c in cands if not STATUS_NAME_RE.search(c["key"])]
     # Prefer semantic names (no palette step numbers) and the shortest, most generic name.
     cands.sort(key=lambda c: (bool(COMPONENT_RE.search(c["key"])), bool(re.search(r"\d{2,}", c["key"])),
                               len(c["key"].split("-")), len(c["key"])))

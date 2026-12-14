@@ -1,0 +1,38 @@
+{
+ "id": "dhis2",
+ "url": "https://dhis2.org/",
+ "confidence": "Verified",
+ "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
+ "retrieved_at": "2026-12-14 07:47 UTC",
+ "status": "ok",
+ "top_nav": [
+  "Features & Technology",
+  "Domains & Impact",
+  "Training & Guidance",
+  "News & Events",
+  "DHIS2, HISP & Partners",
+  "Downloads"
+ ],
+ "sections": [
+  "See what you can do with DHIS2!",
+  "Explore DHIS2's global impact",
+  "Could DHIS2 work for you?",
+  "What makes DHIS2 unique?",
+  "What's new with DHIS2?"
+ ],
+ "features": [
+  "search box",
+  "language toggle",
+  "newsletter signup",
+  "embedded video",
+  "footer sitemap",
+  "skip link"
+ ],
+ "language_options": [
+  "EN",
+  "FR",
+  "ES",
+  "PT"
+ ],
+ "note": "stored copy"
+}

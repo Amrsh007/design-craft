@@ -1,0 +1,33 @@
+{
+ "id": "mia-qatar",
+ "url": "https://www.mia.org.qa/",
+ "confidence": "Verified",
+ "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
+ "retrieved_at": "2026-12-14 22:40 UTC",
+ "status": "ok",
+ "top_nav": [
+  "What's On",
+  "Plan Your Visit",
+  "Learn",
+  "About Us",
+  "Tickets"
+ ],
+ "sections": [
+  "Featured Events",
+  "Discover MIA",
+  "Featured Story",
+  "Explore MIA Virtually",
+  "Practical Information",
+  "Qatar Museums on the Map"
+ ],
+ "features": [
+  "tickets button",
+  "cookie banner with reject option",
+  "footer sitemap",
+  "museum map overlay"
+ ],
+ "language_options": [
+  "العربية"
+ ],
+ "note": "live fetch (no retrieval time given, time of fetch used); seasonal heading left out"
+}

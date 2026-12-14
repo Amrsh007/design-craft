@@ -1,0 +1,47 @@
+{
+ "id": "bibalex",
+ "name": "Bibliotheca Alexandrina",
+ "url": "https://www.bibalex.org/",
+ "domain": "bibalex.org",
+ "sector": "culture",
+ "subsector": "library",
+ "country": "EG",
+ "languages": [
+  "en",
+  "ar",
+  "fr"
+ ],
+ "platform": "web",
+ "patterns": [
+  "catalogue-search",
+  "trilingual",
+  "rtl",
+  "events"
+ ],
+ "selection": {
+  "rationale_en": "Library and cultural centre in three languages, led by catalogue search and audience paths.",
+  "rationale_ar": "مكتبة ومركز ثقافي بثلاث لغات، يبدأ بالبحث في الفهرس ومسارات لكل جمهور.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.bibalex.org/",
+    "label": "Official site"
+   }
+  ]
+ },
+ "design_system": null,
+ "analysis": {
+  "depth": "page-structure",
+  "date": "2026-12-14",
+  "measurement": null,
+  "unavailable": [
+   "tokens",
+   "components",
+   "motion",
+   "imagery",
+   "live-page-capture"
+  ],
+  "pages": "data/pages/bibalex.json"
+ },
+ "metadata_confidence": "Inferred"
+}

@@ -133,7 +133,10 @@ def score_measurement(m: dict, page: dict | None = None) -> dict:
             mo.add(1 if sig.get("reduced_motion") else 0, 1, "Reduced-motion alternative")
     out["motion"] = mo.result()
 
-    out["information_architecture"] = score_page(page)["information_architecture"] if page else _unavailable("information_architecture", "Home page structure was not read for this site.")
+    if page and page.get("status") == "ok":
+        out["information_architecture"] = score_page(page)["criteria"]["information_architecture"]
+    else:
+        out["information_architecture"] = _unavailable("information_architecture", "Home page structure was not read for this site.")
     for key, why in NEEDS_LIVE_REVIEW.items():
         out[key] = _unavailable(key, why)
     return _wrap(out)

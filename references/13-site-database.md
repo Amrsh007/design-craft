@@ -1,6 +1,6 @@
 # 13 — Site design database
 
-A database of 100 real websites in 14 sectors, built so design decisions can lean on what real
+A database of 118 real websites in 14 sectors, built so design decisions can lean on what real
 products ship instead of memory. Load this file when a task needs references from a sector, a
 comparison with existing sites, or the database tools.
 
@@ -8,7 +8,7 @@ comparison with existing sites, or the database tools.
 | Folder | Holds | Confidence |
 |---|---|---|
 | `data/sites/<sector>/<id>.json` | Name, URL, sector, subsector, country, languages, patterns, why it was picked, its public design system, analysis depth | Verified (sources) / Inferred (why picked) |
-| `data/measurements/<id>.json` | Colours, roles, contrast, type families and sizes, scale ratio, spacing, radius, shadow, motion, breakpoints of 46 sites | Measured; roles and labels Inferred |
+| `data/measurements/<id>.json` | Colours, roles, contrast, type families and sizes, scale ratio, spacing, radius, shadow, motion, breakpoints of 57 sites | Measured; roles and labels Inferred |
 | `data/pages/<id>.json` | Home page navigation, sections, features and languages of 54 sites, read as text | Verified, or Unavailable with the reason |
 | `data/sources/` | Which npm packages were measured, file globs, scale rules, and `packages.lock.json` (version, tarball, sha512, licence) | Verified |
 | `data/taxonomy.json`, `data/sectors.json` | Sectors, depths, confidence labels, page types, geometry and density rules, 18 icon subject areas; guidance per sector | design-craft's own rules (Inferred) |
@@ -16,11 +16,12 @@ comparison with existing sites, or the database tools.
 | `data/reports/` | Coverage and score tables per sector, generated | |
 
 ### Depth, plainly
-- **Measured (46):** the site publishes its design system on npm. The exact version is downloaded,
+- **Measured (57):** the site publishes its design system on npm. The exact version is downloaded,
   its sha512 checked against the lock file, and only text files (CSS, SCSS, JS, JSON) are parsed.
   No code runs. Only numbers and our own descriptions are kept.
-- **Page structure (46):** the home page was read as text through a web fetch. Labels only (menus,
-  section titles, features); no CSS, so no colours or sizes.
+- **Page structure (53):** the home page was read as text through a web fetch. Labels only (menus,
+  section titles, features); no CSS, so no colours or sizes. 11 measured sites also have their home
+  page read, which feeds their information-architecture score; one page came back empty and says so.
 - **Registry (8):** the page could not be read (blocked, robots.txt, a CAPTCHA, or built only by
   scripts). The record keeps its sources and says why. Nothing was guessed and no block was bypassed.
 
@@ -79,8 +80,8 @@ Filters for `search`: `--sector --subsector --pattern --depth --color --font --g
   references' accents.
 
 ## بالعربية
-قاعدة بيانات لـ100 موقع حقيقي في 14 قطاعاً. 46 موقعاً قِيست من حزم أنظمة تصميمها المنشورة بنسخ مقفلة
-(ألوان، خطوط، مسافات، زوايا، حركة، نقاط توقف)، و46 قُرئت بنية صفحتها الرئيسية نصاً، و8 لم نصل إليها
+قاعدة بيانات لـ118 موقعاً حقيقياً في 14 قطاعاً. 57 موقعاً قِيست من حزم أنظمة تصميمها المنشورة بنسخ مقفلة
+(ألوان، خطوط، مسافات، زوايا، حركة، نقاط توقف)، و53 قُرئت بنية صفحتها الرئيسية نصاً، و8 لم نصل إليها
 فسُجّلت "غير متاحة" مع السبب دون تخمين. لكل قيمة درجة ثقة: موثّق، مقيس، مستنتج، غير متاح. الدرجات
 تُحسب من النقاط التي أمكن فحصها فقط، والجودة البصرية وتجربة التنقل والأداء غير متاحة لأنها تحتاج مراجعة
 حية. الأداة `scripts/sitedb.py` تفحص وتبحث وتقارن وترتب وتصدّر. المراجع للدراسة فقط، ولا يُنسخ منها

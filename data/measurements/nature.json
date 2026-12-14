@@ -146,11 +146,6 @@
     "hex": "#C40606",
     "token": "$t-state-error",
     "confidence": "Inferred"
-   },
-   "info": {
-    "hex": "#000000",
-    "token": "$t-state-information",
-    "confidence": "Inferred"
    }
   },
   "role_notes": [],
@@ -170,7 +165,6 @@
   },
   "semantic_present": [
    "danger",
-   "info",
    "success",
    "warning"
   ],

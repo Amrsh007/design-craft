@@ -1,0 +1,48 @@
+{
+ "id": "louvre",
+ "name": "Musée du Louvre",
+ "url": "https://www.louvre.fr/",
+ "domain": "louvre.fr",
+ "sector": "culture",
+ "subsector": "museum",
+ "country": "FR",
+ "languages": [
+  "fr",
+  "en",
+  "es",
+  "zh"
+ ],
+ "platform": "web",
+ "patterns": [
+  "tickets",
+  "visit-planning",
+  "collections",
+  "multilingual"
+ ],
+ "selection": {
+  "rationale_en": "Visit planning, timed tickets and collections, with a deep visit menu.",
+  "rationale_ar": "تخطيط الزيارة والتذاكر بمواعيد والمقتنيات، مع قائمة زيارة مفصلة.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.louvre.fr/",
+    "label": "Official site"
+   }
+  ]
+ },
+ "design_system": null,
+ "analysis": {
+  "depth": "page-structure",
+  "date": "2026-12-14",
+  "measurement": null,
+  "unavailable": [
+   "tokens",
+   "components",
+   "motion",
+   "imagery",
+   "live-page-capture"
+  ],
+  "pages": "data/pages/louvre.json"
+ },
+ "metadata_confidence": "Inferred"
+}

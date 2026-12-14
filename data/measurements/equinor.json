@@ -95,23 +95,23 @@
     "confidence": "Inferred"
    },
    "success": {
-    "hex": "#EAFBE8",
-    "token": "--eds-color-success-1",
+    "hex": "#BBE0B8",
+    "token": "--eds-color-success-4",
     "confidence": "Inferred"
    },
    "warning": {
-    "hex": "#FFF1E2",
-    "token": "--eds-color-warning-1",
+    "hex": "#F6CAAA",
+    "token": "--eds-color-warning-4",
     "confidence": "Inferred"
    },
    "danger": {
-    "hex": "#FFECEA",
-    "token": "--eds-color-danger-1",
+    "hex": "#FFBCBA",
+    "token": "--eds-color-danger-4",
     "confidence": "Inferred"
    },
    "info": {
-    "hex": "#E7F8FF",
-    "token": "--eds-color-info-1",
+    "hex": "#B5DAF5",
+    "token": "--eds-color-info-4",
     "confidence": "Inferred"
    }
   },

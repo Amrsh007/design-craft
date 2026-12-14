@@ -1,0 +1,54 @@
+{
+ "id": "bc-gov",
+ "name": "Government of British Columbia",
+ "url": "https://www2.gov.bc.ca/",
+ "domain": "gov.bc.ca",
+ "sector": "government",
+ "subsector": "regional-government",
+ "country": "CA",
+ "languages": [
+  "en"
+ ],
+ "platform": "web",
+ "patterns": [
+  "service-finder",
+  "job-counter",
+  "contact-options"
+ ],
+ "selection": {
+  "rationale_en": "Provincial portal with services, forms and a live job counter.",
+  "rationale_ar": "بوابة إقليمية للخدمات والنماذج مع عداد وظائف حي.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www2.gov.bc.ca/",
+    "label": "Official site"
+   },
+   {
+    "url": "https://github.com/bcgov/design-system",
+    "label": "Design system"
+   }
+  ]
+ },
+ "design_system": {
+  "name": "B.C. Design System",
+  "docs_url": "https://github.com/bcgov/design-system",
+  "packages": [
+   "@bcgov/design-tokens"
+  ],
+  "scope": "B.C. government design tokens.",
+  "confidence": "Verified",
+  "evidence": "npm registry metadata (package exists; homepage or repository field)"
+ },
+ "analysis": {
+  "depth": "measured",
+  "date": "2026-12-14",
+  "measurement": "data/measurements/bc-gov.json",
+  "unavailable": [
+   "live-page-capture",
+   "imagery"
+  ],
+  "pages": "data/pages/bc-gov.json"
+ },
+ "metadata_confidence": "Inferred"
+}

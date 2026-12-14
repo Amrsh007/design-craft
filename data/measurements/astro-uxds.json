@@ -99,12 +99,12 @@
     "confidence": "Inferred"
    },
    "success": {
-    "hex": "#56F000",
-    "token": "color-palette-green-500",
+    "hex": "#00E200",
+    "token": "color-palette-green-600",
     "confidence": "Inferred"
    },
    "warning": {
-    "hex": "#FCE83A",
+    "hex": "#FAD800",
     "token": "color-status-caution",
     "confidence": "Inferred"
    },

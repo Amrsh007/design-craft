@@ -67,23 +67,23 @@
   "harmony_confidence": "Inferred",
   "roles": {
    "success": {
-    "hex": "#F1F9F1",
-    "token": "--gds-sys-color-l2-positive-01",
+    "hex": "#027839",
+    "token": "--gds-sys-color-l3-positive-01",
     "confidence": "Inferred"
    },
    "warning": {
-    "hex": "#FEF8F1",
-    "token": "--gds-sys-color-l2-warning-01",
+    "hex": "#8F530A",
+    "token": "--gds-sys-color-l3-warning-01",
     "confidence": "Inferred"
    },
    "danger": {
-    "hex": "#FEF7F6",
-    "token": "--gds-sys-color-l2-negative-01",
+    "hex": "#B92F13",
+    "token": "--gds-sys-color-l3-negative-01",
     "confidence": "Inferred"
    },
    "info": {
-    "hex": "#F5FAFF",
-    "token": "--gds-sys-color-l2-notice-01",
+    "hex": "#005FB3",
+    "token": "--gds-sys-color-l3-notice-01",
     "confidence": "Inferred"
    }
   },

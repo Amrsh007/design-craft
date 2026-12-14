@@ -22,7 +22,7 @@
   "tokens": 828,
   "border-width": 3,
   "breakpoint": 13,
-  "color": 560,
+  "color": 574,
   "duration": 10,
   "easing": 8,
   "font-family": 15,
@@ -33,11 +33,11 @@
   "radius": 12,
   "shadow": 6,
   "spacing": 19,
-  "z-index": 12
+  "z-index": 0
  },
  "color": {
   "unique": 178,
-  "token_count": 560,
+  "token_count": 574,
   "neutrals": 43,
   "chromatic": 135,
   "families": {
@@ -136,7 +136,7 @@
    "success",
    "warning"
   ],
-  "dark_theme_tokens": 183,
+  "dark_theme_tokens": 190,
   "palette": [
    {
     "hex": "#191919",

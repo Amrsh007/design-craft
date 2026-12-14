@@ -174,9 +174,9 @@ def build(name: str, title: tuple, lead: tuple, body: str, back: bool = True, js
 
 # --- pages ------------------------------------------------------------------------------------
 SECTIONS = [
-    ("directory.html", "globe", "دليل المواقع العالمي", "Global website directory", "100 موقع في 14 قطاعاً مع فلاتر.", "100 sites in 14 sectors, with filters."),
+    ("directory.html", "globe", "دليل المواقع العالمي", "Global website directory", "{sites} موقعاً في {sectors} قطاعاً مع فلاتر.", "{sites} sites in {sectors} sectors, with filters."),
     ("industries.html", "factory", "مكتبة تصميم القطاعات", "Industry design library", "إرشادات كل قطاع وما تقيسه مراجعه.", "Guidance per sector and what its references measure."),
-    ("systems.html", "layers", "مستكشف أنظمة التصميم", "Design systems explorer", "46 نظاماً منشوراً مقيساً من حزمها.", "46 published systems measured from their packages."),
+    ("systems.html", "layers", "مستكشف أنظمة التصميم", "Design systems explorer", "{measured} نظاماً منشوراً مقيساً من حزمها.", "{measured} published systems measured from their packages."),
     ("colors.html", "droplets", "مستكشف الألوان", "Colour palette explorer", "ألوان مقيسة، عائلات، وبحث بأقرب لون.", "Measured colours, families and nearest-colour search."),
     ("type.html", "type", "مستكشف الخطوط", "Typography explorer", "العائلات والمقاسات ونسبة السلم والعربية.", "Families, sizes, scale ratio and Arabic support."),
     ("geometry.html", "ruler", "مستكشف الهندسة والشبكة", "Geometry and grid explorer", "الزوايا والمسافات ونقاط التوقف.", "Radius, spacing and breakpoints."),
@@ -197,14 +197,15 @@ SECTIONS = [
 def index_page(records: list[dict]) -> str:
     depth = Counter(r["site"]["analysis"]["depth"] for r in records)
     icons = load_manifest()["count"]
-    stats = [("100", "موقع", "sites"), (str(len({r['site']['sector'] for r in records})), "قطاعاً", "sectors"),
+    n = {"sites": len(records), "sectors": len({r["site"]["sector"] for r in records}), "measured": depth["measured"]}
+    stats = [(str(n["sites"]), "موقع", "sites"), (str(len({r['site']['sector'] for r in records})), "قطاعاً", "sectors"),
              (str(depth["measured"]), "مقيس من حزمه", "measured from packages"),
              (str(depth["page-structure"]), "بنية صفحة فقط", "page structure only"),
              (str(depth["registry"]), "غير متاح", "unavailable"), (str(icons), "أيقونة", "icons")]
     stat_html = "".join(f'<div class="tile"><strong class="num" style="font-size:24px">{n}</strong>{t(ar, en, "span", "muted")}</div>'
                         for n, ar, en in stats)
     tiles = "".join(
-        f'<a class="tile" href="{href}">{ic(icon, 22)}{t(ar, en, "strong")}{t(lar, len_, "span", "muted")}</a>'
+        f'<a class="tile" href="{href}">{ic(icon, 22)}{t(ar, en, "strong")}{t(lar.format(**n), len_.format(**n), "span", "muted")}</a>'
         for href, icon, ar, en, lar, len_ in SECTIONS)
     legend = "".join(f"<li>{conf(k)} {t(ar, en)}</li>" for k, (ar, en) in {
         "Verified": ("قرأناه من مصدر عام وذكرنا رابطه.", "Read from a public source, with its link."),
@@ -224,7 +225,7 @@ def index_page(records: list[dict]) -> str:
       {t("الجودة البصرية وتجربة التنقل والأداء تحتاج مراجعة حية للصفحة، لذلك تبقى غير متاحة في الدرجات بدلاً من تخمينها.",
          "Visual quality, UX and navigation, and performance need a live review of the page, so they stay Unavailable in the scores instead of being guessed.", "p", "note")}
     </div>"""
-    return build("index", ("ذكاء التصميم من 100 موقع", "Design intelligence from 100 websites"),
+    return build("index", (f"ذكاء التصميم من {n['sites']} موقعاً", f"Design intelligence from {n['sites']} websites"),
                  ("قاعدة بيانات مواقع حقيقية من 14 قطاعاً: ما قِسناه من أنظمة تصميمها، وما قرأناه من صفحاتها، وما لم نصل إليه.",
                   "A database of real websites from 14 sectors: what we measured from their design systems, what we read from their pages, and what we could not reach."),
                  body, back=False)
@@ -564,8 +565,8 @@ def components_page(records: list[dict]) -> str:
       {t("الأنماط موسومة عند اختيار الموقع ومصدرها صفحاته أو نظام تصميمه.", "Patterns were tagged when each site was picked, from its pages or its design system.", "p", "note")}
     </div>"""
     return build("components", ("مكتبة المكونات", "Component library"),
-                 ("المكونات التي يطلبها كل قطاع، والأنماط التي سجلناها في المواقع المئة.",
-                  "The components each sector calls for, and the patterns recorded across the 100 sites."), body)
+                 ("المكونات التي يطلبها كل قطاع، والأنماط التي سجلناها في كل المواقع.",
+                  "The components each sector calls for, and the patterns recorded across every site."), body)
 
 
 BEZIER_RE = re.compile(r"cubic-bezier\(\s*([-\d.]+)\s*,\s*([-\d.]+)\s*,\s*([-\d.]+)\s*,\s*([-\d.]+)\s*\)")

@@ -67,13 +67,13 @@
   "harmony_confidence": "Inferred",
   "roles": {
    "background": {
-    "hex": "#EDF3FE",
-    "token": "--wb-semanticColor-status-notice-background",
+    "hex": "#EDEDEE",
+    "token": "--wb-semanticColor-status-neutral-background",
     "confidence": "Inferred"
    },
    "text": {
-    "hex": "#1865F2",
-    "token": "--wb-semanticColor-status-notice-foreground",
+    "hex": "#21242C",
+    "token": "--wb-semanticColor-status-neutral-foreground",
     "confidence": "Inferred"
    },
    "border": {
@@ -87,23 +87,23 @@
     "confidence": "Inferred"
    },
    "success": {
-    "hex": "#EBF8EC",
-    "token": "--wb-semanticColor-status-success-background",
+    "hex": "#00A60E",
+    "token": "--wb-semanticColor-status-success-foreground",
     "confidence": "Inferred"
    },
    "warning": {
-    "hex": "#FFF9EB",
-    "token": "--wb-semanticColor-status-warning-background",
+    "hex": "#FFB100",
+    "token": "--wb-semanticColor-status-warning-foreground",
     "confidence": "Inferred"
    },
    "danger": {
-    "hex": "#FCEEEC",
-    "token": "--wb-semanticColor-status-critical-background",
+    "hex": "#D92916",
+    "token": "--wb-semanticColor-status-critical-foreground",
     "confidence": "Inferred"
    },
    "info": {
-    "hex": "#EDF3FE",
-    "token": "--wb-semanticColor-status-notice-background",
+    "hex": "#1865F2",
+    "token": "--wb-semanticColor-status-notice-foreground",
     "confidence": "Inferred"
    }
   },
@@ -112,11 +112,11 @@
   ],
   "contrast": {
    "text_on_background": {
-    "ratio": 4.51,
-    "wcag": "AA"
+    "ratio": 13.26,
+    "wcag": "AAA"
    },
    "accent_on_background": {
-    "ratio": 3.73,
+    "ratio": 3.55,
     "wcag": "AA-large"
    }
   },

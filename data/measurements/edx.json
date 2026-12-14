@@ -75,7 +75,7 @@
    },
    "text": {
     "hex": "#454545",
-    "token": "--pgn-color-alert-content",
+    "token": "--pgn-color-dropdown-text",
     "confidence": "Inferred"
    },
    "muted": {
@@ -99,13 +99,13 @@
     "confidence": "Inferred"
    },
    "warning": {
-    "hex": "#FFD900",
-    "token": "--pgn-color-warning-base",
+    "hex": "#CCAE00",
+    "token": "--pgn-color-action-default-warning-base",
     "confidence": "Inferred"
    },
    "danger": {
-    "hex": "#000000",
-    "token": "--pgn-color-alert-title",
+    "hex": "#C32D3A",
+    "token": "--pgn-color-danger-base",
     "confidence": "Inferred"
    },
    "info": {

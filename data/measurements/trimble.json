@@ -110,8 +110,8 @@
     "confidence": "Inferred"
    },
    "info": {
-    "hex": "#DCEDF9",
-    "token": "--modus-message-info-bg",
+    "hex": "#0063A3",
+    "token": "--modus-message-info-color",
     "confidence": "Inferred"
    }
   },

@@ -1,0 +1,20 @@
+{
+ "id": "gov-ie",
+ "url": "https://www.gov.ie/",
+ "confidence": "Verified",
+ "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
+ "retrieved_at": "2026-12-14 22:40 UTC",
+ "status": "ok",
+ "top_nav": [],
+ "sections": [
+  "We're taking climate action to transform Ireland's society and economy",
+  "Delivering Homes, Building Communities"
+ ],
+ "features": [
+  "search box",
+  "cookie banner",
+  "page feedback form"
+ ],
+ "language_options": [],
+ "note": "stored copy with no retrieval time (time of fetch used); no top navigation in the returned text"
+}

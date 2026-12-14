@@ -4,23 +4,36 @@
   "sports": {
    "en": "Sports",
    "ar": "الرياضة",
-   "sites": 8,
+   "sites": 9,
    "depth": {
+    "measured": 1,
     "page-structure": 7,
     "registry": 1
    },
-   "measured_sites": [],
-   "confidence": "Unavailable",
+   "measured_sites": [
+    "decathlon"
+   ],
+   "confidence": "Measured",
    "median_text_contrast": null,
-   "geometry": {},
-   "density": {},
-   "temperature": {},
+   "geometry": {
+    "very-rounded": 1
+   },
+   "density": {
+    "regular": 1
+   },
+   "temperature": {
+    "warm": 1
+   },
    "accent_families": {},
-   "dark_theme_share": null,
-   "spacing_base": {},
-   "median_body_px": null,
-   "median_scale_ratio": null,
-   "ui_families": {},
+   "dark_theme_share": 0.0,
+   "spacing_base": {
+    "4": 1
+   },
+   "median_body_px": 16.0,
+   "median_scale_ratio": 1.1,
+   "ui_families": {
+    "Roboto": 1
+   },
    "patterns": {
     "video-player": 6,
     "live-scores": 4,
@@ -31,7 +44,7 @@
     "brackets": 2,
     "statistics-dashboard": 2,
     "match-timeline": 2,
-    "scoreboard-strip": 1
+    "product-grid": 1
    }
   },
   "media": {
@@ -100,13 +113,14 @@
   "health": {
    "en": "Health and medicine",
    "ar": "الصحة والطب",
-   "sites": 10,
+   "sites": 11,
    "depth": {
     "page-structure": 6,
     "registry": 1,
-    "measured": 3
+    "measured": 4
    },
    "measured_sites": [
+    "dhis2",
     "healthcare-gov",
     "nhs",
     "va-gov"
@@ -114,21 +128,23 @@
    "confidence": "Measured",
    "median_text_contrast": 15.12,
    "geometry": {
+    "sharp": 1,
     "soft": 2,
     "rounded": 1
    },
    "density": {
-    "regular": 3
+    "regular": 4
    },
    "temperature": {
+    "warm": 1,
     "cool": 3
    },
    "accent_families": {
     "blue": 3
    },
-   "dark_theme_share": 1.0,
+   "dark_theme_share": 0.75,
    "spacing_base": {
-    "4": 2,
+    "4": 3,
     "2": 1
    },
    "median_body_px": 16.0,
@@ -139,13 +155,13 @@
    },
    "patterns": {
     "appointment-booking": 4,
+    "multilingual": 3,
     "step-by-step-forms": 3,
     "accessibility-first": 3,
     "condition-library": 2,
     "doctor-directory": 2,
     "search": 2,
     "filters": 2,
-    "multilingual": 2,
     "patient-portal-entry": 1,
     "data-tables": 1
    }
@@ -272,35 +288,39 @@
   "science": {
    "en": "Science and physics",
    "ar": "العلوم والفيزياء",
-   "sites": 8,
+   "sites": 9,
    "depth": {
     "page-structure": 7,
-    "measured": 1
+    "measured": 2
    },
    "measured_sites": [
-    "nature"
+    "nature",
+    "ons"
    ],
    "confidence": "Measured",
-   "median_text_contrast": 21.0,
+   "median_text_contrast": 17.37,
    "geometry": {
-    "soft": 1
+    "soft": 2
    },
    "density": {
-    "regular": 1
+    "regular": 2
    },
    "temperature": {
-    "cool": 1
+    "cool": 2
    },
    "accent_families": {
-    "blue": 1
+    "blue": 2
    },
    "dark_theme_share": 1.0,
    "spacing_base": {
-    "4": 1
+    "4": 1,
+    "None": 1
    },
    "median_body_px": 16.0,
    "median_scale_ratio": 1.14,
-   "ui_families": {},
+   "ui_families": {
+    "OpenSans": 1
+   },
    "patterns": {
     "search": 4,
     "research-papers": 3,
@@ -437,7 +457,7 @@
     "ubuntu"
    ],
    "confidence": "Measured",
-   "median_text_contrast": 18.3,
+   "median_text_contrast": 18.82,
    "geometry": {
     "rounded": 3,
     "soft": 3,
@@ -496,7 +516,7 @@
     "wise"
    ],
    "confidence": "Measured",
-   "median_text_contrast": 5.75,
+   "median_text_contrast": 3.25,
    "geometry": {
     "sharp": 1,
     "rounded": 1,
@@ -509,7 +529,7 @@
     "cool": 3
    },
    "accent_families": {
-    "blue": 1
+    "blue": 2
    },
    "dark_theme_share": 0.67,
    "spacing_base": {
@@ -551,7 +571,7 @@
     "wikipedia"
    ],
    "confidence": "Measured",
-   "median_text_contrast": 7.05,
+   "median_text_contrast": 11.43,
    "geometry": {
     "rounded": 2,
     "soft": 1,
@@ -597,54 +617,72 @@
   "government": {
    "en": "Government and public services",
    "ar": "الحكومة والخدمات العامة",
-   "sites": 3,
+   "sites": 12,
    "depth": {
-    "measured": 3
+    "measured": 11,
+    "page-structure": 1
    },
    "measured_sites": [
+    "bc-gov",
+    "canada-ca",
     "european-commission",
+    "gov-ie",
     "gov-uk",
-    "uae-gov"
+    "mygov-scot",
+    "nav-no",
+    "service-public-fr",
+    "skatteetaten",
+    "uae-gov",
+    "wfp"
    ],
    "confidence": "Measured",
    "median_text_contrast": 15.48,
    "geometry": {
-    "soft": 2,
-    "sharp": 1
+    "soft": 5,
+    "rounded": 2,
+    "sharp": 4
    },
    "density": {
-    "regular": 2,
-    "airy": 1
+    "regular": 8,
+    "airy": 3
    },
    "temperature": {
-    "cool": 2,
-    "warm": 1
+    "cool": 9,
+    "warm": 2
    },
    "accent_families": {
-    "blue": 2,
+    "blue": 7,
+    "teal": 1,
     "violet": 1
    },
-   "dark_theme_share": 0.67,
+   "dark_theme_share": 0.82,
    "spacing_base": {
-    "2": 1,
-    "None": 2
+    "2": 6,
+    "None": 3,
+    "8": 1,
+    "4": 1
    },
    "median_body_px": 16.0,
    "median_scale_ratio": 1.14,
    "ui_families": {
+    "BC Sans": 1,
+    "Noto Sans": 1,
     "Inter": 1,
+    "Lato": 1,
     "GDS Transport": 1,
-    "Alexandria": 1
+    "Roboto": 1
    },
    "patterns": {
-    "service-finder": 3,
+    "service-finder": 8,
+    "topic-index": 3,
+    "bilingual": 2,
     "accessibility-first": 2,
     "step-by-step-forms": 2,
-    "multilingual": 1,
-    "editorial-layout": 1,
-    "plain-language": 1,
-    "rtl": 1,
-    "bilingual": 1
+    "plain-language": 2,
+    "chat": 2,
+    "screen-sharing": 2,
+    "job-counter": 1,
+    "contact-options": 1
    }
   },
   "commerce": {
@@ -703,9 +741,9 @@
   "culture": {
    "en": "Culture and heritage",
    "ar": "الثقافة والتراث",
-   "sites": 1,
+   "sites": 7,
    "depth": {
-    "page-structure": 1
+    "page-structure": 7
    },
    "measured_sites": [],
    "confidence": "Unavailable",
@@ -720,10 +758,16 @@
    "median_scale_ratio": null,
    "ui_families": {},
    "patterns": {
-    "image-gallery": 1,
-    "collection-search": 1,
-    "zoomable-images": 1,
-    "editorial-layout": 1
+    "membership": 3,
+    "rtl": 2,
+    "events": 2,
+    "collection-search": 2,
+    "tickets": 2,
+    "visit-planning": 2,
+    "multilingual": 2,
+    "catalogue-search": 1,
+    "trilingual": 1,
+    "exhibitions": 1
    }
   }
  }

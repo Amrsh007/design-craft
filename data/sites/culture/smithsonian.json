@@ -1,0 +1,45 @@
+{
+ "id": "smithsonian",
+ "name": "Smithsonian Institution",
+ "url": "https://www.si.edu/",
+ "domain": "si.edu",
+ "sector": "culture",
+ "subsector": "museum",
+ "country": "US",
+ "languages": [
+  "en"
+ ],
+ "platform": "web",
+ "patterns": [
+  "visit-planning",
+  "explore-online",
+  "membership",
+  "podcast"
+ ],
+ "selection": {
+  "rationale_en": "Group of museums: plan a visit, explore online and interest-led discovery.",
+  "rationale_ar": "مجموعة متاحف: خطط زيارتك، واستكشف عبر الإنترنت، واكتشف حسب اهتمامك.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.si.edu/",
+    "label": "Official site"
+   }
+  ]
+ },
+ "design_system": null,
+ "analysis": {
+  "depth": "page-structure",
+  "date": "2026-12-14",
+  "measurement": null,
+  "unavailable": [
+   "tokens",
+   "components",
+   "motion",
+   "imagery",
+   "live-page-capture"
+  ],
+  "pages": "data/pages/smithsonian.json"
+ },
+ "metadata_confidence": "Inferred"
+}

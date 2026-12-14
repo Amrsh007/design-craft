@@ -76,13 +76,13 @@
     "confidence": "Inferred"
    },
    "success": {
-    "hex": "#0E3921",
-    "token": "palette-success-100",
+    "hex": "#58D08B",
+    "token": "palette-success-500",
     "confidence": "Inferred"
    },
    "danger": {
-    "hex": "#4D0000",
-    "token": "palette-error-100",
+    "hex": "#C70000",
+    "token": "palette-error-400",
     "confidence": "Inferred"
    }
   },

@@ -49,12 +49,28 @@
    "homepage": "https://github.com/bbc/psammead/blob/latest/packages/utilities/psammead-styles/README.md",
    "fetched": "2026-12-14"
   },
+  "@bcgov/design-tokens": {
+   "version": "5.1.0",
+   "tarball": "https://registry.npmjs.org/@bcgov/design-tokens/-/design-tokens-5.1.0.tgz",
+   "integrity": "sha512-Oxu2b/fmGTOAOtfGPxu2iTDmAjz0lC9XUTLPhkSXAMaLihw4B4JgeUzvi0WAhoxN3+MWhds3eLYbJGBhmOF5vQ==",
+   "license": "Apache-2.0",
+   "homepage": "https://github.com/bcgov/design-system#readme",
+   "fetched": "2026-12-14"
+  },
   "@carbon/styles": {
    "version": "1.121.0",
    "tarball": "https://registry.npmjs.org/@carbon/styles/-/styles-1.121.0.tgz",
    "integrity": "sha512-a50z8Zy763zy4VD1+p/vuZVLzXXOyD1+5ipFtCd2eEqrnj7VThsIQyC+RUwMQ414OUYEACPmP1SXgWI2XVwjQw==",
    "license": "Apache-2.0",
    "homepage": "https://github.com/carbon-design-system/carbon#readme",
+   "fetched": "2026-12-14"
+  },
+  "@cdssnc/gcds-tokens": {
+   "version": "2.14.0",
+   "tarball": "https://registry.npmjs.org/@cdssnc/gcds-tokens/-/gcds-tokens-2.14.0.tgz",
+   "integrity": "sha512-xu7S+L686a2I+71EYRrYnRaKehRi1o15EApQZKjQMLN36ehCsvj6PjVsPP0TMEEYSQtvO6MIzjr9Few6DU/XPQ==",
+   "license": "MIT",
+   "homepage": "https://design-system.alpha.canada.ca/",
    "fetched": "2026-12-14"
   },
   "@cmsgov/design-system": {
@@ -79,6 +95,14 @@
    "integrity": "sha512-XI791kkstDU5k7cL5ZkYHDIkXPaxpbZ1vuW+gEvw1JqWB4l1BcsBkWsmSZjzrtDQH7uePlIU0EYpsQ16cPycSQ==",
    "license": null,
    "homepage": null,
+   "fetched": "2026-12-14"
+  },
+  "@dhis2/ui-constants": {
+   "version": "10.23.0",
+   "tarball": "https://registry.npmjs.org/@dhis2/ui-constants/-/ui-constants-10.23.0.tgz",
+   "integrity": "sha512-jv+xx6nef5R1Vmbi2qacdkNkxfr9L5Y4o6b4XRT/FMbVkx+0J12q1rlkvfvZ8A3EyhoxTXyxZbMGwcjrchYhLQ==",
+   "license": "BSD-3-Clause",
+   "homepage": "https://github.com/dhis2/ui#readme",
    "fetched": "2026-12-14"
   },
   "@ebay/skin": {
@@ -161,6 +185,14 @@
    "homepage": "https://github.com/microsoft/fluentui#readme",
    "fetched": "2026-12-14"
   },
+  "@gouvfr/dsfr": {
+   "version": "1.15.4",
+   "tarball": "https://registry.npmjs.org/@gouvfr/dsfr/-/dsfr-1.15.4.tgz",
+   "integrity": "sha512-Yu+4TuR7wBI7bBuPMNH4fstwmMweve+lJhopLkPZJ7i4pygjEtzfq4zaniibH5QNd+xjTWb/fEJiqe8nmYqcxg==",
+   "license": "etalab-2.0",
+   "homepage": "https://github.com/GouvernementFR/dsfr#readme",
+   "fetched": "2026-12-14"
+  },
   "@guardian/source": {
    "version": "14.0.0",
    "tarball": "https://registry.npmjs.org/@guardian/source/-/source-14.0.0.tgz",
@@ -233,6 +265,30 @@
    "homepage": "https://github.com/nasa-jpl/explorer-1#readme",
    "fetched": "2026-12-14"
   },
+  "@navikt/ds-tokens": {
+   "version": "8.24.0",
+   "tarball": "https://registry.npmjs.org/@navikt/ds-tokens/-/ds-tokens-8.24.0.tgz",
+   "integrity": "sha512-s5rMY2WdKXp/gxv/9sQ3gX/wqie+hDCXK+86xcxSf4+L9Drjk54AX0vCiI0ygl2yPPf6wsP4O8hd1Exo1ARwqA==",
+   "license": "MIT",
+   "homepage": "https://aksel.nav.no/grunnleggende/styling/design-tokens/",
+   "fetched": "2026-12-14"
+  },
+  "@ogcio/theme-govie": {
+   "version": "1.21.8",
+   "tarball": "https://registry.npmjs.org/@ogcio/theme-govie/-/theme-govie-1.21.8.tgz",
+   "integrity": "sha512-TmcfVyLduZg3qFLbTRn7ZXAS+TVdXCQZDfM3Fa/9x7WWV+V7QPD4Jal57RANM7kv6SG7mdYJ53G7Lx1TG2I8YQ==",
+   "license": "MIT",
+   "homepage": null,
+   "fetched": "2026-12-14"
+  },
+  "@ons/design-system": {
+   "version": "74.1.1",
+   "tarball": "https://registry.npmjs.org/@ons/design-system/-/design-system-74.1.1.tgz",
+   "integrity": "sha512-uum60drKCm0tLLItglEfdcjMakqE0oIwC/M3f/UTCJaV9hpP9ODtjsx7C5mj/NxEyFMJPos4v+oBTmal/6FRAA==",
+   "license": "MIT",
+   "homepage": "https://github.com/ONSdigital/design-system#readme",
+   "fetched": "2026-12-14"
+  },
   "@openedx/paragon": {
    "version": "23.25.0",
    "tarball": "https://registry.npmjs.org/@openedx/paragon/-/paragon-23.25.0.tgz",
@@ -273,6 +329,14 @@
    "homepage": null,
    "fetched": "2026-12-14"
   },
+  "@scottish-government/design-system": {
+   "version": "4.4.3",
+   "tarball": "https://registry.npmjs.org/@scottish-government/design-system/-/design-system-4.4.3.tgz",
+   "integrity": "sha512-8bmTnJHGhQMwG7fvU//sPryQgm/FImsopPZVZZLwMyaU9QHodRFGWtSIpTS1neCTAsGDiMYhAnlTCGo5yBbLUA==",
+   "license": "MIT",
+   "homepage": "https://github.com/scottish-government-design-system/design-system#readme",
+   "fetched": "2026-12-14"
+  },
   "@sebgroup/green-core": {
    "version": "3.36.2",
    "tarball": "https://registry.npmjs.org/@sebgroup/green-core/-/green-core-3.36.2.tgz",
@@ -287,6 +351,14 @@
    "integrity": "sha512-I6rTjvHXL0C9Z2T8zdYr0IxjBLFcy5oaybg30p0J2zZ5sq5gku5bW44nzH0j1ai55c3RG0FpoXFqEcn574OXoA==",
    "license": "MIT",
    "homepage": "https://ix.siemens.io",
+   "fetched": "2026-12-14"
+  },
+  "@skatteetaten/ds-core-designtokens": {
+   "version": "3.2.0",
+   "tarball": "https://registry.npmjs.org/@skatteetaten/ds-core-designtokens/-/ds-core-designtokens-3.2.0.tgz",
+   "integrity": "sha512-c23R+tuckoeJTEu0yOG/svddp1b4W1hU+72j0fC41YsJ5HrW00XeA989u5n7s36aylLZSGhpuizWJcyyH+z/Cg==",
+   "license": "Apache-2.0",
+   "homepage": "https://skatteetaten.github.io/designsystemet/",
    "fetched": "2026-12-14"
   },
   "@springernature/brand-context": {
@@ -337,12 +409,28 @@
    "homepage": null,
    "fetched": "2026-12-14"
   },
+  "@vtmn/css": {
+   "version": "3.0.2",
+   "tarball": "https://registry.npmjs.org/@vtmn/css/-/css-3.0.2.tgz",
+   "integrity": "sha512-2B9xfimFsnqKcPsuaxvJaxky/nWN6RK4vEBlLema9mmKa0c/Imd1L6iKJi6o3ffsElsRM3+BEuHpwrk5tVxQjA==",
+   "license": "Apache-2.0",
+   "homepage": "https://github.com/Decathlon/vitamin-web/tree/main/packages/sources/css",
+   "fetched": "2026-12-14"
+  },
   "@washingtonpost/wpds-ui-kit": {
    "version": "2.15.0",
    "tarball": "https://registry.npmjs.org/@washingtonpost/wpds-ui-kit/-/wpds-ui-kit-2.15.0.tgz",
    "integrity": "sha512-oxJ76vjfpcjNAfI/vwBtTyu28olqvXlihP2mhsNQaeZcPTFkCClcfTR6XBYg0gY5ktVRMn0tiHKNWynPzmjalw==",
    "license": "MIT",
    "homepage": "https://github.com/washingtonpost/wpds-ui-kit#readme",
+   "fetched": "2026-12-14"
+  },
+  "@wfp/themes-core": {
+   "version": "0.4.6",
+   "tarball": "https://registry.npmjs.org/@wfp/themes-core/-/themes-core-0.4.6.tgz",
+   "integrity": "sha512-RP5U++/7qsUG0GbnjvzsYb7EsaPRVRgMXZXb7PmMuIlewW7/0k33GV/5G7Or3MrenUycQkWKQ7TxWUvxRg9rLA==",
+   "license": "Apache-2.0",
+   "homepage": "https://github.com/wfp/designsystem#readme",
    "fetched": "2026-12-14"
   },
   "@wikimedia/codex-design-tokens": {

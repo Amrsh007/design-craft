@@ -1,0 +1,39 @@
+{
+ "id": "british-museum",
+ "url": "https://www.britishmuseum.org/",
+ "confidence": "Verified",
+ "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
+ "retrieved_at": "2026-12-14 06:49 UTC",
+ "status": "ok",
+ "top_nav": [
+  "Visit",
+  "Exhibitions and events",
+  "Collection",
+  "Learn",
+  "Membership",
+  "Support us",
+  "Shop",
+  "Search",
+  "Donate"
+ ],
+ "sections": [
+  "Welcome to the British Museum",
+  "Exhibitions and events",
+  "Visit the Museum",
+  "Become a Member",
+  "Explore the collection",
+  "Connect with us"
+ ],
+ "features": [
+  "search",
+  "newsletter signup",
+  "footer sitemap",
+  "skip link",
+  "video controls with audio description",
+  "back-to-top link"
+ ],
+ "language_options": [
+  "中文"
+ ],
+ "note": "stored copy"
+}

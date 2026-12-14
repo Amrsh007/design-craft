@@ -1,0 +1,55 @@
+{
+ "id": "service-public-fr",
+ "name": "Service-Public.fr",
+ "url": "https://www.service-public.gouv.fr/",
+ "domain": "service-public.gouv.fr",
+ "sector": "government",
+ "subsector": "public-services",
+ "country": "FR",
+ "languages": [
+  "fr"
+ ],
+ "platform": "web",
+ "patterns": [
+  "life-events",
+  "service-finder",
+  "local-office-locator",
+  "newsletter"
+ ],
+ "selection": {
+  "rationale_en": "French public-services site organised by life event, on the State design system (DSFR).",
+  "rationale_ar": "موقع الخدمات العامة الفرنسي مرتب حسب أحداث الحياة، على نظام تصميم الدولة الفرنسية.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.service-public.gouv.fr/",
+    "label": "Official site"
+   },
+   {
+    "url": "https://github.com/GouvernementFR/dsfr",
+    "label": "Design system"
+   }
+  ]
+ },
+ "design_system": {
+  "name": "Système de Design de l'État (DSFR)",
+  "docs_url": "https://github.com/GouvernementFR/dsfr",
+  "packages": [
+   "@gouvfr/dsfr"
+  ],
+  "scope": "The French State design system, required for State websites; core tokens only.",
+  "confidence": "Verified",
+  "evidence": "npm registry metadata (package exists; homepage or repository field)"
+ },
+ "analysis": {
+  "depth": "measured",
+  "date": "2026-12-14",
+  "measurement": "data/measurements/service-public-fr.json",
+  "unavailable": [
+   "live-page-capture",
+   "imagery"
+  ],
+  "pages": "data/pages/service-public-fr.json"
+ },
+ "metadata_confidence": "Inferred"
+}

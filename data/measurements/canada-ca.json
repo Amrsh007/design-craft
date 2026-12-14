@@ -1,0 +1,1086 @@
+{
+ "id": "canada-ca",
+ "confidence": "Measured",
+ "measured_at": "2026-12-14",
+ "method": "Downloaded the exact package version from the npm registry, checked its sha512 integrity, read the listed token files as text (never run), resolved references and computed every value. Colour roles are read from token names, so they are Inferred.",
+ "sources": [
+  {
+   "package": "@cdssnc/gcds-tokens",
+   "version": "2.14.0",
+   "integrity": "sha512-xu7S+L686a2I+71EYRrYnRaKehRi1o15EApQZKjQMLN36ehCsvj6PjVsPP0TMEEYSQtvO6MIzjr9Few6DU/XPQ==",
+   "tarball": "https://registry.npmjs.org/@cdssnc/gcds-tokens/-/gcds-tokens-2.14.0.tgz",
+   "license": "MIT",
+   "homepage": "https://design-system.alpha.canada.ca/",
+   "files": [
+    "package/build/web/css/tokens.css"
+   ]
+  }
+ ],
+ "counts": {
+  "tokens": 1337,
+  "border-width": 32,
+  "breakpoint": 0,
+  "color": 260,
+  "duration": 0,
+  "easing": 0,
+  "font-family": 123,
+  "font-size": 154,
+  "font-weight": 131,
+  "letter-spacing": 0,
+  "line-height": 151,
+  "radius": 20,
+  "shadow": 19,
+  "spacing": 314,
+  "z-index": 0
+ },
+ "color": {
+  "unique": 32,
+  "token_count": 260,
+  "neutrals": 12,
+  "chromatic": 20,
+  "families": {
+   "neutral": 12,
+   "blue": 8,
+   "orange": 5,
+   "green": 3,
+   "yellow": 3,
+   "violet": 1
+  },
+  "temperature": {
+   "neutral": 12,
+   "cool": 12,
+   "warm": 8
+  },
+  "lightness_quartiles": [
+   0.397,
+   0.545,
+   0.718
+  ],
+  "chroma_quartiles": [
+   0.013,
+   0.054,
+   0.133
+  ],
+  "harmony": "triadic",
+  "harmony_confidence": "Inferred",
+  "roles": {
+   "background": {
+    "hex": "#FFFFFF",
+    "token": "--gcds-card-background-color",
+    "confidence": "Inferred"
+   },
+   "surface": {
+    "hex": "#333333",
+    "token": "--gcds-card-color",
+    "confidence": "Inferred"
+   },
+   "text": {
+    "hex": "#43474E",
+    "token": "--gcds-hint-text",
+    "confidence": "Inferred"
+   },
+   "muted": {
+    "hex": "#43474E",
+    "token": "--gcds-text-secondary",
+    "confidence": "Inferred"
+   },
+   "border": {
+    "hex": "#7D828B",
+    "token": "--gcds-border-default",
+    "confidence": "Inferred"
+   },
+   "accent": {
+    "hex": "#26374A",
+    "token": "--gcds-bg-primary",
+    "confidence": "Inferred"
+   },
+   "success": {
+    "hex": "#289F58",
+    "token": "--gcds-color-green-500",
+    "confidence": "Inferred"
+   },
+   "warning": {
+    "hex": "#BE5A00",
+    "token": "--gcds-notice-warning-text",
+    "confidence": "Inferred"
+   },
+   "danger": {
+    "hex": "#A62A1E",
+    "token": "--gcds-danger-text",
+    "confidence": "Inferred"
+   },
+   "info": {
+    "hex": "#1E7B96",
+    "token": "--gcds-notice-info-text",
+    "confidence": "Inferred"
+   }
+  },
+  "role_notes": [],
+  "contrast": {
+   "text_on_background": {
+    "ratio": 9.33,
+    "wcag": "AAA"
+   },
+   "muted_on_background": {
+    "ratio": 9.33,
+    "wcag": "AAA"
+   },
+   "accent_on_background": {
+    "ratio": 12.15,
+    "wcag": "AAA"
+   }
+  },
+  "semantic_present": [
+   "danger",
+   "info",
+   "success",
+   "warning"
+  ],
+  "dark_theme_tokens": 1,
+  "palette": [
+   {
+    "hex": "#FFFFFF",
+    "rgb": [
+     255,
+     255,
+     255
+    ],
+    "hsl": [
+     0,
+     0,
+     100
+    ],
+    "oklch": "oklch(1.000 0.000 0.0)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 50,
+    "tokens": [
+     "--gcds-active-text",
+     "--gcds-alert-button-default-background",
+     "--gcds-alert-button-focus-text",
+     "--gcds-bg-white"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#333333",
+    "rgb": [
+     51,
+     51,
+     51
+    ],
+    "hsl": [
+     0,
+     0,
+     20
+    ],
+    "oklch": "oklch(0.321 0.000 0.0)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 31,
+    "tokens": [
+     "--gcds-alert-button-default-text",
+     "--gcds-alert-danger-text",
+     "--gcds-alert-info-text",
+     "--gcds-alert-success-text"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#0535D2",
+    "rgb": [
+     5,
+     53,
+     210
+    ],
+    "hsl": [
+     226,
+     95,
+     42
+    ],
+    "oklch": "oklch(0.437 0.240 264.1)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 27,
+    "tokens": [
+     "--gcds-alert-button-focus-background",
+     "--gcds-button-shared-focus-background",
+     "--gcds-checkbox-focus-color",
+     "--gcds-color-blue-850"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#D6D9DD",
+    "rgb": [
+     214,
+     217,
+     221
+    ],
+    "hsl": [
+     214,
+     9,
+     85
+    ],
+    "oklch": "oklch(0.884 0.006 255.5)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 19,
+    "tokens": [
+     "--gcds-checkbox-disabled-background",
+     "--gcds-color-grayscale-100",
+     "--gcds-disabled-background",
+     "--gcds-file-uploader-disabled-background"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#545961",
+    "rgb": [
+     84,
+     89,
+     97
+    ],
+    "hsl": [
+     217,
+     7,
+     35
+    ],
+    "oklch": "oklch(0.462 0.014 259.8)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 12,
+    "tokens": [
+     "--gcds-checkbox-disabled-border",
+     "--gcds-checkbox-disabled-text",
+     "--gcds-color-grayscale-700",
+     "--gcds-disabled-text"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#284162",
+    "rgb": [
+     40,
+     65,
+     98
+    ],
+    "hsl": [
+     214,
+     42,
+     27
+    ],
+    "oklch": "oklch(0.371 0.065 255.8)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 11,
+    "tokens": [
+     "--gcds-card-focus-link-color",
+     "--gcds-color-blue-650",
+     "--gcds-details-default-text",
+     "--gcds-link-default"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#D3080C",
+    "rgb": [
+     211,
+     8,
+     12
+    ],
+    "hsl": [
+     359,
+     93,
+     43
+    ],
+    "oklch": "oklch(0.547 0.221 28.6)",
+    "family": "orange",
+    "temperature": "warm",
+    "uses": 11,
+    "tokens": [
+     "--gcds-alert-danger-icon",
+     "--gcds-checkbox-danger-border",
+     "--gcds-color-red-500",
+     "--gcds-danger-border"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#000000",
+    "rgb": [
+     0,
+     0,
+     0
+    ],
+    "hsl": [
+     0,
+     0,
+     0
+    ],
+    "oklch": "oklch(0.000 0.000 0.0)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 10,
+    "tokens": [
+     "--gcds-active-background",
+     "--gcds-button-shared-active-background",
+     "--gcds-color-grayscale-1000",
+     "--gcds-file-uploader-active-button-background"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#26374A",
+    "rgb": [
+     38,
+     55,
+     74
+    ],
+    "hsl": [
+     212,
+     32,
+     22
+    ],
+    "oklch": "oklch(0.331 0.041 251.8)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 9,
+    "tokens": [
+     "--gcds-bg-primary",
+     "--gcds-button-primary-default-background",
+     "--gcds-color-blue-900",
+     "--gcds-footer-main-background"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#F1F2F3",
+    "rgb": [
+     241,
+     242,
+     243
+    ],
+    "hsl": [
+     210,
+     8,
+     95
+    ],
+    "oklch": "oklch(0.961 0.002 0.0)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 8,
+    "tokens": [
+     "--gcds-bg-light",
+     "--gcds-color-grayscale-50",
+     "--gcds-footer-sub-background",
+     "--gcds-nav-group-side-nav-trigger-hover-background"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#A62A1E",
+    "rgb": [
+     166,
+     42,
+     30
+    ],
+    "hsl": [
+     5,
+     69,
+     38
+    ],
+    "oklch": "oklch(0.481 0.162 29.7)",
+    "family": "orange",
+    "temperature": "warm",
+    "uses": 8,
+    "tokens": [
+     "--gcds-button-danger-default-background",
+     "--gcds-color-red-700",
+     "--gcds-danger-text",
+     "--gcds-error-message-text-color"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#D7E5F5",
+    "rgb": [
+     215,
+     229,
+     245
+    ],
+    "hsl": [
+     212,
+     60,
+     90
+    ],
+    "oklch": "oklch(0.916 0.027 251.7)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 7,
+    "tokens": [
+     "--gcds-alert-info-background",
+     "--gcds-button-secondary-active-background",
+     "--gcds-button-secondary-hover-background",
+     "--gcds-color-blue-100"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#2B4380",
+    "rgb": [
+     43,
+     67,
+     128
+    ],
+    "hsl": [
+     223,
+     50,
+     34
+    ],
+    "oklch": "oklch(0.397 0.107 265.6)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 5,
+    "tokens": [
+     "--gcds-button-primary-hover-background",
+     "--gcds-button-secondary-default-text",
+     "--gcds-color-blue-800",
+     "--gcds-file-uploader-button-text"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#7D828B",
+    "rgb": [
+     125,
+     130,
+     139
+    ],
+    "hsl": [
+     219,
+     6,
+     52
+    ],
+    "oklch": "oklch(0.605 0.015 262.4)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 5,
+    "tokens": [
+     "--gcds-border-default",
+     "--gcds-color-grayscale-500",
+     "--gcds-details-panel-border-color",
+     "--gcds-file-uploader-file-border-color"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#43474E",
+    "rgb": [
+     67,
+     71,
+     78
+    ],
+    "hsl": [
+     218,
+     8,
+     28
+    ],
+    "oklch": "oklch(0.397 0.013 261.7)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 5,
+    "tokens": [
+     "--gcds-color-grayscale-800",
+     "--gcds-heading-role-secondary",
+     "--gcds-hint-text",
+     "--gcds-text-role-secondary"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#444444",
+    "rgb": [
+     68,
+     68,
+     68
+    ],
+    "hsl": [
+     0,
+     0,
+     27
+    ],
+    "oklch": "oklch(0.387 0.000 0.0)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 4,
+    "tokens": [
+     "--gcds-topic-menu-button-expanded-background",
+     "--gcds-topic-menu-button-expanded-border-color",
+     "--gcds-topic-menu-themelist-background",
+     "--gcds-topic-menu-themelist-item-border"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#33465C",
+    "rgb": [
+     51,
+     70,
+     92
+    ],
+    "hsl": [
+     212,
+     29,
+     28
+    ],
+    "oklch": "oklch(0.388 0.045 252.6)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 3,
+    "tokens": [
+     "--gcds-color-blue-700",
+     "--gcds-footer-contextual-background",
+     "--gcds-nav-link-active-border-color"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#03662A",
+    "rgb": [
+     3,
+     102,
+     42
+    ],
+    "hsl": [
+     144,
+     94,
+     21
+    ],
+    "oklch": "oklch(0.446 0.124 149.2)",
+    "family": "green",
+    "temperature": "cool",
+    "uses": 3,
+    "tokens": [
+     "--gcds-button-start-default-background",
+     "--gcds-color-green-700",
+     "--gcds-notice-success-text"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#FBDDDA",
+    "rgb": [
+     251,
+     221,
+     218
+    ],
+    "hsl": [
+     5,
+     80,
+     92
+    ],
+    "oklch": "oklch(0.921 0.034 24.6)",
+    "family": "orange",
+    "temperature": "warm",
+    "uses": 3,
+    "tokens": [
+     "--gcds-alert-danger-background",
+     "--gcds-color-red-100",
+     "--gcds-danger-background"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#822117",
+    "rgb": [
+     130,
+     33,
+     23
+    ],
+    "hsl": [
+     6,
+     70,
+     30
+    ],
+    "oklch": "oklch(0.405 0.134 29.8)",
+    "family": "orange",
+    "temperature": "warm",
+    "uses": 3,
+    "tokens": [
+     "--gcds-button-danger-hover-background",
+     "--gcds-color-red-900",
+     "--gcds-file-uploader-file-button-hover-text"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#6584A6",
+    "rgb": [
+     101,
+     132,
+     166
+    ],
+    "hsl": [
+     211,
+     27,
+     52
+    ],
+    "oklch": "oklch(0.603 0.063 251.2)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 2,
+    "tokens": [
+     "--gcds-alert-info-icon",
+     "--gcds-color-blue-500"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#1E7B96",
+    "rgb": [
+     30,
+     123,
+     150
+    ],
+    "hsl": [
+     193,
+     67,
+     35
+    ],
+    "oklch": "oklch(0.543 0.092 222.4)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 2,
+    "tokens": [
+     "--gcds-color-blue-750",
+     "--gcds-notice-info-text"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#A8ADB4",
+    "rgb": [
+     168,
+     173,
+     180
+    ],
+    "hsl": [
+     215,
+     7,
+     68
+    ],
+    "oklch": "oklch(0.746 0.012 256.7)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 2,
+    "tokens": [
+     "--gcds-color-grayscale-300",
+     "--gcds-topic-menu-mobile-mostrequested-border"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#E6F6EC",
+    "rgb": [
+     230,
+     246,
+     236
+    ],
+    "hsl": [
+     143,
+     47,
+     93
+    ],
+    "oklch": "oklch(0.959 0.021 158.6)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 2,
+    "tokens": [
+     "--gcds-alert-success-background",
+     "--gcds-color-green-100"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#289F58",
+    "rgb": [
+     40,
+     159,
+     88
+    ],
+    "hsl": [
+     144,
+     60,
+     39
+    ],
+    "oklch": "oklch(0.621 0.148 152.2)",
+    "family": "green",
+    "temperature": "cool",
+    "uses": 2,
+    "tokens": [
+     "--gcds-alert-success-icon",
+     "--gcds-color-green-500"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#023B1A",
+    "rgb": [
+     2,
+     59,
+     26
+    ],
+    "hsl": [
+     145,
+     93,
+     12
+    ],
+    "oklch": "oklch(0.309 0.080 151.6)",
+    "family": "green",
+    "temperature": "cool",
+    "uses": 2,
+    "tokens": [
+     "--gcds-button-start-hover-background",
+     "--gcds-color-green-800"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#7532B8",
+    "rgb": [
+     117,
+     50,
+     184
+    ],
+    "hsl": [
+     270,
+     57,
+     46
+    ],
+    "oklch": "oklch(0.481 0.199 302.1)",
+    "family": "violet",
+    "temperature": "cool",
+    "uses": 2,
+    "tokens": [
+     "--gcds-color-purple-700",
+     "--gcds-link-visited"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#BE5A00",
+    "rgb": [
+     190,
+     90,
+     0
+    ],
+    "hsl": [
+     28,
+     100,
+     37
+    ],
+    "oklch": "oklch(0.581 0.151 51.0)",
+    "family": "yellow",
+    "temperature": "warm",
+    "uses": 2,
+    "tokens": [
+     "--gcds-color-orange-700",
+     "--gcds-notice-warning-text"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#EB2D37",
+    "rgb": [
+     235,
+     45,
+     55
+    ],
+    "hsl": [
+     357,
+     83,
+     55
+    ],
+    "oklch": "oklch(0.610 0.223 24.8)",
+    "family": "orange",
+    "temperature": "warm",
+    "uses": 2,
+    "tokens": [
+     "--gcds-color-red-flag",
+     "--gcds-signature-color-flag"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#FAEDD1",
+    "rgb": [
+     250,
+     237,
+     209
+    ],
+    "hsl": [
+     41,
+     80,
+     90
+    ],
+    "oklch": "oklch(0.949 0.039 86.1)",
+    "family": "yellow",
+    "temperature": "warm",
+    "uses": 2,
+    "tokens": [
+     "--gcds-alert-warning-background",
+     "--gcds-color-yellow-100"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#B3800F",
+    "rgb": [
+     179,
+     128,
+     15
+    ],
+    "hsl": [
+     41,
+     85,
+     38
+    ],
+    "oklch": "oklch(0.634 0.128 79.6)",
+    "family": "yellow",
+    "temperature": "warm",
+    "uses": 2,
+    "tokens": [
+     "--gcds-alert-warning-icon",
+     "--gcds-color-yellow-500"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#20809D",
+    "rgb": [
+     32,
+     128,
+     157
+    ],
+    "hsl": [
+     194,
+     66,
+     37
+    ],
+    "oklch": "oklch(0.560 0.095 223.3)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 1,
+    "tokens": [
+     "--gcds-card-badge-background-color"
+    ],
+    "themes": [
+     "default"
+    ]
+   }
+  ]
+ },
+ "typography": {
+  "families": [
+   {
+    "stack": "'Noto Sans', sans-serif",
+    "primary": "Noto Sans",
+    "uses": 74,
+    "generic_fallback": true,
+    "arabic": false,
+    "mono": false
+   },
+   {
+    "stack": "'Lato', sans-serif",
+    "primary": "Lato",
+    "uses": 44,
+    "generic_fallback": true,
+    "arabic": false,
+    "mono": false
+   },
+   {
+    "stack": "'Noto Sans Mono', monospace",
+    "primary": "Noto Sans Mono",
+    "uses": 3,
+    "generic_fallback": true,
+    "arabic": false,
+    "mono": true
+   },
+   {
+    "stack": "'gcds-icons'",
+    "primary": "gcds-icons",
+    "uses": 2,
+    "generic_fallback": false,
+    "arabic": false,
+    "mono": false
+   }
+  ],
+  "arabic_family": null,
+  "mono_family": "Noto Sans Mono",
+  "ui_family": "Noto Sans",
+  "sizes_px": [
+   16.0,
+   18.0,
+   20.0,
+   22.0,
+   24.0,
+   26.0,
+   27.0,
+   29.0,
+   35.0,
+   36.0,
+   37.0,
+   39.0,
+   41.0
+  ],
+  "size_count": 13,
+  "body_px_nearest_16": 16.0,
+  "scale_ratio": 1.079,
+  "weights": [
+   300,
+   400,
+   500,
+   600,
+   700
+  ],
+  "line_heights": [
+   1.6
+  ],
+  "letter_spacing": []
+ },
+ "spacing": {
+  "values_px": [
+   2.0,
+   4.0,
+   6.0,
+   8.0,
+   10.0,
+   12.0,
+   14.0,
+   16.0,
+   18.0,
+   20.0,
+   24.0,
+   28.0,
+   32.0,
+   36.0,
+   40.0,
+   44.0,
+   48.0,
+   52.0,
+   56.0,
+   60.0,
+   64.0,
+   68.0,
+   72.0,
+   76.0,
+   80.0,
+   84.0,
+   88.0,
+   92.0,
+   96.0,
+   100.0
+  ],
+  "base_px": 2,
+  "on_4px_grid_pct": 100.0
+ },
+ "radius": {
+  "values_px": [
+   2.0,
+   6.0,
+   48.0
+  ],
+  "pill": true
+ },
+ "shadow": {
+  "count": 0,
+  "examples": []
+ },
+ "motion": {
+  "durations_ms": [],
+  "easings": []
+ },
+ "breakpoints_px": [],
+ "media_query_widths_px": [],
+ "z_index": [],
+ "border_widths_px": [
+  1.0,
+  2.0,
+  4.0,
+  5.0,
+  6.0
+ ],
+ "signals": {
+  "reduced_motion": 0,
+  "dark_theme": 0,
+  "focus_visible": 0,
+  "logical_properties": 12,
+  "rtl_selectors": 0,
+  "fluid_type_clamp": 0,
+  "high_contrast": 0
+ }
+}

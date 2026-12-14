@@ -1,0 +1,56 @@
+{
+ "id": "ons",
+ "name": "Office for National Statistics",
+ "url": "https://www.ons.gov.uk/",
+ "domain": "ons.gov.uk",
+ "sector": "science",
+ "subsector": "official-statistics",
+ "country": "GB",
+ "languages": [
+  "en",
+  "cy"
+ ],
+ "platform": "web",
+ "patterns": [
+  "main-figures",
+  "release-calendar",
+  "time-series-search",
+  "bilingual"
+ ],
+ "selection": {
+  "rationale_en": "Official statistics led by main figures, a release calendar and time-series search.",
+  "rationale_ar": "الإحصاءات الرسمية البريطانية: الأرقام الرئيسية أولاً، وتقويم الإصدارات، والبحث في السلاسل الزمنية.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.ons.gov.uk/",
+    "label": "Official site"
+   },
+   {
+    "url": "https://github.com/ONSdigital/design-system",
+    "label": "Design system"
+   }
+  ]
+ },
+ "design_system": {
+  "name": "ONS Design System",
+  "docs_url": "https://github.com/ONSdigital/design-system",
+  "packages": [
+   "@ons/design-system"
+  ],
+  "scope": "ONS design-system variables (SCSS).",
+  "confidence": "Verified",
+  "evidence": "npm registry metadata (package exists; homepage or repository field)"
+ },
+ "analysis": {
+  "depth": "measured",
+  "date": "2026-12-14",
+  "measurement": "data/measurements/ons.json",
+  "unavailable": [
+   "live-page-capture",
+   "imagery"
+  ],
+  "pages": "data/pages/ons.json"
+ },
+ "metadata_confidence": "Inferred"
+}

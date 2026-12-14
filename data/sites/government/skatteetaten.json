@@ -1,0 +1,55 @@
+{
+ "id": "skatteetaten",
+ "name": "Skatteetaten",
+ "url": "https://www.skatteetaten.no/",
+ "domain": "skatteetaten.no",
+ "sector": "government",
+ "subsector": "tax",
+ "country": "NO",
+ "languages": [
+  "no",
+  "se"
+ ],
+ "platform": "web",
+ "patterns": [
+  "task-index",
+  "chat",
+  "screen-sharing"
+ ],
+ "selection": {
+  "rationale_en": "Norwegian Tax Administration: a short task index, chat and screen sharing with staff.",
+  "rationale_ar": "مصلحة الضرائب النرويجية: فهرس مهام قصير ومحادثة ومشاركة الشاشة مع الموظفين.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.skatteetaten.no/",
+    "label": "Official site"
+   },
+   {
+    "url": "https://skatteetaten.github.io/designsystemet/",
+    "label": "Design system"
+   }
+  ]
+ },
+ "design_system": {
+  "name": "Skatteetaten design system",
+  "docs_url": "https://skatteetaten.github.io/designsystemet/",
+  "packages": [
+   "@skatteetaten/ds-core-designtokens"
+  ],
+  "scope": "Core design tokens, including the dark mode file.",
+  "confidence": "Verified",
+  "evidence": "npm registry metadata (package exists; homepage or repository field)"
+ },
+ "analysis": {
+  "depth": "measured",
+  "date": "2026-12-14",
+  "measurement": "data/measurements/skatteetaten.json",
+  "unavailable": [
+   "live-page-capture",
+   "imagery"
+  ],
+  "pages": "data/pages/skatteetaten.json"
+ },
+ "metadata_confidence": "Inferred"
+}
