@@ -18,7 +18,7 @@ description: UI/UX design engineering for apps, websites, desktop software, dash
 ## 5-Step Design Workflow
 1. **Frame:** Read `PRODUCT.md` (with dials) if present; state user, one primary action, worst-case state. Ask at most once.
 2. **Explore Visually:** For redesigns or style choice only, generate a 4-direction board with `scripts/generate_design_board.py` (search: `scripts/query_styles.py`).
-3. **Lock Tokens:** Reuse `DESIGN.md` or theme tokens (extract existing CSS: `scripts/extract_tokens.py`); otherwise define semantic tokens (`60/30/10` tinted palette, modular type scale, `4/8pt` spacing, concentric radii, motion curves) and export with `scripts/export_design_md.py` or `scripts/export_tokens.py` (Flutter, Qt, Compose, SwiftUI, Tailwind). Never scatter raw hex.
+3. **Lock Tokens:** Reuse `DESIGN.md` or theme tokens (existing CSS: `scripts/extract_tokens.py`); otherwise define semantic tokens (brand palette: `scripts/palette.py`, modular type scale, `4/8pt` spacing, concentric radii, motion curves) and export with `scripts/export_design_md.py` or `scripts/export_tokens.py` (Flutter, Qt, Compose, SwiftUI, Tailwind). Never scatter raw hex.
 4. **Build Core + Stress:** Design **Home + Busiest Screen** with every state (focus, loading, empty, error, offline, dark, RTL).
 5. **Audit:** Run the De-AI checklist and `scripts/validate_ui.py`.
 
