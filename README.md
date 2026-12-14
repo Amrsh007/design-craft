@@ -2,11 +2,11 @@
 
 # Design Craft (`design-craft`)
 
-**A UI/UX design engineering skill for AI agents, with 35 original multi-page design systems (175 live pages), 4 Arabic-first product demos, a pattern library, a 168-icon Lucide set with RTL flags, token exports for web, Flutter, Qt, Compose and SwiftUI, and a deterministic UI auditor that runs in CI and after every edit.**
+**A UI/UX design engineering skill for AI agents, with 35 original multi-page design systems (175 live pages), 4 Arabic-first product demos, a pattern library, a 277-icon Lucide set with RTL flags, token exports for web, Flutter, Qt, Compose and SwiftUI, and a deterministic UI auditor that runs in CI and after every edit.**
 
 [**Live Showcase**](https://amrsh007.github.io/design-craft/) · [English](#why-design-craft) · [Screenshots](#visual-showcase) · [Installation](#installation) · [العربية](#arabic)
 
-`35 systems` · `175 live pages` · `4 Arabic-first demos` · `10 pattern pages` · `168 icons` · `28 audit rules` · `350-word core` · `English LTR + Arabic RTL` · `MIT License`
+`35 systems` · `175 live pages` · `4 Arabic-first demos` · `10 pattern pages` · `277 icons` · `28 audit rules` · `350-word core` · `English LTR + Arabic RTL` · `MIT License`
 
 <br />
 
@@ -88,7 +88,7 @@ Most AI design skills are one long prompt of style opinions. `design-craft` keep
 | **Pre-code exploration** | Jumps straight into one UI | **HTML redesign direction board** ranked against the product brief |
 | **Deterministic verification** | None | **`scripts/validate_ui.py`** catches raw hex leaks, emoji icons, missing focus/motion/hover guards, WCAG contrast failures in the colour tokens, checked per theme (`[data-theme]`, `.dark`, `prefers-color-scheme` and `light-dark()`, in hex, rgb, hsl or oklch), quiet text tokens like `--faint` included when they colour text (with an APCA `Lc` note for the weakest text pair), tap targets under 44px, and on Arabic pages physical left/right properties, tracking or caps on Arabic text and mirrored containers |
 | **Bilingual RTL/LTR** | English only or broken RTL | **English LTR and Arabic RTL** on every page and demo, plus an Arabic reference (bidi isolation, digits, Hijri dates, Arabic fonts, mirroring, forms) and 4 Arabic-first demos |
-| **Icons** | Emoji or "use any icon library" | **168 Lucide icons (ISC)** with Arabic keywords and an RTL mirror flag per icon, plus `scripts/icons.py` |
+| **Icons** | Emoji or "use any icon library" | **277 Lucide icons (ISC)** in 18 subject areas with Arabic keywords and an RTL mirror flag per icon, plus `scripts/icons.py` |
 | **Exports** | Copy-paste snippets | **CSS `:root`, W3C design tokens, Tailwind 4 `@theme`, Flutter `ThemeData`, Qt/PySide6 QSS, Jetpack Compose, SwiftUI, `DESIGN.md`, multi-page HTML** |
 | **Patterns** | Generic advice | **Pattern library:** six screen states, nine common screens, 12 landing shapes, device frames, a store-screenshot template, charts, desktop density and a TV screen with arrow-key focus, Arabic first, plus platform targets for iOS, Android, Windows, macOS, web and TV, and three style dials (density, motion, character) that map to tokens |
 | **Workflow** | One prompt | **Twelve commands** (brief, extract, adapt, clarify, heuristic, critique, audit, polish, harden, stress, quieter, bolder), a check after every HTML/CSS edit, a GitHub Action with SARIF output, and fixed eval briefs |
@@ -223,7 +223,7 @@ design-craft/
 │   ├── demos/*.html                     # 35 multi-page interactive systems (175 live pages)
 │   └── arabic/*.html                    # 4 Arabic-first demos: dashboard, gov service, store, prayer app
 ├── icons/
-│   ├── lucide/*.svg                     # 168 Lucide icons (ISC licence in LICENSE-lucide.txt)
+│   ├── lucide/*.svg                     # 277 Lucide icons (ISC licence in LICENSE-lucide.txt)
 │   └── manifest.json                    # Category, EN/AR keywords and RTL mirror flag per icon
 ├── scripts/
 │   ├── build_showcase.py                # Builds showcase/ from catalog-data.json
@@ -258,7 +258,7 @@ design-craft/
 - **أدوات حتمية:** مولّد لوحات مقارنة لإعادة التصميم (`scripts/generate_design_board.py`) وسكربت فحص للواجهات (`scripts/validate_ui.py`) يكشف الألوان الخام خارج `:root` وأيقونات الإيموجي وغياب حالات التركيز وتقليل الحركة، ويقيس تباين ألوان الـ tokens حسب WCAG وأهداف اللمس الأصغر من 44px.
 - **مرجع عربي كامل (`references/07-arabic-rtl.md`):** عزل الأرقام والرموز اللاتينية داخل النص العربي، الأرقام الغربية والهندية، التاريخ الهجري، الخطوط العربية المفتوحة ونسب أحجامها، ما يُعكس وما لا يُعكس، النماذج والبحث، وبيانات اختبار عربية. والفاحص يكشف تلقائياً `left`/`right` وتباعد الأحرف والأحرف الكبيرة على النص العربي.
 - **4 نماذج عربية أولاً (`showcase/arabic/`):** لوحة تحكم اشتراكات، خدمة حكومية لتجديد الهوية، متجر، وتطبيق مواقيت صلاة وأذكار بالأرقام الهندية.
-- **أيقونات:** `168` أيقونة من `Lucide` (رخصة `ISC`) بكلمات بحث عربية وإنجليزية وعلامة لكل أيقونة تقول هل تُعكس في الواجهة العربية، مع `scripts/icons.py`.
+- **أيقونات:** `277` أيقونة من `Lucide` في 18 مجالاً (رخصة `ISC`) بكلمات بحث عربية وإنجليزية وعلامة لكل أيقونة تقول هل تُعكس في الواجهة العربية، مع `scripts/icons.py`.
 - **تصدير `DESIGN.md`:** يحوّل النمط المختار إلى ملف `DESIGN.md` بصيغة Google القابلة للفحص (`scripts/export_design_md.py`) ليبقى مرجع الرموز ثابتاً بين الجلسات، ومع `--brand` و`--mode` تُبنى ألوانه من لون علامتك للوضع الفاتح أو الداكن.
 - **مكتبة أنماط (`showcase/library/`):** حالات الشاشة الست، شاشات شائعة (دخول، تعريف، اشتراك، إعدادات، جدول، نموذج، لوحة أوامر، إشعارات، دفع)، 12 شكلاً لصفحات الهبوط، إطارات أجهزة، قالب لقطات متجر بمقاس 1320×2868، رسوم بيانية بألوان آمنة لعمى الألوان، أنماط سطح المكتب، نوافذ وقوائم أصلية بـ dialog وpopover وdetails دون مكتبة، وشاشة تلفاز تتنقل فيها بالأسهم مع مقاسات كل منصة في `references/10-platform-conventions.md`.
 - **مفاتيح الأسلوب:** الكثافة والحركة والشخصية من 0 إلى 100 في `PRODUCT.md`، وكل قيمة تقابلها رموز محددة (`references/11-style-dials.md`).

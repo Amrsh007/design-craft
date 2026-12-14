@@ -1,14 +1,24 @@
-# Icons — Lucide subset (168 icons)
+# Icons — Lucide subset (277 icons)
 
 A curated subset of [Lucide](https://lucide.dev) `1.91.0`, picked for apps, dashboards, stores,
 government services and Arabic products. Licence: ISC, with MIT for the icons Lucide took from
 Feather; both notices are in [`LICENSE-lucide.txt`](LICENSE-lucide.txt) and must ship with any copy.
 
 - `lucide/*.svg` — the original files, unchanged apart from being on one line.
-- `manifest.json` — name, category, English and Arabic keywords, and an `rtl` flag per icon.
-- `../scripts/icons.py` — search (`search سلة`), list by category, or print inline SVG.
+- `manifest.json` — name, category, English and Arabic keywords, an `rtl` flag and `domains` per icon.
+  Domains are the 18 subject areas in `../data/taxonomy.json` (medical, engineering, science, physics,
+  astronomy, geology, sports, finance, media, education, navigation, communication,
+  data-visualization, industrial, transportation, technology, security, business).
+- `../scripts/icons.py` — search (`search سلة`, `search "" --domain astronomy`), list by category or
+  domain (`domains` prints the areas with Arabic names), or print inline SVG.
 - `../showcase/library/icons.html` — gallery with search, copy-SVG and RTL preview.
 - `../references/08-icon-system.md` — sizes, accessibility, RTL and the app-icon kit (`../scripts/app_icon_kit.py`).
+
+## Other licensed sets (not bundled)
+If a product already uses another family, stay with it rather than mixing. These are safe to use
+with their licence file shipped: [Tabler Icons](https://tabler.io/icons) (MIT),
+[Phosphor](https://phosphoricons.com) (MIT), [Material Symbols](https://fonts.google.com/icons)
+(Apache-2.0). They are not copied into this repo.
 
 ## Rules for using them
 - **One set per product.** Don't mix Lucide with another family or with emoji.

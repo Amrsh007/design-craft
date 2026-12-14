@@ -809,6 +809,9 @@ def check_icon_set() -> dict:
     if not (icon_root / "LICENSE-lucide.txt").exists():
         problems.append("LICENSE-lucide.txt missing")
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    taxonomy = SKILL_ROOT / "data" / "taxonomy.json"
+    known_domains = ({d["id"] for d in json.loads(taxonomy.read_text(encoding="utf-8"))["icon_domains"]}
+                     if taxonomy.exists() else set())
     for entry in manifest.get("icons", []):
         if not (icon_root / entry.get("file", "")).exists():
             problems.append(f"{entry.get('name')}: file missing")
@@ -816,11 +819,16 @@ def check_icon_set() -> dict:
             problems.append(f"{entry.get('name')}: rtl must be mirror or keep")
         if not entry.get("keywords_ar"):
             problems.append(f"{entry.get('name')}: no Arabic keywords")
+        unknown = set(entry.get("domains", [])) - known_domains if known_domains else set()
+        if unknown:
+            problems.append(f"{entry.get('name')}: unknown subject area {sorted(unknown)}")
     if problems:
         return {"level": "FAIL", "check": "Icon set", "detail": "; ".join(problems[:5])}
     count = len(manifest.get("icons", []))
     mirrored = sum(1 for e in manifest["icons"] if e["rtl"] == "mirror")
-    return {"level": "PASS", "check": "Icon set", "detail": f"{count} icons, {mirrored} flip in RTL, licence present"}
+    areas = len({d for e in manifest["icons"] for d in e.get("domains", [])})
+    return {"level": "PASS", "check": "Icon set",
+            "detail": f"{count} icons, {mirrored} flip in RTL, {areas} subject areas, licence present"}
 
 
 # Patterns that must never ship in this public repository.

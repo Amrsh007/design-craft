@@ -1,5 +1,5 @@
 {
- "_about": "Design guidance per sector. These rules are design-craft's own guidance (confidence: Inferred), written from the patterns recorded in the site database and general UX practice. Measured figures per sector live in data/reports/sectors.json, built by: python3 scripts/sitedb.py report.",
+ "_about": "Design guidance per sector. These rules are design-craft's own guidance (confidence: Inferred), written from the patterns recorded in the site database and general UX practice. Measured figures per sector live in data/reports/sectors.json, built by: python3 scripts/sitedb.py report. direction_hues are OKLCH hue angles (degrees) that fit each sector's colour guidance; scripts/sector_brief.py builds original palettes from them.",
  "sectors": {
   "health": {
    "goals_en": [
@@ -38,6 +38,12 @@
     "medical",
     "communication",
     "navigation"
+   ],
+   "direction_hues": [
+    250,
+    195,
+    165,
+    230
    ]
   },
   "engineering": {
@@ -77,6 +83,12 @@
     "engineering",
     "industrial",
     "data-visualization"
+   ],
+   "direction_hues": [
+    250,
+    60,
+    215,
+    140
    ]
   },
   "sports": {
@@ -114,6 +126,13 @@
     "sports",
     "media",
     "data-visualization"
+   ],
+   "direction_hues": [
+    27,
+    145,
+    265,
+    75,
+    330
    ]
   },
   "science": {
@@ -151,6 +170,12 @@
     "science",
     "physics",
     "data-visualization"
+   ],
+   "direction_hues": [
+    255,
+    195,
+    300,
+    150
    ]
   },
   "space": {
@@ -188,6 +213,12 @@
     "astronomy",
     "science",
     "data-visualization"
+   ],
+   "direction_hues": [
+    270,
+    220,
+    300,
+    60
    ]
   },
   "earth-science": {
@@ -225,6 +256,12 @@
     "geology",
     "navigation",
     "data-visualization"
+   ],
+   "direction_hues": [
+    160,
+    200,
+    60,
+    250
    ]
   },
   "media": {
@@ -261,6 +298,12 @@
    "icon_domains": [
     "media",
     "communication"
+   ],
+   "direction_hues": [
+    27,
+    265,
+    300,
+    45
    ]
   },
   "finance": {
@@ -298,6 +341,12 @@
     "finance",
     "security",
     "data-visualization"
+   ],
+   "direction_hues": [
+    150,
+    255,
+    180,
+    280
    ]
   },
   "industry": {
@@ -334,6 +383,12 @@
     "industrial",
     "transportation",
     "engineering"
+   ],
+   "direction_hues": [
+    60,
+    240,
+    90,
+    20
    ]
   },
   "technology": {
@@ -370,6 +425,12 @@
     "technology",
     "security",
     "communication"
+   ],
+   "direction_hues": [
+    275,
+    250,
+    300,
+    195
    ]
   },
   "education": {
@@ -404,6 +465,12 @@
    "icon_domains": [
     "education",
     "communication"
+   ],
+   "direction_hues": [
+    265,
+    45,
+    160,
+    320
    ]
   },
   "government": {
@@ -440,6 +507,12 @@
     "navigation",
     "communication",
     "security"
+   ],
+   "direction_hues": [
+    250,
+    145,
+    30,
+    215
    ]
   },
   "commerce": {
@@ -476,6 +549,12 @@
     "business",
     "finance",
     "transportation"
+   ],
+   "direction_hues": [
+    45,
+    265,
+    150,
+    350
    ]
   },
   "culture": {
@@ -510,6 +589,12 @@
     "media",
     "navigation",
     "education"
+   ],
+   "direction_hues": [
+    30,
+    300,
+    85,
+    200
    ]
   }
  }

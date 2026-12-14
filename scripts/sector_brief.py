@@ -1,0 +1,372 @@
+#!/usr/bin/env python3
+"""Turn a plain product request into a sector design brief backed by the site database.
+
+    python3 scripts/sector_brief.py "hospital appointment app"
+    python3 scripts/sector_brief.py "تطبيق لنادي كرة قدم" --lang ar --html board.html
+    python3 scripts/sector_brief.py "observatory dashboard" --sector space --json
+
+Steps: detect the sector (Arabic or English words, or --sector), pick the best analysed reference
+sites in that sector, summarise what their measured systems share (radius, density, body size, type
+scale, spacing base, light or dark), add the sector's own guidance (goals, components, colour, type,
+accessibility, what to avoid, icon subject areas), then build three ORIGINAL directions: each one a
+brand hue from the sector's hue list that sits at least MIN_HUE_GAP degrees away from every
+reference accent, solved into a checked light + dark palette by palette.py.
+
+References are for study only. The output never copies a reference's colours, fonts, logos or
+pictures. Facts from the database keep their confidence label; the directions are design-craft's
+own suggestions (Inferred). Standard library only; no network.
+"""
+from __future__ import annotations
+
+import argparse
+import html
+import json
+import statistics
+import sys
+from collections import Counter
+from pathlib import Path
+
+SCRIPTS = Path(__file__).resolve().parent
+sys.path.insert(0, str(SCRIPTS))
+
+from dbkit import colors as C  # noqa: E402
+from dbkit import db  # noqa: E402
+from dbkit.search import detect_sector  # noqa: E402
+from icons import inline_svg, load_manifest  # noqa: E402
+from palette import ORDER, build, hexa, to_css  # noqa: E402
+from validate_ui import check_contrast  # noqa: E402
+
+MIN_HUE_GAP = 20.0
+DIRECTION_NAMES = [
+    ("norm", "على عادة القطاع", "Sector norm"),
+    ("calm", "أهدأ وأوسع", "Calmer and airier"),
+    ("bold", "أجرأ وأكثف", "Bolder and denser"),
+]
+GEOMETRY_ORDER = ["sharp", "soft", "rounded", "very-rounded"]
+DENSITY_ORDER = ["compact", "regular", "airy"]
+RADIUS = {"sharp": 2, "soft": 6, "rounded": 12, "very-rounded": 20}
+
+
+def _majority(values: list, fallback):
+    values = [v for v in values if v]
+    if not values:
+        return fallback
+    counts = Counter(values)
+    return max(sorted(counts), key=counts.get)
+
+
+def _median(values: list, digits: int = 2):
+    values = [v for v in values if v]
+    return round(statistics.median(values), digits) if values else None
+
+
+def pick_sector(text: str, sector: str = "") -> tuple[str, list]:
+    rules = db.sector_rules()
+    if sector:
+        if sector not in rules:
+            raise ValueError(f"Unknown sector {sector!r}. Sectors: {', '.join(rules)}")
+        return sector, []
+    hits = detect_sector(text)
+    if not hits:
+        raise ValueError("No sector words found in the request. Pass --sector (one of: " + ", ".join(rules) + ")")
+    return hits[0][0], hits
+
+
+def references(sector: str, limit: int) -> list[dict]:
+    recs = [r for r in db.full_records() if r["site"]["sector"] == sector]
+    depth_rank = {"measured": 0, "page-structure": 1, "registry": 2}
+    recs.sort(key=lambda r: (depth_rank[r["site"]["analysis"]["depth"]], -(r["score"]["percent_of_checked"] or 0),
+                             r["site"]["id"]))
+    return recs[:limit]
+
+
+def shared_traits(refs: list[dict], rules: dict) -> dict:
+    measured = [r for r in refs if r["measurement"]]
+    d = [r["descriptors"] for r in measured]
+    m = [r["measurement"] for r in measured]
+    return {
+        "measured_references": len(measured),
+        "confidence": "Measured" if measured else "Unavailable",
+        "source": ("measured design-system packages of the references" if measured else
+                   "no reference in this sector has a measured design system: geometry and density fall back "
+                   "to the sector guidance (Inferred), the rest is Unavailable"),
+        "geometry": _majority([x["geometry"] for x in d], rules["geometry"]),
+        "density": _majority([x["density"] for x in d], rules["density"]),
+        "default_theme": _majority([x["default_theme"] for x in d], "light"),
+        "with_dark_theme": sum(1 for x in d if x["has_dark_theme"]),
+        "median_radius_px": _median([x["median_radius_px"] for x in d], 1),
+        "body_px": _median([x["typography"]["body_px_nearest_16"] for x in m], 1),
+        "type_scale_ratio": _median([x["typography"]["scale_ratio"] for x in m], 3),
+        "spacing_base_px": _majority([x["spacing"]["base_px"] for x in m], None),
+        "ui_families": [f for f, _ in Counter(x["ui_family"] for x in d if x["ui_family"]).most_common(3)],
+        "accent_families": dict(Counter(x["accent_family"] for x in d if x["accent_family"]).most_common()),
+    }
+
+
+def _shift(order: list, value: str, step: int) -> str:
+    i = order.index(value) if value in order else 1
+    return order[max(0, min(len(order) - 1, i + step))]
+
+
+def directions(rules: dict, traits: dict, refs: list[dict], count: int = 3) -> list[dict]:
+    """Original directions: hues from the sector list that keep clear of every reference accent."""
+    ref_hues = []
+    for r in refs:
+        acc = (r["descriptors"] or {}).get("accent_hex")
+        if acc and not C.is_neutral(C.parse(acc)[0]):
+            ref_hues.append(C.to_oklch(C.parse(acc)[0])[2])
+    candidates = []
+    for base in rules["direction_hues"]:
+        hue = float(base)
+        for nudge in (0, 12, -12, 24, -24, 36, -36):
+            h = (hue + nudge) % 360
+            if all(C.hue_distance(h, r) >= MIN_HUE_GAP for r in ref_hues):
+                candidates.append(h)
+                break
+    candidates = candidates or [float(h) for h in rules["direction_hues"]]
+    geometry, density = traits["geometry"], traits["density"]
+    plans = [(geometry, density, 0.13), (_shift(GEOMETRY_ORDER, geometry, 1), _shift(DENSITY_ORDER, density, 1), 0.09),
+             (_shift(GEOMETRY_ORDER, geometry, -1), _shift(DENSITY_ORDER, density, -1), 0.17)]
+    out = []
+    for i in range(min(count, len(plans))):
+        hue = candidates[i % len(candidates)]
+        geo, dens, chroma = plans[i]
+        brand = f"oklch(0.55 {chroma} {hue:.0f})"
+        sets = build(brand)
+        css = to_css(sets)
+        verdict = check_contrast(css)[0]
+        key, ar, en = DIRECTION_NAMES[i]
+        out.append({
+            "id": key, "name_ar": ar, "name_en": en, "confidence": "Inferred",
+            "brand": hexa(sets["light"]["accent"]), "hue": round(hue), "geometry": geo, "density": dens,
+            "radius_px": RADIUS[geo],
+            "min_hue_gap_to_references": round(min(C.hue_distance(hue, r) for r in ref_hues)) if ref_hues else None,
+            "tokens": {t: {f"--{k}": hexa(v[k]) for k in ORDER} for t, v in sets.items()},
+            "css": css, "contrast": f"{verdict['level']}: {verdict['detail']}",
+        })
+    return out
+
+
+def sector_icons(rules: dict, per_domain: int = 6) -> list[dict]:
+    # Icons whose main subject area is the domain come first, then those that only touch it.
+    icons = sorted(load_manifest()["icons"], key=lambda e: (e.get("domains", [""])[:1] != [e["category"]], e["name"]))
+    picked, seen = [], set()
+    for dom in rules["icon_domains"]:
+        n = 0
+        for e in icons:
+            if dom in e.get("domains", []) and e["name"] not in seen and n < per_domain:
+                picked.append({"name": e["name"], "domain": dom, "ar": e["keywords_ar"][0], "rtl": e["rtl"]})
+                seen.add(e["name"])
+                n += 1
+    return picked
+
+
+def make_brief(text: str, sector: str = "", refs: int = 5) -> dict:
+    sector, hits = pick_sector(text, sector)
+    rules = db.sector_rules()[sector]
+    names = {s["id"]: s for s in db.taxonomy()["sectors"]}
+    chosen = references(sector, refs)
+    traits = shared_traits(chosen, rules)
+    return {
+        "request": text,
+        "sector": {"id": sector, "en": names[sector]["en"], "ar": names[sector]["ar"],
+                   "matched_words": dict(hits), "confidence": "Inferred"},
+        "references": [{
+            "id": r["site"]["id"], "name": r["site"]["name"], "url": r["site"]["url"],
+            "depth": r["site"]["analysis"]["depth"],
+            "design_system": (r["site"]["design_system"] or {}).get("name"),
+            "score": {k: r["score"][k] for k in ("earned", "checked", "percent_of_checked")},
+            "descriptors": r["descriptors"],
+            "use": "study only: do not copy colours, fonts, logos or pictures",
+        } for r in chosen],
+        "shared_traits": traits,
+        "guidance": {k: rules[k] for k in ("goals_en", "goals_ar", "components", "color", "type", "motion",
+                                           "accessibility", "avoid", "icon_domains")} | {"confidence": "Inferred"},
+        "directions": directions(rules, traits, chosen),
+        "icons": sector_icons(rules),
+        "next_steps": [
+            "Pick one direction, then build screens with the components above.",
+            "python3 scripts/validate_ui.py <your-page.html>",
+            "python3 scripts/export_tokens.py / export_design_md.py to move the tokens to other platforms",
+        ],
+    }
+
+
+# --- output -----------------------------------------------------------------------------------
+def to_text(b: dict, lang: str = "en") -> str:
+    ar = lang == "ar"
+    s, t = b["sector"], b["shared_traits"]
+    lines = [f"{'القطاع' if ar else 'Sector'}: {s['ar'] if ar else s['en']} ({s['id']})", ""]
+    lines.append("المراجع (للدراسة فقط):" if ar else "References (study only):")
+    for r in b["references"]:
+        sc = r["score"]
+        pct = f"{sc['percent_of_checked']}% of {sc['checked']} checked points" if sc["checked"] else "no score"
+        lines.append(f"  - {r['name']:<28} {r['depth']:<15} {pct}  {r['url']}")
+    lines += ["", ("ما تشترك فيه المراجع المقيسة" if ar else "What the measured references share")
+              + f" ({t['measured_references']}, {t['confidence']}):"]
+    if not t["measured_references"]:
+        lines.append("  " + t["source"])
+    for k in ("geometry", "density", "default_theme", "median_radius_px", "body_px", "type_scale_ratio",
+              "spacing_base_px", "ui_families", "accent_families"):
+        lines.append(f"  {k:<18} {t[k]}")
+    g = b["guidance"]
+    lines += ["", "الأهداف:" if ar else "Goals:"] + [f"  - {x}" for x in (g["goals_ar"] if ar else g["goals_en"])]
+    lines += ["", ("المكونات: " if ar else "Components: ") + ", ".join(g["components"]),
+              ("الألوان: " if ar else "Colour: ") + g["color"], ("الخط: " if ar else "Type: ") + g["type"],
+              ("تجنّب: " if ar else "Avoid: ") + "; ".join(g["avoid"]), ""]
+    lines.append("الاتجاهات (أصلية، مقترحة):" if ar else "Directions (original, Inferred):")
+    for d in b["directions"]:
+        gap = f"{d['min_hue_gap_to_references']}°" if d["min_hue_gap_to_references"] is not None else "n/a"
+        lines.append(f"  {d['name_ar'] if ar else d['name_en']:<20} brand {d['brand']}  hue {d['hue']}  "
+                     f"{d['geometry']}/{d['density']}  radius {d['radius_px']}px  "
+                     f"gap to refs {gap}  {d['contrast'].split(';')[0]}")
+    lines += ["", ("أيقونات: " if ar else "Icons: ") + ", ".join(i["name"] for i in b["icons"])]
+    return "\n".join(lines) + "\n"
+
+
+CSS = """
+:root { color-scheme: light; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.55; font-size: 16px; }
+main { max-width: 72rem; margin-inline: auto; padding: 2rem 1.25rem 4rem; }
+h1 { font-size: 1.75rem; line-height: 1.25; margin: 0 0 .5rem; }
+h2 { font-size: 1.25rem; margin: 2.25rem 0 .75rem; }
+h3 { font-size: 1.05rem; margin: 0 0 .5rem; }
+p, li { max-width: 68ch; }
+.muted { color: var(--muted); }
+.grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+.dir { border: 1px solid var(--line); background: var(--surface); padding: 1.25rem; }
+.swatches { display: flex; flex-wrap: wrap; gap: .375rem; margin: .75rem 0; padding: 0; list-style: none; }
+.swatches li { inline-size: 2.75rem; block-size: 2.75rem; border: 1px solid var(--line-strong); }
+.sample { margin-top: .75rem; padding: 1rem; }
+.sample a { display: inline-flex; align-items: center; min-block-size: 44px; padding-inline: 1rem;
+  font-weight: 600; text-decoration: none; }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; list-style: none; }
+.chips li { border: 1px solid var(--line); padding: .25rem .625rem; background: var(--surface); }
+.icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: .5rem; padding: 0; list-style: none; }
+.icons li { display: flex; align-items: center; gap: .5rem; border: 1px solid var(--line); padding: .5rem; background: var(--surface); }
+.icon { flex: none; }
+[dir="rtl"] .icon--mirror { transform: scaleX(-1); }
+table { border-collapse: collapse; inline-size: 100%; }
+th, td { text-align: start; padding: .5rem; border-block-end: 1px solid var(--line); vertical-align: top; }
+td a { color: var(--accent-text); }
+:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 2px; }
+@media (hover: hover) { td a:hover, .sample a:hover { text-decoration: underline; text-underline-offset: 3px; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none; transition: none; } }
+"""
+
+
+def to_html(b: dict, lang: str = "ar") -> str:
+    ar = lang == "ar"
+    e = html.escape
+    first = b["directions"][0]
+    light = first["tokens"]["light"]
+    root = ":root { " + " ".join(f"{k}: {v};" for k, v in light.items()) + " }"
+    s, g, t = b["sector"], b["guidance"], b["shared_traits"]
+
+    def L(a: str, en: str) -> str:
+        return e(a if ar else en)
+
+    dirs = []
+    for i, d in enumerate(b["directions"]):
+        tk = d["tokens"]["light"]
+        scope = f"d{i}"
+        style = " ".join(f"{k}: {v};" for k, v in tk.items())
+        sw = "".join(f'<li style="background: {tk[k]}" title="{k} {tk[k]}"></li>'
+                     for k in ("--bg", "--surface-2", "--ink", "--muted", "--accent", "--accent-soft"))
+        dirs.append(f"""
+      <article class="dir" id="{scope}" style="{style} border-radius: {d['radius_px']}px">
+        <h3>{L(d['name_ar'], d['name_en'])}</h3>
+        <p class="muted">{e(d['brand'])} · {L('زاوية اللون', 'hue')} {d['hue']}° · {e(d['geometry'])} · {e(d['density'])}</p>
+        <ul class="swatches" aria-label="{L('ألوان الاتجاه', 'Direction colours')}">{sw}</ul>
+        <div class="sample" style="background: var(--surface-2); color: var(--ink); border-radius: {d['radius_px']}px">
+          <p>{L('نص عادي على سطح هادئ.', 'Body text on a quiet surface.')}</p>
+          <a href="#{scope}" style="background: var(--accent); color: var(--accent-ink); border-radius: {d['radius_px']}px">{L('الإجراء الرئيسي', 'Main action')}</a>
+        </div>
+        <p class="muted">{e(d['contrast'])}</p>
+      </article>""")
+    rows = "".join(
+        f"<tr><td><a href=\"{e(r['url'])}\" rel=\"noopener\">{e(r['name'])}</a></td><td>{e(r['depth'])}</td>"
+        f"<td>{e(str(r['score']['percent_of_checked']) + '% / ' + str(r['score']['checked']) if r['score']['checked'] else '—')}</td></tr>"
+        for r in b["references"])
+    icons = "".join(f"<li>{inline_svg(i['name'], 20)}<span>{e(i['ar'] if ar else i['name'])}</span></li>" for i in b["icons"])
+    comps = "".join(f"<li>{e(c)}</li>" for c in g["components"])
+    goals = "".join(f"<li>{e(x)}</li>" for x in (g["goals_ar"] if ar else g["goals_en"]))
+    a11y = "".join(f"<li>{e(x)}</li>" for x in g["accessibility"])
+    avoid = "".join(f"<li>{e(x)}</li>" for x in g["avoid"])
+    trait_rows = "".join(f"<tr><th scope=\"row\">{e(k)}</th><td>{e(str(t[k]))}</td></tr>"
+                         for k in ("geometry", "density", "default_theme", "median_radius_px", "body_px",
+                                   "type_scale_ratio", "spacing_base_px", "ui_families"))
+    return f"""<!doctype html>
+<html lang="{lang}" dir="{'rtl' if ar else 'ltr'}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{L('موجز تصميم', 'Design brief')}: {L(s['ar'], s['en'])}</title>
+<style>
+{root}
+{CSS}
+</style>
+</head>
+<body>
+<main>
+  <h1>{L('موجز تصميم', 'Design brief')}: {L(s['ar'], s['en'])}</h1>
+  <p class="muted">{e(b['request'])}</p>
+  <h2>{L('ثلاثة اتجاهات أصلية', 'Three original directions')}</h2>
+  <div class="grid">{''.join(dirs)}
+  </div>
+  <h2>{L('الأهداف', 'Goals')}</h2>
+  <ul>{goals}</ul>
+  <h2>{L('المكونات', 'Components')}</h2>
+  <ul class="chips">{comps}</ul>
+  <h2>{L('ما تشترك فيه المراجع المقيسة', 'What the measured references share')}</h2>
+  <table><tbody>{trait_rows}</tbody></table>
+  <h2>{L('المراجع (للدراسة فقط)', 'References (study only)')}</h2>
+  <table>
+    <thead><tr><th scope="col">{L('الموقع', 'Site')}</th><th scope="col">{L('العمق', 'Depth')}</th><th scope="col">{L('النتيجة من النقاط المفحوصة', 'Score of checked points')}</th></tr></thead>
+    <tbody>{rows}</tbody>
+  </table>
+  <h2>{L('إمكانية الوصول', 'Accessibility')}</h2>
+  <ul>{a11y}</ul>
+  <h2>{L('تجنّب', 'Avoid')}</h2>
+  <ul>{avoid}</ul>
+  <h2>{L('أيقونات القطاع', 'Sector icons')}</h2>
+  <ul class="icons">{icons}</ul>
+</main>
+</body>
+</html>
+"""
+
+
+def main(argv=None) -> int:
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("request", help="What is being designed, in Arabic or English")
+    ap.add_argument("--sector", default="", help="Skip detection and use this sector id")
+    ap.add_argument("--refs", type=int, default=5, help="How many reference sites to use (default 5)")
+    ap.add_argument("--lang", choices=["ar", "en"], default="en")
+    ap.add_argument("--json", action="store_true", help="Print the whole brief as JSON")
+    ap.add_argument("--html", help="Also write an HTML preview of the brief to this file")
+    args = ap.parse_args(argv)
+    try:
+        brief = make_brief(args.request, args.sector, args.refs)
+    except ValueError as err:
+        print(err, file=sys.stderr)
+        return 2
+    if args.html:
+        Path(args.html).write_text(to_html(brief, args.lang), encoding="utf-8")
+    if args.json:
+        print(json.dumps({k: v for k, v in brief.items()}, ensure_ascii=False, indent=2))
+    else:
+        print(to_text(brief, args.lang), end="")
+        if args.html:
+            print(f"\nHTML preview: {args.html}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

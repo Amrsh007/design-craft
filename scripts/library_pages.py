@@ -218,6 +218,7 @@ ICON_JS = """
   var q = document.getElementById('icon-q');
   var count = document.getElementById('icon-count');
   var status = document.getElementById('copy-status');
+  var domain = document.getElementById('icon-domain');
   var size = 24;
   function lang() { return document.documentElement.lang === 'en' ? 'en' : 'ar'; }
   function render() {
@@ -227,6 +228,7 @@ ICON_JS = """
     data.forEach(function (it) {
       var hay = (it.n + ' ' + it.c + ' ' + it.k).toLowerCase();
       if (term && hay.indexOf(term) === -1) return;
+      if (domain.value && it.d.indexOf(domain.value) === -1) return;
       shown++;
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'icon-tile';
@@ -243,6 +245,7 @@ ICON_JS = """
     count.textContent = shown;
   }
   q.addEventListener('input', render);
+  domain.addEventListener('change', render);
   document.querySelectorAll('[data-size]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       size = +btn.getAttribute('data-size');
@@ -258,20 +261,26 @@ ICON_JS = """
 
 def icons_page() -> str:
     manifest = load_manifest()
+    domains = {d["id"]: d for d in json.loads((SCRIPT_DIR.parent / "data" / "taxonomy.json").read_text(encoding="utf-8"))["icon_domains"]}
     data = []
     for entry in manifest["icons"]:
+        doms = entry.get("domains", [])
+        dom_words = [w for d in doms for w in (domains[d]["en"], domains[d]["ar"])]
         svg = (ICON_ROOT / entry["file"]).read_text(encoding="utf-8").strip()
         cls = "icon icon--mirror" if entry["rtl"] == "mirror" else "icon"
         svg = svg.replace("<svg ", f'<svg class="{cls}" aria-hidden="true" ', 1)
         data.append({"n": entry["name"], "c": entry["category"], "m": entry["rtl"] == "mirror",
-                     "k": " ".join(entry["keywords_en"] + entry["keywords_ar"]), "svg": svg})
+                     "k": " ".join(entry["keywords_en"] + entry["keywords_ar"] + dom_words), "d": doms, "svg": svg})
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     sizes = "".join(
         f'<button type="button" data-size="{s}" aria-pressed="{"true" if s == 24 else "false"}">{s}</button>'
         for s in (16, 20, 24, 32))
+    domain_options = t("كل المجالات", "All subject areas", "option", extra='value=""') + "".join(
+        t(d["ar"], d["en"], "option", extra=f'value="{d["id"]}"') for d in domains.values())
     body = f"""
     <div class="toolbar">
       <input id="icon-q" class="field" type="search" data-ar-ph="ابحث بالعربية أو الإنجليزية: سلة، cart" data-en-ph="Search in Arabic or English: cart, سلة" placeholder="ابحث بالعربية أو الإنجليزية: سلة، cart" data-ar-label="بحث في الأيقونات" data-en-label="Search icons" aria-label="بحث في الأيقونات">
+      <select id="icon-domain" class="field" data-ar-label="المجال" data-en-label="Subject area" aria-label="المجال">{domain_options}</select>
       <div class="size-group" role="group" aria-label="Icon size">{sizes}</div>
       <span class="muted"><span id="icon-count" class="num">{len(data)}</span> {t("أيقونة", "icons")}</span>
     </div>

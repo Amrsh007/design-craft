@@ -5,6 +5,8 @@ Find and inline icons from the bundled Lucide subset (`icons/`, ISC licence).
 Usage:
   python3 icons.py search cart            # English or Arabic keywords: python3 icons.py search سلة
   python3 icons.py list --category finance
+  python3 icons.py list --domain medical   # subject areas: medical, astronomy, geology, sports ...
+  python3 icons.py domains                 # list the 18 subject areas with Arabic names
   python3 icons.py svg shopping-cart --size 20 --label "السلة"
 
 `svg` prints inline markup ready to paste. It uses `currentColor`, so the icon takes the text colour,
@@ -46,11 +48,24 @@ def inline_svg(name: str, size: int = 20, label: str = "", cls: str = "icon") ->
     return svg.replace("<svg", f'<svg class="{classes}" {a11y}', 1).replace(" />", "/>")
 
 
-def search(query: str) -> list[dict]:
+def load_domains() -> dict:
+    """Subject areas from data/taxonomy.json (id -> {en, ar}); empty if the file is missing."""
+    path = ICON_ROOT.parent / "data" / "taxonomy.json"
+    if not path.exists():
+        return {}
+    return {d["id"]: d for d in json.loads(path.read_text(encoding="utf-8")).get("icon_domains", [])}
+
+
+def search(query: str, domain: str = "") -> list[dict]:
     q = query.strip().lower()
+    domains = load_domains()
     hits = []
     for entry in load_manifest()["icons"]:
-        words = [entry["name"], entry["category"], *entry["keywords_en"], *entry["keywords_ar"]]
+        doms = entry.get("domains", [])
+        if domain and domain not in doms:
+            continue
+        words = [entry["name"], entry["category"], *entry["keywords_en"], *entry["keywords_ar"], *doms,
+                 *(domains[d][k] for d in doms if d in domains for k in ("en", "ar"))]
         if any(q in w.lower() for w in words):
             hits.append(entry)
     return hits
@@ -66,8 +81,11 @@ def main() -> int:
     sub = parser.add_subparsers(dest="cmd", required=True)
     p_search = sub.add_parser("search", help="Find icons by English or Arabic keyword")
     p_search.add_argument("query")
-    p_list = sub.add_parser("list", help="List icons, optionally by category")
+    p_search.add_argument("--domain", default="", help="Only icons in this subject area")
+    p_list = sub.add_parser("list", help="List icons, optionally by category or subject area")
     p_list.add_argument("--category")
+    p_list.add_argument("--domain")
+    sub.add_parser("domains", help="List the subject areas and how many icons each has")
     p_svg = sub.add_parser("svg", help="Print inline SVG for one icon")
     p_svg.add_argument("name")
     p_svg.add_argument("--size", type=int, default=20)
@@ -82,8 +100,17 @@ def main() -> int:
             return 1
         return 0
 
-    entries = search(args.query) if args.cmd == "search" else [
-        e for e in load_manifest()["icons"] if not args.category or e["category"] == args.category
+    if args.cmd == "domains":
+        icons = load_manifest()["icons"]
+        for d in load_domains().values():
+            n = sum(1 for e in icons if d["id"] in e.get("domains", []))
+            print(f"{d['id']:<20} {n:>3}  {d['en']} / {d['ar']}")
+        return 0
+
+    entries = search(args.query, args.domain) if args.cmd == "search" else [
+        e for e in load_manifest()["icons"]
+        if (not args.category or e["category"] == args.category)
+        and (not args.domain or args.domain in e.get("domains", []))
     ]
     for e in entries:
         flag = "  (mirror in RTL)" if e["rtl"] == "mirror" else ""
