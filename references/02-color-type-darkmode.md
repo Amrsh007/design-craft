@@ -10,6 +10,7 @@
 
 ## 2. Semantic Roles & Status Colors (WCAG)
 - **Text Contrast:** `≥ 4.5:1` for body (`≥ 7:1` AAA); `≥ 3:1` for large text (`≥ 24px` or `18.66px bold`), UI borders, icons, and focus rings.
+- **APCA as a second opinion:** WCAG 2 ratios stay the rule, but they over-rate light text on dark. APCA (the WCAG 3 draft) reports lightness contrast `Lc`: aim for `|Lc| ≥ 75` on body text, `≥ 60` on other reading text, and keep anything under `60` to large or non-essential text. `validate_ui.py` prints the weakest `--ink`/`--muted` pair's `Lc`; dark-mode secondary text is where it usually falls short, so lift `--muted` there before shrinking it.
 - **Lightest Safe Gray on White:** `#767676` (`4.54:1`); prefer `#6B6B6B` or darker for comfort. Avoid `#B0B0B0` / `#808080` for readable copy.
 - **Never Rely on Color Alone (WCAG 1.4.1):** Status = **Color + Icon + Clear Label** (~8% of men have red-green color blindness).
 - **Avoid Pure Primaries:**

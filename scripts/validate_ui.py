@@ -147,6 +147,31 @@ def contrast_ratio(fg, bg) -> float:
     return (hi + 0.05) / (lo + 0.05)
 
 
+# APCA (WCAG 3 draft) lightness contrast, APCA-W3 0.0.98G-4g constants. Reported for information:
+# WCAG 2 ratios above stay the pass/fail rule. |Lc| 75+ suits body text, 60+ other reading text.
+APCA_BODY_LC = 75
+APCA_MIN_LC = 60
+
+
+def _apca_y(rgb) -> float:
+    y = sum(co * (c / 255) ** 2.4 for co, c in zip((0.2126729, 0.7151522, 0.0721750), rgb[:3]))
+    return y if y > 0.022 else y + (0.022 - y) ** 1.414
+
+
+def apca_lc(fg, bg) -> float:
+    """Signed APCA Lc of text colour `fg` on background `bg` (positive: dark text on light)."""
+    yt, yb = _apca_y(fg), _apca_y(bg)
+    if abs(yb - yt) < 0.0005:
+        return 0.0
+    if yb > yt:
+        sapc = (yb ** 0.56 - yt ** 0.57) * 1.14
+        out = 0.0 if sapc < 0.1 else sapc - 0.027
+    else:
+        sapc = (yb ** 0.65 - yt ** 0.62) * 1.14
+        out = 0.0 if sapc > -0.1 else sapc + 0.027
+    return out * 100
+
+
 def _token_block(css: str, selector_re: str) -> dict:
     tokens = {}
     for body in re.findall(selector_re + r"\s*\{([^{}]*)\}", css, re.S):
@@ -155,7 +180,8 @@ def _token_block(css: str, selector_re: str) -> dict:
     return tokens
 
 
-def _pair_ratio(tokens: dict, fg_name: str, bg_name: str):
+def _pair_colors(tokens: dict, fg_name: str, bg_name: str):
+    """Opaque (fg, bg) for a token pair, compositing translucent colours over the page, or None."""
     fg, bg = parse_color(tokens.get(fg_name), tokens), parse_color(tokens.get(bg_name), tokens)
     if fg is None or bg is None:
         return None
@@ -166,7 +192,12 @@ def _pair_ratio(tokens: dict, fg_name: str, bg_name: str):
         bg = _flatten(bg, page)
     if fg[3] < 1:
         fg = _flatten(fg, bg)
-    return contrast_ratio(fg, bg)
+    return fg, bg
+
+
+def _pair_ratio(tokens: dict, fg_name: str, bg_name: str):
+    pair = _pair_colors(tokens, fg_name, bg_name)
+    return None if pair is None else contrast_ratio(*pair)
 
 
 def focus_ring_token(css: str):
@@ -190,12 +221,17 @@ def check_contrast(css: str) -> list[dict]:
 
     ring = focus_ring_token(css)
     fails, warns, checked = [], [], 0
+    lowest_lc = None  # (|Lc|, label) of the weakest reading-text pair, for the APCA note
     for theme, tokens in themes:
         for fg_name, bg_name, minimum, role in TEXT_CONTRAST_PAIRS:
             ratio = _pair_ratio(tokens, fg_name, bg_name) if fg_name in tokens and bg_name in tokens else None
             if ratio is None:
                 continue
             checked += 1
+            if fg_name in ("--ink", "--muted"):
+                lc = abs(apca_lc(*_pair_colors(tokens, fg_name, bg_name)))
+                if lowest_lc is None or lc < lowest_lc[0]:
+                    lowest_lc = (lc, f"{fg_name} on {bg_name}{theme}")
             if ratio < minimum:
                 fails.append(f"{fg_name} on {bg_name}{theme} = {ratio:.2f}:1 ({role}, needs {minimum}:1)")
         # Focus ring / accent UI against the page background needs 3:1.
@@ -216,7 +252,13 @@ def check_contrast(css: str) -> list[dict]:
         return [{"level": "FAIL", "check": "Colour contrast", "detail": "; ".join(fails[:4]) + (f" (+{len(fails) - 4} more)" if len(fails) > 4 else "")}]
     if warns:
         return [{"level": "WARN", "check": "Colour contrast", "detail": "; ".join(warns[:4])}]
-    return [{"level": "PASS", "check": "Colour contrast", "detail": f"{checked} token pairs meet WCAG AA (4.5:1 text, 3:1 UI)"}]
+    detail = f"{checked} token pairs meet WCAG AA (4.5:1 text, 3:1 UI)"
+    if lowest_lc:
+        lc, label = lowest_lc
+        note = "" if lc >= APCA_BODY_LC else (" (fine for short text, under 75 for body)" if lc >= APCA_MIN_LC
+                                              else " (below 60: keep it to large or non-essential text)")
+        detail += f"; lowest APCA Lc {lc:.0f} for {label}{note}"
+    return [{"level": "PASS", "check": "Colour contrast", "detail": detail}]
 
 
 # ---------------------------------------------------------------------------------------------
@@ -536,7 +578,7 @@ def check_icon_set() -> dict:
 HYGIENE_REGEXES = [
     ("local Windows user path", re.compile(r"[A-Za-z]:\\Users\\", re.IGNORECASE)),
     ("local macOS user path", re.compile(r"/Users/[A-Za-z0-9._-]+/")),
-    ("OpenAI/Anthropic secret key", re.compile(r"\bsk-(?:proj-|ant-)?[A-Za-z0-9_-]{20,}\b")),
+    ("AI provider secret key", re.compile(r"\bsk-(?:proj-|ant-)?[A-Za-z0-9_-]{20,}\b")),
     ("GitHub token", re.compile(r"\bgh[pousr]_[A-Za-z0-9]{20,}\b")),
     ("Google API key", re.compile(r"\bAIza[0-9A-Za-z_-]{30,}\b")),
     ("private Gmail address", re.compile(r"\b[A-Za-z0-9._%+-]+@gmail\.com\b", re.IGNORECASE)),
@@ -698,6 +740,16 @@ def apply_ignores(issues: list[dict], content: str) -> list[dict]:
     return out
 
 
+FAIL_COST, WARN_COST = 15, 4  # the same weights evals/run_eval.py uses
+
+
+def quality_score(issues: list[dict]) -> int:
+    """0-100: 100 minus 15 per failure and 4 per warning, floored at 0. Rule breaks only, not taste."""
+    fails = sum(1 for it in issues if it["level"] == "FAIL")
+    warns = sum(1 for it in issues if it["level"] == "WARN")
+    return max(0, 100 - FAIL_COST * fails - WARN_COST * warns)
+
+
 def print_report(title: str, issues: list[dict], compact: bool = False) -> int:
     fails = sum(1 for it in issues if it["level"] == "FAIL")
     warns = sum(1 for it in issues if it["level"] == "WARN")
@@ -705,13 +757,13 @@ def print_report(title: str, issues: list[dict], compact: bool = False) -> int:
     passes = len(issues) - fails - warns - ignored
     extra = f", {ignored} IGNORED" if ignored else ""
     if compact and not fails and not warns:
-        print(f"[OK] {title}: {passes} PASS{extra}")
+        print(f"[OK] {title}: {passes} PASS{extra}, score 100")
         return 0
     print(f"\n=== {title} ===")
     for it in issues:
         rid = f"{it['id']} " if it.get("id") else ""
         print(f"  [{it['level']:4s}] {rid}{it['check']}: {it['detail']}")
-    print(f"Summary: {passes} PASS, {warns} WARN, {fails} FAIL{extra}")
+    print(f"Summary: {passes} PASS, {warns} WARN, {fails} FAIL{extra}, score {quality_score(issues)}/100")
     return fails
 
 
@@ -799,7 +851,8 @@ def main():
         bad_levels = ("FAIL", "WARN") if args.strict else ("FAIL",)
         fails = sum(1 for _, issues in results for it in issues if it["level"] in bad_levels)
         if args.format == "json":
-            text = json.dumps([{"file": f, "issues": i} for f, i in results], indent=2, ensure_ascii=False)
+            text = json.dumps([{"file": f, "score": quality_score(i), "issues": i} for f, i in results],
+                              indent=2, ensure_ascii=False)
         elif args.format == "github":
             text = github_annotations(results)
         else:

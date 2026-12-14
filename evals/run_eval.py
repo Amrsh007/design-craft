@@ -27,7 +27,7 @@ sys.path.insert(0, str(HERE.parent / "scripts"))
 
 import validate_ui  # noqa: E402
 
-FAIL_COST, WARN_COST = 15, 4
+FAIL_COST, WARN_COST = validate_ui.FAIL_COST, validate_ui.WARN_COST
 
 
 def load_briefs() -> list[dict]:

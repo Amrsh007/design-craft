@@ -1,7 +1,7 @@
 # Commands
 
 Short slash commands that run one design-craft pass on existing work. Installed as a plugin they appear as
-`/design-craft:critique`, `/design-craft:audit` and so on; copied into a project's `.claude/commands/` they
+`/design-craft:critique`, `/design-craft:audit` and so on; copied into a project's own commands folder they
 appear without the prefix.
 
 | Command | Does | Changes files |
