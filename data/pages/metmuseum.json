@@ -1,0 +1,42 @@
+{
+ "id": "metmuseum",
+ "url": "https://www.metmuseum.org/",
+ "confidence": "Verified",
+ "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
+ "retrieved_at": "2026-12-14 13:47 UTC",
+ "status": "ok",
+ "top_nav": [
+  "Visit",
+  "Exhibitions and Events",
+  "Art",
+  "Learn with Us",
+  "Research",
+  "Shop"
+ ],
+ "sections": [
+  "Now On View",
+  "Collection Highlights",
+  "Become a Member",
+  "Bring some culture to your inbox."
+ ],
+ "features": [
+  "tickets link",
+  "language selector",
+  "membership signup",
+  "newsletter signup",
+  "footer sitemap"
+ ],
+ "language_options": [
+  "English",
+  "Español",
+  "Português",
+  "Français",
+  "Italiano",
+  "Deutsch",
+  "日本語",
+  "한국어",
+  "中文 (简体)",
+  "Pусский"
+ ],
+ "note": "stored copy; seasonal headings left out"
+}

@@ -1,0 +1,40 @@
+{
+ "id": "bibalex",
+ "url": "https://www.bibalex.org/",
+ "confidence": "Verified",
+ "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
+ "retrieved_at": "2026-12-14 22:40 UTC",
+ "status": "ok",
+ "top_nav": [
+  "About the BA",
+  "Visit us",
+  "Projects & Activities",
+  "News",
+  "Events",
+  "Publications",
+  "Photo Gallery",
+  "Especially for"
+ ],
+ "sections": [
+  "Opening Hours",
+  "News",
+  "For Book Lovers",
+  "For Art Lovers",
+  "For the Academic Community",
+  "For Children & Young People",
+  "Subscriptions"
+ ],
+ "features": [
+  "catalogue search box",
+  "language toggle",
+  "carousel",
+  "feedback link",
+  "newsletter link"
+ ],
+ "language_options": [
+  "English",
+  "عربي",
+  "Français"
+ ],
+ "note": "live fetch (no retrieval time given, time of fetch used)"
+}

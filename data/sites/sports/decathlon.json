@@ -1,0 +1,55 @@
+{
+ "id": "decathlon",
+ "name": "Decathlon",
+ "url": "https://www.decathlon.com/",
+ "domain": "decathlon.com",
+ "sector": "sports",
+ "subsector": "sports-retail",
+ "country": "FR",
+ "languages": [
+  "en"
+ ],
+ "platform": "web",
+ "patterns": [
+  "product-grid",
+  "sport-filters",
+  "store-locator",
+  "newsletter"
+ ],
+ "selection": {
+  "rationale_en": "Sports retail organised by sport and audience, on Decathlon's open Vitamin design system.",
+  "rationale_ar": "متجر رياضي مرتب حسب الرياضة والفئة، مبني على نظام تصميم Vitamin المفتوح من ديكاتلون.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.decathlon.com/",
+    "label": "Official site"
+   },
+   {
+    "url": "https://github.com/Decathlon/vitamin-web",
+    "label": "Design system"
+   }
+  ]
+ },
+ "design_system": {
+  "name": "Vitamin (Decathlon)",
+  "docs_url": "https://github.com/Decathlon/vitamin-web",
+  "packages": [
+   "@vtmn/css"
+  ],
+  "scope": "Decathlon's published design-system CSS. The store pages may use a newer or different build, so the tokens describe the system, not every live page.",
+  "confidence": "Verified",
+  "evidence": "npm registry metadata (package exists; homepage or repository field)"
+ },
+ "analysis": {
+  "depth": "measured",
+  "date": "2026-12-14",
+  "measurement": "data/measurements/decathlon.json",
+  "unavailable": [
+   "live-page-capture",
+   "imagery"
+  ],
+  "pages": "data/pages/decathlon.json"
+ },
+ "metadata_confidence": "Inferred"
+}

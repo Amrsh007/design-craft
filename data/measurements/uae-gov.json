@@ -89,23 +89,23 @@
     "confidence": "Inferred"
    },
    "success": {
-    "hex": "#F3FAF4",
-    "token": "module.exports-@layer aegov-components-.aegov-alert-&.alert-success---alert-bg",
+    "hex": "#2F663C",
+    "token": "module.exports-@layer aegov-components-.aegov-badge-&.badge-success---badge-fg",
     "confidence": "Inferred"
    },
    "warning": {
-    "hex": "#FFFBEB",
-    "token": "module.exports-@layer aegov-components-.aegov-alert-&.alert-warning---alert-bg",
+    "hex": "#B2550A",
+    "token": "module.exports-@layer aegov-components-.aegov-badge-&.badge-warning---badge-fg",
     "confidence": "Inferred"
    },
    "danger": {
-    "hex": "#030712",
-    "token": "module.exports-@layer aegov-components-.aegov-alert---alert-bg",
+    "hex": "#B52520",
+    "token": "module.exports-@layer aegov-components-.aegov-alert-&.alert-error---alert-fg",
     "confidence": "Inferred"
    },
    "info": {
-    "hex": "#E7F5FF",
-    "token": "module.exports-@layer aegov-components-.aegov-alert-&.alert-info---alert-bg",
+    "hex": "#003CFF",
+    "token": "module.exports-@layer aegov-components-.aegov-badge-&.badge-info---badge-fg",
     "confidence": "Inferred"
    }
   },

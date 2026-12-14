@@ -1,0 +1,56 @@
+{
+ "id": "canada-ca",
+ "name": "Canada.ca",
+ "url": "https://www.canada.ca/en.html",
+ "domain": "canada.ca",
+ "sector": "government",
+ "subsector": "national-government",
+ "country": "CA",
+ "languages": [
+  "en",
+  "fr"
+ ],
+ "platform": "web",
+ "patterns": [
+  "bilingual",
+  "service-finder",
+  "topic-index",
+  "most-requested"
+ ],
+ "selection": {
+  "rationale_en": "Bilingual federal portal that starts from 16 topics and a most-requested list.",
+  "rationale_ar": "بوابة اتحادية ثنائية اللغة تبدأ من 16 موضوعاً وقائمة بالأكثر طلباً.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.canada.ca/en.html",
+    "label": "Official site"
+   },
+   {
+    "url": "https://design-system.alpha.canada.ca/",
+    "label": "Design system"
+   }
+  ]
+ },
+ "design_system": {
+  "name": "GC Design System",
+  "docs_url": "https://design-system.alpha.canada.ca/",
+  "packages": [
+   "@cdssnc/gcds-tokens"
+  ],
+  "scope": "Government of Canada design system tokens. Many Canada.ca pages still use the older Canada.ca theme, so these tokens describe the system, not every page.",
+  "confidence": "Verified",
+  "evidence": "npm registry metadata (package exists; homepage or repository field)"
+ },
+ "analysis": {
+  "depth": "measured",
+  "date": "2026-12-14",
+  "measurement": "data/measurements/canada-ca.json",
+  "unavailable": [
+   "live-page-capture",
+   "imagery"
+  ],
+  "pages": "data/pages/canada-ca.json"
+ },
+ "metadata_confidence": "Inferred"
+}

@@ -1,0 +1,59 @@
+{
+ "id": "usa-gov",
+ "name": "USAGov",
+ "url": "https://www.usa.gov/",
+ "domain": "usa.gov",
+ "sector": "government",
+ "subsector": "national-government",
+ "country": "US",
+ "languages": [
+  "en",
+  "es"
+ ],
+ "platform": "web",
+ "patterns": [
+  "official-banner",
+  "topic-index",
+  "how-do-i",
+  "contact-center"
+ ],
+ "selection": {
+  "rationale_en": "US federal front door with a topic index, 'How do I' tasks and the official-site banner.",
+  "rationale_ar": "المدخل الاتحادي الأمريكي، مع فهرس مواضيع ومهام 'كيف أفعل' ولافتة الموقع الرسمي.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.usa.gov/",
+    "label": "Official site"
+   },
+   {
+    "url": "https://github.com/uswds/uswds",
+    "label": "Design system"
+   }
+  ]
+ },
+ "design_system": {
+  "name": "U.S. Web Design System",
+  "docs_url": "https://github.com/uswds/uswds",
+  "packages": [
+   "@uswds/uswds"
+  ],
+  "scope": "USWDS ships the whole federal palette and each site picks its theme, so the package alone does not say which colours USAGov uses; not measured.",
+  "confidence": "Verified",
+  "evidence": "npm registry metadata (package exists; homepage or repository field)"
+ },
+ "analysis": {
+  "depth": "page-structure",
+  "date": "2026-12-14",
+  "measurement": null,
+  "unavailable": [
+   "tokens",
+   "components",
+   "motion",
+   "imagery",
+   "live-page-capture"
+  ],
+  "pages": "data/pages/usa-gov.json"
+ },
+ "metadata_confidence": "Inferred"
+}

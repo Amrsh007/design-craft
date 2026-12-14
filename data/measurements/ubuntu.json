@@ -77,8 +77,8 @@
   "harmony_confidence": "Inferred",
   "roles": {
    "background": {
-    "hex": "#F8EFE8",
-    "token": "$color-caution-background",
+    "hex": "#FFFFFF",
+    "token": "$colors--light-theme--background-default",
     "confidence": "Inferred"
    },
    "text": {
@@ -115,11 +115,11 @@
   "role_notes": [],
   "contrast": {
    "text_on_background": {
-    "ratio": 18.5,
+    "ratio": 21.0,
     "wcag": "AAA"
    },
    "accent_on_background": {
-    "ratio": 4.9,
+    "ratio": 5.57,
     "wcag": "AA"
    }
   },

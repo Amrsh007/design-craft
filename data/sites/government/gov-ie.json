@@ -1,0 +1,55 @@
+{
+ "id": "gov-ie",
+ "name": "gov.ie",
+ "url": "https://www.gov.ie/",
+ "domain": "gov.ie",
+ "sector": "government",
+ "subsector": "national-government",
+ "country": "IE",
+ "languages": [
+  "en",
+  "ga"
+ ],
+ "platform": "web",
+ "patterns": [
+  "search-first",
+  "campaign-banners",
+  "page-feedback"
+ ],
+ "selection": {
+  "rationale_en": "Irish government portal led by search and campaign banners, with page feedback.",
+  "rationale_ar": "بوابة الحكومة الأيرلندية، يقودها البحث ولافتات الحملات، مع تقييم لكل صفحة.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.gov.ie/",
+    "label": "Official site"
+   },
+   {
+    "url": "https://www.npmjs.com/package/@ogcio/theme-govie",
+    "label": "Design system"
+   }
+  ]
+ },
+ "design_system": {
+  "name": "GOV.IE design system",
+  "docs_url": "https://www.npmjs.com/package/@ogcio/theme-govie",
+  "packages": [
+   "@ogcio/theme-govie"
+  ],
+  "scope": "GOV.IE theme package (light and dark).",
+  "confidence": "Verified",
+  "evidence": "npm registry metadata (package exists; homepage or repository field)"
+ },
+ "analysis": {
+  "depth": "measured",
+  "date": "2026-12-14",
+  "measurement": "data/measurements/gov-ie.json",
+  "unavailable": [
+   "live-page-capture",
+   "imagery"
+  ],
+  "pages": "data/pages/gov-ie.json"
+ },
+ "metadata_confidence": "Inferred"
+}

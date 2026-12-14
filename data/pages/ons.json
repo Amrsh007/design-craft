@@ -1,0 +1,33 @@
+{
+ "id": "ons",
+ "url": "https://www.ons.gov.uk/",
+ "confidence": "Verified",
+ "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
+ "retrieved_at": "2026-12-13 23:52 UTC",
+ "status": "ok",
+ "top_nav": [
+  "Release calendar",
+  "Methodology",
+  "Media",
+  "About",
+  "Blog"
+ ],
+ "sections": [
+  "Main figures",
+  "In focus",
+  "Around the ONS"
+ ],
+ "features": [
+  "search box",
+  "language toggle",
+  "cookie banner",
+  "footer sitemap",
+  "page feedback",
+  "email alerts link"
+ ],
+ "language_options": [
+  "English",
+  "Cymraeg"
+ ],
+ "note": "stored copy"
+}

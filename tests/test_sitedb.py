@@ -41,10 +41,10 @@ class Data(unittest.TestCase):
         cls.con.close()
         cls.tmp.cleanup()
 
-    def test_one_hundred_distinct_sites(self):
-        self.assertEqual(len(self.sites), 100)
+    def test_at_least_one_hundred_distinct_sites(self):
+        self.assertGreaterEqual(len(self.sites), 100)
         for key in ("id", "url", "name"):
-            self.assertEqual(len({s[key] for s in self.sites}), 100, key)
+            self.assertEqual(len({s[key] for s in self.sites}), len(self.sites), key)
         self.assertEqual(db.duplicates(self.sites)["errors"], [])
 
     def test_every_sector_is_represented_and_none_dominates(self):
@@ -198,6 +198,29 @@ class Parsers(unittest.TestCase):
         pairs = dict(measure._js_walk(text))
         self.assertEqual(pairs["FF_SANS"], "Brand Sans, Arial, sans-serif")
         self.assertNotIn("BAD", pairs)
+
+    def test_colour_channels_kept_in_variables_resolve(self):
+        toks = [{"key": k, "name": "--" + k, "raw": v} for k, v in
+                [("brand-h", "210"), ("brand-s", "60%"), ("brand-l", "40%"),
+                 ("brand", "hsl(var(--brand-h), var(--brand-s), var(--brand-l))")]]
+        measure.resolve(toks)
+        self.assertEqual(C.parse(toks[-1]["value"]), C.parse("hsl(210, 60%, 40%)"))
+
+    def test_status_roles_take_the_strong_hue_not_the_tint_or_the_grey_text(self):
+        def col(key, hexv):
+            return {"key": key, "name": "--" + key, "theme": "default", "alpha": 1.0, "rgb": C.parse(hexv)[0]}
+        colors = [col("bg", "#ffffff"), col("danger-background", "#fde8e8"), col("danger-text", "#333333"),
+                  col("danger", "#c40000"), col("alert-info-fg", "#0050cc"), col("information-red", "#c40606")]
+        roles, _ = measure.pick_roles(colors)
+        self.assertEqual(roles["background"]["token"], "--bg")
+        self.assertEqual(roles["danger"]["hex"], "#C40000")
+        self.assertNotIn("info", {k for k, v in roles.items() if v["hex"] == "#C40606"})
+
+    def test_a_measured_site_with_an_unread_page_scores_no_structure(self):
+        m = json.loads((ROOT / "data" / "measurements" / "mygov-scot.json").read_text(encoding="utf-8"))
+        page = {"status": "failed", "top_nav": [], "sections": [], "features": [], "language_options": []}
+        ia = rank.score_measurement(m, page)["criteria"]["information_architecture"]
+        self.assertEqual(ia["confidence"], "Unavailable")
 
     def test_consistency_rejects_labels_without_measurements(self):
         m = {"color": {"palette": [], "harmony": "achromatic", "roles": {}, "contrast": {}},

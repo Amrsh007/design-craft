@@ -1,0 +1,55 @@
+{
+ "id": "mygov-scot",
+ "name": "mygov.scot",
+ "url": "https://www.mygov.scot/",
+ "domain": "mygov.scot",
+ "sector": "government",
+ "subsector": "public-services",
+ "country": "GB",
+ "languages": [
+  "en"
+ ],
+ "platform": "web",
+ "patterns": [
+  "service-finder",
+  "topic-index",
+  "plain-language"
+ ],
+ "selection": {
+  "rationale_en": "Scottish public-services site on the Scottish Government design system.",
+  "rationale_ar": "موقع الخدمات العامة في أسكتلندا على نظام تصميم الحكومة الأسكتلندية.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.mygov.scot/",
+    "label": "Official site"
+   },
+   {
+    "url": "https://github.com/scottish-government-design-system/design-system",
+    "label": "Design system"
+   }
+  ]
+ },
+ "design_system": {
+  "name": "Scottish Government Design System",
+  "docs_url": "https://github.com/scottish-government-design-system/design-system",
+  "packages": [
+   "@scottish-government/design-system"
+  ],
+  "scope": "Design system for Scottish public-sector websites; settings files only.",
+  "confidence": "Verified",
+  "evidence": "npm registry metadata (package exists; homepage or repository field)"
+ },
+ "analysis": {
+  "depth": "measured",
+  "date": "2026-12-14",
+  "measurement": "data/measurements/mygov-scot.json",
+  "unavailable": [
+   "live-page-capture",
+   "imagery",
+   "page-structure"
+  ],
+  "pages": "data/pages/mygov-scot.json"
+ },
+ "metadata_confidence": "Inferred"
+}

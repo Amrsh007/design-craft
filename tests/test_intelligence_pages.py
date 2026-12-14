@@ -11,6 +11,7 @@ SCRIPTS = ROOT / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 
 import intelligence_pages  # noqa: E402
+from dbkit import db  # noqa: E402
 from validate_ui import audit_ui_file  # noqa: E402
 
 
@@ -40,15 +41,17 @@ class Pages(unittest.TestCase):
 
     def test_directory_lists_every_site_and_reports_exist(self):
         directory, reports = self.read("directory.html"), self.read("reports.html")
-        self.assertEqual(directory.count("<tr data-item"), 100)
+        sites = db.load_sites()
+        self.assertEqual(directory.count("<tr data-item"), len(sites))
         ids = set(re.findall(r'<article class="card report" id="([^"]+)"', reports))
-        self.assertEqual(len(ids), 100)
+        self.assertEqual(ids, {s["id"] for s in sites})
         for name in intelligence_pages.PAGES:
             for target in re.findall(r'href="reports\.html#([^"]+)"', self.read(name)):
                 self.assertIn(target, ids, name)
 
     def test_measured_pages_show_only_measured_systems(self):
-        self.assertEqual(self.read("systems.html").count("<tr data-item"), 46)
+        measured = [s for s in db.load_sites() if s["analysis"]["depth"] == "measured"]
+        self.assertEqual(self.read("systems.html").count("<tr data-item"), len(measured))
         self.assertIn("Unavailable", self.read("reports.html"))
 
     def test_pages_pass_the_ui_audit(self):

@@ -1,0 +1,35 @@
+{
+ "id": "service-public-fr",
+ "url": "https://www.service-public.gouv.fr/",
+ "confidence": "Verified",
+ "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
+ "retrieved_at": "2026-12-14 15:11 UTC",
+ "status": "ok",
+ "top_nav": [
+  "Accueil",
+  "Actualité de vos droits et démarches",
+  "Fiches pratiques par événement de vie",
+  "Fiches pratiques par thème",
+  "Démarches, aides et outils",
+  "Annuaire de l'administration",
+  "Contacter Service Public"
+ ],
+ "sections": [
+  "Fiches pratiques par événement de vie",
+  "France Services",
+  "Fiches pratiques les plus lues",
+  "Démarches et outils",
+  "Actualité de vos droits et démarches",
+  "Recevoir la lettre de Service Public"
+ ],
+ "features": [
+  "search box",
+  "sign-in link",
+  "local office finder",
+  "newsletter signup",
+  "footer sitemap",
+  "skip links"
+ ],
+ "language_options": [],
+ "note": "stored copy"
+}

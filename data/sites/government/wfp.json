@@ -1,0 +1,54 @@
+{
+ "id": "wfp",
+ "name": "World Food Programme",
+ "url": "https://www.wfp.org/",
+ "domain": "wfp.org",
+ "sector": "government",
+ "subsector": "international-organisation",
+ "country": "INT",
+ "languages": [
+  "en"
+ ],
+ "platform": "web",
+ "patterns": [
+  "donation",
+  "news-stories",
+  "where-we-work"
+ ],
+ "selection": {
+  "rationale_en": "UN humanitarian agency site led by stories, donations and a where-we-work map.",
+  "rationale_ar": "موقع وكالة الأمم المتحدة الإنسانية: قصص وتبرعات وخريطة أماكن العمل.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.wfp.org/",
+    "label": "Official site"
+   },
+   {
+    "url": "https://github.com/wfp/designsystem",
+    "label": "Design system"
+   }
+  ]
+ },
+ "design_system": {
+  "name": "WFP design system",
+  "docs_url": "https://github.com/wfp/designsystem",
+  "packages": [
+   "@wfp/themes-core"
+  ],
+  "scope": "WFP design-system theme tokens (light and dark).",
+  "confidence": "Verified",
+  "evidence": "npm registry metadata (package exists; homepage or repository field)"
+ },
+ "analysis": {
+  "depth": "measured",
+  "date": "2026-12-14",
+  "measurement": "data/measurements/wfp.json",
+  "unavailable": [
+   "live-page-capture",
+   "imagery"
+  ],
+  "pages": "data/pages/wfp.json"
+ },
+ "metadata_confidence": "Inferred"
+}

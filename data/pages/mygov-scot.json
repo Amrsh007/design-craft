@@ -1,0 +1,13 @@
+{
+ "id": "mygov-scot",
+ "url": "https://www.mygov.scot/",
+ "confidence": "Unavailable",
+ "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
+ "retrieved_at": "2026-12-14 22:40 UTC",
+ "status": "failed",
+ "top_nav": [],
+ "sections": [],
+ "features": [],
+ "language_options": [],
+ "note": "fetched twice; the tool returned an empty page both times"
+}

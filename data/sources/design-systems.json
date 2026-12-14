@@ -460,6 +460,102 @@
      "package/dist/plugin.js"
     ]
    }
+  ],
+  "decathlon": [
+   {
+    "package": "@vtmn/css",
+    "include": [
+     "package/dist/components.css"
+    ]
+   }
+  ],
+  "canada-ca": [
+   {
+    "package": "@cdssnc/gcds-tokens",
+    "include": [
+     "package/build/web/css/tokens.css"
+    ]
+   }
+  ],
+  "service-public-fr": [
+   {
+    "package": "@gouvfr/dsfr",
+    "include": [
+     "package/dist/core/core.css"
+    ]
+   }
+  ],
+  "mygov-scot": [
+   {
+    "package": "@scottish-government/design-system",
+    "include": [
+     "package/src/base/settings/*.scss"
+    ]
+   }
+  ],
+  "gov-ie": [
+   {
+    "package": "@ogcio/theme-govie",
+    "include": [
+     "package/dist/light.css",
+     "package/dist/dark.css"
+    ]
+   }
+  ],
+  "nav-no": [
+   {
+    "package": "@navikt/ds-tokens",
+    "include": [
+     "package/dist/tokens.css"
+    ]
+   }
+  ],
+  "bc-gov": [
+   {
+    "package": "@bcgov/design-tokens",
+    "include": [
+     "package/css/variables.css"
+    ]
+   }
+  ],
+  "skatteetaten": [
+   {
+    "package": "@skatteetaten/ds-core-designtokens",
+    "include": [
+     "package/designtokens/*.css",
+     "package/darkmode.css"
+    ]
+   }
+  ],
+  "ons": [
+   {
+    "package": "@ons/design-system",
+    "include": [
+     "package/scss/vars/_*.scss"
+    ]
+   }
+  ],
+  "dhis2": [
+   {
+    "package": "@dhis2/ui-constants",
+    "include": [
+     "package/src/colors.js",
+     "package/src/spacers.js",
+     "package/src/theme.js",
+     "package/src/elevations.js",
+     "package/src/layers.js"
+    ]
+   }
+  ],
+  "wfp": [
+   {
+    "package": "@wfp/themes-core",
+    "include": [
+     "package/dist/scss/default-css-theme.scss",
+     "package/distDark/scss/default-css-theme.scss",
+     "package/tokens/font-sizes.json"
+    ]
+   }
   ]
  }
 }

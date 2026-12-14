@@ -1,0 +1,54 @@
+{
+ "id": "metmuseum",
+ "name": "The Metropolitan Museum of Art",
+ "url": "https://www.metmuseum.org/",
+ "domain": "metmuseum.org",
+ "sector": "culture",
+ "subsector": "museum",
+ "country": "US",
+ "languages": [
+  "en",
+  "es",
+  "pt",
+  "fr",
+  "it",
+  "de",
+  "ja",
+  "ko",
+  "zh",
+  "ru"
+ ],
+ "platform": "web",
+ "patterns": [
+  "tickets",
+  "collection-highlights",
+  "membership",
+  "multilingual"
+ ],
+ "selection": {
+  "rationale_en": "Museum home that puts tickets, what is on view and collection highlights first, in ten languages.",
+  "rationale_ar": "متحف يضع التذاكر والمعروض الآن وأبرز المقتنيات أولاً، بعشر لغات.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.metmuseum.org/",
+    "label": "Official site"
+   }
+  ]
+ },
+ "design_system": null,
+ "analysis": {
+  "depth": "page-structure",
+  "date": "2026-12-14",
+  "measurement": null,
+  "unavailable": [
+   "tokens",
+   "components",
+   "motion",
+   "imagery",
+   "live-page-capture"
+  ],
+  "pages": "data/pages/metmuseum.json"
+ },
+ "metadata_confidence": "Inferred"
+}

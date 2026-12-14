@@ -1,0 +1,35 @@
+{
+ "id": "decathlon",
+ "url": "https://www.decathlon.com/",
+ "confidence": "Verified",
+ "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
+ "retrieved_at": "2026-12-14 21:21 UTC",
+ "status": "ok",
+ "top_nav": [
+  "All Sports",
+  "Men",
+  "Women",
+  "Kids",
+  "More"
+ ],
+ "sections": [
+  "New Arrivals",
+  "Best Sellers",
+  "Share your adventures",
+  "Subscribe to our emails",
+  "SERVICES",
+  "HELP",
+  "ABOUT"
+ ],
+ "features": [
+  "search box",
+  "account link",
+  "cart",
+  "newsletter signup",
+  "footer sitemap",
+  "order tracking link",
+  "country selector link"
+ ],
+ "language_options": [],
+ "note": "stored copy; a seasonal sale banner was left out as it changes"
+}

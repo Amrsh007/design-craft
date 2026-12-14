@@ -88,8 +88,8 @@
     "confidence": "Inferred"
    },
    "warning": {
-    "hex": "#FEE2D0",
-    "token": "--telekom-color-functional-warning-subtle",
+    "hex": "#F97012",
+    "token": "--telekom-color-functional-warning-standard",
     "confidence": "Inferred"
    },
    "danger": {
