@@ -654,7 +654,10 @@ def _attrs(text: str) -> dict:
     return {k.lower(): (v or "").strip("\"'") for k, v in ATTR_RE.findall(text)}
 
 
-FONT_SIZE_RE = re.compile(r"(?<![\w-])font-size\s*:\s*(\d+(?:\.\d+)?)(px|rem)\b", re.I)
+FONT_SIZE_RE = re.compile(
+    r"(?:(?<![\w-])font-size\s*:\s*|(?<![\w-])font\s*:(?:[^;{}#/]*?\s|\s*))(\d+(?:\.\d+)?)(px|rem)(?=/|\s|;|}|$)",
+    re.I,
+)
 NON_TEXT_INPUT_RE = re.compile(r"type\s*=\s*[\"']?(checkbox|radio|range|hidden|color|submit|button|reset|image|file)", re.I)
 
 
@@ -839,6 +842,7 @@ HYGIENE_REGEXES = [
     ("GitHub token", re.compile(r"\bgh[pousr]_[A-Za-z0-9]{20,}\b")),
     ("Google API key", re.compile(r"\bAIza[0-9A-Za-z_-]{30,}\b")),
     ("private Gmail address", re.compile(r"\b[A-Za-z0-9._%+-]+@gmail\.com\b", re.IGNORECASE)),
+    ("banned vendor trace", re.compile(r"\bclaude\b|\.claude(?:-plugin)?\b|CLAUDE_PLUGIN_ROOT", re.IGNORECASE)),
 ]
 FORBIDDEN_EXTENSIONS = {".env", ".pem", ".key", ".p12", ".docx"}
 # Git-ignored working folders (downloaded package cache, local SQLite index, local captures): never committed.

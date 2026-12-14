@@ -364,7 +364,9 @@ html[dir="rtl"] .shot { transform-origin: top right; }
   display: grid; gap: 40px; align-content: start; }
 .shot .device-big i { display: block; block-size: 40px; border-radius: 20px; background: var(--surface-2); }
 .shot .device-big i.a { block-size: 420px; border-radius: 48px; background: var(--accent-soft); }
-body.export .page-head, body.export .topbar, body.export .foot, body.export .spec { display: none; }
+body.export .hero, body.export .sub-strip-shell, body.export .topbar, body.export .foot, body.export .spec, body.export .toast { display: none; }
+body.export main.wrap { border: 0; min-height: 0; padding: 0; max-width: none; }
+body.export .content-body { padding: 0; }
 body.export .shot-box { inline-size: 1320px; block-size: 2868px; border: 0; border-radius: 0; }
 body.export .shot { transform: none; }
 body.export .shot-box:not(.pick) { display: none; }
