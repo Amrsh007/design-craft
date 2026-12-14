@@ -43,7 +43,7 @@
 - **Line Height & Tracking:**
   - Headings: `line-height: 1.05–1.2`, negative tracking (`-0.02em` to `-0.05em`), `text-wrap: balance`.
   - Body: `line-height: 1.45–1.6` (Arabic: `1.65–1.8`), `max-width: 65ch` (`45–75` chars desktop, `35–45` mobile).
-  - Uppercase Eyebrows/Kickers (1–3 words max): `10–12px`, `letter-spacing: +0.08em to +0.20em` (Latin only; NEVER uppercase/track Arabic).
+  - Eyebrows/Kickers are optional, never a default: use one only when it carries information the heading doesn't (a category, step or status), at most one per section, never above every heading (see `04` telltale #10). When used: 1–3 words, `10–12px`, uppercase with `letter-spacing: +0.08em to +0.20em` (Latin only; Arabic gets no caps or tracking, use weight or colour instead).
 - **Shadows (Layered Elevation):** Replace single heavy `25%` black shadows with 2–3 layered shadows (tight contact + soft ambient, optionally tinted with surface/brand hue):
   ```css
   box-shadow: 0 1px 2px rgba(10,10,13,.06), 0 8px 24px -8px rgba(10,10,13,.12);
