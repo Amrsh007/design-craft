@@ -4,8 +4,14 @@ Deterministic validator for the design-craft skill AND generated UI/HTML/CSS fil
 
 Usage:
   python validate_ui.py --skill                      # Validate skill engineering standards
-  python validate_ui.py --ui path/to/file.html       # Audit an HTML/CSS UI file against design-craft rules
-  python validate_ui.py --all                        # Validate skill + showcase pages, demos and Arabic demos
+  python validate_ui.py --ui path/to/file.html       # Audit HTML/CSS UI files (repeat --ui, or pass a folder)
+  python validate_ui.py --all                        # Validate skill + every showcase page
+  python validate_ui.py --ui app/ --format github    # Annotations for GitHub Actions (also: json, sarif)
+  python validate_ui.py --rules                      # List the rule ids (DC-001 ...)
+
+Every UI rule has a stable id. To accept a finding on purpose, put the id and a reason in a comment
+in the same file: `<!-- dc-ignore DC-012: icon-only toolbar on desktop, 36px is intended -->` or
+`/* dc-ignore DC-019: full-bleed marquee */`. An ignore without a reason is not honoured.
 
 The UI audit also measures WCAG 2 contrast for the :root colour tokens (and every
 [data-theme=...] override) and the declared heights of buttons, links, tabs and fields.
@@ -36,6 +42,35 @@ PURPLE_BLUE_GRAD_RE = re.compile(
     re.I,
 )
 RAW_HEX_RE = re.compile(r"#[0-9a-fA-F]{3,8}\b")
+
+# Stable rule ids for the UI audit: (id, check name, what it protects). The check name is what the
+# report prints; the id is what ignores, CI annotations and SARIF use.
+RULES = [
+    ("DC-001", "prefers-reduced-motion", "Motion has a reduced-motion fallback"),
+    ("DC-002", "focus-visible", "Keyboard focus is visible"),
+    ("DC-003", "CSS Design Tokens", "Colours and sizes come from :root tokens"),
+    ("DC-004", "De-AI gradient check", "No default purple-to-blue gradient"),
+    ("DC-005", "De-AI copy check", "No placeholder stats such as 10K+ or 99.9%"),
+    ("DC-006", "Disabled button pattern", "Disabled state is not just opacity 0.5"),
+    ("DC-007", "Touch-safe hover guard", "Hover styles sit behind @media (hover: hover)"),
+    ("DC-008", "CSS token discipline", "Few raw hex values outside the token blocks"),
+    ("DC-009", "Local image assets", "Local <img> paths resolve"),
+    ("DC-010", "De-AI emoji icons", "No emoji used as interface icons"),
+    ("DC-011", "Colour contrast", "Token pairs meet WCAG AA contrast"),
+    ("DC-012", "Tap targets", "Interactive elements are at least 44px (24px floor)"),
+    ("DC-013", "RTL root attributes", "Arabic pages set lang and dir"),
+    ("DC-014", "RTL logical properties", "RTL pages use logical properties"),
+    ("DC-015", "Arabic letter-spacing", "No tracking on connected Arabic letters"),
+    ("DC-016", "Arabic uppercase", "No uppercase on Arabic text"),
+    ("DC-017", "RTL mirroring scope", "Only direction icons are mirrored"),
+    ("DC-018", "Transition all", "Transitions name their properties"),
+    ("DC-019", "Horizontal overflow", "No 100vw widths or overflow-x: hidden on html/body"),
+    ("DC-020", "Card in card", "No card nested inside another card"),
+    ("DC-021", "Invented social proof", "No placeholder people, logos or five-star blurbs"),
+    ("DC-022", "One primary action", "At most one distinct primary action per section"),
+]
+RULE_ID = {check: rid for rid, check, _ in RULES}
+IGNORE_RE = re.compile(r"dc-ignore\s+(DC-\d{3})(?:\s*:\s*([^\n*>-][^\n]*?))?\s*(?:-->|\*/|$)", re.I | re.M)
 
 # ---------------------------------------------------------------------------------------------
 # Colour contrast (WCAG 2 relative luminance)
@@ -323,6 +358,101 @@ def check_rtl(content: str, css: str) -> list[dict]:
     return issues
 
 
+# ---------------------------------------------------------------------------------------------
+# Layout and copy rules (DC-018 ... DC-022)
+# ---------------------------------------------------------------------------------------------
+TRANSITION_ALL_RE = re.compile(r"transition(?:-property)?\s*:\s*all\b", re.I)
+OVERFLOW_X_RE = re.compile(r"(?:^|[\s,}])(?:html|body)\s*(?:,\s*(?:html|body)\s*)?\{[^{}]*overflow-x\s*:\s*hidden", re.I)
+VW_WIDTH_RE = re.compile(r"(?<![\w-])(?:min-|max-)?width\s*:\s*100vw", re.I)
+CARD_CLASS_RE = re.compile(r"^(?:card|[\w-]+-card)$")
+VOID_TAGS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
+SOCIAL_PROOF_RE = re.compile(
+    r"\b(?:John|Jane) Doe\b|\bLorem ipsum\b|\bAcme (?:Inc|Corp)\b|\u2605{5}"
+    r"|\bTrusted by (?:over )?\d[\d,.]*\+?\s*(?:k\s*)?(?:teams|companies|customers|users|developers)\b",
+    re.I,
+)
+PRIMARY_CLASS_RE = re.compile(r"\b(?:btn-primary|btn-main|button-primary|cta-primary)\b")
+PRIMARY_EL_RE = re.compile(
+    r"<(button|a)\b([^>]*\bclass\s*=\s*[\"'][^\"']*\b(?:btn-primary|btn-main|button-primary|cta-primary)\b[^\"']*[\"'][^>]*)>(.*?)</\1>",
+    re.I | re.S,
+)
+# A primary action is judged per region: a section, a dialog or a card each get their own.
+SECTION_SPLIT_RE = re.compile(
+    r"<(?:section|header|footer|article|aside|dialog|form|nav)\b"
+    r"|<[a-zA-Z][\w-]*\b[^>]*(?:role\s*=\s*[\"']dialog|class\s*=\s*[\"'][^\"']*\b(?:card|[\w-]+-card|modal[\w-]*)\b)",
+    re.I,
+)
+
+
+def _strip_tags(markup: str) -> str:
+    return " ".join(re.sub(r"<[^>]+>", " ", markup).split())
+
+
+def check_layout_rules(css: str, markup: str) -> list[dict]:
+    issues = []
+    css_nc = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+
+    hits = len(TRANSITION_ALL_RE.findall(css_nc))
+    issues.append({"level": "WARN", "check": "Transition all",
+                   "detail": f"{hits} rule(s) use transition: all; list the properties (transform, opacity, color)"}
+                  if hits else {"level": "PASS", "check": "Transition all", "detail": "Transitions name their properties"})
+
+    found = []
+    if OVERFLOW_X_RE.search(css_nc):
+        found.append("overflow-x: hidden on html/body hides the element that overflows")
+    if VW_WIDTH_RE.search(css_nc):
+        found.append("width: 100vw is wider than the page when a scrollbar shows; use 100%")
+    issues.append({"level": "WARN", "check": "Horizontal overflow", "detail": "; ".join(found)}
+                  if found else {"level": "PASS", "check": "Horizontal overflow", "detail": "No 100vw or hidden horizontal overflow"})
+
+    # Card in card: walk the markup and keep a stack of open elements.
+    stack, nested = [], set()
+    clean = re.sub(r"<(script|style|template)\b.*?</\1>|<!--.*?-->", "", markup, flags=re.S | re.I)
+    for m in re.finditer(r"<(/?)([a-zA-Z][\w-]*)\b([^<>]*?)(/?)>", clean):
+        closing, tag, attrs, self_close = m.group(1), m.group(2).lower(), m.group(3), m.group(4)
+        if closing:
+            for i in range(len(stack) - 1, -1, -1):
+                if stack[i][0] == tag:
+                    del stack[i:]
+                    break
+            continue
+        if tag in VOID_TAGS or self_close:
+            continue
+        cm = re.search(r"class\s*=\s*[\"']([^\"']*)[\"']", attrs)
+        is_card = bool(cm and any(CARD_CLASS_RE.match(c) for c in cm.group(1).split()))
+        if is_card and any(open_card for _, open_card, _ in stack):
+            outer = next(name for _, open_card, name in reversed(stack) if open_card)
+            nested.add(f".{outer} > .{next(c for c in cm.group(1).split() if CARD_CLASS_RE.match(c))}")
+        name = next((c for c in cm.group(1).split() if CARD_CLASS_RE.match(c)), "") if cm else ""
+        stack.append((tag, is_card, name))
+    issues.append({"level": "WARN", "check": "Card in card",
+                   "detail": f"{len(nested)} nesting(s): {', '.join(sorted(nested)[:3])}; use a divider, spacing or a plain list inside the card"}
+                  if nested else {"level": "PASS", "check": "Card in card", "detail": "No nested cards"})
+
+    text = _strip_tags(clean)
+    proof = sorted(set(m.group(0) for m in SOCIAL_PROOF_RE.finditer(text)))
+    issues.append({"level": "WARN", "check": "Invented social proof",
+                   "detail": f"Placeholder proof found: {proof[:4]}; use real names and numbers or leave the block out"}
+                  if proof else {"level": "PASS", "check": "Invented social proof", "detail": "No placeholder people, logos or ratings"})
+
+    crowded = []
+    chunks = SECTION_SPLIT_RE.split(clean)
+    for idx, chunk in enumerate(chunks):
+        labels = set()
+        for el in PRIMARY_EL_RE.finditer(chunk):
+            if re.search(r"\bdisabled\b|aria-disabled\s*=\s*[\"']true|btn-disabled", el.group(2), re.I):
+                continue  # a disabled sample in a component sheet is not a competing action
+            label = re.search(r"data-en\s*=\s*[\"']([^\"']+)", el.group(2))
+            labels.add((label.group(1) if label else _strip_tags(el.group(3))).strip().lower())
+        labels.discard("")
+        if len(labels) > 1:
+            crowded.append(" / ".join(sorted(labels)[:3]))
+    issues.append({"level": "WARN", "check": "One primary action",
+                   "detail": f"{len(crowded)} section(s) with competing primary buttons: {crowded[0]}; keep one, make the rest quiet"}
+                  if crowded else {"level": "PASS", "check": "One primary action", "detail": "One distinct primary action per section"})
+    return issues
+
+
 def validate_skill() -> list[dict]:
     issues = []
     skill_md = SKILL_ROOT / "SKILL.md"
@@ -539,21 +669,96 @@ def audit_ui_file(path: Path) -> list[dict]:
     # 13. Arabic / RTL rules (only for pages whose <html> is Arabic or RTL).
     issues.extend(check_rtl(content, css_all))
 
-    return issues
+    # 14. Layout and copy rules.
+    issues.extend(check_layout_rules(css_all, markup))
+
+    return apply_ignores(issues, content)
+
+
+def apply_ignores(issues: list[dict], content: str) -> list[dict]:
+    """Tag each finding with its rule id and honour `dc-ignore DC-xxx: reason` comments in the file."""
+    reasons, bare = {}, set()
+    for rid, reason in IGNORE_RE.findall(content):
+        rid = rid.upper()
+        if reason and reason.strip():
+            reasons[rid] = reason.strip()
+        else:
+            bare.add(rid)
+    out = []
+    for it in issues:
+        rid = RULE_ID.get(it["check"])
+        if rid:
+            it = {**it, "id": rid}
+            if it["level"] in ("WARN", "FAIL") and rid in reasons:
+                it = {**it, "level": "IGNORED", "detail": f"{it['detail']} (ignored: {reasons[rid]})"}
+        out.append(it)
+    for rid in sorted(bare - set(reasons)):
+        out.append({"level": "WARN", "check": "Ignore without reason", "id": rid,
+                    "detail": f"dc-ignore {rid} has no reason after a colon, so it is not honoured"})
+    return out
 
 
 def print_report(title: str, issues: list[dict], compact: bool = False) -> int:
     fails = sum(1 for it in issues if it["level"] == "FAIL")
     warns = sum(1 for it in issues if it["level"] == "WARN")
-    passes = len(issues) - fails - warns
+    ignored = sum(1 for it in issues if it["level"] == "IGNORED")
+    passes = len(issues) - fails - warns - ignored
+    extra = f", {ignored} IGNORED" if ignored else ""
     if compact and not fails and not warns:
-        print(f"[OK] {title}: {passes} PASS")
+        print(f"[OK] {title}: {passes} PASS{extra}")
         return 0
     print(f"\n=== {title} ===")
     for it in issues:
-        print(f"  [{it['level']:4s}] {it['check']}: {it['detail']}")
-    print(f"Summary: {passes} PASS, {warns} WARN, {fails} FAIL")
+        rid = f"{it['id']} " if it.get("id") else ""
+        print(f"  [{it['level']:4s}] {rid}{it['check']}: {it['detail']}")
+    print(f"Summary: {passes} PASS, {warns} WARN, {fails} FAIL{extra}")
     return fails
+
+
+def github_annotations(results: list[tuple[str, list[dict]]]) -> str:
+    """`::error` / `::warning` lines that GitHub Actions turns into annotations on the files."""
+    def esc(value: str, prop: bool = False) -> str:
+        value = value.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+        return value.replace(":", "%3A").replace(",", "%2C") if prop else value
+    lines = []
+    for path, issues in results:
+        for it in issues:
+            if it["level"] not in ("WARN", "FAIL"):
+                continue
+            kind = "error" if it["level"] == "FAIL" else "warning"
+            title = f"{it.get('id', 'DC-SKILL')} {it['check']}"
+            lines.append(f"::{kind} file={esc(path, True)},title={esc(title, True)}::{esc(it['detail'])}")
+    return "\n".join(lines)
+
+
+def sarif_report(results: list[tuple[str, list[dict]]]) -> dict:
+    """SARIF 2.1.0 for GitHub code scanning and other SARIF viewers."""
+    rules = [{"id": rid, "name": check.replace(" ", ""), "shortDescription": {"text": desc},
+              "helpUri": "https://github.com/Amrsh007/design-craft/blob/main/references/04-de-ai-audit-checklist.md"}
+             for rid, check, desc in RULES]
+    out = []
+    for path, issues in results:
+        for it in issues:
+            if it["level"] not in ("WARN", "FAIL") or not it.get("id"):
+                continue
+            out.append({"ruleId": it["id"], "level": "error" if it["level"] == "FAIL" else "warning",
+                        "message": {"text": f"{it['check']}: {it['detail']}"},
+                        "locations": [{"physicalLocation": {"artifactLocation": {"uri": path}}}]})
+    return {"$schema": "https://json.schemastore.org/sarif-2.1.0.json", "version": "2.1.0",
+            "runs": [{"tool": {"driver": {"name": "design-craft validate_ui", "informationUri": "https://github.com/Amrsh007/design-craft",
+                                          "rules": rules}}, "results": out}]}
+
+
+def collect_ui_paths(targets: list[str]) -> list[Path]:
+    paths = []
+    for target in targets:
+        p = Path(target)
+        if p.is_dir():
+            paths += sorted(q for q in p.rglob("*") if q.suffix.lower() in (".html", ".htm", ".css")
+                            and "node_modules" not in q.parts)
+        else:
+            paths.append(p)
+    return paths
 
 
 def use_utf8_output() -> None:
@@ -569,16 +774,51 @@ def main():
     use_utf8_output()
     parser = argparse.ArgumentParser(description="Deterministic validator for design-craft skill and UI files")
     parser.add_argument("--skill", action="store_true", help="Validate SKILL.md and skill folder")
-    parser.add_argument("--ui", type=str, help="Audit a specific HTML/CSS file")
+    parser.add_argument("--ui", action="append", default=[], help="HTML/CSS file or folder to audit (repeatable)")
+    parser.add_argument("--format", choices=["text", "json", "github", "sarif"], default="text", help="Output format")
+    parser.add_argument("--rules", action="store_true", help="List the UI rule ids and exit")
+    parser.add_argument("--strict", action="store_true", help="Exit 1 on warnings too, not only on failures")
+    parser.add_argument("--output", help="Write json/sarif output to this file instead of stdout")
     parser.add_argument("--all", action="store_true", help="Validate skill and every showcase page (hubs, demos, arabic/, library/)")
     args = parser.parse_args()
 
+    if args.rules:
+        for rid, check, desc in RULES:
+            print(f"{rid}  {check}: {desc}")
+        return
+
+    if args.format != "text":
+        results = []
+        if args.skill or args.all:
+            results.append(("SKILL.md", validate_skill() + check_hygiene()))
+        targets = list(args.ui)
+        if args.all:
+            targets.append(str(SKILL_ROOT / "showcase"))
+        for p in collect_ui_paths(targets):
+            results.append((p.as_posix(), audit_ui_file(p)))
+        bad_levels = ("FAIL", "WARN") if args.strict else ("FAIL",)
+        fails = sum(1 for _, issues in results for it in issues if it["level"] in bad_levels)
+        if args.format == "json":
+            text = json.dumps([{"file": f, "issues": i} for f, i in results], indent=2, ensure_ascii=False)
+        elif args.format == "github":
+            text = github_annotations(results)
+        else:
+            text = json.dumps(sarif_report(results), indent=2, ensure_ascii=False)
+        if args.output:
+            Path(args.output).write_text(text + "\n", encoding="utf-8")
+        else:
+            print(text)
+        sys.exit(1 if fails else 0)
+
     total_fails = 0
+    warn_count = 0
     if args.skill or args.all or (not args.ui):
         total_fails += print_report("Skill Engineering Audit", validate_skill() + check_hygiene())
 
-    if args.ui:
-        total_fails += print_report(f"UI Audit: {args.ui}", audit_ui_file(Path(args.ui)))
+    for p in collect_ui_paths(args.ui):
+        issues = audit_ui_file(p)
+        warn_count += sum(1 for it in issues if it["level"] == "WARN")
+        total_fails += print_report(f"UI Audit: {p}", issues, compact=len(args.ui) > 1 or Path(args.ui[0]).is_dir())
 
     if args.all:
         showcase_dir = SKILL_ROOT / "showcase"
@@ -592,7 +832,7 @@ def main():
                 rel = page.relative_to(showcase_dir).as_posix()
                 total_fails += print_report(f"Showcase Audit: {rel}", audit_ui_file(page), compact=True)
 
-    sys.exit(1 if total_fails > 0 else 0)
+    sys.exit(1 if total_fails > 0 or (args.strict and warn_count) else 0)
 
 
 if __name__ == "__main__":

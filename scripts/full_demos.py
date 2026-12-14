@@ -153,16 +153,15 @@ def _base_css(sys_obj: dict) -> str:
     }}
     .btn-ghost:active {{ transform: scale(0.96); }}
     .btn-disabled {{ opacity: 0.48; cursor: not-allowed; pointer-events: none; }}
-    .card {{
+    .card, .device {{
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--r-card);
       box-shadow: var(--shadow);
       padding: 24px;
     }}
-    .sub-card {{
+    .well {{
       background: var(--bg);
-      border: 1px solid var(--line);
       border-radius: var(--r-inner);
       padding: 16px;
     }}
@@ -313,10 +312,10 @@ def _mobile_app_pages(sys_obj: dict) -> list[str]:
             <div><div class="num" style="font-size:38px;font-weight:800;line-height:1">89</div><div style="font-size:11px;color:var(--muted)">/ 100</div></div>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:start">
-            <div class="sub-card" style="padding:10px">{_bi("التعافي", "Recovery", "div", style="font-size:11px;color:var(--muted)")}<strong class="num">94%</strong></div>
-            <div class="sub-card" style="padding:10px">{_bi("النوم", "Sleep", "div", style="font-size:11px;color:var(--muted)")}<strong class="num" data-ar="7س 38د" data-en="7h 38m">7h 38m</strong></div>
-            <div class="sub-card" style="padding:10px">{_bi("تقلب النبض", "HRV", "div", style="font-size:11px;color:var(--muted)")}<strong class="num">72 ms</strong></div>
-            <div class="sub-card" style="padding:10px">{_bi("التوتر", "Stress", "div", style="font-size:11px;color:var(--muted)")}{_bi("هادئ", "Calm", "strong")}</div>
+            <div class="well" style="padding:10px">{_bi("التعافي", "Recovery", "div", style="font-size:11px;color:var(--muted)")}<strong class="num">94%</strong></div>
+            <div class="well" style="padding:10px">{_bi("النوم", "Sleep", "div", style="font-size:11px;color:var(--muted)")}<strong class="num" data-ar="7س 38د" data-en="7h 38m">7h 38m</strong></div>
+            <div class="well" style="padding:10px">{_bi("تقلب النبض", "HRV", "div", style="font-size:11px;color:var(--muted)")}<strong class="num">72 ms</strong></div>
+            <div class="well" style="padding:10px">{_bi("التوتر", "Stress", "div", style="font-size:11px;color:var(--muted)")}{_bi("هادئ", "Calm", "strong")}</div>
           </div>
         </div>"""
         if is_health
@@ -337,13 +336,13 @@ def _mobile_app_pages(sys_obj: dict) -> list[str]:
     p1 = f"""
     <div class="wrap">
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,380px));gap:24px;justify-content:center">
-        <section class="card" style="border-radius:36px;padding:18px;display:flex;flex-direction:column;min-height:660px">
+        <section class="device" style="border-radius:36px;padding:18px;display:flex;flex-direction:column;min-height:660px">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
             <div>{_bi("صباح الخير", "Good morning", "div", style="font-size:12px;color:var(--muted)")}<strong style="font-family:var(--font-display);font-size:18px" data-ar="{name_ar}" data-en="{name_en}">{name_en}</strong></div>
             <div style="width:38px;height:38px;border-radius:999px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:700" data-ar="عم" data-en="AM">AM</div>
           </div>
           {hero_widget}
-          <div class="sub-card" style="flex:1">
+          <div class="well" style="flex:1">
             <div style="display:flex;justify-content:space-between;margin-bottom:10px">{_bi("النشاط الأخير", "Recent Activity", "strong", style="font-size:14px")}<button type="button" class="tool-btn" style="min-height:28px" onclick="goPage(1)" data-ar="استكشاف" data-en="Explore">Explore</button></div>
             <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)"><div>{_bi("محمصة القهوة المختصة", "Specialty Roastery", "div", style="font-weight:600;font-size:13px")}{_bi("اليوم · 09:14", "Today · 09:14", "div", style="font-size:11px;color:var(--muted)")}</div><strong class="num">-$6.50</strong></div>
             <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)"><div>{_bi("تسوية دفعة عميل", "Client Settlement", "div", style="font-weight:600;font-size:13px")}{_bi("أمس · حوالة بنكية", "Yesterday · Wire", "div", style="font-size:11px;color:var(--muted)")}</div><strong class="num" style="color:var(--accent)">+$3,200.00</strong></div>
@@ -357,12 +356,12 @@ def _mobile_app_pages(sys_obj: dict) -> list[str]:
           </nav>
         </section>
 
-        <section class="card" style="border-radius:36px;padding:18px;display:flex;flex-direction:column;min-height:660px">
+        <section class="device" style="border-radius:36px;padding:18px;display:flex;flex-direction:column;min-height:660px">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
             {_bi("رؤى مباشرة", "Live Insights", "strong", style="font-family:var(--font-display);font-size:18px")}
             {_bi("نوفمبر 2026", "Nov 2026", "span", "pill")}
           </div>
-          <div class="sub-card" style="margin-bottom:14px">
+          <div class="well" style="margin-bottom:14px">
             {_bi("الإيقاع الأسبوعي", "Weekly Rhythm", "div", style="font-size:12px;color:var(--muted);margin-bottom:12px")}
             <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:130px">
               <div style="height:44%;background:var(--line);border-radius:8px"></div>
@@ -374,7 +373,7 @@ def _mobile_app_pages(sys_obj: dict) -> list[str]:
               <div style="height:60%;background:var(--line);border-radius:8px"></div>
             </div>
           </div>
-          <div class="sub-card" style="margin-bottom:14px;flex:1">
+          <div class="well" style="margin-bottom:14px;flex:1">
             {_bi("الأهداف السريعة", "Quick Goals", "strong", style="font-size:14px")}
             <div style="margin-top:12px">
               <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px">{_bi("احتياطي الطوارئ", "Emergency Reserve")}<strong class="num">82%</strong></div>
@@ -436,7 +435,7 @@ def _mobile_app_pages(sys_obj: dict) -> list[str]:
           {_bi("الصفحة 4 · الدفع والتأكيد", "Page 4 · Checkout & Confirmation", "span", "pill")}
           {_bi("تأكيد الطلب الفوري", "Confirm Instant Order", "h2", style="font-family:var(--font-display);margin:12px 0 6px")}
           {_bi("جميع الأزرار تلتزم بحد أدنى 44 بكسل للمس مع أرقام أسعار مجدولة وواضحة.", "All interactive targets meet 44px minimum height with clear tabular pricing.", "p", style="margin:0 0 18px;color:var(--muted);font-size:13px")}
-          <div class="sub-card" style="margin-bottom:14px">
+          <div class="well" style="margin-bottom:14px">
             <div style="display:flex;justify-content:space-between;padding:6px 0">{_bi("محصول مختص أحادي المصدر × 2", "Single-Origin Reserve × 2")}<strong class="num">$37.00</strong></div>
             <div style="display:flex;justify-content:space-between;padding:6px 0">{_bi("توصيل سريع", "Express Courier")}<strong class="num">$4.50</strong></div>
             <div style="display:flex;justify-content:space-between;padding:10px 0 0;margin-top:8px;border-top:1px solid var(--line);font-size:16px">{_bi("الإجمالي المستحق", "Total Due", "strong")}<strong class="num" style="color:var(--accent)">$41.50</strong></div>
@@ -496,7 +495,7 @@ def _website_pages(sys_obj: dict) -> list[str]:
           {_bi("خط أنابيب الرموز", "Token Pipeline", "span", "pill")}
           {_bi("رموز تصميم بلا انحراف", "Zero-Drift Design Tokens", "h2", style="font-family:var(--font-display);margin:14px 0 8px")}
           {_bi("صدّر متغيرات الأنماط ورموز التصميم وإعدادات تايلويند مباشرة من مصدر حقيقة موحّد.", "Export CSS custom properties, design-token JSON and Tailwind themes directly from one verified source of truth.", "p", style="color:var(--muted);font-size:14px")}
-          <div class="sub-card mono" style="font-size:12px;margin-top:14px" dir="ltr">--radius-card: {html.escape(sys_obj['tokens']['--radius-card'])}<br>--accent: {html.escape(sys_obj['tokens']['--accent'])}<br>--ease: {html.escape(sys_obj['tokens']['--ease'])}</div>
+          <div class="well mono" style="font-size:12px;margin-top:14px" dir="ltr">--radius-card: {html.escape(sys_obj['tokens']['--radius-card'])}<br>--accent: {html.escape(sys_obj['tokens']['--accent'])}<br>--ease: {html.escape(sys_obj['tokens']['--ease'])}</div>
         </div>
         <div class="card">
           {_bi("النظام المكاني", "Spatial System", "span", "pill")}
@@ -645,8 +644,8 @@ def _dashboard_pages(sys_obj: dict) -> list[str]:
         {_bi("الصفحة 4 · الفوترة والاستهلاك", "Page 4 · Billing & Usage", "span", "pill")}
         {_bi("خطة مساحة العمل المؤسسية", "Enterprise Workspace Plan", "h2", style="font-family:var(--font-display);margin:10px 0 16px")}
         <div class="grid-2" style="margin-bottom:18px">
-          <div class="sub-card">{_bi("طلبات الواجهة البرمجية", "API Requests", "div", style="font-size:12px;color:var(--muted)")}<div class="num" style="font-size:26px;font-weight:800">842,190 / 1M</div></div>
-          <div class="sub-card">{_bi("تاريخ الفاتورة القادمة", "Next Billing Date", "div", style="font-size:12px;color:var(--muted)")}<div class="num" style="font-size:26px;font-weight:800" data-ar="15 ديسمبر 2026" data-en="Dec 15, 2026">Dec 15, 2026</div></div>
+          <div class="well">{_bi("طلبات الواجهة البرمجية", "API Requests", "div", style="font-size:12px;color:var(--muted)")}<div class="num" style="font-size:26px;font-weight:800">842,190 / 1M</div></div>
+          <div class="well">{_bi("تاريخ الفاتورة القادمة", "Next Billing Date", "div", style="font-size:12px;color:var(--muted)")}<div class="num" style="font-size:26px;font-weight:800" data-ar="15 ديسمبر 2026" data-en="Dec 15, 2026">Dec 15, 2026</div></div>
         </div>
         <button type="button" class="btn-main" onclick="showToast(tBi('تم فتح بوابة الفوترة', 'Billing portal opened'))" data-ar="إدارة وسيلة الدفع" data-en="Manage Payment Method">Manage Payment Method</button>
       </main>
@@ -663,9 +662,9 @@ def _component_and_brand_pages(sys_obj: dict) -> list[str]:
       {_bi("الصفحة 1 · الأسس وهرمية الأسطح", "Page 1 · Foundations & Surface Hierarchy", "span", "pill")}
       <h1 style="font-family:var(--font-display);font-size:clamp(28px,4vw,42px);margin:10px 0 18px" data-ar="{name_ar}" data-en="{name_en}">{name_en}</h1>
       <div class="grid-3">
-        <div class="card">{_bi("الطبقة 01 · الأساس", "LAYER 01 · BASE", "div", "mono", "font-size:11px;color:var(--muted)")}{_bi("الخلفية والأرضية", "Canvas & Ground", "h3", style="margin:8px 0")}<div class="sub-card" style="height:80px;display:grid;place-items:center"><code class="mono">--bg</code></div></div>
-        <div class="card">{_bi("الطبقة 02 · السطح", "LAYER 02 · ELEVATED", "div", "mono", "font-size:11px;color:var(--muted)")}{_bi("البطاقة والحدود الدقيقة", "Card & Hairline", "h3", style="margin:8px 0")}<div class="sub-card" style="height:80px;display:grid;place-items:center;background:var(--surface)"><code class="mono">--surface</code></div></div>
-        <div class="card">{_bi("الطبقة 03 · الإشارة", "LAYER 03 · SIGNAL", "div", "mono", "font-size:11px;color:var(--muted)")}{_bi("لون التمييز التفاعلي", "Action Accent", "h3", style="margin:8px 0")}<div class="sub-card" style="height:80px;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink)"><code class="mono">--accent</code></div></div>
+        <div class="card">{_bi("الطبقة 01 · الأساس", "LAYER 01 · BASE", "div", "mono", "font-size:11px;color:var(--muted)")}{_bi("الخلفية والأرضية", "Canvas & Ground", "h3", style="margin:8px 0")}<div class="well" style="height:80px;display:grid;place-items:center"><code class="mono">--bg</code></div></div>
+        <div class="card">{_bi("الطبقة 02 · السطح", "LAYER 02 · ELEVATED", "div", "mono", "font-size:11px;color:var(--muted)")}{_bi("البطاقة والحدود الدقيقة", "Card & Hairline", "h3", style="margin:8px 0")}<div class="well" style="height:80px;display:grid;place-items:center;background:var(--surface)"><code class="mono">--surface</code></div></div>
+        <div class="card">{_bi("الطبقة 03 · الإشارة", "LAYER 03 · SIGNAL", "div", "mono", "font-size:11px;color:var(--muted)")}{_bi("لون التمييز التفاعلي", "Action Accent", "h3", style="margin:8px 0")}<div class="well" style="height:80px;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink)"><code class="mono">--accent</code></div></div>
       </div>
     </div>
     """

@@ -100,16 +100,15 @@
     }
     .btn-ghost:active { transform: scale(0.96); }
     .btn-disabled { opacity: 0.48; cursor: not-allowed; pointer-events: none; }
-    .card {
+    .card, .device {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--r-card);
       box-shadow: var(--shadow);
       padding: 24px;
     }
-    .sub-card {
+    .well {
       background: var(--bg);
-      border: 1px solid var(--line);
       border-radius: var(--r-inner);
       padding: 16px;
     }
@@ -184,9 +183,9 @@
       <span data-ar="الصفحة 1 · الأسس وهرمية الأسطح" data-en="Page 1 · Foundations &amp; Surface Hierarchy" class="pill">Page 1 · Foundations &amp; Surface Hierarchy</span>
       <h1 style="font-family:var(--font-display);font-size:clamp(28px,4vw,42px);margin:10px 0 18px" data-ar="كوريغرافيا داكنة" data-en="Choreo Dark">Choreo Dark</h1>
       <div class="grid-3">
-        <div class="card"><div data-ar="الطبقة 01 · الأساس" data-en="LAYER 01 · BASE" class="mono" style="font-size:11px;color:var(--muted)">LAYER 01 · BASE</div><h3 data-ar="الخلفية والأرضية" data-en="Canvas &amp; Ground" style="margin:8px 0">Canvas &amp; Ground</h3><div class="sub-card" style="height:80px;display:grid;place-items:center"><code class="mono">--bg</code></div></div>
-        <div class="card"><div data-ar="الطبقة 02 · السطح" data-en="LAYER 02 · ELEVATED" class="mono" style="font-size:11px;color:var(--muted)">LAYER 02 · ELEVATED</div><h3 data-ar="البطاقة والحدود الدقيقة" data-en="Card &amp; Hairline" style="margin:8px 0">Card &amp; Hairline</h3><div class="sub-card" style="height:80px;display:grid;place-items:center;background:var(--surface)"><code class="mono">--surface</code></div></div>
-        <div class="card"><div data-ar="الطبقة 03 · الإشارة" data-en="LAYER 03 · SIGNAL" class="mono" style="font-size:11px;color:var(--muted)">LAYER 03 · SIGNAL</div><h3 data-ar="لون التمييز التفاعلي" data-en="Action Accent" style="margin:8px 0">Action Accent</h3><div class="sub-card" style="height:80px;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink)"><code class="mono">--accent</code></div></div>
+        <div class="card"><div data-ar="الطبقة 01 · الأساس" data-en="LAYER 01 · BASE" class="mono" style="font-size:11px;color:var(--muted)">LAYER 01 · BASE</div><h3 data-ar="الخلفية والأرضية" data-en="Canvas &amp; Ground" style="margin:8px 0">Canvas &amp; Ground</h3><div class="well" style="height:80px;display:grid;place-items:center"><code class="mono">--bg</code></div></div>
+        <div class="card"><div data-ar="الطبقة 02 · السطح" data-en="LAYER 02 · ELEVATED" class="mono" style="font-size:11px;color:var(--muted)">LAYER 02 · ELEVATED</div><h3 data-ar="البطاقة والحدود الدقيقة" data-en="Card &amp; Hairline" style="margin:8px 0">Card &amp; Hairline</h3><div class="well" style="height:80px;display:grid;place-items:center;background:var(--surface)"><code class="mono">--surface</code></div></div>
+        <div class="card"><div data-ar="الطبقة 03 · الإشارة" data-en="LAYER 03 · SIGNAL" class="mono" style="font-size:11px;color:var(--muted)">LAYER 03 · SIGNAL</div><h3 data-ar="لون التمييز التفاعلي" data-en="Action Accent" style="margin:8px 0">Action Accent</h3><div class="well" style="height:80px;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink)"><code class="mono">--accent</code></div></div>
       </div>
     </div>
     </section><section class="page-view" id="dc-page-1">

@@ -100,16 +100,15 @@
     }
     .btn-ghost:active { transform: scale(0.96); }
     .btn-disabled { opacity: 0.48; cursor: not-allowed; pointer-events: none; }
-    .card {
+    .card, .device {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--r-card);
       box-shadow: var(--shadow);
       padding: 24px;
     }
-    .sub-card {
+    .well {
       background: var(--bg);
-      border: 1px solid var(--line);
       border-radius: var(--r-inner);
       padding: 16px;
     }
@@ -182,7 +181,7 @@
   <section class="page-view active" id="dc-page-0">
     <div class="wrap">
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,380px));gap:24px;justify-content:center">
-        <section class="card" style="border-radius:36px;padding:18px;display:flex;flex-direction:column;min-height:660px">
+        <section class="device" style="border-radius:36px;padding:18px;display:flex;flex-direction:column;min-height:660px">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
             <div><div data-ar="صباح الخير" data-en="Good morning" style="font-size:12px;color:var(--muted)">Good morning</div><strong style="font-family:var(--font-display);font-size:18px" data-ar="الزجاج" data-en="Rose">Rose</strong></div>
             <div style="width:38px;height:38px;border-radius:999px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:700" data-ar="عم" data-en="AM">AM</div>
@@ -199,7 +198,7 @@
             <button type="button" class="btn-ghost" onclick="goPage(2)" data-ar="التحليلات" data-en="Analytics">Analytics</button>
           </div>
         </div>
-          <div class="sub-card" style="flex:1">
+          <div class="well" style="flex:1">
             <div style="display:flex;justify-content:space-between;margin-bottom:10px"><strong data-ar="النشاط الأخير" data-en="Recent Activity" style="font-size:14px">Recent Activity</strong><button type="button" class="tool-btn" style="min-height:28px" onclick="goPage(1)" data-ar="استكشاف" data-en="Explore">Explore</button></div>
             <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)"><div><div data-ar="محمصة القهوة المختصة" data-en="Specialty Roastery" style="font-weight:600;font-size:13px">Specialty Roastery</div><div data-ar="اليوم · 09:14" data-en="Today · 09:14" style="font-size:11px;color:var(--muted)">Today · 09:14</div></div><strong class="num">-$6.50</strong></div>
             <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)"><div><div data-ar="تسوية دفعة عميل" data-en="Client Settlement" style="font-weight:600;font-size:13px">Client Settlement</div><div data-ar="أمس · حوالة بنكية" data-en="Yesterday · Wire" style="font-size:11px;color:var(--muted)">Yesterday · Wire</div></div><strong class="num" style="color:var(--accent)">+$3,200.00</strong></div>
@@ -213,12 +212,12 @@
           </nav>
         </section>
 
-        <section class="card" style="border-radius:36px;padding:18px;display:flex;flex-direction:column;min-height:660px">
+        <section class="device" style="border-radius:36px;padding:18px;display:flex;flex-direction:column;min-height:660px">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
             <strong data-ar="رؤى مباشرة" data-en="Live Insights" style="font-family:var(--font-display);font-size:18px">Live Insights</strong>
             <span data-ar="نوفمبر 2026" data-en="Nov 2026" class="pill">Nov 2026</span>
           </div>
-          <div class="sub-card" style="margin-bottom:14px">
+          <div class="well" style="margin-bottom:14px">
             <div data-ar="الإيقاع الأسبوعي" data-en="Weekly Rhythm" style="font-size:12px;color:var(--muted);margin-bottom:12px">Weekly Rhythm</div>
             <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:130px">
               <div style="height:44%;background:var(--line);border-radius:8px"></div>
@@ -230,7 +229,7 @@
               <div style="height:60%;background:var(--line);border-radius:8px"></div>
             </div>
           </div>
-          <div class="sub-card" style="margin-bottom:14px;flex:1">
+          <div class="well" style="margin-bottom:14px;flex:1">
             <strong data-ar="الأهداف السريعة" data-en="Quick Goals" style="font-size:14px">Quick Goals</strong>
             <div style="margin-top:12px">
               <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px"><span data-ar="احتياطي الطوارئ" data-en="Emergency Reserve">Emergency Reserve</span><strong class="num">82%</strong></div>
@@ -286,7 +285,7 @@
           <span data-ar="الصفحة 4 · الدفع والتأكيد" data-en="Page 4 · Checkout &amp; Confirmation" class="pill">Page 4 · Checkout &amp; Confirmation</span>
           <h2 data-ar="تأكيد الطلب الفوري" data-en="Confirm Instant Order" style="font-family:var(--font-display);margin:12px 0 6px">Confirm Instant Order</h2>
           <p data-ar="جميع الأزرار تلتزم بحد أدنى 44 بكسل للمس مع أرقام أسعار مجدولة وواضحة." data-en="All interactive targets meet 44px minimum height with clear tabular pricing." style="margin:0 0 18px;color:var(--muted);font-size:13px">All interactive targets meet 44px minimum height with clear tabular pricing.</p>
-          <div class="sub-card" style="margin-bottom:14px">
+          <div class="well" style="margin-bottom:14px">
             <div style="display:flex;justify-content:space-between;padding:6px 0"><span data-ar="محصول مختص أحادي المصدر × 2" data-en="Single-Origin Reserve × 2">Single-Origin Reserve × 2</span><strong class="num">$37.00</strong></div>
             <div style="display:flex;justify-content:space-between;padding:6px 0"><span data-ar="توصيل سريع" data-en="Express Courier">Express Courier</span><strong class="num">$4.50</strong></div>
             <div style="display:flex;justify-content:space-between;padding:10px 0 0;margin-top:8px;border-top:1px solid var(--line);font-size:16px"><strong data-ar="الإجمالي المستحق" data-en="Total Due">Total Due</strong><strong class="num" style="color:var(--accent)">$41.50</strong></div>

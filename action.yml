@@ -1,0 +1,40 @@
+name: design-craft UI check
+description: Audit HTML and CSS files against the design-craft rules (contrast, tap targets, RTL, De-AI telltales)
+branding:
+  icon: check-square
+  color: gray-dark
+inputs:
+  path:
+    description: Files or folders to audit, space separated
+    required: false
+    default: .
+  strict:
+    description: Fail the job on warnings too ("true" or "false")
+    required: false
+    default: "false"
+  sarif:
+    description: Also write a SARIF 2.1.0 file to this path, for github/codeql-action/upload-sarif
+    required: false
+    default: ""
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - shell: bash
+      env:
+        INPUT_PATH: ${{ inputs.path }}
+        INPUT_STRICT: ${{ inputs.strict }}
+        INPUT_SARIF: ${{ inputs.sarif }}
+        DC_ROOT: ${{ github.action_path }}
+      run: |
+        read -ra paths <<< "$INPUT_PATH"
+        args=()
+        for p in "${paths[@]}"; do args+=(--ui "$p"); done
+        strict=()
+        [ "$INPUT_STRICT" = "true" ] && strict=(--strict)
+        if [ -n "$INPUT_SARIF" ]; then
+          python3 "$DC_ROOT/scripts/validate_ui.py" "${args[@]}" --format sarif --output "$INPUT_SARIF" || true
+        fi
+        python3 "$DC_ROOT/scripts/validate_ui.py" "${args[@]}" --format github "${strict[@]}"
