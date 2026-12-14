@@ -30,6 +30,12 @@ Before finalizing any screen or component, test all 5 inputs:
 4. **Accessibility Scale:** `200%` text zoom / iOS `Larger Accessibility Sizes` (rows may need to stack vertically; zero clipped text).
 5. **Narrow & RTL:** `360px` viewport width + `dir="rtl"` Arabic mirror check.
 
-## 4. Verifiable Design Guardrails Formula
+## 4. Existing Project Tokens Come First
+Before proposing tokens, look for the project's own: `DESIGN.md`, theme files (`tailwind.config.*`, `theme.ts`, `tokens.json`, `:root` CSS variables, `Color` assets, Flutter `ThemeData`). When they exist:
+- Use them as-is and map any new need to the nearest existing token; don't add a parallel palette or a second accent.
+- Propose a token change only when an audit finding needs it (for example a `< 4.5:1` pair), name the token, the old and new value, and the reason, and wait for the user's yes.
+- A style system from this skill is a starting point for new products or explicit redesigns only; never paint it over an existing brand.
+
+## 5. Verifiable Design Guardrails Formula
 Replace vague words (`"make it premium"`) with measurable pass/fail assertions:
 - *Pass when:* `0` raw hex colors outside `:root`; `0` emoji icons; spacing strictly in `{4,8,12,16,24,32,48}`; all tap targets `≥ 44px`; `1` primary CTA per screen; `prefers-reduced-motion` present; contrast `≥ 4.5:1`.

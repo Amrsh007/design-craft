@@ -1,0 +1,263 @@
+#!/usr/bin/env python3
+"""
+Export one design-craft style system as a DESIGN.md file.
+
+DESIGN.md (https://www.npmjs.com/package/@google/design.md) puts machine-readable tokens in
+YAML front matter and the reasoning behind them in markdown sections. Coding agents and the
+`npx @google/design.md lint DESIGN.md` checker both read it, so a direction chosen on the
+redesign board survives into every later session. Values come only from
+references/catalog-data.json; nothing is invented.
+
+Usage:
+  python3 scripts/export_design_md.py --list
+  python3 scripts/export_design_md.py --style ember-paper --out DESIGN.md
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+SKILL_ROOT = Path(__file__).resolve().parent.parent
+CATALOG = SKILL_ROOT / "references" / "catalog-data.json"
+
+COLOR_ROLES = [
+    ("--bg", "background", "Page canvas behind everything."),
+    ("--surface", "surface", "Cards, sheets, panels and inputs."),
+    ("--ink", "ink", "Headings and body text."),
+    ("--muted", "muted", "Secondary text: labels, metadata, helper copy."),
+    ("--line", "line", "1px dividers and control borders."),
+    ("--accent", "primary", "The one accent: primary action, selection, focus ring."),
+    ("--accent-ink", "on-primary", "Text and icons placed on the accent."),
+]
+TYPE_LEVELS = ["display", "h1", "h2", "body", "caption", "mono"]
+DIMENSION_RE = re.compile(r"^-?\d+(?:\.\d+)?(?:px|em|rem)$")
+
+
+def load_systems() -> list[dict]:
+    return json.loads(CATALOG.read_text(encoding="utf-8"))
+
+
+def first_family(stack: str) -> str:
+    return stack.split(",")[0].strip().strip("'\"")
+
+
+def max_size(size: str) -> str:
+    """`clamp(32px, 4.5vw, 56px)` -> `56px`: DESIGN.md wants a plain dimension."""
+    m = re.match(r"clamp\((.+)\)$", size.strip())
+    if m:
+        size = m.group(1).split(",")[-1].strip()
+    return size if DIMENSION_RE.match(size) else ""
+
+
+def parse_type(spec: str) -> tuple[dict, str]:
+    """`56px / 1.06 / -0.03em` -> typography fields, plus any free-text note."""
+    parts = [p.strip() for p in spec.split("/")]
+    fields: dict = {}
+    note = ""
+    size = max_size(parts[0]) if parts else ""
+    if size:
+        fields["fontSize"] = size
+    if len(parts) > 1:
+        try:
+            fields["lineHeight"] = float(parts[1])
+        except ValueError:
+            note = parts[1]
+    if len(parts) > 2:
+        tail = parts[2].replace("+", "")
+        if DIMENSION_RE.match(tail):
+            if not re.match(r"^-?0(?:\.0+)?em$", tail):
+                fields["letterSpacing"] = tail
+        else:
+            note = parts[2]
+            weight = re.match(r"^([1-9]00)\b", tail)
+            if weight:
+                fields["fontWeight"] = int(weight.group(1))
+            if "tabular" in tail:
+                fields["fontFeature"] = "tnum"
+    return fields, note
+
+
+def q(value) -> str:
+    """Quote a YAML scalar."""
+    if isinstance(value, (int, float)) and not isinstance(value, bool):
+        return str(value)
+    return json.dumps(str(value), ensure_ascii=False)
+
+
+def build(system: dict) -> str:
+    t, eng = system["tokens"], system["engineering"]
+    motion = eng["motion"]
+    display_font = first_family(t["--font-display"])
+    body_font = first_family(t["--font-body"])
+
+    y = [
+        "---",
+        'version: "alpha"',
+        f"name: {q(system['name_en'])}",
+        f"description: {q(system['summary_en'])}",
+        "colors:",
+    ]
+    for var, name, _ in COLOR_ROLES:
+        y.append(f"  {name}: {q(t[var])}")
+
+    y.append("typography:")
+    for level in TYPE_LEVELS:
+        spec = eng["type_scale"].get(level)
+        if not spec:
+            continue
+        fields, _ = parse_type(spec)
+        y.append(f"  {level}:")
+        y.append(f"    fontFamily: {q(display_font if level in ('display', 'h1') else body_font)}")
+        for key, val in fields.items():
+            y.append(f"    {key}: {q(val)}")
+
+    y += [
+        "rounded:",
+        f"  card: {t['--radius-card']}",
+        f"  inner: {eng['inner_radius_px']}px",
+        f"  button: {t['--radius-btn']}",
+        "spacing:",
+        f"  base: {eng['base_grid_px']}px",
+        f"  card-padding: {eng['card_padding_px']}px",
+        f"  tap-target: {eng['min_tap_target_px']}px",
+        f"  container-max: {eng['container_max_px']}px",
+        "motion:",
+        "  hover:",
+        f"    duration: {motion['hover_ms']}ms",
+        f"    timingFunction: {q(motion['curve'])}",
+        "  transition:",
+        f"    duration: {motion['transition_ms']}ms",
+        f"    timingFunction: {q(motion['curve'])}",
+        "components:",
+        "  button-primary:",
+        '    backgroundColor: "{colors.primary}"',
+        '    textColor: "{colors.on-primary}"',
+        '    rounded: "{rounded.button}"',
+        f"    height: {eng['min_tap_target_px']}px",
+        "  card:",
+        '    backgroundColor: "{colors.surface}"',
+        '    textColor: "{colors.ink}"',
+        '    rounded: "{rounded.card}"',
+        f"    padding: {eng['card_padding_px']}px",
+        "  body-text:",
+        '    backgroundColor: "{colors.background}"',
+        '    textColor: "{colors.ink}"',
+        "  secondary-text:",
+        '    backgroundColor: "{colors.background}"',
+        '    textColor: "{colors.muted}"',
+        "  divider:",
+        '    backgroundColor: "{colors.line}"',
+        "    height: 1px",
+        "---",
+        "",
+    ]
+
+    md = [
+        "## Overview",
+        "",
+        f"{system['summary_en']}",
+        "",
+        f"- **Style system:** {system['name_en']} ({system['name_ar']}), `{system['id']}` from design-craft.",
+        f"- **Mode:** {system['mode']}. **Mood:** {', '.join(system['tags'])}.",
+        f"- **Built for:** {eng['architecture']}.",
+        "",
+        "## Colors",
+        "",
+        "Use the roles, not raw hex values, in code. One accent per screen.",
+        "",
+    ]
+    for var, name, role in COLOR_ROLES:
+        md.append(f"- **{name} ({t[var]}):** {role}")
+    md += [
+        "",
+        f"Contrast target: {eng['contrast_target']}.",
+        "",
+        "## Typography",
+        "",
+        f"- **Display and headings:** `{t['--font-display']}`",
+        f"- **Body and UI:** `{t['--font-body']}`",
+        "",
+    ]
+    for level in TYPE_LEVELS:
+        if level in eng["type_scale"]:
+            md.append(f"- **{level}:** `{eng['type_scale'][level]}`")
+    md += [
+        "",
+        "Sizes written as `clamp()` in the scale are exported at their largest value; keep the clamp in CSS.",
+        "Use `font-variant-numeric: tabular-nums` for prices, counters and tables.",
+        "",
+        "## Layout",
+        "",
+        f"- **Grid:** {eng['base_grid_px']}px base unit; columns: {eng['columns']}.",
+        f"- **Container:** max {eng['container_max_px']}px.",
+        f"- **Breakpoints:** {', '.join(str(b) + 'px' for b in eng['breakpoints_px'])}.",
+        f"- **Touch targets:** at least {eng['min_tap_target_px']}px.",
+        "",
+        "## Elevation & Depth",
+        "",
+        f"- **Shadow:** `{t['--shadow']}`",
+        "",
+        "## Shapes",
+        "",
+        f"- **Radii:** card {t['--radius-card']}, inner {eng['inner_radius_px']}px, button {t['--radius-btn']}.",
+        f"- **Concentric rule:** {eng['radius_formula']}.",
+        "",
+        "## Motion & Micro-interaction",
+        "",
+        f"- **Curve:** `{motion['curve']}`; hover {motion['hover_ms']}ms, transitions {motion['transition_ms']}ms.",
+        f"- **Press:** scale {motion['press_scale']}; spring `{motion['spring']}`.",
+        "- Animate `transform` and `opacity` only, never `transition: all`.",
+        "- Honour `prefers-reduced-motion` (and Low Power Mode on iOS) with an instant crossfade.",
+        "",
+        "## Components",
+        "",
+        "- **button-primary:** primary (accent) fill, on-primary text, button radius, full tap-target height.",
+        "- **divider:** 1px line color between rows and sections.",
+        "- **card:** surface fill, ink text, card radius and card padding; nested elements use the inner radius.",
+        "- Every component needs hover, active, focus-visible, disabled, loading, empty, error and RTL states.",
+        "",
+        "## Do's and Don'ts",
+        "",
+        "- **Do** keep these tokens as the single source of truth and reference them by name.",
+        "- **Do** check contrast in every state, including focus rings and disabled text.",
+        "- **Don't** add a second accent, scatter raw hex values, or mix icon libraries.",
+        "- **Don't** override a project's existing brand colors with this file unless the user chose this style.",
+        "",
+    ]
+    return "\n".join(y + md)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Export a design-craft style system as DESIGN.md")
+    parser.add_argument("--style", help="Style system id, e.g. ember-paper (see --list)")
+    parser.add_argument("--out", help="Output path (default: print to stdout)")
+    parser.add_argument("--list", action="store_true", help="List style ids and names")
+    args = parser.parse_args()
+
+    systems = load_systems()
+    if args.list:
+        for s in systems:
+            print(f"{s['id']:<28} {s['mode']:<5} {s['name_en']}")
+        return 0
+    if not args.style:
+        parser.error("--style is required (use --list to see the ids)")
+    match = next((s for s in systems if s["id"] == args.style), None)
+    if not match:
+        print(f"Unknown style id: {args.style}. Run with --list.", file=sys.stderr)
+        return 1
+
+    text = build(match)
+    if args.out:
+        Path(args.out).write_text(text, encoding="utf-8")
+        print(f"Wrote {args.out} from style `{match['id']}`.")
+    else:
+        sys.stdout.write(text)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -6,7 +6,7 @@
 
 [**Live Showcase**](https://amrsh007.github.io/design-craft/) · [English](#why-design-craft) · [Screenshots](#visual-showcase) · [Installation](#installation) · [العربية](#arabic)
 
-`35 systems` · `175 live pages` · `332-word core` · `English LTR + Arabic RTL` · `MIT License`
+`35 systems` · `175 live pages` · `350-word core` · `English LTR + Arabic RTL` · `MIT License`
 
 <br />
 
@@ -65,7 +65,7 @@
 
 ```mermaid
 flowchart LR
-    U[User UI Request] --> G{SKILL.md Gate<br/>332 words}
+    U[User UI Request] --> G{SKILL.md Gate<br/>350 words}
     G -->|Trivial CSS / Copy Edit| S[Fast Skip<br/>0 Extra Files Read]
     G -->|New UI or Full Redesign| D[Load Domain Rules +<br/>Optical Math & Tokens]
     D --> B[Generate HTML Direction Board<br/>scripts/generate_design_board.py]
@@ -82,7 +82,7 @@ Most AI design skills are one long prompt of style opinions. `design-craft` keep
 
 | Capability | Typical prompt-only skill | `design-craft` |
 |---|---|---|
-| **Core context cost** | 1,500–4,000+ words every turn | **`332`-word** core + **`36`-word** activation gate + an explicit skip rule |
+| **Core context cost** | 1,500–4,000+ words every turn | **`350`-word** core + **`36`-word** activation gate + an explicit skip rule |
 | **Live interactive systems** | Text descriptions only | **35 multi-page HTML systems (`175` live pages)** |
 | **Concrete rules** | Adjectives ("clean", "modern") | Concentric radii, 4/8pt grids, 60/30/10 palettes, motion timings, tap targets, WCAG contrast |
 | **Pre-code exploration** | Jumps straight into one UI | **HTML redesign direction board** ranked against the product brief |
@@ -113,17 +113,30 @@ Most AI design skills are one long prompt of style opinions. `design-craft` keep
 ```bash
 # 1) Generate an HTML redesign direction board
 #    (--brief ranks the 35 systems for the product; --styles pins exact system IDs)
-python scripts/generate_design_board.py --title "Sample Wallet" --brief "Arabic personal finance wallet" --category apps --lang en --out board.html
+python3 scripts/generate_design_board.py --title "Sample Wallet" --brief "Arabic personal finance wallet" --category apps --lang en --out board.html
 
 # 2) Audit any generated HTML/CSS file against the design-craft guardrails
-python scripts/validate_ui.py --ui board.html
+python3 scripts/validate_ui.py --ui board.html
 
 # 3) Audit the skill, the showcase pages and all 35 demos
-python scripts/validate_ui.py --all
+python3 scripts/validate_ui.py --all
 
 # 4) Rebuild the showcase (8 category pages, the generator and the 35 demos)
-python scripts/build_showcase.py
+python3 scripts/build_showcase.py
+
+# 5) Export a chosen style as DESIGN.md for coding agents, then lint it
+python3 scripts/export_design_md.py --list
+python3 scripts/export_design_md.py --style ember-paper --out DESIGN.md
+npx @google/design.md lint DESIGN.md
 ```
+
+When the skill is installed elsewhere, run the scripts from its folder, e.g. `python3 ~/.claude/skills/design-craft/scripts/validate_ui.py --all` (on Windows use `py`). Python 3.10 or newer, standard library only.
+
+---
+
+## Pairing with `vibe-kit`
+
+[`vibe-kit`](https://github.com/Amrsh007/vibe-kit) is a companion skill for app engineering, security, AI cost, store review and launch. With both installed, `design-craft` owns visual design and exports the chosen style as `DESIGN.md`; `vibe-kit` reads that file and keeps only its store-review UI gates and motion limits.
 
 ---
 
@@ -132,7 +145,7 @@ python scripts/build_showcase.py
 
 ```text
 design-craft/
-├── SKILL.md                             # 332-word core + 36-word activation description
+├── SKILL.md                             # 350-word core + 36-word activation description
 ├── docs/screenshots/                    # Screenshots of the showcase and demos
 ├── references/
 │   ├── 01-geometry-optical-math.md      # Concentric radii, 4/8pt grids, optical offsets, RTL
@@ -151,10 +164,13 @@ design-craft/
 │   ├── full_demos.py                    # Writes the 35 demos
 │   ├── generate_design_board.py         # Redesign direction boards
 │   ├── font_links.py                    # Google Fonts links for the generated pages
-│   └── validate_ui.py                   # Skill + UI auditor
-├── templates/                           # Bilingual deliverable templates (EN + AR)
+│   ├── export_design_md.py              # Exports a style system as DESIGN.md
+│   └── validate_ui.py                   # Skill + UI auditor, hygiene scan
+├── templates/                           # Bilingual deliverable templates (EN + AR) + DESIGN.md template
 ├── platforms/                           # Cursor rule + tool-less ChatGPT/Gemini system prompts
-└── .github/workflows/pages.yml          # Deploys showcase/ to GitHub Pages on every push to main
+└── .github/workflows/
+    ├── validate.yml                     # Runs the validator and DESIGN.md export on every push and PR
+    └── pages.yml                        # Deploys showcase/ to GitHub Pages on every push to main
 ```
 
 </details>
@@ -169,9 +185,11 @@ design-craft/
 
 **المعرض المباشر:** [https://amrsh007.github.io/design-craft/](https://amrsh007.github.io/design-craft/)
 
-- **نواة خفيفة (`SKILL.md`):** `332` كلمة فقط، تتفعّل تلقائياً لمهام التصميم الكامل وإعادة التصميم وتتخطّى التعديلات الصغيرة، مع دعم كامل للعربية (`RTL`) والإنجليزية (`LTR`).
+- **نواة خفيفة (`SKILL.md`):** `350` كلمة فقط، تتفعّل تلقائياً لمهام التصميم الكامل وإعادة التصميم وتتخطّى التعديلات الصغيرة، مع دعم كامل للعربية (`RTL`) والإنجليزية (`LTR`).
 - **35 نظام تصميم أصلي متعدد الصفحات (`175` صفحة تفاعلية):** تطبيقات الجوال والمواقع ولوحات التحكم وبرامج سطح المكتب والمكوّنات والهويات والأيقونات والحركة، مع تصدير فوري لمتغيرات `CSS` ورموز التصميم `JSON` وإعدادات `Tailwind`.
 - **أدوات حتمية:** مولّد لوحات مقارنة لإعادة التصميم (`scripts/generate_design_board.py`) وسكربت فحص للواجهات (`scripts/validate_ui.py`) يكشف الألوان الخام خارج `:root` وأيقونات الإيموجي وغياب حالات التركيز وتقليل الحركة، ويقيس تباين ألوان الـ tokens حسب WCAG وأهداف اللمس الأصغر من 44px.
+- **تصدير `DESIGN.md`:** يحوّل النمط المختار إلى ملف `DESIGN.md` بصيغة Google القابلة للفحص (`scripts/export_design_md.py`) ليبقى مرجع الرموز ثابتاً بين الجلسات.
+- **العمل مع [`vibe-kit`](https://github.com/Amrsh007/vibe-kit):** عند تثبيت المهارتين تتولى `design-craft` التصميم البصري، وتتولى `vibe-kit` الهندسة ومراجعة المتاجر والإطلاق.
 
 </div>
 

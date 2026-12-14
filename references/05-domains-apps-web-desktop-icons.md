@@ -7,6 +7,11 @@ Design standards for every medium: mobile, web, dashboards, desktop software, ic
 - **Native Respect:** On iOS, use the system font + `Dynamic Type` (`relativeTo` text styles + `@ScaledMetric`) + the system symbol set (`outline` inactive, `.fill` active); on Android, the platform symbol set + `48dp` targets.
 - **Navigation:** Bottom tab bar `≤ 5` items with clear labels (or icon + active pill); inputs `≥ 16px` font size to prevent auto-zoom; use Bottom Sheets (`15% / 50% / 92%`) instead of centered desktop modals.
 - **First-Run & App Store:** Show value ("aha" moment) before paywall/signup; request permissions in context (not cold launch); App Store screenshots unified at `1320×2868` with consistent brand tokens.
+- **Screens that store review looks at (design them, don't leave them to engineering):**
+  - **Permission primer:** shown right before the feature needs it; one plain sentence on what the user gets, and exactly **one neutral button** (`Continue` / `Next`) that leads to the system dialog. No `Allow`, `Not now`, `Skip` or close `X` on the primer, and it can't be swiped away. Design the state after `Don't Allow` too: the feature stays usable and a quiet link to Settings appears only when the user tries it again.
+  - **Paywall:** the **full billed price** (`$39.99/year`) is the most prominent price; any per-month breakdown is smaller. Show renewal terms, a working **Restore Purchases**, and Terms and Privacy links on the paywall itself. One primary button, and a clear way to close.
+  - **Empty states:** a visual cue, one sentence on the benefit, and **one primary action** that creates the first item or loads a sample. Never a bare "No items yet".
+  - **Account deletion:** if users can create an account, Settings has a visible **Delete account** entry with a clear confirmation step (destructive colour, what gets deleted, what happens to an active subscription). Google Play also asks for a web page where users can request deletion; give it the same wording.
 
 ## 2. Websites & Landing Pages
 - **Hero Discipline:** Specific outcome headline (`clamp(36px, 6vw, 72px)`, `line-height: 0.95–1.1`, `tracking: -0.03em`) + 1 primary CTA + 1 quiet secondary link + real product visual (not stock blobs).
