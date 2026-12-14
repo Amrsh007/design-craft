@@ -103,8 +103,6 @@ Most AI design skills are one long prompt of style opinions. `design-craft` keep
 |---|---|
 | **Agent skills CLI** | `npx skills add Amrsh007/design-craft` |
 | **Antigravity** | Copy this folder to `~/.gemini/config/skills/design-craft` |
-| **Claude Code (plugin)** | `/plugin marketplace add Amrsh007/design-craft`, then `/plugin install design-craft@design-craft`. Adds the skill, the review commands and the after-edit check |
-| **Claude Code (skill only)** | Copy this folder to `~/.claude/skills/design-craft` |
 | **OpenAI Codex** | Copy this folder to `~/.codex/skills/design-craft` |
 | **Cursor** | Copy `platforms/cursor-rule.mdc` to `.cursor/rules/design-craft.mdc` |
 | **ChatGPT / Gemini** | Paste `platforms/system-prompt-en.md` or `platforms/system-prompt-ar.md` into the custom instructions |
@@ -157,7 +155,7 @@ python3 scripts/validate_ui.py --rules
 A finding you mean to keep can be silenced in the file with a reason, for example
 `<!-- dc-ignore DC-012: desktop pointer density -->`. An ignore without a reason is not honoured.
 
-When the skill is installed elsewhere, run the scripts from its folder, e.g. `python3 ~/.claude/skills/design-craft/scripts/validate_ui.py --all` (on Windows use `py`). Python 3.10 or newer, standard library only. Two steps use an optional package when it is installed: PNG sizes in `app_icon_kit.py` (`cairosvg`) and the in-browser check `render_check.py` (Playwright). Without them those steps are skipped, never required.
+When the skill is installed elsewhere, run the scripts from its folder, e.g. `python3 ~/.gemini/config/skills/design-craft/scripts/validate_ui.py --all` (on Windows use `py`). Python 3.10 or newer, standard library only. Two steps use an optional package when it is installed: PNG sizes in `app_icon_kit.py` (`cairosvg`) and the in-browser check `render_check.py` (Playwright). Without them those steps are skipped, never required.
 
 ---
 
@@ -165,7 +163,7 @@ When the skill is installed elsewhere, run the scripts from its folder, e.g. `py
 
 - **Pattern library** (`showcase/library/`, rules in `references/09-patterns-screens.md`): screen states, common screens (sign-in, onboarding, paywall, settings, data table, form, command palette, notifications, checkout), 12 landing-page shapes, device frames, a 1320×2868 store-screenshot template with `?export=ar|en`, colour-blind-safe charts, desktop patterns and the icon gallery.
 - **Review commands** (`commands/`): `critique` scores five axes, `audit` lists P0–P2, `polish`, `harden`, `stress` (worst-case Arabic and English data from `templates/stress-data.json`), `quieter` and `bolder`. They read `PRODUCT.md` first (`templates/product-md-template.md`).
-- **After-edit check** (`hooks/`): in the Claude Code plugin, every HTML or CSS file the agent writes is audited and the findings go straight back to it.
+- **After-edit check** (`hooks/`): in agents that support edit hooks, every HTML or CSS file the agent writes is audited and the findings go straight back to it.
 - **GitHub Action** (`action.yml`):
 
 ```yaml
@@ -234,7 +232,7 @@ design-craft/
 
 ## نبذة بالعربية (`design-craft`)
 
-مهارة لهندسة تصميم الواجهات تعمل مع أي نموذج أو وكيل ذكاء اصطناعي: وكلاء البرمجة (`Antigravity`, `Claude Code`, `Codex`, `Cursor` وغيرها) ومنصات الدردشة (`ChatGPT`, `Gemini` وغيرها)، وكل ما فيها عمل أصلي مكتوب لها (**رخصة MIT**).
+مهارة لهندسة تصميم الواجهات تعمل مع أي نموذج أو وكيل ذكاء اصطناعي: وكلاء البرمجة (`Antigravity`, `Codex`, `Cursor` وغيرها) ومنصات الدردشة (`ChatGPT`, `Gemini` وغيرها)، وكل ما فيها عمل أصلي مكتوب لها (**رخصة MIT**).
 
 **المعرض المباشر:** [https://amrsh007.github.io/design-craft/](https://amrsh007.github.io/design-craft/)
 
@@ -248,7 +246,7 @@ design-craft/
 - **مكتبة أنماط (`showcase/library/`):** حالات الشاشة الست، شاشات شائعة (دخول، تعريف، اشتراك، إعدادات، جدول، نموذج، لوحة أوامر، إشعارات، دفع)، 12 شكلاً لصفحات الهبوط، إطارات أجهزة، قالب لقطات متجر بمقاس 1320×2868، رسوم بيانية بألوان آمنة لعمى الألوان، وأنماط سطح المكتب.
 - **تصدير الرموز لمنصات أخرى (`scripts/export_tokens.py`):** `Flutter` و`Qt/PySide6 QSS` و`Jetpack Compose` و`SwiftUI` و`Tailwind 4` ورموز W3C.
 - **أوامر مراجعة (`commands/`):** نقد بخمسة محاور، فحص، تلميع، تقوية الحالات، اختبار ببيانات عربية وإنجليزية صعبة، تهدئة، وجرأة أكثر.
-- **فحص بعد كل تعديل وفي CI:** إضافة `Claude Code` تفحص كل ملف HTML أو CSS بعد كتابته، و`action.yml` يشغّل الفحص على GitHub مع مخرجات SARIF، ولكل قاعدة رقم يمكن تجاهله بسبب مكتوب.
+- **فحص بعد كل تعديل وفي CI:** في الوكلاء التي تدعم ذلك يُفحص كل ملف HTML أو CSS بعد كتابته، و`action.yml` يشغّل الفحص على GitHub مع مخرجات SARIF، ولكل قاعدة رقم يمكن تجاهله بسبب مكتوب.
 - **العمل مع [`vibe-kit`](https://github.com/Amrsh007/vibe-kit):** عند تثبيت المهارتين تتولى `design-craft` التصميم البصري، وتتولى `vibe-kit` الهندسة ومراجعة المتاجر والإطلاق.
 
 </div>
