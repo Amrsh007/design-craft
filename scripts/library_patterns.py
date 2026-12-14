@@ -525,6 +525,98 @@ def desktop_page() -> str:
                 f'{win}<div style="margin-block-start:14px">{notes}</div>', DESKTOP_CSS)
 
 
+# ---------------------------------------------------------------------------------------------
+# TV
+# ---------------------------------------------------------------------------------------------
+TV_CSS = """
+:root { --tv-bg: #101216; --tv-card: #1E2229; --tv-ink: #F2F3F5; --tv-muted: #C2C7D0; --tv-glow: rgb(255 255 255 / .22); }
+.tv { aspect-ratio: 16 / 9; inline-size: 100%; max-inline-size: 960px; border-radius: 14px; overflow: hidden;
+  background: var(--tv-bg); color: var(--tv-ink); display: grid; grid-template-columns: 64px 1fr;
+  padding-block: 2.8%; padding-inline: 2.5%; gap: 2.5%; border: 6px solid var(--line); }
+.tv-nav { display: grid; align-content: center; gap: 10px; }
+.tv-nav button, .tv-card { border: 0; font: inherit; color: inherit; cursor: pointer; }
+.tv-nav button { inline-size: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center;
+  background: none; color: var(--tv-muted); }
+.tv-nav button[aria-current="page"] { color: var(--tv-ink); background: var(--tv-card); }
+.tv-body { display: grid; align-content: start; gap: 14px; min-inline-size: 0; }
+.tv-head { font-size: 22px; font-weight: 700; margin: 4px 0 0; }
+.tv-row h3 { font-size: 15px; font-weight: 600; color: var(--tv-muted); margin: 0 0 8px; }
+.tv-cards { display: flex; gap: 14px; overflow: hidden; padding: 8px 4px; }
+.tv-card { flex: 0 0 22%; aspect-ratio: 16 / 9; min-height: 48px; border-radius: 10px; background: var(--tv-card);
+  display: flex; align-items: flex-end; padding: 10px; font-size: 14px; font-weight: 600; text-align: start;
+  transition: transform .2s cubic-bezier(.16,1,.3,1), box-shadow .2s; }
+.tv-card .art { font-size: 26px; font-weight: 800; color: var(--tv-muted); margin-inline-end: auto; align-self: flex-start; }
+.tv button:focus { outline: none; }
+.tv button:focus-visible, .tv .tv-card:focus { outline: 3px solid var(--tv-ink); outline-offset: 3px;
+  box-shadow: 0 0 0 8px var(--tv-glow); }
+.tv .tv-card:focus { transform: scale(1.05); }
+.tv-keys { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 12px; color: var(--muted); font-size: 13px; }
+.tv-keys kbd { border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; font-family: var(--font-mono); }
+@media (prefers-reduced-motion: reduce) { .tv-card { transition: none; } .tv .tv-card:focus { transform: none; } }
+"""
+
+
+def tv_page() -> str:
+    cur_attr = ' aria-current="page"'
+    nav = "".join(f'<button type="button" aria-label="{lab}" data-nav="{i}"{cur_attr if i == 0 else ""}>{ic(name, 22)}</button>'
+                  for i, (name, lab) in enumerate([("house", "Home"), ("search", "Search"), ("star", "Saved"),
+                                                   ("user", "Profile"), ("settings", "Settings")]))
+    rows = [("تابع المشاهدة", "Continue watching", [("رحلة الشمال", "North trip"), ("مطبخ البيت", "Home kitchen"),
+                                                        ("سوق قديم", "Old market"), ("بحر هادئ", "Quiet sea")]),
+            ("جديد هذا الأسبوع", "New this week", [("الطريق الطويل", "The long road"), ("ورشة الخشب", "Wood workshop"),
+                                                   ("مدن الليل", "Night cities"), ("حديقة السطح", "Roof garden")])]
+    body = ""
+    for r, (ar, en, cards) in enumerate(rows):
+        btns = "".join(f'<button type="button" class="tv-card" tabindex="-1" data-r="{r}" data-c="{c}">'
+                       f'<span class="art" aria-hidden="true">{c + 1}</span>{t(a, e)}</button>'
+                       for c, (a, e) in enumerate(cards))
+        body += f'<section class="tv-row">{t(ar, en, "h3")}<div class="tv-cards">{btns}</div></section>'
+    screen = (f'<div class="tv" id="tv"><nav class="tv-nav" aria-label="Main">{nav}</nav>'
+              f'<div class="tv-body">{t("مساء الخير", "Good evening", "p", "tv-head")}{body}</div></div>')
+    keys = ('<div class="tv-keys">' + t("انقر على بطاقة ثم استخدم الأسهم:", "Click a card, then use the arrow keys:", "span")
+            + '<kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd></div>')
+    notes = t("قواعد التلفاز: عنصر واحد مركّز دائماً، تكبير بنحو 1.05 مع إطار وتوهج وليس اللون وحده، هامش آمن 5% "
+              "(نحو 48dp جانباً و27dp أعلى وأسفل على لوحة 960×540dp)، صفوف أفقية، والرجوع يعيدك حيث كنت. "
+              "التفاصيل في references/10-platform-conventions.md.",
+              "TV rules: exactly one focused element, a scale of about 1.05 with an outline and glow rather than colour alone, "
+              "a 5% safe margin (about 48dp sides and 27dp top and bottom on the 960×540dp canvas), horizontal rows, "
+              "and Back returns you to where you were. Details in references/10-platform-conventions.md.", "p", "fine")
+    js = """
+(function () {
+  var tv = document.getElementById('tv');
+  var cards = function (r) { return tv.querySelectorAll('.tv-card[data-r="' + r + '"]'); };
+  var navs = tv.querySelectorAll('[data-nav]');
+  var last = { r: 0, c: 0 };
+  tv.addEventListener('keydown', function (e) {
+    var el = document.activeElement, rtl = (tv.closest('[dir]') || document.documentElement).getAttribute('dir') === 'rtl';
+    var fwd = rtl ? 'ArrowLeft' : 'ArrowRight', back = rtl ? 'ArrowRight' : 'ArrowLeft';
+    if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].indexOf(e.key) < 0) return;
+    e.preventDefault();
+    if (el.hasAttribute('data-nav')) {
+      var i = +el.getAttribute('data-nav');
+      if (e.key === 'ArrowDown' && navs[i + 1]) navs[i + 1].focus();
+      else if (e.key === 'ArrowUp' && navs[i - 1]) navs[i - 1].focus();
+      else if (e.key === fwd) cards(last.r)[last.c].focus();
+      return;
+    }
+    var r = +el.getAttribute('data-r'), c = +el.getAttribute('data-c');
+    if (e.key === fwd && cards(r)[c + 1]) c += 1;
+    else if (e.key === back) { if (c === 0) { navs[0].focus(); return; } c -= 1; }
+    else if (e.key === 'ArrowDown' && cards(r + 1).length) r += 1;
+    else if (e.key === 'ArrowUp' && r > 0) r -= 1;
+    c = Math.min(c, cards(r).length - 1);
+    last = { r: r, c: c };
+    cards(r)[c].focus();
+  });
+  cards(0)[0].tabIndex = 0;
+})();
+"""
+    return page("أنماط التلفاز", "TV patterns",
+                "شاشة تلفاز تُقاد بالأسهم: تركيز واحد واضح وصفوف أفقية وهامش آمن.",
+                "A TV screen driven by arrow keys: one clear focus, horizontal rows and a safe margin.",
+                f'{screen}{keys}<div style="margin-block-start:14px">{notes}</div>', TV_CSS, js)
+
+
 PATTERN_PAGES = [
     ("states.html", "layout-grid", "حالات الشاشة", "Screen states", "فارغ، خطأ، بلا اتصال، تحميل، نجاح، إذن.", "Empty, error, offline, loading, success, permission.", states_page),
     ("screens.html", "smartphone", "شاشات شائعة", "Common screens", "دخول، تعريف، اشتراك، إعدادات، جدول، نموذج، أوامر، إشعارات، دفع.", "Sign-in, onboarding, paywall, settings, table, form, palette, notifications, checkout.", screens_page),
@@ -532,5 +624,6 @@ PATTERN_PAGES = [
     ("frames.html", "laptop", "إطارات الأجهزة", "Device frames", "هواتف ونوافذ ومتصفح بـ CSS فقط.", "Phones, windows and a browser in CSS only.", frames_page),
     ("store-shot.html", "image", "لقطات المتجر", "Store screenshots", "قالب 1320×2868 عربي وإنجليزي.", "A 1320×2868 template in Arabic and English.", store_page),
     ("charts.html", "chart-column", "الرسوم البيانية", "Charts", "ألوان آمنة لعمى الألوان وتسميات مباشرة.", "Colour-blind-safe palette and direct labels.", charts_page),
+    ("tv.html", "monitor", "أنماط التلفاز", "TV patterns", "تركيز بالأسهم وصفوف وهامش آمن.", "Arrow-key focus, rows and a safe margin.", tv_page),
     ("desktop.html", "panel-left", "أنماط سطح المكتب", "Desktop patterns", "شريط جانبي وقائمة سياقية وشريط حالة.", "Sidebar, context menu and status bar.", desktop_page),
 ]

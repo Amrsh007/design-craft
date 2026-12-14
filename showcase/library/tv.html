@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TV patterns — design-craft library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap">
+  <style>
+:root {
+  --bg: #F5F4F0;
+  --surface: #FDFCFA;
+  --surface-2: #ECEAE4;
+  --ink: #181713;
+  --muted: #5A574F;
+  --line: #E0DDD5;
+  --accent: #2F5B8F;
+  --accent-ink: #F6F9FD;
+  --accent-text: #2B5585;
+  --accent-soft: #E4ECF5;
+  --success: #1E6A43;
+  --danger: #A8281D;
+  --warn: #835700;
+  --font-ui: "IBM Plex Sans Arabic", "IBM Plex Sans", system-ui, "Segoe UI", Tahoma, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --focus-ring: var(--accent-text);
+  --r-sm: 8px; --r-md: 12px; --r-lg: 16px;
+  --ease: cubic-bezier(.16,1,.3,1);
+}
+[data-theme="dark"] {
+  --bg: #101112;
+  --surface: #17181A;
+  --surface-2: #202225;
+  --ink: #ECEBE7;
+  --muted: #A3A29C;
+  --line: #2C2E32;
+  --accent: #8DB6E8;
+  --accent-ink: #0C1A2B;
+  --accent-text: #9CC0EC;
+  --accent-soft: #1B2735;
+  --success: #74CF9C;
+  --danger: #FF8D80;
+  --warn: #E5B964;
+  --focus-ring: var(--accent);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { color-scheme: light dark; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-ui); font-size: 16px;
+  line-height: 1.65; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { line-height: 1.3; margin: 0; font-weight: 700; }
+h1 { font-size: clamp(24px, 3vw, 32px); } h2 { font-size: 20px; } h3 { font-size: 16px; }
+p { margin: 0; }
+bdi { unicode-bidi: isolate; }
+code, .mono { font-family: var(--font-mono); font-size: 13px; }
+.num { font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+.icon { flex: none; vertical-align: -0.2em; }
+[dir="rtl"] .icon--mirror { transform: scaleX(-1); }
+a { color: var(--accent-text); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: var(--r-sm); }
+.wrap { max-width: 1180px; margin-inline: auto; padding-inline: 24px; }
+.topbar { position: sticky; inset-block-start: 0; z-index: 5; background: var(--surface);
+  border-block-end: 1px solid var(--line); }
+.topbar-inner { display: flex; align-items: center; gap: 10px; min-height: 64px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--ink); text-decoration: none; }
+.brand-mark { display: grid; place-items: center; inline-size: 34px; block-size: 34px; border-radius: 9px;
+  background: var(--accent); color: var(--accent-ink); }
+.spacer { flex: 1; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px;
+  padding-inline: 16px; border-radius: var(--r-md); border: 1px solid var(--line); background: var(--surface);
+  color: var(--ink); font: inherit; font-weight: 600; font-size: 15px; cursor: pointer; text-decoration: none;
+  transition: transform .15s var(--ease), background-color .2s var(--ease); }
+.btn:active { transform: scale(.97); }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn-quiet { background: transparent; border-color: transparent; }
+.btn-danger { color: var(--danger); }
+.icon-btn { inline-size: 44px; min-height: 44px; padding: 0; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px; }
+.page-head { padding-block: 36px 20px; display: grid; gap: 8px; }
+.page-head p { color: var(--muted); max-width: 68ch; }
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.label { font-size: 13px; font-weight: 600; color: var(--muted); }
+.field { display: block; inline-size: 100%; min-height: 44px; padding-inline: 12px; border-radius: var(--r-sm);
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; }
+.field[aria-invalid="true"] { border-color: var(--danger); }
+.hint { font-size: 13px; color: var(--muted); }
+.err { font-size: 13px; color: var(--danger); display: flex; gap: 6px; align-items: center; }
+.badge { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px;
+  font-size: 13px; font-weight: 600; background: var(--surface-2); color: var(--muted); }
+.badge-ok { background: var(--accent-soft); color: var(--accent-text); }
+.foot { padding-block: 32px; color: var(--muted); font-size: 14px; }
+.tiles { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.tile { display: grid; gap: 6px; padding: 18px; border-radius: var(--r-lg); border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink); text-decoration: none; }
+.tile .icon { color: var(--accent-text); }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { background: var(--surface-2); }
+  .btn-primary:hover { background: var(--accent); filter: brightness(1.08); }
+  .tile:hover { border-color: var(--accent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+:root { --tv-bg: #101216; --tv-card: #1E2229; --tv-ink: #F2F3F5; --tv-muted: #C2C7D0; --tv-glow: rgb(255 255 255 / .22); }
+.tv { aspect-ratio: 16 / 9; inline-size: 100%; max-inline-size: 960px; border-radius: 14px; overflow: hidden;
+  background: var(--tv-bg); color: var(--tv-ink); display: grid; grid-template-columns: 64px 1fr;
+  padding-block: 2.8%; padding-inline: 2.5%; gap: 2.5%; border: 6px solid var(--line); }
+.tv-nav { display: grid; align-content: center; gap: 10px; }
+.tv-nav button, .tv-card { border: 0; font: inherit; color: inherit; cursor: pointer; }
+.tv-nav button { inline-size: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center;
+  background: none; color: var(--tv-muted); }
+.tv-nav button[aria-current="page"] { color: var(--tv-ink); background: var(--tv-card); }
+.tv-body { display: grid; align-content: start; gap: 14px; min-inline-size: 0; }
+.tv-head { font-size: 22px; font-weight: 700; margin: 4px 0 0; }
+.tv-row h3 { font-size: 15px; font-weight: 600; color: var(--tv-muted); margin: 0 0 8px; }
+.tv-cards { display: flex; gap: 14px; overflow: hidden; padding: 8px 4px; }
+.tv-card { flex: 0 0 22%; aspect-ratio: 16 / 9; min-height: 48px; border-radius: 10px; background: var(--tv-card);
+  display: flex; align-items: flex-end; padding: 10px; font-size: 14px; font-weight: 600; text-align: start;
+  transition: transform .2s cubic-bezier(.16,1,.3,1), box-shadow .2s; }
+.tv-card .art { font-size: 26px; font-weight: 800; color: var(--tv-muted); margin-inline-end: auto; align-self: flex-start; }
+.tv button:focus { outline: none; }
+.tv button:focus-visible, .tv .tv-card:focus { outline: 3px solid var(--tv-ink); outline-offset: 3px;
+  box-shadow: 0 0 0 8px var(--tv-glow); }
+.tv .tv-card:focus { transform: scale(1.05); }
+.tv-keys { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 12px; color: var(--muted); font-size: 13px; }
+.tv-keys kbd { border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; font-family: var(--font-mono); }
+@media (prefers-reduced-motion: reduce) { .tv-card { transition: none; } .tv .tv-card:focus { transform: none; } }
+
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html"><span class="brand-mark"><svg class="icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></span><span data-ar="مكتبة design-craft" data-en="design-craft library">مكتبة design-craft</span></a>
+      <span class="spacer"></span>
+      <a class="btn btn-quiet" href="index.html"><svg class="icon icon--mirror" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg><span data-ar="المكتبة" data-en="Library">المكتبة</span></a>
+      <button type="button" class="btn" onclick="toggleLang()"><svg class="icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg><span data-ar="English" data-en="العربية">English</span></button>
+      <button type="button" class="btn icon-btn" onclick="toggleTheme()" aria-label="Toggle dark mode"><svg class="icon" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="page-head">
+      <h1 data-ar="أنماط التلفاز" data-en="TV patterns">أنماط التلفاز</h1>
+      <p data-ar="شاشة تلفاز تُقاد بالأسهم: تركيز واحد واضح وصفوف أفقية وهامش آمن." data-en="A TV screen driven by arrow keys: one clear focus, horizontal rows and a safe margin.">شاشة تلفاز تُقاد بالأسهم: تركيز واحد واضح وصفوف أفقية وهامش آمن.</p>
+    </div>
+<div class="tv" id="tv"><nav class="tv-nav" aria-label="Main"><button type="button" aria-label="Home" data-nav="0" aria-current="page"><svg class="icon" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></button><button type="button" aria-label="Search" data-nav="1"><svg class="icon" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg></button><button type="button" aria-label="Saved" data-nav="2"><svg class="icon" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"/></svg></button><button type="button" aria-label="Profile" data-nav="3"><svg class="icon" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button><button type="button" aria-label="Settings" data-nav="4"><svg class="icon" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg></button></nav><div class="tv-body"><p class="tv-head" data-ar="مساء الخير" data-en="Good evening">مساء الخير</p><section class="tv-row"><h3 data-ar="تابع المشاهدة" data-en="Continue watching">تابع المشاهدة</h3><div class="tv-cards"><button type="button" class="tv-card" tabindex="-1" data-r="0" data-c="0"><span class="art" aria-hidden="true">1</span><span data-ar="رحلة الشمال" data-en="North trip">رحلة الشمال</span></button><button type="button" class="tv-card" tabindex="-1" data-r="0" data-c="1"><span class="art" aria-hidden="true">2</span><span data-ar="مطبخ البيت" data-en="Home kitchen">مطبخ البيت</span></button><button type="button" class="tv-card" tabindex="-1" data-r="0" data-c="2"><span class="art" aria-hidden="true">3</span><span data-ar="سوق قديم" data-en="Old market">سوق قديم</span></button><button type="button" class="tv-card" tabindex="-1" data-r="0" data-c="3"><span class="art" aria-hidden="true">4</span><span data-ar="بحر هادئ" data-en="Quiet sea">بحر هادئ</span></button></div></section><section class="tv-row"><h3 data-ar="جديد هذا الأسبوع" data-en="New this week">جديد هذا الأسبوع</h3><div class="tv-cards"><button type="button" class="tv-card" tabindex="-1" data-r="1" data-c="0"><span class="art" aria-hidden="true">1</span><span data-ar="الطريق الطويل" data-en="The long road">الطريق الطويل</span></button><button type="button" class="tv-card" tabindex="-1" data-r="1" data-c="1"><span class="art" aria-hidden="true">2</span><span data-ar="ورشة الخشب" data-en="Wood workshop">ورشة الخشب</span></button><button type="button" class="tv-card" tabindex="-1" data-r="1" data-c="2"><span class="art" aria-hidden="true">3</span><span data-ar="مدن الليل" data-en="Night cities">مدن الليل</span></button><button type="button" class="tv-card" tabindex="-1" data-r="1" data-c="3"><span class="art" aria-hidden="true">4</span><span data-ar="حديقة السطح" data-en="Roof garden">حديقة السطح</span></button></div></section></div></div><div class="tv-keys"><span data-ar="انقر على بطاقة ثم استخدم الأسهم:" data-en="Click a card, then use the arrow keys:">انقر على بطاقة ثم استخدم الأسهم:</span><kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd></div><div style="margin-block-start:14px"><p class="fine" data-ar="قواعد التلفاز: عنصر واحد مركّز دائماً، تكبير بنحو 1.05 مع إطار وتوهج وليس اللون وحده، هامش آمن 5% (نحو 48dp جانباً و27dp أعلى وأسفل على لوحة 960×540dp)، صفوف أفقية، والرجوع يعيدك حيث كنت. التفاصيل في references/10-platform-conventions.md." data-en="TV rules: exactly one focused element, a scale of about 1.05 with an outline and glow rather than colour alone, a 5% safe margin (about 48dp sides and 27dp top and bottom on the 960×540dp canvas), horizontal rows, and Back returns you to where you were. Details in references/10-platform-conventions.md.">قواعد التلفاز: عنصر واحد مركّز دائماً، تكبير بنحو 1.05 مع إطار وتوهج وليس اللون وحده، هامش آمن 5% (نحو 48dp جانباً و27dp أعلى وأسفل على لوحة 960×540dp)، صفوف أفقية، والرجوع يعيدك حيث كنت. التفاصيل في references/10-platform-conventions.md.</p></div>
+  </main>
+  <footer class="wrap foot">
+    <p data-ar="جزء من design-craft. نصوص وبيانات تجريبية للعرض فقط. الأيقونات من Lucide (ISC)." data-en="Part of design-craft. Sample copy and data only. Icons from Lucide (ISC).">جزء من design-craft. نصوص وبيانات تجريبية للعرض فقط. الأيقونات من Lucide (ISC).</p>
+  </footer>
+  <script>
+(function () {
+  var root = document.documentElement;
+  var theme = null, lang = null;
+  try { theme = localStorage.getItem('dc-lib-theme'); lang = localStorage.getItem('dc-lib-lang'); } catch (e) {}
+  if (theme ? theme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches) root.setAttribute('data-theme', 'dark');
+  function applyLang(l) {
+    root.lang = l; root.dir = l === 'ar' ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-ar][data-en]').forEach(function (el) { el.textContent = el.getAttribute('data-' + l); });
+    document.querySelectorAll('[data-ar-label]').forEach(function (el) { el.setAttribute('aria-label', el.getAttribute('data-' + l + '-label')); });
+    document.querySelectorAll('[data-ar-ph]').forEach(function (el) { el.setAttribute('placeholder', el.getAttribute('data-' + l + '-ph')); });
+    document.dispatchEvent(new CustomEvent('dc-lang', { detail: l }));
+  }
+  if (lang === 'en') applyLang('en');
+  window.toggleTheme = function () {
+    var dark = root.getAttribute('data-theme') !== 'dark';
+    if (dark) root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
+    try { localStorage.setItem('dc-lib-theme', dark ? 'dark' : 'light'); } catch (e) {}
+  };
+  window.toggleLang = function () {
+    var next = root.lang === 'ar' ? 'en' : 'ar';
+    applyLang(next);
+    try { localStorage.setItem('dc-lib-lang', next); } catch (e) {}
+  };
+})();
+
+(function () {
+  var tv = document.getElementById('tv');
+  var cards = function (r) { return tv.querySelectorAll('.tv-card[data-r="' + r + '"]'); };
+  var navs = tv.querySelectorAll('[data-nav]');
+  var last = { r: 0, c: 0 };
+  tv.addEventListener('keydown', function (e) {
+    var el = document.activeElement, rtl = (tv.closest('[dir]') || document.documentElement).getAttribute('dir') === 'rtl';
+    var fwd = rtl ? 'ArrowLeft' : 'ArrowRight', back = rtl ? 'ArrowRight' : 'ArrowLeft';
+    if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].indexOf(e.key) < 0) return;
+    e.preventDefault();
+    if (el.hasAttribute('data-nav')) {
+      var i = +el.getAttribute('data-nav');
+      if (e.key === 'ArrowDown' && navs[i + 1]) navs[i + 1].focus();
+      else if (e.key === 'ArrowUp' && navs[i - 1]) navs[i - 1].focus();
+      else if (e.key === fwd) cards(last.r)[last.c].focus();
+      return;
+    }
+    var r = +el.getAttribute('data-r'), c = +el.getAttribute('data-c');
+    if (e.key === fwd && cards(r)[c + 1]) c += 1;
+    else if (e.key === back) { if (c === 0) { navs[0].focus(); return; } c -= 1; }
+    else if (e.key === 'ArrowDown' && cards(r + 1).length) r += 1;
+    else if (e.key === 'ArrowUp' && r > 0) r -= 1;
+    c = Math.min(c, cards(r).length - 1);
+    last = { r: r, c: c };
+    cards(r)[c].focus();
+  });
+  cards(0)[0].tabIndex = 0;
+})();
+</script>
+</body>
+</html>

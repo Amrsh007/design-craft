@@ -8,6 +8,9 @@ appear without the prefix.
 | --- | --- | --- |
 | `brief` | Writes `PRODUCT.md` from what the project shows, asking only for gaps | `PRODUCT.md` only |
 | `extract` | Turns existing CSS/HTML into draft tokens, near duplicates and off-grid values | Draft `DESIGN.md` only |
+| `adapt` | Carries a design to another platform or size with that platform's conventions | Yes |
+| `clarify` | Rewrites interface copy in plain Arabic and English | Copy only |
+| `heuristic` | Reviews a flow against Nielsen's ten heuristics, by severity | No |
 | `critique` | Scores the design on five axes and names the three fixes that matter most | No |
 | `audit` | Runs the validator and the De-AI checklist, reports P0–P2 | No |
 | `polish` | Fixes P1/P2 details: spacing rhythm, alignment, states, copy | Yes |
