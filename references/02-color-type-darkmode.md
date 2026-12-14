@@ -26,7 +26,8 @@
 - **Canvas:** `#0B0D10` to `#121212` (pure `#000000` only for deliberate OLED/minimalist aesthetics).
 - **Elevation via Surface Lightness + Hairlines:** Step surfaces (`#0F0F12 → #18181D → #222229`) with `1px` borders at `rgba(255,255,255, 0.08)` instead of heavy black drop shadows.
 - **Desaturate Accents:** Reduce chroma by `20–30%` in dark mode so colors don't vibrate against dark surfaces.
-- **Text Opacity Tiers:** Primary `87%` (off-white `#F2F2F0` / `#E5E7EB`, not blinding `#FFFFFF`), Secondary `60%`, Muted/Disabled `38%`.
+- **Text Tiers:** Primary `87%` (off-white `#F2F2F0` / `#E5E7EB`, not blinding `#FFFFFF`), Secondary about `70%` (60% lands near APCA `Lc 50` on `#121212`, too faint for reading), Disabled `38%` for things nobody needs to read. Bake the tiers into solid tokens rather than opacity, so they keep their contrast on every surface.
+- **Declare each theme where the validator can see it:** `[data-theme="dark"]`, a `.dark` class, `@media (prefers-color-scheme: dark) { :root { … } }` or `light-dark(light, dark)` values. `validate_ui.py` checks contrast once per theme, reads `hsl()`, `oklch()` and `oklab()`, and labels each failure with its theme.
 
 ## 4. Mud-Free Gradients (`OKLCH`)
 - Interpolate in `oklch` (`linear-gradient(in oklch, ...)`) so midpoints stay vibrant instead of turning muddy gray.

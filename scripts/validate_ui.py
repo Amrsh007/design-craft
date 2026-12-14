@@ -20,6 +20,7 @@ Pages with lang="ar" or dir="rtl" also get the RTL checks from references/07-ara
 
 import argparse
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -79,6 +80,7 @@ NAMED_COLORS = {"white": (255, 255, 255), "black": (0, 0, 0)}
 HEX_COLOR_RE = re.compile(r"^#([0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$")
 RGB_FN_RE = re.compile(r"^rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)(?:\s*[,/]\s*([\d.]+%?))?\s*\)$", re.I)
 VAR_FN_RE = re.compile(r"^var\(\s*(--[\w-]+)\s*(?:,\s*(.+))?\)$")
+MODERN_FN_RE = re.compile(r"^(hsla?|oklch|oklab)\(\s*([^()]*)\)$", re.I)
 
 # (foreground token, background token, minimum ratio, what the pair is used for). A pair is only
 # checked when the file defines both tokens, so every file answers for the tokens it declares.
@@ -138,7 +140,50 @@ def parse_color(value: str, tokens: dict, depth: int = 0):
         a = m.group(4)
         alpha = 1.0 if a is None else (float(a[:-1]) / 100 if a.endswith("%") else float(a))
         return (r, g, b, alpha)
+    m = MODERN_FN_RE.match(value)
+    if m:
+        return _modern_color(m.group(1).lower(), m.group(2))
     return None
+
+
+def _alpha(text):
+    if text is None:
+        return 1.0
+    return float(text[:-1]) / 100 if text.endswith("%") else float(text)
+
+
+def _modern_color(fn: str, args: str):
+    """hsl(), oklch() and oklab() in the space- or comma-separated syntax; None if it uses var() or none."""
+    parts = re.split(r"\s*/\s*", args.strip(), maxsplit=1)
+    nums = [x for x in re.split(r"[\s,]+", parts[0].strip()) if x]
+    alpha_text = parts[1].strip() if len(parts) > 1 else (nums.pop() if fn in ("hsl", "hsla") and len(nums) == 4 else None)
+    if len(nums) != 3 or any(not re.fullmatch(r"-?[\d.]+(?:%|deg)?", x) for x in nums):
+        return None
+    try:
+        alpha = _alpha(alpha_text)
+        a, b, c = (float(x.rstrip("%deg")) for x in nums)
+    except ValueError:
+        return None
+    if fn in ("hsl", "hsla"):
+        h, s_, l_ = a % 360, b / 100, c / 100
+        k = lambda n: (n + h / 30) % 12  # noqa: E731
+        f = lambda n: l_ - s_ * min(l_, 1 - l_) * max(-1, min(k(n) - 3, 9 - k(n), 1))  # noqa: E731
+        return (f(0) * 255, f(8) * 255, f(4) * 255, alpha)
+    big_l = a / 100 if nums[0].endswith("%") or a > 1 else a
+    if fn == "oklch":
+        chroma = b / 100 * 0.4 if nums[1].endswith("%") else b
+        oa, ob = chroma * math.cos(math.radians(c)), chroma * math.sin(math.radians(c))
+    else:
+        oa = b / 100 * 0.4 if nums[1].endswith("%") else b
+        ob = c / 100 * 0.4 if nums[2].endswith("%") else c
+    l_ = (big_l + 0.3963377774 * oa + 0.2158037573 * ob) ** 3
+    m_ = (big_l - 0.1055613458 * oa - 0.0638541728 * ob) ** 3
+    s3 = (big_l - 0.0894841775 * oa - 1.2914855480 * ob) ** 3
+    lin = (4.0767416621 * l_ - 3.3077115913 * m_ + 0.2309699292 * s3,
+           -1.2684380046 * l_ + 2.6097574011 * m_ - 0.3413193965 * s3,
+           -0.0041960863 * l_ - 0.7034186147 * m_ + 1.7076127010 * s3)
+    enc = [12.92 * x if x <= 0.0031308 else 1.055 * max(x, 0) ** (1 / 2.4) - 0.055 for x in lin]
+    return (*(max(0.0, min(255.0, v * 255)) for v in enc), alpha)
 
 
 def _flatten(fg, bg):
@@ -222,15 +267,87 @@ def focus_ring_token(css: str):
     return None
 
 
-def check_contrast(css: str) -> list[dict]:
-    """Contrast of the :root token pairs, once per theme ([data-theme=...] overrides :root)."""
-    root = _token_block(css, r"(?<![\w-]):root")
-    if not root:
+def _css_rules(css: str, media: str = ""):
+    """Yield (media prelude, selector, body) for every plain rule, looking inside @media blocks."""
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    i, n = 0, len(css)
+    while i < n:
+        brace = css.find("{", i)
+        if brace < 0:
+            return
+        prelude = css[i:brace].strip().split(";")[-1].strip()
+        depth, j = 1, brace + 1
+        while j < n and depth:
+            depth += {"{": 1, "}": -1}.get(css[j], 0)
+            j += 1
+        body = css[brace + 1:j - 1]
+        if prelude.lower().startswith("@media"):
+            yield from _css_rules(body, f"{media} {prelude}".strip())
+        elif re.match(r"@(?:supports|layer|scope|container)\b", prelude, re.I):
+            yield from _css_rules(body, media)
+        elif not prelude.startswith("@"):
+            yield media, prelude, body
+        i = j
+
+
+THEME_SELECTOR_RE = re.compile(
+    r"^(?:html|:root)?(?:\[data-(?:theme|mode|color-scheme)=[\"']?([\w-]+)[\"']?\]|\.((?:theme-)?(?:dark|light)))$", re.I)
+
+
+def _light_dark(value: str, dark: bool) -> str:
+    """Pick one side of light-dark(a, b) for a theme; other values pass through."""
+    m = re.fullmatch(r"light-dark\((.*)\)", value.strip(), re.S)
+    if not m:
+        return value
+    depth, args, start = 0, [], 0
+    for k, ch in enumerate(m.group(1)):
+        depth += {"(": 1, ")": -1}.get(ch, 0)
+        if ch == "," and depth == 0:
+            args.append(m.group(1)[start:k])
+            start = k + 1
+    args.append(m.group(1)[start:])
+    return args[1 if dark and len(args) > 1 else 0].strip()
+
+
+def theme_tokens(css: str) -> list[tuple[str, dict]]:
+    """(label, tokens) per colour theme: :root/html, then [data-theme=x], .dark classes and
+    @media (prefers-color-scheme: dark) overrides, each laid over the base. light-dark() resolves per theme."""
+    base, overrides = {}, {}
+    for media, selector, body in _css_rules(css):
+        decls = {k: v.strip() for k, v in re.findall(r"(--[\w-]+)\s*:\s*([^;]+);?", body)}
+        if not decls:
+            continue
+        scheme = re.search(r"prefers-color-scheme\s*:\s*(dark|light)", media, re.I)
+        if media and not scheme:
+            continue  # width or hover queries rarely carry colours
+        for item in (x.strip() for x in selector.split(",")):
+            if item in (":root", "html"):
+                if scheme and scheme.group(1).lower() == "dark":
+                    overrides.setdefault("dark, system", {}).update(decls)
+                else:
+                    base.update(decls)
+                continue
+            m = THEME_SELECTOR_RE.match(item)
+            if m:
+                overrides.setdefault((m.group(1) or m.group(2)).lower(), {}).update(decls)
+    if not base:
         return []
-    themes = [("", root)]
-    for theme in sorted(set(re.findall(r"\[data-theme=[\"']?([\w-]+)[\"']?\]\s*\{", css))):
-        override = _token_block(css, r"\[data-theme=[\"']?" + re.escape(theme) + r"[\"']?\]")
-        themes.append((f" [{theme}]", {**root, **override}))
+    themes = []
+    # A page that only ships dark says so with `color-scheme: dark` (not "light dark").
+    base_dark = bool(re.search(r"(?<![\w-])color-scheme\s*:\s*dark\s*[;}]", css))
+    for label, tokens in [("", base)] + [(f" [{k}]", {**base, **v}) for k, v in sorted(overrides.items())]:
+        dark = "dark" in label or (not label and base_dark)
+        themes.append((label, {k: _light_dark(v, dark) for k, v in tokens.items()}))
+    if not overrides and any("light-dark(" in v for v in base.values()):
+        themes.append((" [dark, light-dark]", {k: _light_dark(v, True) for k, v in base.items()}))
+    return themes
+
+
+def check_contrast(css: str) -> list[dict]:
+    """Contrast of the token pairs, once per theme (see theme_tokens)."""
+    themes = theme_tokens(css)
+    if not themes:
+        return []
 
     ring = focus_ring_token(css)
     pairs = TEXT_CONTRAST_PAIRS + tertiary_text_pairs(css)
