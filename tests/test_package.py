@@ -10,7 +10,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-COMMANDS = ["critique", "audit", "polish", "harden", "stress", "quieter", "bolder"]
+COMMANDS = ["brief", "extract", "critique", "audit", "polish", "harden", "stress", "quieter", "bolder"]
 
 
 class Commands(unittest.TestCase):

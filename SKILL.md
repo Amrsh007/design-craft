@@ -7,7 +7,7 @@ description: UI/UX design engineering for apps, websites, desktop software, dash
 
 ## Priority & Escape Hatch
 - **Priority:** `Direct user request > Project rules and tokens (DESIGN.md, theme files) > This skill`.
-- **Escape Hatch:** If the user wants speed or brevity, skip exploration and output the deliverable.
+- **Escape Hatch:** If the user wants speed, skip exploration and output the deliverable.
 
 ## Activation & Language Gate
 - Auto-activates on full design or explicit **redesign** tasks in any domain.
@@ -18,7 +18,7 @@ description: UI/UX design engineering for apps, websites, desktop software, dash
 ## 5-Step Design Workflow
 1. **Frame:** Read `PRODUCT.md` if present; state user, one primary action, worst-case state. Ask at most once.
 2. **Explore Visually:** For redesigns or style choice only, generate a 4-direction board with `scripts/generate_design_board.py` (find styles with `scripts/query_styles.py`).
-3. **Lock Tokens:** Reuse the project's `DESIGN.md` or theme tokens; otherwise define semantic tokens (`60/30/10` tinted palette, modular type scale, `4/8pt` spacing, concentric radii, motion curves) and export with `scripts/export_design_md.py` or `scripts/export_tokens.py` (Flutter, Qt, Compose, SwiftUI, Tailwind). Never scatter raw hex.
+3. **Lock Tokens:** Reuse `DESIGN.md` or theme tokens (extract existing CSS: `scripts/extract_tokens.py`); otherwise define semantic tokens (`60/30/10` tinted palette, modular type scale, `4/8pt` spacing, concentric radii, motion curves) and export with `scripts/export_design_md.py` or `scripts/export_tokens.py` (Flutter, Qt, Compose, SwiftUI, Tailwind). Never scatter raw hex.
 4. **Build Core + Stress:** Design **Home + Busiest Screen** with every state (focus, loading, empty, error, offline, dark, RTL).
 5. **Audit:** Run the De-AI checklist and `scripts/validate_ui.py`.
 
