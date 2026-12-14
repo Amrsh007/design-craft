@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Industry design library — design-craft intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap">
+  <style>
+:root {
+  --bg: #F5F4F0;
+  --surface: #FDFCFA;
+  --surface-2: #ECEAE4;
+  --ink: #181713;
+  --muted: #5A574F;
+  --line: #E0DDD5;
+  --accent: #2F5B8F;
+  --accent-ink: #F6F9FD;
+  --accent-text: #2B5585;
+  --accent-soft: #E4ECF5;
+  --success: #1E6A43;
+  --danger: #A8281D;
+  --warn: #835700;
+  --font-ui: "IBM Plex Sans Arabic", "IBM Plex Sans", system-ui, "Segoe UI", Tahoma, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --focus-ring: var(--accent-text);
+  --r-sm: 8px; --r-md: 12px; --r-lg: 16px;
+  --ease: cubic-bezier(.16,1,.3,1);
+}
+[data-theme="dark"] {
+  --bg: #101112;
+  --surface: #17181A;
+  --surface-2: #202225;
+  --ink: #ECEBE7;
+  --muted: #BCBBB5;
+  --line: #2C2E32;
+  --accent: #8DB6E8;
+  --accent-ink: #0C1A2B;
+  --accent-text: #9CC0EC;
+  --accent-soft: #1B2735;
+  --success: #74CF9C;
+  --danger: #FF8D80;
+  --warn: #E5B964;
+  --focus-ring: var(--accent);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { color-scheme: light dark; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-ui); font-size: 16px;
+  line-height: 1.65; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { line-height: 1.3; margin: 0; font-weight: 700; }
+h1 { font-size: clamp(24px, 3vw, 32px); } h2 { font-size: 20px; } h3 { font-size: 16px; }
+p { margin: 0; }
+bdi { unicode-bidi: isolate; }
+code, .mono { font-family: var(--font-mono); font-size: 13px; }
+.num { font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+.icon { flex: none; vertical-align: -0.2em; }
+[dir="rtl"] .icon--mirror { transform: scaleX(-1); }
+a { color: var(--accent-text); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: var(--r-sm); }
+.wrap { max-width: 1180px; margin-inline: auto; padding-inline: 24px; }
+.topbar { position: sticky; inset-block-start: 0; z-index: 5; background: var(--surface);
+  border-block-end: 1px solid var(--line); }
+.topbar-inner { display: flex; align-items: center; gap: 10px; min-height: 64px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--ink); text-decoration: none; }
+.brand-mark { display: grid; place-items: center; inline-size: 34px; block-size: 34px; border-radius: 9px;
+  background: var(--accent); color: var(--accent-ink); }
+.spacer { flex: 1; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px;
+  padding-inline: 16px; border-radius: var(--r-md); border: 1px solid var(--line); background: var(--surface);
+  color: var(--ink); font: inherit; font-weight: 600; font-size: 15px; cursor: pointer; text-decoration: none;
+  transition: transform .15s var(--ease), background-color .2s var(--ease); }
+.btn:active { transform: scale(.97); }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn-quiet { background: transparent; border-color: transparent; }
+.btn-danger { color: var(--danger); }
+.icon-btn { inline-size: 44px; min-height: 44px; padding: 0; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px; }
+.page-head { padding-block: 36px 20px; display: grid; gap: 8px; }
+.page-head p { color: var(--muted); max-width: 68ch; }
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.label { font-size: 13px; font-weight: 600; color: var(--muted); }
+.field { display: block; inline-size: 100%; min-height: 44px; padding-inline: 12px; border-radius: var(--r-sm);
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; }
+.field[aria-invalid="true"] { border-color: var(--danger); }
+.hint { font-size: 13px; color: var(--muted); }
+.err { font-size: 13px; color: var(--danger); display: flex; gap: 6px; align-items: center; }
+.badge { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px;
+  font-size: 13px; font-weight: 600; background: var(--surface-2); color: var(--muted); }
+.badge-ok { background: var(--accent-soft); color: var(--accent-text); }
+.foot { padding-block: 32px; color: var(--muted); font-size: 14px; }
+.tiles { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.tile { display: grid; gap: 6px; padding: 18px; border-radius: var(--r-lg); border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink); text-decoration: none; }
+.tile .icon { color: var(--accent-text); }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { background: var(--surface-2); }
+  .btn-primary:hover { background: var(--accent); filter: brightness(1.08); }
+  .tile:hover { border-color: var(--accent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+.filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-block: 8px 16px; }
+.filters label { display: grid; gap: 4px; min-inline-size: 160px; }
+.filters .field { min-inline-size: 160px; }
+.count { color: var(--muted); font-size: 14px; }
+table { border-collapse: collapse; inline-size: 100%; font-size: 14px; }
+th, td { text-align: start; padding: 10px 8px; border-block-end: 1px solid var(--line); vertical-align: top; }
+thead th { position: sticky; inset-block-start: 64px; background: var(--bg); font-size: 13px; color: var(--muted); }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+.sw { display: inline-block; inline-size: 22px; block-size: 22px; border-radius: 6px; border: 1px solid var(--line);
+  vertical-align: middle; }
+.sw-lg { inline-size: 36px; block-size: 36px; }
+.strip { display: flex; flex-wrap: wrap; gap: 4px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0; list-style: none; }
+.chips li { padding: 2px 10px; border-radius: 999px; background: var(--surface-2); font-size: 13px; }
+.section { display: grid; gap: 14px; margin-block: 28px; }
+.kv { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; font-size: 14px; margin: 0; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; }
+.bar { block-size: 10px; border-radius: 5px; background: var(--accent); min-inline-size: 2px; }
+.bars { display: grid; gap: 6px; }
+.bars div { display: grid; grid-template-columns: 7rem 1fr 3rem; gap: 10px; align-items: center; font-size: 13px; }
+.report { display: grid; gap: 10px; scroll-margin-block-start: 80px; }
+.report h2 { font-size: 18px; }
+.legend { display: grid; gap: 6px; padding: 0; margin: 0; list-style: none; }
+.conf { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: var(--surface-2);
+  color: var(--muted); white-space: nowrap; }
+.conf-Measured { background: var(--accent-soft); color: var(--accent-text); }
+.sample { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 18px; background: var(--s-bg);
+  color: var(--s-ink); display: grid; gap: 12px; }
+.sample .s-surface { background: var(--s-surface); border: 1px solid var(--s-line); border-radius: var(--s-r); padding: 14px; }
+.sample .s-muted { color: var(--s-muted); }
+.sample .s-btn { display: inline-flex; align-items: center; gap: 8px; min-block-size: 44px; padding-inline: 16px;
+  border: 0; border-radius: var(--s-r); background: var(--s-accent); color: var(--s-accent-ink); font: inherit; font-weight: 600; }
+.sample .s-chip { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px;
+  background: var(--s-soft); color: var(--s-accent-text); font-size: 13px; font-weight: 600; }
+.sample .s-ok { color: var(--s-success); } .sample .s-bad { color: var(--s-danger); } .sample .s-warn { color: var(--s-warn); }
+.sample .kpis { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
+.sample .kpi strong { display: block; font-size: 24px; font-variant-numeric: tabular-nums; }
+.sample svg text { fill: var(--s-muted); font-size: 11px; }
+.sample table { font-size: 13px; }
+.sample th, .sample td { border-color: var(--s-line); }
+.note { font-size: 13px; color: var(--muted); }
+.curve { inline-size: 64px; block-size: 64px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); }
+.curve path { fill: none; stroke: var(--accent-text); stroke-width: 2; }
+
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html"><span class="brand-mark"><svg class="icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></span><span data-ar="ذكاء التصميم" data-en="Design intelligence">ذكاء التصميم</span></a>
+      <span class="spacer"></span>
+      <a class="btn btn-quiet" href="index.html"><svg class="icon icon--mirror" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg><span data-ar="ذكاء التصميم" data-en="Design intelligence">ذكاء التصميم</span></a>
+      <button type="button" class="btn" onclick="toggleLang()"><svg class="icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg><span data-ar="English" data-en="العربية">English</span></button>
+      <button type="button" class="btn icon-btn" onclick="toggleTheme()" aria-label="Toggle dark mode"><svg class="icon" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="page-head">
+      <h1 data-ar="مكتبة تصميم القطاعات" data-en="Industry design library">مكتبة تصميم القطاعات</h1>
+      <p data-ar="الإرشاد مستنتج من الأنماط والممارسة، والأرقام مقيسة من أنظمة المراجع." data-en="Guidance is Inferred from patterns and practice; figures are Measured from the references&#x27; systems.">الإرشاد مستنتج من الأنماط والممارسة، والأرقام مقيسة من أنظمة المراجع.</p>
+    </div>
+
+    <div data-filter-scope>
+      <div class="filters"><label><span class="label" data-ar="بحث" data-en="Search">بحث</span><input class="field" type="search" data-filter="q" data-ar-label="بحث" data-en-label="Search" aria-label="بحث" data-ar-ph="اسم أو قطاع أو نطاق" data-en-ph="Name, sector or domain" placeholder="اسم أو قطاع أو نطاق"></label><label><span class="label" data-ar="القطاع" data-en="Sector">القطاع</span><select class="field" data-filter="sector" data-ar-label="القطاع" data-en-label="Sector" aria-label="القطاع"><option value="" data-ar="الكل" data-en="All">الكل</option><option value="space" data-ar="الفلك والفضاء" data-en="Astronomy and space">الفلك والفضاء</option><option value="commerce" data-ar="التجارة والخدمات" data-en="Commerce and services">التجارة والخدمات</option><option value="culture" data-ar="الثقافة والتراث" data-en="Culture and heritage">الثقافة والتراث</option><option value="education" data-ar="التعليم" data-en="Education">التعليم</option><option value="engineering" data-ar="الهندسة والعمارة" data-en="Engineering and architecture">الهندسة والعمارة</option><option value="finance" data-ar="المال والمصارف" data-en="Finance and banking">المال والمصارف</option><option value="earth-science" data-ar="الجيولوجيا وعلوم الأرض" data-en="Geology and earth sciences">الجيولوجيا وعلوم الأرض</option><option value="government" data-ar="الحكومة والخدمات العامة" data-en="Government and public services">الحكومة والخدمات العامة</option><option value="health" data-ar="الصحة والطب" data-en="Health and medicine">الصحة والطب</option><option value="industry" data-ar="الصناعة والتصنيع" data-en="Industry and manufacturing">الصناعة والتصنيع</option><option value="media" data-ar="الإعلام والأخبار" data-en="Media and news">الإعلام والأخبار</option><option value="science" data-ar="العلوم والفيزياء" data-en="Science and physics">العلوم والفيزياء</option><option value="sports" data-ar="الرياضة" data-en="Sports">الرياضة</option><option value="technology" data-ar="التقنية والبرمجيات" data-en="Technology and software">التقنية والبرمجيات</option></select></label></div>
+      <p class="count" aria-live="polite"><span data-count class="num">14</span> <span data-ar="ظاهر من" data-en="shown of">ظاهر من</span> <span class="num">14</span></p>
+      
+      <article class="card section" id="health" data-item data-sector="health" data-q="Health and medicine الصحة والطب">
+        <h2><span data-ar="الصحة والطب" data-en="Health and medicine">الصحة والطب</span> <span class="num muted">(10)</span></h2>
+        <ul><li data-ar="الوصول إلى الرعاية أو الحالة أو الخدمة بخطوة أو خطوتين" data-en="Let people find care, a condition or a service in one or two steps">الوصول إلى الرعاية أو الحالة أو الخدمة بخطوة أو خطوتين</li><li data-ar="تخفيف القلق: ألوان هادئة وكلمات واضحة وخطوة تالية بيّنة" data-en="Lower anxiety: calm colour, plain words, clear next step">تخفيف القلق: ألوان هادئة وكلمات واضحة وخطوة تالية بيّنة</li></ul>
+        <p><span data-ar="المقيس من" data-en="Measured from">المقيس من</span> <span class="num">3</span> <span data-ar="نظام" data-en="systems">نظام</span> <span class="conf conf-Measured" data-ar="مقيس" data-en="Measured">مقيس</span>: soft, regular, <span data-ar="الزاوية الوسيطة" data-en="median radius">الزاوية الوسيطة</span> 4.0px, <span data-ar="خط المتن" data-en="body">خط المتن</span> 16.0px, <span data-ar="نسبة السلم" data-en="scale ratio">نسبة السلم</span> 1.183</p>
+        <dl class="kv">
+          <dt><span data-ar="الألوان" data-en="Colour">الألوان</span></dt><dd>Low-chroma neutrals with one trustworthy accent (blue or teal); reserve red for real urgency and pair it with an icon and text. <span class="conf conf-Inferred" data-ar="مستنتج" data-en="Inferred">مستنتج</span></dd>
+          <dt><span data-ar="الخط" data-en="Type">الخط</span></dt><dd>Body 16 to 19px, generous line height (1.5+), plain sans; never rely on weight alone for warnings.</dd>
+          <dt><span data-ar="الكثافة والهندسة" data-en="Density and geometry">الكثافة والهندسة</span></dt><dd>regular, soft</dd>
+          <dt><span data-ar="الحركة" data-en="Motion">الحركة</span></dt><dd>Minimal; no motion that delays a task. Honour reduced motion.</dd>
+          <dt><span data-ar="مجالات الأيقونات" data-en="Icon areas">مجالات الأيقونات</span></dt><dd><a href="../library/icons.html">medical, communication, navigation</a></dd>
+        </dl>
+        <h3 data-ar="المكونات" data-en="Components">المكونات</h3><ul class="chips"><li>service-finder</li><li>symptom-guidance</li><li>appointment-booking</li><li>doctor-directory</li><li>step-by-step-forms</li><li>alerts</li><li>condition-library</li></ul>
+        <h3 data-ar="تجنّب" data-en="Avoid">تجنّب</h3><ul><li>Stock-photo heroes above the task</li><li>Red as a brand colour</li><li>Dense tables on mobile</li></ul>
+        <p class="note"><span data-ar="المراجع" data-en="References">المراجع</span>: <a href="reports.html#cleveland-clinic">Cleveland Clinic</a>, <a href="reports.html#clinicaltrials-gov">ClinicalTrials.gov</a>, <a href="reports.html#healthcare-gov">HealthCare.gov</a>, <a href="reports.html#mayo-clinic">Mayo Clinic</a>, <a href="reports.html#medtronic">Medtronic</a>, <a href="reports.html#nhs">NHS website</a>, <a href="reports.html#pfizer">Pfizer</a>, <a href="reports.html#va-gov">VA.gov</a>, <a href="reports.html#who">World Health Organization</a>, <a href="reports.html#zocdoc">Zocdoc</a></p>
+        <p class="note"><span data-ar="للبدء:" data-en="To start:">للبدء:</span> <code>python3 scripts/sector_brief.py "…" --sector health</code></p>
+      </article>
+      <article class="card section" id="engineering" data-item data-sector="engineering" data-q="Engineering and architecture الهندسة والعمارة">
+        <h2><span data-ar="الهندسة والعمارة" data-en="Engineering and architecture">الهندسة والعمارة</span> <span class="num muted">(8)</span></h2>
+        <ul><li data-ar="إظهار العمل: المشاريع والمخططات والبيانات والمواصفات" data-en="Show the work: projects, drawings, data and specs">إظهار العمل: المشاريع والمخططات والبيانات والمواصفات</li><li data-ar="دعم جلسات العمل الطويلة في الأدوات" data-en="Support long expert sessions in tools">دعم جلسات العمل الطويلة في الأدوات</li></ul>
+        <p><span data-ar="المقيس من" data-en="Measured from">المقيس من</span> <span class="num">4</span> <span data-ar="نظام" data-en="systems">نظام</span> <span class="conf conf-Measured" data-ar="مقيس" data-en="Measured">مقيس</span>: soft, airy, <span data-ar="الزاوية الوسيطة" data-en="median radius">الزاوية الوسيطة</span> 3.0px, <span data-ar="خط المتن" data-en="body">خط المتن</span> 16.0px, <span data-ar="نسبة السلم" data-en="scale ratio">نسبة السلم</span> 1.091</p>
+        <dl class="kv">
+          <dt><span data-ar="الألوان" data-en="Colour">الألوان</span></dt><dd>Neutral greys carry the interface; one functional accent for selection and focus; status colours mapped to safety meanings. <span class="conf conf-Inferred" data-ar="مستنتج" data-en="Inferred">مستنتج</span></dd>
+          <dt><span data-ar="الخط" data-en="Type">الخط</span></dt><dd>Compact sans for tools (13 to 14px UI), a mono face for values and units.</dd>
+          <dt><span data-ar="الكثافة والهندسة" data-en="Density and geometry">الكثافة والهندسة</span></dt><dd>compact, sharp</dd>
+          <dt><span data-ar="الحركة" data-en="Motion">الحركة</span></dt><dd>Short (100 to 200ms) and functional; panels slide, nothing bounces.</dd>
+          <dt><span data-ar="مجالات الأيقونات" data-en="Icon areas">مجالات الأيقونات</span></dt><dd><a href="../library/icons.html">engineering, industrial, data-visualization</a></dd>
+        </dl>
+        <h3 data-ar="المكونات" data-en="Components">المكونات</h3><ul class="chips"><li>project-portfolio</li><li>technical-specs</li><li>toolbar-panels</li><li>data-tables</li><li>3d-viewer</li><li>sidebar-navigation</li><li>digital-twin</li></ul>
+        <h3 data-ar="تجنّب" data-en="Avoid">تجنّب</h3><ul><li>Decorative gradients over drawings</li><li>Hiding units</li><li>Low-contrast hairlines as the only separators</li></ul>
+        <p class="note"><span data-ar="المراجع" data-en="References">المراجع</span>: <a href="reports.html#aecom">AECOM</a>, <a href="reports.html#arup">Arup</a>, <a href="reports.html#autodesk">Autodesk</a>, <a href="reports.html#bentley">Bentley Systems</a>, <a href="reports.html#big">BIG Bjarke Ingels Group</a>, <a href="reports.html#foster-partners">Foster + Partners</a>, <a href="reports.html#procore">Procore</a>, <a href="reports.html#trimble">Trimble</a></p>
+        <p class="note"><span data-ar="للبدء:" data-en="To start:">للبدء:</span> <code>python3 scripts/sector_brief.py "…" --sector engineering</code></p>
+      </article>
+      <article class="card section" id="sports" data-item data-sector="sports" data-q="Sports الرياضة">
+        <h2><span data-ar="الرياضة" data-en="Sports">الرياضة</span> <span class="num muted">(8)</span></h2>
+        <ul><li data-ar="الحالة المباشرة أولاً: النتيجة والوقت والترتيب" data-en="Live state first: score, time, standing">الحالة المباشرة أولاً: النتيجة والوقت والترتيب</li><li data-ar="تصفح سريع للمباريات والنتائج على الهاتف" data-en="Fast scanning of fixtures and results on a phone">تصفح سريع للمباريات والنتائج على الهاتف</li></ul>
+        <p><span data-ar="لا يوجد نظام مقيس في هذا القطاع؛ القيم أدناه إرشاد مستنتج." data-en="No measured system in this sector; the values below are Inferred guidance.">لا يوجد نظام مقيس في هذا القطاع؛ القيم أدناه إرشاد مستنتج.</span> <span class="conf conf-Unavailable" data-ar="غير متاح" data-en="Unavailable">غير متاح</span></p>
+        <dl class="kv">
+          <dt><span data-ar="الألوان" data-en="Colour">الألوان</span></dt><dd>High-energy brand colour on dark or white; team colours appear as small accents, never as text on text. <span class="conf conf-Inferred" data-ar="مستنتج" data-en="Inferred">مستنتج</span></dd>
+          <dt><span data-ar="الخط" data-en="Type">الخط</span></dt><dd>Condensed display for numbers and headlines; tabular figures for scores and tables.</dd>
+          <dt><span data-ar="الكثافة والهندسة" data-en="Density and geometry">الكثافة والهندسة</span></dt><dd>compact, rounded</dd>
+          <dt><span data-ar="الحركة" data-en="Motion">الحركة</span></dt><dd>Live updates animate the changed value briefly; no autoplay video with sound.</dd>
+          <dt><span data-ar="مجالات الأيقونات" data-en="Icon areas">مجالات الأيقونات</span></dt><dd><a href="../library/icons.html">sports, media, data-visualization</a></dd>
+        </dl>
+        <h3 data-ar="المكونات" data-en="Components">المكونات</h3><ul class="chips"><li>scoreboard-strip</li><li>live-scores</li><li>fixtures-results</li><li>standings</li><li>match-timeline</li><li>athlete-profiles</li><li>video-player</li></ul>
+        <h3 data-ar="تجنّب" data-en="Avoid">تجنّب</h3><ul><li>Carousels that hide live scores</li><li>Tiny tables on mobile</li></ul>
+        <p class="note"><span data-ar="المراجع" data-en="References">المراجع</span>: <a href="reports.html#espn">ESPN</a>, <a href="reports.html#formula1">Formula 1</a>, <a href="reports.html#lol-esports">LoL Esports</a>, <a href="reports.html#nba">NBA</a>, <a href="reports.html#olympics">Olympics</a>, <a href="reports.html#premier-league">Premier League</a>, <a href="reports.html#strava">Strava</a>, <a href="reports.html#uefa">UEFA</a></p>
+        <p class="note"><span data-ar="للبدء:" data-en="To start:">للبدء:</span> <code>python3 scripts/sector_brief.py "…" --sector sports</code></p>
+      </article>
+      <article class="card section" id="science" data-item data-sector="science" data-q="Science and physics العلوم والفيزياء">
+        <h2><span data-ar="العلوم والفيزياء" data-en="Science and physics">العلوم والفيزياء</span> <span class="num muted">(8)</span></h2>
+        <ul><li data-ar="جعل الأدلة سهلة الإيجاد والاستشهاد" data-en="Make evidence findable and citable">جعل الأدلة سهلة الإيجاد والاستشهاد</li><li data-ar="شرح الأفكار المعقدة دون تبسيط مخل" data-en="Explain complex ideas without dumbing them down">شرح الأفكار المعقدة دون تبسيط مخل</li></ul>
+        <p><span data-ar="المقيس من" data-en="Measured from">المقيس من</span> <span class="num">1</span> <span data-ar="نظام" data-en="systems">نظام</span> <span class="conf conf-Measured" data-ar="مقيس" data-en="Measured">مقيس</span>: soft, regular, <span data-ar="الزاوية الوسيطة" data-en="median radius">الزاوية الوسيطة</span> 3.0px, <span data-ar="خط المتن" data-en="body">خط المتن</span> 16.0px, <span data-ar="نسبة السلم" data-en="scale ratio">نسبة السلم</span> 1.143</p>
+        <dl class="kv">
+          <dt><span data-ar="الألوان" data-en="Colour">الألوان</span></dt><dd>Quiet neutrals so figures carry colour; colour-blind-safe data palettes. <span class="conf conf-Inferred" data-ar="مستنتج" data-en="Inferred">مستنتج</span></dd>
+          <dt><span data-ar="الخط" data-en="Type">الخط</span></dt><dd>Serif or humanist sans for reading, real math typesetting, mono for code and data.</dd>
+          <dt><span data-ar="الكثافة والهندسة" data-en="Density and geometry">الكثافة والهندسة</span></dt><dd>regular, sharp</dd>
+          <dt><span data-ar="الحركة" data-en="Motion">الحركة</span></dt><dd>Only to explain (step through a process); otherwise still.</dd>
+          <dt><span data-ar="مجالات الأيقونات" data-en="Icon areas">مجالات الأيقونات</span></dt><dd><a href="../library/icons.html">science, physics, data-visualization</a></dd>
+        </dl>
+        <h3 data-ar="المكونات" data-en="Components">المكونات</h3><ul class="chips"><li>research-papers</li><li>figures</li><li>equations</li><li>data-portal</li><li>search</li><li>filters</li><li>interactive-graphs</li></ul>
+        <h3 data-ar="تجنّب" data-en="Avoid">تجنّب</h3><ul><li>Rainbow colour maps</li><li>Text set in images</li></ul>
+        <p class="note"><span data-ar="المراجع" data-en="References">المراجع</span>: <a href="reports.html#arxiv">arXiv</a>, <a href="reports.html#cern">CERN</a>, <a href="reports.html#fermilab">Fermilab</a>, <a href="reports.html#max-planck">Max Planck Society</a>, <a href="reports.html#nature">Nature</a>, <a href="reports.html#nist">NIST</a>, <a href="reports.html#nobel-prize">The Nobel Prize</a>, <a href="reports.html#wolfram-alpha">Wolfram|Alpha</a></p>
+        <p class="note"><span data-ar="للبدء:" data-en="To start:">للبدء:</span> <code>python3 scripts/sector_brief.py "…" --sector science</code></p>
+      </article>
+      <article class="card section" id="space" data-item data-sector="space" data-q="Astronomy and space الفلك والفضاء">
+        <h2><span data-ar="الفلك والفضاء" data-en="Astronomy and space">الفلك والفضاء</span> <span class="num muted">(8)</span></h2>
+        <ul><li data-ar="الإلهام ثم المعلومة: الصور تقود إلى بيانات المهمة" data-en="Inspire, then inform: imagery leads to mission data">الإلهام ثم المعلومة: الصور تقود إلى بيانات المهمة</li><li data-ar="أدوات التشغيل تبقى مقروءة في الإضاءة المنخفضة" data-en="Operations tools stay readable in low light">أدوات التشغيل تبقى مقروءة في الإضاءة المنخفضة</li></ul>
+        <p><span data-ar="المقيس من" data-en="Measured from">المقيس من</span> <span class="num">2</span> <span data-ar="نظام" data-en="systems">نظام</span> <span class="conf conf-Measured" data-ar="مقيس" data-en="Measured">مقيس</span>: sharp, airy, <span data-ar="الزاوية الوسيطة" data-en="median radius">الزاوية الوسيطة</span> 3.0px, <span data-ar="خط المتن" data-en="body">خط المتن</span> 16.0px, <span data-ar="نسبة السلم" data-en="scale ratio">نسبة السلم</span> 1.151</p>
+        <dl class="kv">
+          <dt><span data-ar="الألوان" data-en="Colour">الألوان</span></dt><dd>Dark backgrounds that are not pure black; status colours follow a fixed severity scale. <span class="conf conf-Inferred" data-ar="مستنتج" data-en="Inferred">مستنتج</span></dd>
+          <dt><span data-ar="الخط" data-en="Type">الخط</span></dt><dd>Clean geometric or grotesque sans; mono for telemetry.</dd>
+          <dt><span data-ar="الكثافة والهندسة" data-en="Density and geometry">الكثافة والهندسة</span></dt><dd>regular, soft</dd>
+          <dt><span data-ar="الحركة" data-en="Motion">الحركة</span></dt><dd>Slow and calm for storytelling; none on operations dashboards.</dd>
+          <dt><span data-ar="مجالات الأيقونات" data-en="Icon areas">مجالات الأيقونات</span></dt><dd><a href="../library/icons.html">astronomy, science, data-visualization</a></dd>
+        </dl>
+        <h3 data-ar="المكونات" data-en="Components">المكونات</h3><ul class="chips"><li>mission-pages</li><li>full-bleed-media</li><li>timeline</li><li>star-map</li><li>status-indicators</li><li>live-stream</li><li>data-tables</li></ul>
+        <h3 data-ar="تجنّب" data-en="Avoid">تجنّب</h3><ul><li>Pure #000 with pure #FFF text at small sizes</li><li>Star-field backgrounds behind body text</li></ul>
+        <p class="note"><span data-ar="المراجع" data-en="References">المراجع</span>: <a href="reports.html#astro-uxds">Astro UX Design System</a>, <a href="reports.html#eso">ESO</a>, <a href="reports.html#esa">European Space Agency</a>, <a href="reports.html#nasa">NASA</a>, <a href="reports.html#nasa-jpl">NASA Jet Propulsion Laboratory</a>, <a href="reports.html#spacex">SpaceX</a>, <a href="reports.html#stellarium-web">Stellarium Web</a>, <a href="reports.html#webb-telescope">Webb Space Telescope</a></p>
+        <p class="note"><span data-ar="للبدء:" data-en="To start:">للبدء:</span> <code>python3 scripts/sector_brief.py "…" --sector space</code></p>
+      </article>
+      <article class="card section" id="earth-science" data-item data-sector="earth-science" data-q="Geology and earth sciences الجيولوجيا وعلوم الأرض">
+        <h2><span data-ar="الجيولوجيا وعلوم الأرض" data-en="Geology and earth sciences">الجيولوجيا وعلوم الأرض</span> <span class="num muted">(8)</span></h2>
+        <ul><li data-ar="الخريطة أولاً: المكان والزمن وطبقات العرض" data-en="Map first: place, time and layer controls">الخريطة أولاً: المكان والزمن وطبقات العرض</li><li data-ar="تنبيهات وتوقعات تقرأ بنظرة" data-en="Alerts and forecasts readable at a glance">تنبيهات وتوقعات تقرأ بنظرة</li></ul>
+        <p><span data-ar="المقيس من" data-en="Measured from">المقيس من</span> <span class="num">2</span> <span data-ar="نظام" data-en="systems">نظام</span> <span class="conf conf-Measured" data-ar="مقيس" data-en="Measured">مقيس</span>: soft, regular, <span data-ar="الزاوية الوسيطة" data-en="median radius">الزاوية الوسيطة</span> 4.5px, <span data-ar="خط المتن" data-en="body">خط المتن</span> 16.0px, <span data-ar="نسبة السلم" data-en="scale ratio">نسبة السلم</span> 1.183</p>
+        <dl class="kv">
+          <dt><span data-ar="الألوان" data-en="Colour">الألوان</span></dt><dd>Perceptual, colour-blind-safe scales for data; alert colours fixed by severity. <span class="conf conf-Inferred" data-ar="مستنتج" data-en="Inferred">مستنتج</span></dd>
+          <dt><span data-ar="الخط" data-en="Type">الخط</span></dt><dd>Sans with tabular figures for readings and times.</dd>
+          <dt><span data-ar="الكثافة والهندسة" data-en="Density and geometry">الكثافة والهندسة</span></dt><dd>regular, soft</dd>
+          <dt><span data-ar="الحركة" data-en="Motion">الحركة</span></dt><dd>Time-lapse with play, pause and scrub; never autoplay loops without control.</dd>
+          <dt><span data-ar="مجالات الأيقونات" data-en="Icon areas">مجالات الأيقونات</span></dt><dd><a href="../library/icons.html">geology, navigation, data-visualization</a></dd>
+        </dl>
+        <h3 data-ar="المكونات" data-en="Components">المكونات</h3><ul class="chips"><li>interactive-maps</li><li>layer-switcher</li><li>time-controls</li><li>forecasts</li><li>alerts</li><li>earthquake-feeds</li><li>data-portal</li></ul>
+        <h3 data-ar="تجنّب" data-en="Avoid">تجنّب</h3><ul><li>Jet/rainbow colour maps</li><li>Map-only information</li></ul>
+        <p class="note"><span data-ar="المراجع" data-en="References">المراجع</span>: <a href="reports.html#ecmwf">ECMWF</a>, <a href="reports.html#esri">Esri</a>, <a href="reports.html#mapbox">Mapbox</a>, <a href="reports.html#met-office">Met Office</a>, <a href="reports.html#nasa-earthdata">NASA Earthdata</a>, <a href="reports.html#weather-gov">National Weather Service</a>, <a href="reports.html#usgs">USGS</a>, <a href="reports.html#windy">Windy</a></p>
+        <p class="note"><span data-ar="للبدء:" data-en="To start:">للبدء:</span> <code>python3 scripts/sector_brief.py "…" --sector earth-science</code></p>
+      </article>
+      <article class="card section" id="media" data-item data-sector="media" data-q="Media and news الإعلام والأخبار">
+        <h2><span data-ar="الإعلام والأخبار" data-en="Media and news">الإعلام والأخبار</span> <span class="num muted">(10)</span></h2>
+        <ul><li data-ar="تسلسل واضح للقصص: الرئيسية ثم الثانوية" data-en="Hierarchy of stories: lead, second tier, rest">تسلسل واضح للقصص: الرئيسية ثم الثانوية</li><li data-ar="قراءة طويلة دون ازدحام" data-en="Long reading with no clutter">قراءة طويلة دون ازدحام</li></ul>
+        <p><span data-ar="المقيس من" data-en="Measured from">المقيس من</span> <span class="num">7</span> <span data-ar="نظام" data-en="systems">نظام</span> <span class="conf conf-Measured" data-ar="مقيس" data-en="Measured">مقيس</span>: sharp, regular, <span data-ar="الزاوية الوسيطة" data-en="median radius">الزاوية الوسيطة</span> Nonepx, <span data-ar="خط المتن" data-en="body">خط المتن</span> 16.0px, <span data-ar="نسبة السلم" data-en="scale ratio">نسبة السلم</span> 1.146</p>
+        <dl class="kv">
+          <dt><span data-ar="الألوان" data-en="Colour">الألوان</span></dt><dd>Neutral page, strong brand mark, section colours as small keys. <span class="conf conf-Inferred" data-ar="مستنتج" data-en="Inferred">مستنتج</span></dd>
+          <dt><span data-ar="الخط" data-en="Type">الخط</span></dt><dd>Serif headlines or body, measure 60 to 75 characters, clear byline and date.</dd>
+          <dt><span data-ar="الكثافة والهندسة" data-en="Density and geometry">الكثافة والهندسة</span></dt><dd>regular, sharp</dd>
+          <dt><span data-ar="الحركة" data-en="Motion">الحركة</span></dt><dd>Rare; live updates mark new items without moving the page.</dd>
+          <dt><span data-ar="مجالات الأيقونات" data-en="Icon areas">مجالات الأيقونات</span></dt><dd><a href="../library/icons.html">media, communication</a></dd>
+        </dl>
+        <h3 data-ar="المكونات" data-en="Components">المكونات</h3><ul class="chips"><li>editorial-layout</li><li>live-blog</li><li>long-form-reading</li><li>video-player</li><li>audio-player</li><li>section-colour-coding</li><li>paywall</li></ul>
+        <h3 data-ar="تجنّب" data-en="Avoid">تجنّب</h3><ul><li>Layout shift from late ads</li><li>Autoplay video with sound</li></ul>
+        <p class="note"><span data-ar="المراجع" data-en="References">المراجع</span>: <a href="reports.html#aljazeera-net">Al Jazeera Arabic</a>, <a href="reports.html#bbc">BBC</a>, <a href="reports.html#bbc-arabic">BBC News Arabic</a>, <a href="reports.html#ft">Financial Times</a>, <a href="reports.html#npr">NPR</a>, <a href="reports.html#pinterest">Pinterest</a>, <a href="reports.html#economist">The Economist</a>, <a href="reports.html#guardian">The Guardian</a>, <a href="reports.html#nytimes">The New York Times</a>, <a href="reports.html#washington-post">The Washington Post</a></p>
+        <p class="note"><span data-ar="للبدء:" data-en="To start:">للبدء:</span> <code>python3 scripts/sector_brief.py "…" --sector media</code></p>
+      </article>
+      <article class="card section" id="finance" data-item data-sector="finance" data-q="Finance and banking المال والمصارف">
+        <h2><span data-ar="المال والمصارف" data-en="Finance and banking">المال والمصارف</span> <span class="num muted">(8)</span></h2>
+        <ul><li data-ar="الثقة والوضوح: الرسوم والأسعار والمجاميع قبل الالتزام" data-en="Trust and clarity: fees, rates and totals before commitment">الثقة والوضوح: الرسوم والأسعار والمجاميع قبل الالتزام</li><li data-ar="مهام متكررة سريعة وآمنة" data-en="Fast, safe repeat tasks">مهام متكررة سريعة وآمنة</li></ul>
+        <p><span data-ar="المقيس من" data-en="Measured from">المقيس من</span> <span class="num">3</span> <span data-ar="نظام" data-en="systems">نظام</span> <span class="conf conf-Measured" data-ar="مقيس" data-en="Measured">مقيس</span>: rounded, regular, <span data-ar="الزاوية الوسيطة" data-en="median radius">الزاوية الوسيطة</span> 18.0px, <span data-ar="خط المتن" data-en="body">خط المتن</span> 16.0px, <span data-ar="نسبة السلم" data-en="scale ratio">نسبة السلم</span> 1.106</p>
+        <dl class="kv">
+          <dt><span data-ar="الألوان" data-en="Colour">الألوان</span></dt><dd>Calm neutral base, one brand accent; up and down never shown by red and green alone. <span class="conf conf-Inferred" data-ar="مستنتج" data-en="Inferred">مستنتج</span></dd>
+          <dt><span data-ar="الخط" data-en="Type">الخط</span></dt><dd>Tabular figures everywhere money appears; clear hierarchy for totals.</dd>
+          <dt><span data-ar="الكثافة والهندسة" data-en="Density and geometry">الكثافة والهندسة</span></dt><dd>regular, rounded</dd>
+          <dt><span data-ar="الحركة" data-en="Motion">الحركة</span></dt><dd>Confirmations and number changes only.</dd>
+          <dt><span data-ar="مجالات الأيقونات" data-en="Icon areas">مجالات الأيقونات</span></dt><dd><a href="../library/icons.html">finance, security, data-visualization</a></dd>
+        </dl>
+        <h3 data-ar="المكونات" data-en="Components">المكونات</h3><ul class="chips"><li>currency-converter</li><li>pricing-transparency</li><li>market-data</li><li>tickers</li><li>data-tables</li><li>step-by-step-forms</li><li>dashboard</li></ul>
+        <h3 data-ar="تجنّب" data-en="Avoid">تجنّب</h3><ul><li>Hidden fees</li><li>Dark patterns in consent</li></ul>
+        <p class="note"><span data-ar="المراجع" data-en="References">المراجع</span>: <a href="reports.html#imf">International Monetary Fund</a>, <a href="reports.html#jpmorgan">J.P. Morgan</a>, <a href="reports.html#morningstar">Morningstar</a>, <a href="reports.html#nasdaq">Nasdaq</a>, <a href="reports.html#revolut">Revolut</a>, <a href="reports.html#seb">SEB</a>, <a href="reports.html#stripe">Stripe</a>, <a href="reports.html#wise">Wise</a></p>
+        <p class="note"><span data-ar="للبدء:" data-en="To start:">للبدء:</span> <code>python3 scripts/sector_brief.py "…" --sector finance</code></p>
+      </article>
+      <article class="card section" id="industry" data-item data-sector="industry" data-q="Industry and manufacturing الصناعة والتصنيع">
+        <h2><span data-ar="الصناعة والتصنيع" data-en="Industry and manufacturing">الصناعة والتصنيع</span> <span class="num muted">(10)</span></h2>
+        <ul><li data-ar="عرض المنتجات والقدرات مع الدليل" data-en="Show products and capability with proof">عرض المنتجات والقدرات مع الدليل</li><li data-ar="التهيئة والمقارنة ثم التواصل أو الشراء" data-en="Configure, compare, then contact or buy">التهيئة والمقارنة ثم التواصل أو الشراء</li></ul>
+        <p><span data-ar="المقيس من" data-en="Measured from">المقيس من</span> <span class="num">6</span> <span data-ar="نظام" data-en="systems">نظام</span> <span class="conf conf-Measured" data-ar="مقيس" data-en="Measured">مقيس</span>: rounded, regular, <span data-ar="الزاوية الوسيطة" data-en="median radius">الزاوية الوسيطة</span> 9.0px, <span data-ar="خط المتن" data-en="body">خط المتن</span> 16.0px, <span data-ar="نسبة السلم" data-en="scale ratio">نسبة السلم</span> 1.155</p>
+        <dl class="kv">
+          <dt><span data-ar="الألوان" data-en="Colour">الألوان</span></dt><dd>Brand colour used sparingly against strong neutrals; industrial UIs map status colours to standards. <span class="conf conf-Inferred" data-ar="مستنتج" data-en="Inferred">مستنتج</span></dd>
+          <dt><span data-ar="الخط" data-en="Type">الخط</span></dt><dd>Engineered sans; condensed for specs and labels.</dd>
+          <dt><span data-ar="الكثافة والهندسة" data-en="Density and geometry">الكثافة والهندسة</span></dt><dd>regular, sharp</dd>
+          <dt><span data-ar="الحركة" data-en="Motion">الحركة</span></dt><dd>Product reveals on scroll, kept short.</dd>
+          <dt><span data-ar="مجالات الأيقونات" data-en="Icon areas">مجالات الأيقونات</span></dt><dd><a href="../library/icons.html">industrial, transportation, engineering</a></dd>
+        </dl>
+        <h3 data-ar="المكونات" data-en="Components">المكونات</h3><ul class="chips"><li>product-configurator</li><li>product-hero</li><li>technical-specs</li><li>comparison-table</li><li>service-directory</li><li>shipment-tracking</li></ul>
+        <h3 data-ar="تجنّب" data-en="Avoid">تجنّب</h3><ul><li>Video-only product pages</li><li>Low-contrast thin type over photos</li></ul>
+        <p class="note"><span data-ar="المراجع" data-en="References">المراجع</span>: <a href="reports.html#abb">ABB</a>, <a href="reports.html#airbus">Airbus</a>, <a href="reports.html#deutsche-bahn">Deutsche Bahn</a>, <a href="reports.html#equinor">Equinor</a>, <a href="reports.html#maersk">Maersk</a>, <a href="reports.html#porsche">Porsche</a>, <a href="reports.html#siemens">Siemens</a>, <a href="reports.html#swiss-post">Swiss Post</a>, <a href="reports.html#tesla">Tesla</a>, <a href="reports.html#volvo-cars">Volvo Cars</a></p>
+        <p class="note"><span data-ar="للبدء:" data-en="To start:">للبدء:</span> <code>python3 scripts/sector_brief.py "…" --sector industry</code></p>
+      </article>
+      <article class="card section" id="technology" data-item data-sector="technology" data-q="Technology and software التقنية والبرمجيات">
+        <h2><span data-ar="التقنية والبرمجيات" data-en="Technology and software">التقنية والبرمجيات</span> <span class="num muted">(9)</span></h2>
+        <ul><li data-ar="شرح ما يفعله المنتج في شاشة واحدة" data-en="Explain what it does in one screen">شرح ما يفعله المنتج في شاشة واحدة</li><li data-ar="توثيق وواجهات قابلة للتوسع" data-en="Docs and product UI that scale">توثيق وواجهات قابلة للتوسع</li></ul>
+        <p><span data-ar="المقيس من" data-en="Measured from">المقيس من</span> <span class="num">8</span> <span data-ar="نظام" data-en="systems">نظام</span> <span class="conf conf-Measured" data-ar="مقيس" data-en="Measured">مقيس</span>: rounded, regular, <span data-ar="الزاوية الوسيطة" data-en="median radius">الزاوية الوسيطة</span> 6.0px, <span data-ar="خط المتن" data-en="body">خط المتن</span> 16.0px, <span data-ar="نسبة السلم" data-en="scale ratio">نسبة السلم</span> 1.175</p>
+        <dl class="kv">
+          <dt><span data-ar="الألوان" data-en="Colour">الألوان</span></dt><dd>Neutral system with one brand accent; full light and dark themes. <span class="conf conf-Inferred" data-ar="مستنتج" data-en="Inferred">مستنتج</span></dd>
+          <dt><span data-ar="الخط" data-en="Type">الخط</span></dt><dd>System or grotesque sans, mono for code.</dd>
+          <dt><span data-ar="الكثافة والهندسة" data-en="Density and geometry">الكثافة والهندسة</span></dt><dd>regular, soft</dd>
+          <dt><span data-ar="الحركة" data-en="Motion">الحركة</span></dt><dd>Micro-interactions 100 to 250ms.</dd>
+          <dt><span data-ar="مجالات الأيقونات" data-en="Icon areas">مجالات الأيقونات</span></dt><dd><a href="../library/icons.html">technology, security, communication</a></dd>
+        </dl>
+        <h3 data-ar="المكونات" data-en="Components">المكونات</h3><ul class="chips"><li>documentation</li><li>code-blocks</li><li>search</li><li>sidebar-navigation</li><li>pricing-table</li><li>dashboard</li><li>status-indicators</li></ul>
+        <h3 data-ar="تجنّب" data-en="Avoid">تجنّب</h3><ul><li>Hero animation that hides what the product does</li></ul>
+        <p class="note"><span data-ar="المراجع" data-en="References">المراجع</span>: <a href="reports.html#adobe">Adobe</a>, <a href="reports.html#apple">Apple</a>, <a href="reports.html#atlassian">Atlassian</a>, <a href="reports.html#elastic">Elastic</a>, <a href="reports.html#github">GitHub</a>, <a href="reports.html#hashicorp">HashiCorp</a>, <a href="reports.html#ibm">IBM</a>, <a href="reports.html#microsoft">Microsoft</a>, <a href="reports.html#ubuntu">Ubuntu</a></p>
+        <p class="note"><span data-ar="للبدء:" data-en="To start:">للبدء:</span> <code>python3 scripts/sector_brief.py "…" --sector technology</code></p>
+      </article>
+      <article class="card section" id="education" data-item data-sector="education" data-q="Education التعليم">
+        <h2><span data-ar="التعليم" data-en="Education">التعليم</span> <span class="num muted">(6)</span></h2>
+        <ul><li data-ar="إيجاد المقرر أو الإجابة بسرعة" data-en="Find a course or answer quickly">إيجاد المقرر أو الإجابة بسرعة</li><li data-ar="إبقاء المتعلم على المسار: التقدم والخطوة التالية" data-en="Keep learners oriented: progress and next step">إبقاء المتعلم على المسار: التقدم والخطوة التالية</li></ul>
+        <p><span data-ar="المقيس من" data-en="Measured from">المقيس من</span> <span class="num">4</span> <span data-ar="نظام" data-en="systems">نظام</span> <span class="conf conf-Measured" data-ar="مقيس" data-en="Measured">مقيس</span>: rounded, regular, <span data-ar="الزاوية الوسيطة" data-en="median radius">الزاوية الوسيطة</span> 5.2px, <span data-ar="خط المتن" data-en="body">خط المتن</span> 16.0px, <span data-ar="نسبة السلم" data-en="scale ratio">نسبة السلم</span> 1.155</p>
+        <dl class="kv">
+          <dt><span data-ar="الألوان" data-en="Colour">الألوان</span></dt><dd>Friendly but not childish; accessible accents for subjects. <span class="conf conf-Inferred" data-ar="مستنتج" data-en="Inferred">مستنتج</span></dd>
+          <dt><span data-ar="الخط" data-en="Type">الخط</span></dt><dd>Readable body 16 to 18px; clear headings for structure.</dd>
+          <dt><span data-ar="الكثافة والهندسة" data-en="Density and geometry">الكثافة والهندسة</span></dt><dd>regular, rounded</dd>
+          <dt><span data-ar="الحركة" data-en="Motion">الحركة</span></dt><dd>Encouraging feedback, brief.</dd>
+          <dt><span data-ar="مجالات الأيقونات" data-en="Icon areas">مجالات الأيقونات</span></dt><dd><a href="../library/icons.html">education, communication</a></dd>
+        </dl>
+        <h3 data-ar="المكونات" data-en="Components">المكونات</h3><ul class="chips"><li>course-catalog</li><li>learning-player</li><li>progress-tracking</li><li>exercises</li><li>search</li><li>filters</li></ul>
+        <h3 data-ar="تجنّب" data-en="Avoid">تجنّب</h3><ul><li>Gamification that hides content</li></ul>
+        <p class="note"><span data-ar="المراجع" data-en="References">المراجع</span>: <a href="reports.html#coursera">Coursera</a>, <a href="reports.html#edx">edX</a>, <a href="reports.html#instructure-canvas">Instructure (Canvas LMS)</a>, <a href="reports.html#khan-academy">Khan Academy</a>, <a href="reports.html#mit">MIT</a>, <a href="reports.html#wikipedia">Wikipedia</a></p>
+        <p class="note"><span data-ar="للبدء:" data-en="To start:">للبدء:</span> <code>python3 scripts/sector_brief.py "…" --sector education</code></p>
+      </article>
+      <article class="card section" id="government" data-item data-sector="government" data-q="Government and public services الحكومة والخدمات العامة">
+        <h2><span data-ar="الحكومة والخدمات العامة" data-en="Government and public services">الحكومة والخدمات العامة</span> <span class="num muted">(3)</span></h2>
+        <ul><li data-ar="بدء الخدمة؛ أمر واحد في كل صفحة" data-en="Start the service; one thing per page">بدء الخدمة؛ أمر واحد في كل صفحة</li><li data-ar="العمل للجميع بما في ذلك التقنيات المساعدة والشبكات البطيئة" data-en="Work for everyone, including assistive tech and slow networks">العمل للجميع بما في ذلك التقنيات المساعدة والشبكات البطيئة</li></ul>
+        <p><span data-ar="المقيس من" data-en="Measured from">المقيس من</span> <span class="num">3</span> <span data-ar="نظام" data-en="systems">نظام</span> <span class="conf conf-Measured" data-ar="مقيس" data-en="Measured">مقيس</span>: soft, regular, <span data-ar="الزاوية الوسيطة" data-en="median radius">الزاوية الوسيطة</span> 3.2px, <span data-ar="خط المتن" data-en="body">خط المتن</span> 16.0px, <span data-ar="نسبة السلم" data-en="scale ratio">نسبة السلم</span> 1.143</p>
+        <dl class="kv">
+          <dt><span data-ar="الألوان" data-en="Colour">الألوان</span></dt><dd>Restrained palette; strong focus state; colour never the only signal. <span class="conf conf-Inferred" data-ar="مستنتج" data-en="Inferred">مستنتج</span></dd>
+          <dt><span data-ar="الخط" data-en="Type">الخط</span></dt><dd>Large, plain sans; short lines.</dd>
+          <dt><span data-ar="الكثافة والهندسة" data-en="Density and geometry">الكثافة والهندسة</span></dt><dd>airy, sharp</dd>
+          <dt><span data-ar="الحركة" data-en="Motion">الحركة</span></dt><dd>None beyond feedback.</dd>
+          <dt><span data-ar="مجالات الأيقونات" data-en="Icon areas">مجالات الأيقونات</span></dt><dd><a href="../library/icons.html">navigation, communication, security</a></dd>
+        </dl>
+        <h3 data-ar="المكونات" data-en="Components">المكونات</h3><ul class="chips"><li>step-by-step-forms</li><li>service-finder</li><li>eligibility-checker</li><li>search</li><li>alerts</li><li>bilingual</li></ul>
+        <h3 data-ar="تجنّب" data-en="Avoid">تجنّب</h3><ul><li>Marketing language</li><li>Hidden requirements before the start button</li></ul>
+        <p class="note"><span data-ar="المراجع" data-en="References">المراجع</span>: <a href="reports.html#european-commission">European Commission</a>, <a href="reports.html#gov-uk">GOV.UK</a>, <a href="reports.html#uae-gov">UAE Government portal</a></p>
+        <p class="note"><span data-ar="للبدء:" data-en="To start:">للبدء:</span> <code>python3 scripts/sector_brief.py "…" --sector government</code></p>
+      </article>
+      <article class="card section" id="commerce" data-item data-sector="commerce" data-q="Commerce and services التجارة والخدمات">
+        <h2><span data-ar="التجارة والخدمات" data-en="Commerce and services">التجارة والخدمات</span> <span class="num muted">(3)</span></h2>
+        <ul><li data-ar="البحث والمقارنة والشراء بثقة" data-en="Find, compare, buy with confidence">البحث والمقارنة والشراء بثقة</li><li data-ar="وضوح السعر والتوصيل والإرجاع" data-en="Clear price, delivery and returns">وضوح السعر والتوصيل والإرجاع</li></ul>
+        <p><span data-ar="المقيس من" data-en="Measured from">المقيس من</span> <span class="num">3</span> <span data-ar="نظام" data-en="systems">نظام</span> <span class="conf conf-Measured" data-ar="مقيس" data-en="Measured">مقيس</span>: rounded, regular, <span data-ar="الزاوية الوسيطة" data-en="median radius">الزاوية الوسيطة</span> 8.0px, <span data-ar="خط المتن" data-en="body">خط المتن</span> 16.0px, <span data-ar="نسبة السلم" data-en="scale ratio">نسبة السلم</span> 1.2</p>
+        <dl class="kv">
+          <dt><span data-ar="الألوان" data-en="Colour">الألوان</span></dt><dd>Neutral canvas so products carry colour; one action colour for buy. <span class="conf conf-Inferred" data-ar="مستنتج" data-en="Inferred">مستنتج</span></dd>
+          <dt><span data-ar="الخط" data-en="Type">الخط</span></dt><dd>Clear price hierarchy; tabular figures for prices.</dd>
+          <dt><span data-ar="الكثافة والهندسة" data-en="Density and geometry">الكثافة والهندسة</span></dt><dd>compact, rounded</dd>
+          <dt><span data-ar="الحركة" data-en="Motion">الحركة</span></dt><dd>Add-to-cart feedback only.</dd>
+          <dt><span data-ar="مجالات الأيقونات" data-en="Icon areas">مجالات الأيقونات</span></dt><dd><a href="../library/icons.html">business, finance, transportation</a></dd>
+        </dl>
+        <h3 data-ar="المكونات" data-en="Components">المكونات</h3><ul class="chips"><li>product-grid</li><li>filters</li><li>checkout</li><li>ratings</li><li>booking</li><li>listings</li></ul>
+        <h3 data-ar="تجنّب" data-en="Avoid">تجنّب</h3><ul><li>Fake urgency timers</li><li>Pre-ticked add-ons</li></ul>
+        <p class="note"><span data-ar="المراجع" data-en="References">المراجع</span>: <a href="reports.html#telekom">Deutsche Telekom</a>, <a href="reports.html#ebay">eBay</a>, <a href="reports.html#kiwi">Kiwi.com</a></p>
+        <p class="note"><span data-ar="للبدء:" data-en="To start:">للبدء:</span> <code>python3 scripts/sector_brief.py "…" --sector commerce</code></p>
+      </article>
+      <article class="card section" id="culture" data-item data-sector="culture" data-q="Culture and heritage الثقافة والتراث">
+        <h2><span data-ar="الثقافة والتراث" data-en="Culture and heritage">الثقافة والتراث</span> <span class="num muted">(1)</span></h2>
+        <ul><li data-ar="ترك الأعمال تتكلم: صور كبيرة وواجهة خفيفة" data-en="Let the works speak: large images, little chrome">ترك الأعمال تتكلم: صور كبيرة وواجهة خفيفة</li><li data-ar="تخطيط الزيارة" data-en="Plan a visit">تخطيط الزيارة</li></ul>
+        <p><span data-ar="لا يوجد نظام مقيس في هذا القطاع؛ القيم أدناه إرشاد مستنتج." data-en="No measured system in this sector; the values below are Inferred guidance.">لا يوجد نظام مقيس في هذا القطاع؛ القيم أدناه إرشاد مستنتج.</span> <span class="conf conf-Unavailable" data-ar="غير متاح" data-en="Unavailable">غير متاح</span></p>
+        <dl class="kv">
+          <dt><span data-ar="الألوان" data-en="Colour">الألوان</span></dt><dd>Near-white or near-black neutral around artworks. <span class="conf conf-Inferred" data-ar="مستنتج" data-en="Inferred">مستنتج</span></dd>
+          <dt><span data-ar="الخط" data-en="Type">الخط</span></dt><dd>Elegant serif or refined sans; generous spacing.</dd>
+          <dt><span data-ar="الكثافة والهندسة" data-en="Density and geometry">الكثافة والهندسة</span></dt><dd>airy, sharp</dd>
+          <dt><span data-ar="الحركة" data-en="Motion">الحركة</span></dt><dd>Slow fades; image zoom under user control.</dd>
+          <dt><span data-ar="مجالات الأيقونات" data-en="Icon areas">مجالات الأيقونات</span></dt><dd><a href="../library/icons.html">media, navigation, education</a></dd>
+        </dl>
+        <h3 data-ar="المكونات" data-en="Components">المكونات</h3><ul class="chips"><li>collection-search</li><li>zoomable-images</li><li>ticketing</li><li>timeline</li><li>image-gallery</li></ul>
+        <h3 data-ar="تجنّب" data-en="Avoid">تجنّب</h3><ul><li>Coloured frames that distort artworks</li></ul>
+        <p class="note"><span data-ar="المراجع" data-en="References">المراجع</span>: <a href="reports.html#rijksmuseum">Rijksmuseum</a></p>
+        <p class="note"><span data-ar="للبدء:" data-en="To start:">للبدء:</span> <code>python3 scripts/sector_brief.py "…" --sector culture</code></p>
+      </article>
+    </div>
+  </main>
+  <footer class="wrap foot">
+    <p data-ar="جزء من design-craft. الأرقام من قاعدة بيانات المواقع (data/) مع درجة الثقة لكل قيمة. النماذج في المعارض تصميم أصلي، وليست مأخوذة من أي موقع. الأيقونات من Lucide (ISC)." data-en="Part of design-craft. Figures come from the site database (data/) with a confidence label each. Gallery samples are original design work, not taken from any site. Icons from Lucide (ISC).">جزء من design-craft. الأرقام من قاعدة بيانات المواقع (data/) مع درجة الثقة لكل قيمة. النماذج في المعارض تصميم أصلي، وليست مأخوذة من أي موقع. الأيقونات من Lucide (ISC).</p>
+  </footer>
+  <script>
+(function () {
+  var root = document.documentElement;
+  var theme = null, lang = null;
+  try { theme = localStorage.getItem('dc-lib-theme'); lang = localStorage.getItem('dc-lib-lang'); } catch (e) {}
+  if (theme ? theme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches) root.setAttribute('data-theme', 'dark');
+  function applyLang(l) {
+    root.lang = l; root.dir = l === 'ar' ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-ar][data-en]').forEach(function (el) { el.textContent = el.getAttribute('data-' + l); });
+    document.querySelectorAll('[data-ar-label]').forEach(function (el) { el.setAttribute('aria-label', el.getAttribute('data-' + l + '-label')); });
+    document.querySelectorAll('[data-ar-ph]').forEach(function (el) { el.setAttribute('placeholder', el.getAttribute('data-' + l + '-ph')); });
+    document.dispatchEvent(new CustomEvent('dc-lang', { detail: l }));
+  }
+  if (lang === 'en') applyLang('en');
+  window.toggleTheme = function () {
+    var dark = root.getAttribute('data-theme') !== 'dark';
+    if (dark) root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
+    try { localStorage.setItem('dc-lib-theme', dark ? 'dark' : 'light'); } catch (e) {}
+  };
+  window.toggleLang = function () {
+    var next = root.lang === 'ar' ? 'en' : 'ar';
+    applyLang(next);
+    try { localStorage.setItem('dc-lib-lang', next); } catch (e) {}
+  };
+})();
+
+(function () {
+  document.querySelectorAll('[data-filter-scope]').forEach(function (scope) {
+    var controls = scope.querySelectorAll('[data-filter]');
+    var items = scope.querySelectorAll('[data-item]');
+    var count = scope.querySelector('[data-count]');
+    function apply() {
+      var n = 0;
+      items.forEach(function (it) {
+        var ok = true;
+        controls.forEach(function (c) {
+          var key = c.getAttribute('data-filter');
+          var v = (c.type === 'checkbox' ? (c.checked ? c.value : '') : c.value).trim().toLowerCase();
+          if (!v) return;
+          var have = (it.getAttribute('data-' + key) || '').toLowerCase();
+          if (key === 'q' ? have.indexOf(v) === -1 : (' ' + have + ' ').indexOf(' ' + v + ' ') === -1) ok = false;
+        });
+        it.hidden = !ok;
+        if (ok) n++;
+      });
+      if (count) count.textContent = n;
+    }
+    controls.forEach(function (c) { c.addEventListener('input', apply); c.addEventListener('change', apply); });
+    apply();
+  });
+})();
+</script>
+</body>
+</html>
