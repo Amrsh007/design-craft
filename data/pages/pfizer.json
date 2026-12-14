@@ -1,0 +1,36 @@
+{
+ "id": "pfizer",
+ "url": "https://www.pfizer.com/",
+ "confidence": "Verified",
+ "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
+ "retrieved_at": "2026-12-14 16:03 UTC",
+ "status": "ok",
+ "top_nav": [
+  "Science",
+  "Products",
+  "Stories",
+  "Newsroom",
+  "About"
+ ],
+ "sections": [
+  "The Dangers of Counterfeit Cancer Drugs",
+  "How AI Is Reshaping R&D at Pfizer",
+  "Products",
+  "Pfizer RxPathways",
+  "Revolutionary medicines enable us to enrich and extend life ",
+  "Internal Medicine",
+  "Inflammation & Immunology",
+  "Vaccines",
+  "Oncology",
+  "About",
+  "An Accord for a Healthier World",
+  "Sign Up for communications from Pfizer"
+ ],
+ "features": [
+  "search box",
+  "newsletter signup",
+  "footer sitemap"
+ ],
+ "language_options": [],
+ "note": "stored copy"
+}

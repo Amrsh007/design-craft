@@ -1,0 +1,57 @@
+{
+ "id": "elastic",
+ "name": "Elastic",
+ "url": "https://www.elastic.co/",
+ "domain": "elastic.co",
+ "sector": "technology",
+ "subsector": "search-observability-security",
+ "country": "US",
+ "languages": [
+  "en",
+  "multi"
+ ],
+ "platform": "web",
+ "patterns": [
+  "dashboard",
+  "charts",
+  "data-tables",
+  "search",
+  "high-density"
+ ],
+ "selection": {
+  "rationale_en": "Search, observability and security dashboards on EUI.",
+  "rationale_ar": "لوحات البحث والمراقبة والأمن على EUI.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.elastic.co/",
+    "label": "Official site"
+   },
+   {
+    "url": "https://eui.elastic.co/",
+    "label": "Design system"
+   }
+  ]
+ },
+ "design_system": {
+  "name": "EUI (Borealis theme)",
+  "docs_url": "https://eui.elastic.co/",
+  "packages": [
+   "@elastic/eui-theme-borealis"
+  ],
+  "scope": "Elastic UI framework, Borealis theme.",
+  "confidence": "Verified",
+  "evidence": "npm registry metadata (package exists; homepage field)"
+ },
+ "analysis": {
+  "depth": "measured",
+  "date": "2026-12-14",
+  "measurement": "data/measurements/elastic.json",
+  "unavailable": [
+   "live-page-capture",
+   "imagery",
+   "page-structure"
+  ]
+ },
+ "metadata_confidence": "Inferred"
+}

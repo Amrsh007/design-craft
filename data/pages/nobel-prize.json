@@ -1,0 +1,23 @@
+{
+ "id": "nobel-prize",
+ "url": "https://www.nobelprize.org/",
+ "confidence": "Verified",
+ "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
+ "retrieved_at": null,
+ "status": "ok",
+ "top_nav": [
+  "Follow the celebrations",
+  "What's on"
+ ],
+ "sections": [
+  "Nobel Prize Concert 2026",
+  "What do the laureates receive?",
+  "Nobel Prizes 2026",
+  "Explore prizes and laureates",
+  "Play and learn",
+  "In memoriam"
+ ],
+ "features": [],
+ "language_options": [],
+ "note": "stored copy, retrieved_at unknown; nav not clearly separated, only two nav-like labels"
+}

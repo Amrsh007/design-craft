@@ -1,0 +1,47 @@
+{
+ "id": "nytimes",
+ "name": "The New York Times",
+ "url": "https://www.nytimes.com/",
+ "domain": "nytimes.com",
+ "sector": "media",
+ "subsector": "news",
+ "country": "US",
+ "languages": [
+  "en"
+ ],
+ "platform": "web",
+ "patterns": [
+  "editorial-layout",
+  "long-form-reading",
+  "interactive-graphics",
+  "data-visualization"
+ ],
+ "selection": {
+  "rationale_en": "Benchmark for interactive data journalism and serif editorial typography.",
+  "rationale_ar": "مرجع للصحافة التفاعلية بالبيانات والطباعة التحريرية ذات الحروف المذيّلة.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.nytimes.com/",
+    "label": "Official site"
+   }
+  ]
+ },
+ "design_system": null,
+ "analysis": {
+  "depth": "registry",
+  "date": "2026-12-14",
+  "measurement": null,
+  "unavailable": [
+   "tokens",
+   "components",
+   "motion",
+   "imagery",
+   "live-page-capture",
+   "page-structure"
+  ],
+  "pages": "data/pages/nytimes.json",
+  "unavailable_reason": "WebFetch error SITE_BLOCKED (access to this website has been blocked)"
+ },
+ "metadata_confidence": "Inferred"
+}

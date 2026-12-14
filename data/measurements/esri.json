@@ -1,0 +1,1340 @@
+{
+ "id": "esri",
+ "confidence": "Measured",
+ "measured_at": "2026-12-14",
+ "method": "Downloaded the exact package version from the npm registry, checked its sha512 integrity, read the listed token files as text (never run), resolved references and computed every value. Colour roles are read from token names, so they are Inferred.",
+ "sources": [
+  {
+   "package": "@esri/calcite-design-tokens",
+   "version": "4.2.0",
+   "integrity": "sha512-TEdT1ptJ54Fogxr5MjuGQg5YVIjJWzll8hTgz14aSCiDsR02zsLBMDZONzl2UFghwP8f1zAtlRp86rHNnfAHmg==",
+   "tarball": "https://registry.npmjs.org/@esri/calcite-design-tokens/-/calcite-design-tokens-4.2.0.tgz",
+   "license": "SEE LICENSE.md",
+   "homepage": null,
+   "files": [
+    "package/dist/css/breakpoints.css",
+    "package/dist/css/core.css",
+    "package/dist/css/dark.css",
+    "package/dist/css/global.css",
+    "package/dist/css/light-dark.css",
+    "package/dist/css/light.css",
+    "package/dist/css/semantic.css"
+   ]
+  }
+ ],
+ "counts": {
+  "tokens": 1096,
+  "border-width": 8,
+  "breakpoint": 0,
+  "color": 569,
+  "duration": 0,
+  "easing": 0,
+  "font-family": 15,
+  "font-size": 40,
+  "font-weight": 23,
+  "letter-spacing": 6,
+  "line-height": 56,
+  "radius": 14,
+  "shadow": 11,
+  "spacing": 94,
+  "z-index": 29
+ },
+ "color": {
+  "unique": 465,
+  "token_count": 569,
+  "neutrals": 114,
+  "chromatic": 351,
+  "families": {
+   "neutral": 114,
+   "yellow": 70,
+   "orange": 70,
+   "green": 69,
+   "magenta": 45,
+   "violet": 36,
+   "blue": 28,
+   "teal": 26,
+   "red": 7
+  },
+  "temperature": {
+   "neutral": 114,
+   "cool": 170,
+   "warm": 181
+  },
+  "lightness_quartiles": [
+   0.483,
+   0.708,
+   0.845
+  ],
+  "chroma_quartiles": [
+   0.03,
+   0.068,
+   0.123
+  ],
+  "harmony": "analogous",
+  "harmony_confidence": "Inferred",
+  "roles": {
+   "background": {
+    "hex": "#F7F7F7",
+    "token": "--calcite-color-background",
+    "confidence": "Inferred"
+   },
+   "surface": {
+    "hex": "#F7F7F7",
+    "token": "--calcite-color-surface-1",
+    "confidence": "Inferred"
+   },
+   "text": {
+    "hex": "#141414",
+    "token": "--calcite-color-text-1",
+    "confidence": "Inferred"
+   },
+   "accent": {
+    "hex": "#007AC2",
+    "token": "--calcite-color-brand",
+    "confidence": "Inferred"
+   },
+   "success": {
+    "hex": "#288835",
+    "token": "--calcite-color-status-success",
+    "confidence": "Inferred"
+   },
+   "warning": {
+    "hex": "#DA7C0B",
+    "token": "--calcite-color-status-warning",
+    "confidence": "Inferred"
+   },
+   "danger": {
+    "hex": "#D83020",
+    "token": "--calcite-color-status-danger",
+    "confidence": "Inferred"
+   },
+   "info": {
+    "hex": "#00619B",
+    "token": "--calcite-color-status-info",
+    "confidence": "Inferred"
+   }
+  },
+  "role_notes": [],
+  "contrast": {
+   "text_on_background": {
+    "ratio": 17.2,
+    "wcag": "AAA"
+   },
+   "accent_on_background": {
+    "ratio": 4.3,
+    "wcag": "AA-large"
+   }
+  },
+  "semantic_present": [
+   "danger",
+   "info",
+   "success",
+   "warning"
+  ],
+  "dark_theme_tokens": 63,
+  "palette": [
+   {
+    "hex": "#FFFFFF",
+    "rgb": [
+     255,
+     255,
+     255
+    ],
+    "hsl": [
+     0,
+     0,
+     100
+    ],
+    "oklch": "oklch(1.000 0.000 0.0)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 6,
+    "tokens": [
+     "--calcite-color-border-white",
+     "--calcite-color-foreground-1",
+     "--calcite-color-neutral-blk-000",
+     "--calcite-color-surface-2"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#F7F7F7",
+    "rgb": [
+     247,
+     247,
+     247
+    ],
+    "hsl": [
+     0,
+     0,
+     97
+    ],
+    "oklch": "oklch(0.976 0.000 0.0)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 5,
+    "tokens": [
+     "--calcite-color-background",
+     "--calcite-color-border-white",
+     "--calcite-color-inverse",
+     "--calcite-color-neutral-blk-005"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#EBEBEB",
+    "rgb": [
+     235,
+     235,
+     235
+    ],
+    "hsl": [
+     0,
+     0,
+     92
+    ],
+    "oklch": "oklch(0.940 0.000 0.0)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 5,
+    "tokens": [
+     "--calcite-color-border-3",
+     "--calcite-color-foreground-3",
+     "--calcite-color-inverse-press",
+     "--calcite-color-neutral-blk-020"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#009AF2",
+    "rgb": [
+     0,
+     154,
+     242
+    ],
+    "hsl": [
+     202,
+     100,
+     47
+    ],
+    "oklch": "oklch(0.663 0.168 245.2)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 5,
+    "tokens": [
+     "--calcite-color-brand",
+     "--calcite-color-focus",
+     "--calcite-color-vibrant-blue-v-bb-160"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#F2F2F2",
+    "rgb": [
+     242,
+     242,
+     242
+    ],
+    "hsl": [
+     0,
+     0,
+     95
+    ],
+    "oklch": "oklch(0.961 0.000 0.0)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 4,
+    "tokens": [
+     "--calcite-color-foreground-2",
+     "--calcite-color-inverse-hover",
+     "--calcite-color-neutral-blk-010",
+     "--calcite-color-surface-3"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#404040",
+    "rgb": [
+     64,
+     64,
+     64
+    ],
+    "hsl": [
+     0,
+     0,
+     25
+    ],
+    "oklch": "oklch(0.371 0.000 0.0)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 4,
+    "tokens": [
+     "--calcite-color-border-3",
+     "--calcite-color-foreground-3",
+     "--calcite-color-neutral-blk-180",
+     "--calcite-color-surface-4"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#363636",
+    "rgb": [
+     54,
+     54,
+     54
+    ],
+    "hsl": [
+     0,
+     0,
+     21
+    ],
+    "oklch": "oklch(0.333 0.000 0.0)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 4,
+    "tokens": [
+     "--calcite-color-foreground-2",
+     "--calcite-color-inverse",
+     "--calcite-color-neutral-blk-190",
+     "--calcite-color-surface-3"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#2B2B2B",
+    "rgb": [
+     43,
+     43,
+     43
+    ],
+    "hsl": [
+     0,
+     0,
+     17
+    ],
+    "oklch": "oklch(0.289 0.000 0.0)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 4,
+    "tokens": [
+     "--calcite-color-foreground-1",
+     "--calcite-color-inverse-hover",
+     "--calcite-color-neutral-blk-200",
+     "--calcite-color-surface-2"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#212121",
+    "rgb": [
+     33,
+     33,
+     33
+    ],
+    "hsl": [
+     0,
+     0,
+     13
+    ],
+    "oklch": "oklch(0.248 0.000 0.0)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 4,
+    "tokens": [
+     "--calcite-color-background",
+     "--calcite-color-inverse-press",
+     "--calcite-color-neutral-blk-210",
+     "--calcite-color-surface-1"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#D6EFFF",
+    "rgb": [
+     214,
+     239,
+     255
+    ],
+    "hsl": [
+     203,
+     100,
+     92
+    ],
+    "oklch": "oklch(0.939 0.034 235.9)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 4,
+    "tokens": [
+     "--calcite-color-foreground-current",
+     "--calcite-color-high-saturation-blue-h-bb-010",
+     "--calcite-color-surface-highlight",
+     "--calcite-color-text-highlight"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#00619B",
+    "rgb": [
+     0,
+     97,
+     155
+    ],
+    "hsl": [
+     202,
+     100,
+     30
+    ],
+    "oklch": "oklch(0.476 0.120 245.1)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 4,
+    "tokens": [
+     "--calcite-color-brand-hover",
+     "--calcite-color-high-saturation-blue-h-bb-070",
+     "--calcite-color-status-info",
+     "--calcite-color-text-link"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#004874",
+    "rgb": [
+     0,
+     72,
+     116
+    ],
+    "hsl": [
+     203,
+     100,
+     23
+    ],
+    "oklch": "oklch(0.388 0.097 244.6)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 4,
+    "tokens": [
+     "--calcite-color-brand-press",
+     "--calcite-color-high-saturation-blue-h-bb-080",
+     "--calcite-color-status-info-hover",
+     "--calcite-color-text-highlight"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#4A4A4A",
+    "rgb": [
+     74,
+     74,
+     74
+    ],
+    "hsl": [
+     0,
+     0,
+     29
+    ],
+    "oklch": "oklch(0.409 0.000 0.0)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 3,
+    "tokens": [
+     "--calcite-color-border-2",
+     "--calcite-color-neutral-blk-170",
+     "--calcite-color-text-2"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#141414",
+    "rgb": [
+     20,
+     20,
+     20
+    ],
+    "hsl": [
+     0,
+     0,
+     8
+    ],
+    "oklch": "oklch(0.191 0.000 0.0)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 3,
+    "tokens": [
+     "--calcite-color-neutral-blk-220",
+     "--calcite-color-text-1",
+     "--calcite-color-text-inverse"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#2B465F",
+    "rgb": [
+     43,
+     70,
+     95
+    ],
+    "hsl": [
+     209,
+     38,
+     27
+    ],
+    "oklch": "oklch(0.384 0.054 247.6)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 3,
+    "tokens": [
+     "--calcite-color-foreground-current",
+     "--calcite-color-medium-saturation-blue-m-bb-090",
+     "--calcite-color-surface-highlight"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#80D1FF",
+    "rgb": [
+     128,
+     209,
+     255
+    ],
+    "hsl": [
+     202,
+     100,
+     75
+    ],
+    "oklch": "oklch(0.826 0.103 234.8)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 3,
+    "tokens": [
+     "--calcite-color-brand-press",
+     "--calcite-color-status-info-press",
+     "--calcite-color-vibrant-blue-v-bb-110"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#40B9FF",
+    "rgb": [
+     64,
+     185,
+     255
+    ],
+    "hsl": [
+     202,
+     100,
+     63
+    ],
+    "oklch": "oklch(0.750 0.145 238.9)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 3,
+    "tokens": [
+     "--calcite-color-brand-hover",
+     "--calcite-color-dark-blue-d-bb-410",
+     "--calcite-color-status-info-hover"
+    ],
+    "themes": [
+     "dark"
+    ]
+   },
+   {
+    "hex": "#00A0FF",
+    "rgb": [
+     0,
+     160,
+     255
+    ],
+    "hsl": [
+     202,
+     100,
+     50
+    ],
+    "oklch": "oklch(0.685 0.177 246.2)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 3,
+    "tokens": [
+     "--calcite-color-dark-blue-d-bb-420",
+     "--calcite-color-status-info",
+     "--calcite-color-text-link"
+    ],
+    "themes": [
+     "dark"
+    ]
+   },
+   {
+    "hex": "#DEDEDE",
+    "rgb": [
+     222,
+     222,
+     222
+    ],
+    "hsl": [
+     0,
+     0,
+     87
+    ],
+    "oklch": "oklch(0.901 0.000 0.0)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 2,
+    "tokens": [
+     "--calcite-color-border-2",
+     "--calcite-color-neutral-blk-030"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#D4D4D4",
+    "rgb": [
+     212,
+     212,
+     212
+    ],
+    "hsl": [
+     0,
+     0,
+     83
+    ],
+    "oklch": "oklch(0.870 0.000 0.0)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 2,
+    "tokens": [
+     "--calcite-color-border-1",
+     "--calcite-color-neutral-blk-040"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#BFBFBF",
+    "rgb": [
+     191,
+     191,
+     191
+    ],
+    "hsl": [
+     0,
+     0,
+     75
+    ],
+    "oklch": "oklch(0.805 0.000 0.0)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 2,
+    "tokens": [
+     "--calcite-color-neutral-blk-060",
+     "--calcite-color-text-2"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#9E9E9E",
+    "rgb": [
+     158,
+     158,
+     158
+    ],
+    "hsl": [
+     0,
+     0,
+     62
+    ],
+    "oklch": "oklch(0.699 0.000 0.0)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 2,
+    "tokens": [
+     "--calcite-color-neutral-blk-090",
+     "--calcite-color-text-3"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#949494",
+    "rgb": [
+     148,
+     148,
+     148
+    ],
+    "hsl": [
+     0,
+     0,
+     58
+    ],
+    "oklch": "oklch(0.667 0.000 0.0)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 2,
+    "tokens": [
+     "--calcite-color-border-input",
+     "--calcite-color-neutral-blk-100"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#757575",
+    "rgb": [
+     117,
+     117,
+     117
+    ],
+    "hsl": [
+     0,
+     0,
+     46
+    ],
+    "oklch": "oklch(0.562 0.000 0.0)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 2,
+    "tokens": [
+     "--calcite-color-border-input",
+     "--calcite-color-neutral-blk-130"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#6B6B6B",
+    "rgb": [
+     107,
+     107,
+     107
+    ],
+    "hsl": [
+     0,
+     0,
+     42
+    ],
+    "oklch": "oklch(0.528 0.000 0.0)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 2,
+    "tokens": [
+     "--calcite-color-neutral-blk-140",
+     "--calcite-color-text-3"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#545454",
+    "rgb": [
+     84,
+     84,
+     84
+    ],
+    "hsl": [
+     0,
+     0,
+     33
+    ],
+    "oklch": "oklch(0.446 0.000 0.0)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 2,
+    "tokens": [
+     "--calcite-color-border-1",
+     "--calcite-color-neutral-blk-160"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#1A1611",
+    "rgb": [
+     26,
+     22,
+     17
+    ],
+    "hsl": [
+     33,
+     21,
+     8
+    ],
+    "oklch": "oklch(0.203 0.012 73.3)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 2,
+    "tokens": [
+     "--calcite-color-low-saturation-brown-l-br-100",
+     "--calcite-color-low-saturation-orange-yellow-l-oy-100"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#13111A",
+    "rgb": [
+     19,
+     17,
+     26
+    ],
+    "hsl": [
+     253,
+     21,
+     8
+    ],
+    "oklch": "oklch(0.184 0.018 294.7)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 2,
+    "tokens": [
+     "--calcite-color-low-saturation-violet-l-vv-100",
+     "--calcite-color-low-saturation-violet-l-vv-1000"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#007AC2",
+    "rgb": [
+     0,
+     122,
+     194
+    ],
+    "hsl": [
+     202,
+     100,
+     38
+    ],
+    "oklch": "oklch(0.561 0.143 245.5)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 2,
+    "tokens": [
+     "--calcite-color-brand",
+     "--calcite-color-high-saturation-blue-h-bb-060"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#00304D",
+    "rgb": [
+     0,
+     48,
+     77
+    ],
+    "hsl": [
+     203,
+     100,
+     15
+    ],
+    "oklch": "oklch(0.297 0.071 242.4)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 2,
+    "tokens": [
+     "--calcite-color-high-saturation-blue-h-bb-090",
+     "--calcite-color-status-info-press"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#288835",
+    "rgb": [
+     40,
+     136,
+     53
+    ],
+    "hsl": [
+     128,
+     55,
+     35
+    ],
+    "oklch": "oklch(0.553 0.149 145.3)",
+    "family": "green",
+    "temperature": "cool",
+    "uses": 2,
+    "tokens": [
+     "--calcite-color-high-saturation-green-h-gg-070",
+     "--calcite-color-status-success"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#1A6324",
+    "rgb": [
+     26,
+     99,
+     36
+    ],
+    "hsl": [
+     128,
+     58,
+     25
+    ],
+    "oklch": "oklch(0.440 0.120 145.3)",
+    "family": "green",
+    "temperature": "cool",
+    "uses": 2,
+    "tokens": [
+     "--calcite-color-high-saturation-green-h-gg-080",
+     "--calcite-color-status-success-hover"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#0D3F14",
+    "rgb": [
+     13,
+     63,
+     20
+    ],
+    "hsl": [
+     128,
+     66,
+     15
+    ],
+    "oklch": "oklch(0.324 0.088 145.3)",
+    "family": "green",
+    "temperature": "cool",
+    "uses": 2,
+    "tokens": [
+     "--calcite-color-high-saturation-green-h-gg-090",
+     "--calcite-color-status-success-press"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#FFC47D",
+    "rgb": [
+     255,
+     196,
+     125
+    ],
+    "hsl": [
+     33,
+     100,
+     75
+    ],
+    "oklch": "oklch(0.859 0.111 70.6)",
+    "family": "yellow",
+    "temperature": "warm",
+    "uses": 2,
+    "tokens": [
+     "--calcite-color-high-saturation-orange-yellow-h-oy-030",
+     "--calcite-color-status-warning-press"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#FFAF4F",
+    "rgb": [
+     255,
+     175,
+     79
+    ],
+    "hsl": [
+     33,
+     100,
+     65
+    ],
+    "oklch": "oklch(0.814 0.144 68.0)",
+    "family": "yellow",
+    "temperature": "warm",
+    "uses": 2,
+    "tokens": [
+     "--calcite-color-high-saturation-orange-yellow-h-oy-050",
+     "--calcite-color-status-warning-hover"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#F89927",
+    "rgb": [
+     248,
+     153,
+     39
+    ],
+    "hsl": [
+     33,
+     94,
+     56
+    ],
+    "oklch": "oklch(0.764 0.162 64.2)",
+    "family": "yellow",
+    "temperature": "warm",
+    "uses": 2,
+    "tokens": [
+     "--calcite-color-high-saturation-orange-yellow-h-oy-060",
+     "--calcite-color-status-warning"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#DA7C0B",
+    "rgb": [
+     218,
+     124,
+     11
+    ],
+    "hsl": [
+     33,
+     90,
+     45
+    ],
+    "oklch": "oklch(0.676 0.155 60.5)",
+    "family": "yellow",
+    "temperature": "warm",
+    "uses": 2,
+    "tokens": [
+     "--calcite-color-high-saturation-orange-yellow-h-oy-070",
+     "--calcite-color-status-warning"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#9A5B10",
+    "rgb": [
+     154,
+     91,
+     16
+    ],
+    "hsl": [
+     33,
+     81,
+     33
+    ],
+    "oklch": "oklch(0.532 0.115 63.1)",
+    "family": "yellow",
+    "temperature": "warm",
+    "uses": 2,
+    "tokens": [
+     "--calcite-color-high-saturation-orange-yellow-h-oy-080",
+     "--calcite-color-status-warning-press"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#D83020",
+    "rgb": [
+     216,
+     48,
+     32
+    ],
+    "hsl": [
+     5,
+     74,
+     49
+    ],
+    "oklch": "oklch(0.576 0.206 30.0)",
+    "family": "orange",
+    "temperature": "warm",
+    "uses": 2,
+    "tokens": [
+     "--calcite-color-high-saturation-red-h-rr-060",
+     "--calcite-color-status-danger"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#A82B1E",
+    "rgb": [
+     168,
+     43,
+     30
+    ],
+    "hsl": [
+     6,
+     70,
+     39
+    ],
+    "oklch": "oklch(0.486 0.164 30.0)",
+    "family": "orange",
+    "temperature": "warm",
+    "uses": 2,
+    "tokens": [
+     "--calcite-color-high-saturation-red-h-rr-070",
+     "--calcite-color-status-danger-hover"
+    ],
+    "themes": [
+     "default"
+    ]
+   }
+  ]
+ },
+ "typography": {
+  "families": [
+   {
+    "stack": "'Avenir Next', Avenir, 'Helvetica Neue', sans-serif",
+    "primary": "Avenir Next",
+    "uses": 2,
+    "generic_fallback": true,
+    "arabic": false,
+    "mono": false
+   },
+   {
+    "stack": "Monaco, Consolas, 'Andale Mono', 'Lucida Console', monospace",
+    "primary": "Monaco",
+    "uses": 2,
+    "generic_fallback": true,
+    "arabic": false,
+    "mono": true
+   },
+   {
+    "stack": "'Andale Mono'",
+    "primary": "Andale Mono",
+    "uses": 1,
+    "generic_fallback": false,
+    "arabic": false,
+    "mono": true
+   },
+   {
+    "stack": "'Avenir Next LT Pro'",
+    "primary": "Avenir Next LT Pro",
+    "uses": 1,
+    "generic_fallback": false,
+    "arabic": false,
+    "mono": false
+   },
+   {
+    "stack": "'Avenir Next World'",
+    "primary": "Avenir Next World",
+    "uses": 1,
+    "generic_fallback": false,
+    "arabic": false,
+    "mono": false
+   },
+   {
+    "stack": "'Avenir Next'",
+    "primary": "Avenir Next",
+    "uses": 1,
+    "generic_fallback": false,
+    "arabic": false,
+    "mono": false
+   },
+   {
+    "stack": "Avenir",
+    "primary": "Avenir",
+    "uses": 1,
+    "generic_fallback": false,
+    "arabic": false,
+    "mono": false
+   },
+   {
+    "stack": "Consolas",
+    "primary": "Consolas",
+    "uses": 1,
+    "generic_fallback": false,
+    "arabic": false,
+    "mono": true
+   }
+  ],
+  "arabic_family": null,
+  "mono_family": "Monaco",
+  "ui_family": "Avenir Next",
+  "sizes_px": [
+   10.0,
+   12.0,
+   14.0,
+   16.0,
+   18.0,
+   20.0,
+   24.0,
+   26.0,
+   32.0,
+   40.0,
+   48.0,
+   56.0,
+   64.0
+  ],
+  "size_count": 13,
+  "body_px_nearest_16": 16.0,
+  "scale_ratio": 1.167,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "line_heights": [
+   1.0,
+   1.25,
+   1.375,
+   1.5,
+   1.625,
+   2.0,
+   12.0,
+   16.0,
+   20.0,
+   24.0,
+   32.0,
+   40.0,
+   48.0,
+   64.0,
+   80.0
+  ],
+  "letter_spacing": [
+   "-0.4px",
+   "0",
+   "0.4px"
+  ]
+ },
+ "spacing": {
+  "values_px": [
+   1.0,
+   2.0,
+   4.0,
+   6.0,
+   8.0,
+   10.0,
+   12.0,
+   14.0,
+   16.0,
+   20.0,
+   24.0,
+   32.0,
+   44.0,
+   48.0,
+   64.0,
+   96.0
+  ],
+  "base_px": 2,
+  "on_4px_grid_pct": 93.8
+ },
+ "radius": {
+  "values_px": [
+   0.0,
+   2.0,
+   4.0
+  ],
+  "pill": true
+ },
+ "shadow": {
+  "count": 6,
+  "examples": [
+   "0 2px 8px 0 rgba(0, 0, 0, 0.04)",
+   "0 4px 16px 0 rgba(0, 0, 0, 0.08)",
+   "0 4px 20px 0 rgba(0, 0, 0, 0.08)"
+  ]
+ },
+ "motion": {
+  "durations_ms": [],
+  "easings": []
+ },
+ "breakpoints_px": [],
+ "media_query_widths_px": [],
+ "z_index": [
+  -999999,
+  1,
+  300,
+  400,
+  500,
+  600,
+  700,
+  800,
+  900,
+  901
+ ],
+ "border_widths_px": [
+  1.0,
+  2.0,
+  4.0
+ ],
+ "signals": {
+  "reduced_motion": 0,
+  "dark_theme": 2,
+  "focus_visible": 0,
+  "logical_properties": 0,
+  "rtl_selectors": 0,
+  "fluid_type_clamp": 0,
+  "high_contrast": 0
+ }
+}

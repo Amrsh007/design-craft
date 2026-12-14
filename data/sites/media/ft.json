@@ -1,0 +1,58 @@
+{
+ "id": "ft",
+ "name": "Financial Times",
+ "url": "https://www.ft.com/",
+ "domain": "ft.com",
+ "sector": "media",
+ "subsector": "financial-news",
+ "country": "GB",
+ "languages": [
+  "en"
+ ],
+ "platform": "web",
+ "patterns": [
+  "editorial-layout",
+  "long-form-reading",
+  "data-visualization",
+  "charts",
+  "paywall"
+ ],
+ "selection": {
+  "rationale_en": "Signature paper-tone palette and Origami components for financial journalism.",
+  "rationale_ar": "لون الورق المميز ومكونات Origami للصحافة المالية.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.ft.com/",
+    "label": "Official site"
+   },
+   {
+    "url": "https://registry.origami.ft.com/components/o-colors",
+    "label": "Design system"
+   }
+  ]
+ },
+ "design_system": {
+  "name": "Origami",
+  "docs_url": "https://registry.origami.ft.com/components/o-colors",
+  "packages": [
+   "@financial-times/o-colors",
+   "@financial-times/o-typography",
+   "@financial-times/o-spacing"
+  ],
+  "scope": "FT's Origami component system used on ft.com.",
+  "confidence": "Verified",
+  "evidence": "npm registry metadata (package exists; homepage field)"
+ },
+ "analysis": {
+  "depth": "measured",
+  "date": "2026-12-14",
+  "measurement": "data/measurements/ft.json",
+  "unavailable": [
+   "live-page-capture",
+   "imagery",
+   "page-structure"
+  ]
+ },
+ "metadata_confidence": "Inferred"
+}

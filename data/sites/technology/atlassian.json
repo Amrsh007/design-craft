@@ -1,0 +1,56 @@
+{
+ "id": "atlassian",
+ "name": "Atlassian",
+ "url": "https://www.atlassian.com/",
+ "domain": "atlassian.com",
+ "sector": "technology",
+ "subsector": "collaboration-saas",
+ "country": "AU",
+ "languages": [
+  "en",
+  "multi"
+ ],
+ "platform": "web",
+ "patterns": [
+  "dashboard",
+  "sidebar-navigation",
+  "data-tables",
+  "forms"
+ ],
+ "selection": {
+  "rationale_en": "Team software with a semantic design-token system.",
+  "rationale_ar": "برمجيات فرق مع نظام رموز تصميم دلالية.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.atlassian.com/",
+    "label": "Official site"
+   },
+   {
+    "url": "https://atlassian.design/components/tokens",
+    "label": "Design system"
+   }
+  ]
+ },
+ "design_system": {
+  "name": "Atlassian Design System tokens",
+  "docs_url": "https://atlassian.design/components/tokens",
+  "packages": [
+   "@atlaskit/tokens"
+  ],
+  "scope": "Atlassian design tokens for Jira, Confluence and others.",
+  "confidence": "Verified",
+  "evidence": "npm registry metadata (package exists; homepage field)"
+ },
+ "analysis": {
+  "depth": "measured",
+  "date": "2026-12-14",
+  "measurement": "data/measurements/atlassian.json",
+  "unavailable": [
+   "live-page-capture",
+   "imagery",
+   "page-structure"
+  ]
+ },
+ "metadata_confidence": "Inferred"
+}

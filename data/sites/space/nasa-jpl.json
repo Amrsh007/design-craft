@@ -1,0 +1,55 @@
+{
+ "id": "nasa-jpl",
+ "name": "NASA Jet Propulsion Laboratory",
+ "url": "https://www.jpl.nasa.gov/",
+ "domain": "jpl.nasa.gov",
+ "sector": "space",
+ "subsector": "space-agency-lab",
+ "country": "US",
+ "languages": [
+  "en"
+ ],
+ "platform": "web",
+ "patterns": [
+  "science-storytelling",
+  "image-gallery",
+  "mission-pages",
+  "dark-ui"
+ ],
+ "selection": {
+  "rationale_en": "Mission pages and space imagery built on JPL's Explorer-1 design system.",
+  "rationale_ar": "صفحات البعثات وصور الفضاء مبنية على نظام Explorer-1.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.jpl.nasa.gov/",
+    "label": "Official site"
+   },
+   {
+    "url": "https://github.com/nasa-jpl/explorer-1#readme",
+    "label": "Design system"
+   }
+  ]
+ },
+ "design_system": {
+  "name": "Explorer-1",
+  "docs_url": "https://github.com/nasa-jpl/explorer-1#readme",
+  "packages": [
+   "@nasa-jpl/explorer-1"
+  ],
+  "scope": "JPL's Explorer-1 design system for jpl.nasa.gov.",
+  "confidence": "Verified",
+  "evidence": "npm registry metadata (package exists; homepage field)"
+ },
+ "analysis": {
+  "depth": "measured",
+  "date": "2026-12-14",
+  "measurement": "data/measurements/nasa-jpl.json",
+  "unavailable": [
+   "live-page-capture",
+   "imagery",
+   "page-structure"
+  ]
+ },
+ "metadata_confidence": "Inferred"
+}

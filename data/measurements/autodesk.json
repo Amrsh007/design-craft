@@ -1,0 +1,1293 @@
+{
+ "id": "autodesk",
+ "confidence": "Measured",
+ "measured_at": "2026-12-14",
+ "method": "Downloaded the exact package version from the npm registry, checked its sha512 integrity, read the listed token files as text (never run), resolved references and computed every value. Colour roles are read from token names, so they are Inferred.",
+ "sources": [
+  {
+   "package": "@hig/theme-data",
+   "version": "3.4.2",
+   "integrity": "sha512-SqP9P6O4100xLA202HFdeU5T2XpXHc3Vqp6TqLDVNw5CKCGwKLPEfD1bWWfd57jSxqFdSNNOAUsdx4L9YcMqfQ==",
+   "tarball": "https://registry.npmjs.org/@hig/theme-data/-/theme-data-3.4.2.tgz",
+   "license": "Apache-2.0",
+   "homepage": "https://github.com/Autodesk/hig#readme",
+   "files": [
+    "package/build/esm/darkGrayMediumDensityTheme.js",
+    "package/build/esm/lightGrayMediumDensityTheme.js"
+   ]
+  }
+ ],
+ "counts": {
+  "tokens": 3344,
+  "border-width": 48,
+  "breakpoint": 0,
+  "color": 2216,
+  "duration": 0,
+  "easing": 0,
+  "font-family": 64,
+  "font-size": 158,
+  "font-weight": 130,
+  "letter-spacing": 0,
+  "line-height": 94,
+  "radius": 34,
+  "shadow": 36,
+  "spacing": 318,
+  "z-index": 0
+ },
+ "color": {
+  "unique": 519,
+  "token_count": 2216,
+  "neutrals": 72,
+  "chromatic": 447,
+  "families": {
+   "green": 109,
+   "neutral": 72,
+   "violet": 66,
+   "blue": 59,
+   "teal": 49,
+   "magenta": 47,
+   "orange": 44,
+   "yellow": 37,
+   "red": 36
+  },
+  "temperature": {
+   "neutral": 72,
+   "cool": 293,
+   "warm": 154
+  },
+  "lightness_quartiles": [
+   0.537,
+   0.674,
+   0.81
+  ],
+  "chroma_quartiles": [
+   0.073,
+   0.114,
+   0.152
+  ],
+  "harmony": "analogous",
+  "harmony_confidence": "Inferred",
+  "roles": {
+   "background": {
+    "hex": "#FFFFFF",
+    "token": "themeData-resolvedRoles-flyout.backgroundColor",
+    "confidence": "Inferred"
+   },
+   "text": {
+    "hex": "#3C3C3C",
+    "token": "themeData-resolvedRoles-typography.body.color",
+    "confidence": "Inferred"
+   },
+   "border": {
+    "hex": "#5A7D91",
+    "token": "themeData-resolvedRoles-illustration.colors.outline",
+    "confidence": "Inferred"
+   },
+   "accent": {
+    "hex": "#0696D7",
+    "token": "themeData-resolvedRoles-colorScheme.border.accent",
+    "confidence": "Inferred"
+   },
+   "success": {
+    "hex": "#6A9728",
+    "token": "themeData-resolvedRoles-colorScheme.status.success",
+    "confidence": "Inferred"
+   },
+   "warning": {
+    "hex": "#FAA21B",
+    "token": "themeData-resolvedRoles-colorScheme.status.warning",
+    "confidence": "Inferred"
+   },
+   "danger": {
+    "hex": "#DD2222",
+    "token": "themeData-resolvedRoles-colorScheme.status.error",
+    "confidence": "Inferred"
+   },
+   "info": {
+    "hex": "#0696D7",
+    "token": "themeData-resolvedRoles-colorScheme.status.info",
+    "confidence": "Inferred"
+   }
+  },
+  "role_notes": [],
+  "contrast": {
+   "text_on_background": {
+    "ratio": 11.03,
+    "wcag": "AAA"
+   },
+   "accent_on_background": {
+    "ratio": 3.31,
+    "wcag": "AA-large"
+   }
+  },
+  "semantic_present": [
+   "danger",
+   "info",
+   "success",
+   "warning"
+  ],
+  "dark_theme_tokens": 1132,
+  "palette": [
+   {
+    "hex": "#FFFFFF",
+    "rgb": [
+     255,
+     255,
+     255
+    ],
+    "hsl": [
+     0,
+     0,
+     100
+    ],
+    "oklch": "oklch(1.000 0.000 0.0)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 75,
+    "tokens": [
+     "themeData-resolvedRoles-avatar.fontColor",
+     "themeData-resolvedRoles-badge.green.fontColor",
+     "themeData-resolvedRoles-badge.green.iconColor",
+     "themeData-resolvedRoles-badge.orange.iconColor"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#0696D7",
+    "rgb": [
+     6,
+     150,
+     215
+    ],
+    "hsl": [
+     199,
+     95,
+     43
+    ],
+    "oklch": "oklch(0.639 0.141 238.2)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 75,
+    "tokens": [
+     "themeData-resolvedRoles-banner.info.iconField.backgroundColor",
+     "themeData-resolvedRoles-basics.colors.primary.autodeskBlue.500",
+     "themeData-resolvedRoles-breadcrumb.selected.indicatorColor",
+     "themeData-resolvedRoles-button.outline.focus.borderColor"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#3C3C3C",
+    "rgb": [
+     60,
+     60,
+     60
+    ],
+    "hsl": [
+     0,
+     0,
+     24
+    ],
+    "oklch": "oklch(0.356 0.000 0.0)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 60,
+    "tokens": [
+     "themeData-resolvedRoles-accordion.header.fontColor",
+     "themeData-resolvedRoles-avatarBundle.fontColor",
+     "themeData-resolvedRoles-basics.colors.primary.charcoal.900",
+     "themeData-resolvedRoles-basics.colors.text.againstLight"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#38ABDF",
+    "rgb": [
+     56,
+     171,
+     223
+    ],
+    "hsl": [
+     199,
+     72,
+     55
+    ],
+    "oklch": "oklch(0.700 0.125 232.5)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 51,
+    "tokens": [
+     "themeData-resolvedRoles-banner.info.iconField.backgroundColor",
+     "themeData-resolvedRoles-basics.colors.primary.autodeskBlue.400",
+     "themeData-resolvedRoles-breadcrumb.selected.indicatorColor",
+     "themeData-resolvedRoles-button.outline.focus.borderColor"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#F5F5F5",
+    "rgb": [
+     245,
+     245,
+     245
+    ],
+    "hsl": [
+     0,
+     0,
+     96
+    ],
+    "oklch": "oklch(0.970 0.000 0.0)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 51,
+    "tokens": [
+     "themeData-resolvedRoles-accordion.header.fontColor",
+     "themeData-resolvedRoles-avatarBundle.fontColor",
+     "themeData-resolvedRoles-basics.colors.surface.lightGray.200",
+     "themeData-resolvedRoles-basics.colors.text.againstDark"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#808080",
+    "rgb": [
+     128,
+     128,
+     128
+    ],
+    "hsl": [
+     0,
+     0,
+     50
+    ],
+    "oklch": "oklch(0.600 0.000 0.0)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 30,
+    "tokens": [
+     "themeData-resolvedRoles-basics.colors.icon.lightGray",
+     "themeData-resolvedRoles-basics.colors.primary.charcoal.600",
+     "themeData-resolvedRoles-button.outline.iconColor",
+     "themeData-resolvedRoles-button.segmented.iconColor"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#535353",
+    "rgb": [
+     83,
+     83,
+     83
+    ],
+    "hsl": [
+     0,
+     0,
+     33
+    ],
+    "oklch": "oklch(0.442 0.000 0.0)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 28,
+    "tokens": [
+     "themeData-resolvedRoles-badge.outline.borderColor",
+     "themeData-resolvedRoles-basics.colors.surface.darkGray.100",
+     "themeData-resolvedRoles-canvasFrame.controlPanel.backgroundColor",
+     "themeData-resolvedRoles-checkbox.unchecked.default.backgroundColor"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#006EAF",
+    "rgb": [
+     0,
+     110,
+     175
+    ],
+    "hsl": [
+     202,
+     100,
+     34
+    ],
+    "oklch": "oklch(0.520 0.132 245.2)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 17,
+    "tokens": [
+     "themeData-resolvedRoles-banner.info.borderColor",
+     "themeData-resolvedRoles-basics.colors.primary.autodeskBlue.700",
+     "themeData-resolvedRoles-basics.colors.textLink.primary.againstLight",
+     "themeData-resolvedRoles-button.flat.iconColor"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#999999",
+    "rgb": [
+     153,
+     153,
+     153
+    ],
+    "hsl": [
+     0,
+     0,
+     60
+    ],
+    "oklch": "oklch(0.683 0.000 0.0)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 16,
+    "tokens": [
+     "themeData-resolvedRoles-basics.colors.icon.darkGray",
+     "themeData-resolvedRoles-basics.colors.primary.charcoal.500",
+     "themeData-resolvedRoles-button.outline.iconColor",
+     "themeData-resolvedRoles-button.segmented.iconColor"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#000000",
+    "rgb": [
+     0,
+     0,
+     0
+    ],
+    "hsl": [
+     0,
+     0,
+     0
+    ],
+    "oklch": "oklch(0.000 0.000 0.0)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 15,
+    "tokens": [
+     "themeData-resolvedRoles-badge.green.fontColor",
+     "themeData-resolvedRoles-badge.green.iconColor",
+     "themeData-resolvedRoles-badge.orange.fontColor",
+     "themeData-resolvedRoles-badge.orange.iconColor"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#EEEEEE",
+    "rgb": [
+     238,
+     238,
+     238
+    ],
+    "hsl": [
+     0,
+     0,
+     93
+    ],
+    "oklch": "oklch(0.949 0.000 0.0)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 14,
+    "tokens": [
+     "themeData-resolvedRoles-avatarBundle.default.backgroundColor",
+     "themeData-resolvedRoles-avatarBundle.hover.backgroundColor",
+     "themeData-resolvedRoles-avatarBundle.pressed.backgroundColor",
+     "themeData-resolvedRoles-basics.colors.primary.charcoal.100"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#DCDCDC",
+    "rgb": [
+     220,
+     220,
+     220
+    ],
+    "hsl": [
+     0,
+     0,
+     86
+    ],
+    "oklch": "oklch(0.894 0.000 0.0)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 11,
+    "tokens": [
+     "themeData-resolvedRoles-basics.colors.primary.charcoal.200",
+     "themeData-resolvedRoles-colorScheme.icon.hover",
+     "themeData-resolvedRoles-colorScheme.icon.pressed",
+     "themeData-resolvedRoles-iconButton.dynamic.hover.iconColor"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#666666",
+    "rgb": [
+     102,
+     102,
+     102
+    ],
+    "hsl": [
+     0,
+     0,
+     40
+    ],
+    "oklch": "oklch(0.510 0.000 0.0)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 10,
+    "tokens": [
+     "themeData-resolvedRoles-accordion.header.hover.indicatorColor",
+     "themeData-resolvedRoles-basics.colors.primary.charcoal.700",
+     "themeData-resolvedRoles-colorScheme.indicator.hover",
+     "themeData-resolvedRoles-dataVis.colors.gray.c.90"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#6DD2FF",
+    "rgb": [
+     109,
+     210,
+     255
+    ],
+    "hsl": [
+     198,
+     100,
+     71
+    ],
+    "oklch": "oklch(0.820 0.114 229.4)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 10,
+    "tokens": [
+     "themeData-resolvedRoles-basics.colors.textLink.primary.againstDark",
+     "themeData-resolvedRoles-button.flat.iconColor",
+     "themeData-resolvedRoles-button.flat.indicatorColor",
+     "themeData-resolvedRoles-button.flat.label.fontColor"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#D9D9D9",
+    "rgb": [
+     217,
+     217,
+     217
+    ],
+    "hsl": [
+     0,
+     0,
+     85
+    ],
+    "oklch": "oklch(0.885 0.000 0.0)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 8,
+    "tokens": [
+     "themeData-resolvedRoles-basics.colors.surface.lightGray.300",
+     "themeData-resolvedRoles-colorScheme.indicator.pressed",
+     "themeData-resolvedRoles-colorScheme.surface.level300",
+     "themeData-resolvedRoles-input.indicator.pressed"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#EB5555",
+    "rgb": [
+     235,
+     85,
+     85
+    ],
+    "hsl": [
+     0,
+     79,
+     63
+    ],
+    "oklch": "oklch(0.651 0.186 23.8)",
+    "family": "orange",
+    "temperature": "warm",
+    "uses": 7,
+    "tokens": [
+     "themeData-resolvedRoles-badge.red.backgroundColor",
+     "themeData-resolvedRoles-banner.error.borderColor",
+     "themeData-resolvedRoles-banner.error.iconField.backgroundColor",
+     "themeData-resolvedRoles-basics.colors.secondary.red.500"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#6AC0E7",
+    "rgb": [
+     106,
+     192,
+     231
+    ],
+    "hsl": [
+     199,
+     72,
+     66
+    ],
+    "oklch": "oklch(0.769 0.100 229.4)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 6,
+    "tokens": [
+     "themeData-resolvedRoles-basics.colors.primary.autodeskBlue.300",
+     "themeData-resolvedRoles-colorScheme.icon.on.hover",
+     "themeData-resolvedRoles-colorScheme.icon.on.pressed",
+     "themeData-resolvedRoles-iconButton.dynamic.on.hover.iconColor"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#CCCCCC",
+    "rgb": [
+     204,
+     204,
+     204
+    ],
+    "hsl": [
+     0,
+     0,
+     80
+    ],
+    "oklch": "oklch(0.845 0.000 0.0)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 6,
+    "tokens": [
+     "themeData-resolvedRoles-basics.colors.primary.charcoal.300",
+     "themeData-resolvedRoles-basics.colors.surface.lightGray.350",
+     "themeData-resolvedRoles-colorScheme.surface.level350",
+     "themeData-resolvedRoles-token.closeButton.iconColor"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#6A9728",
+    "rgb": [
+     106,
+     151,
+     40
+    ],
+    "hsl": [
+     84,
+     58,
+     37
+    ],
+    "oklch": "oklch(0.622 0.146 129.3)",
+    "family": "green",
+    "temperature": "cool",
+    "uses": 6,
+    "tokens": [
+     "themeData-resolvedRoles-badge.green.backgroundColor",
+     "themeData-resolvedRoles-banner.success.borderColor",
+     "themeData-resolvedRoles-banner.success.iconField.backgroundColor",
+     "themeData-resolvedRoles-basics.colors.secondary.green.600"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#DD2222",
+    "rgb": [
+     221,
+     34,
+     34
+    ],
+    "hsl": [
+     0,
+     73,
+     50
+    ],
+    "oklch": "oklch(0.576 0.219 27.6)",
+    "family": "orange",
+    "temperature": "warm",
+    "uses": 6,
+    "tokens": [
+     "themeData-resolvedRoles-badge.red.backgroundColor",
+     "themeData-resolvedRoles-banner.error.iconField.backgroundColor",
+     "themeData-resolvedRoles-basics.colors.secondary.red.600",
+     "themeData-resolvedRoles-colorScheme.status.error"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#FBB549",
+    "rgb": [
+     251,
+     181,
+     73
+    ],
+    "hsl": [
+     36,
+     96,
+     64
+    ],
+    "oklch": "oklch(0.820 0.145 74.6)",
+    "family": "yellow",
+    "temperature": "warm",
+    "uses": 6,
+    "tokens": [
+     "themeData-resolvedRoles-badge.yellow.backgroundColor",
+     "themeData-resolvedRoles-banner.warning.iconField.backgroundColor",
+     "themeData-resolvedRoles-basics.colors.secondary.yellowOrange.400",
+     "themeData-resolvedRoles-colorScheme.status.warning"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#FAA21B",
+    "rgb": [
+     250,
+     162,
+     27
+    ],
+    "hsl": [
+     36,
+     96,
+     54
+    ],
+    "oklch": "oklch(0.782 0.164 69.6)",
+    "family": "yellow",
+    "temperature": "warm",
+    "uses": 6,
+    "tokens": [
+     "themeData-resolvedRoles-badge.yellow.backgroundColor",
+     "themeData-resolvedRoles-banner.warning.iconField.backgroundColor",
+     "themeData-resolvedRoles-basics.colors.secondary.yellowOrange.500",
+     "themeData-resolvedRoles-colorScheme.status.warning"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#2A2A2A",
+    "rgb": [
+     42,
+     42,
+     42
+    ],
+    "hsl": [
+     0,
+     0,
+     16
+    ],
+    "oklch": "oklch(0.285 0.000 0.0)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 6,
+    "tokens": [
+     "themeData-resolvedRoles-basics.colors.surface.darkGray.300",
+     "themeData-resolvedRoles-colorScheme.surface.level300",
+     "themeData-resolvedRoles-panel.header.backgroundColor",
+     "themeData-resolvedRoles-panel.resize.backgroundColor"
+    ],
+    "themes": [
+     "dark"
+    ]
+   },
+   {
+    "hex": "#4D4D4D",
+    "rgb": [
+     77,
+     77,
+     77
+    ],
+    "hsl": [
+     0,
+     0,
+     30
+    ],
+    "oklch": "oklch(0.420 0.000 0.0)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 5,
+    "tokens": [
+     "themeData-resolvedRoles-avatarBundle.default.backgroundColor",
+     "themeData-resolvedRoles-avatarBundle.hover.backgroundColor",
+     "themeData-resolvedRoles-avatarBundle.pressed.backgroundColor",
+     "themeData-resolvedRoles-basics.colors.primary.charcoal.800"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#87B340",
+    "rgb": [
+     135,
+     179,
+     64
+    ],
+    "hsl": [
+     83,
+     47,
+     48
+    ],
+    "oklch": "oklch(0.712 0.151 127.7)",
+    "family": "green",
+    "temperature": "cool",
+    "uses": 5,
+    "tokens": [
+     "themeData-resolvedRoles-badge.green.backgroundColor",
+     "themeData-resolvedRoles-banner.success.iconField.backgroundColor",
+     "themeData-resolvedRoles-basics.colors.secondary.green.500",
+     "themeData-resolvedRoles-colorScheme.status.success"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#007FC6",
+    "rgb": [
+     0,
+     127,
+     198
+    ],
+    "hsl": [
+     202,
+     100,
+     39
+    ],
+    "oklch": "oklch(0.575 0.142 244.2)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 4,
+    "tokens": [
+     "themeData-resolvedRoles-basics.colors.primary.autodeskBlue.600",
+     "themeData-resolvedRoles-progress.ring.highlightColor1"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#E84396",
+    "rgb": [
+     232,
+     67,
+     150
+    ],
+    "hsl": [
+     330,
+     78,
+     59
+    ],
+    "oklch": "oklch(0.644 0.213 354.1)",
+    "family": "red",
+    "temperature": "warm",
+    "uses": 4,
+    "tokens": [
+     "themeData-resolvedRoles-basics.colors.tertiary.pink.600",
+     "themeData-resolvedRoles-colorScheme.opacity.mask"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#474747",
+    "rgb": [
+     71,
+     71,
+     71
+    ],
+    "hsl": [
+     0,
+     0,
+     28
+    ],
+    "oklch": "oklch(0.398 0.000 0.0)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 4,
+    "tokens": [
+     "themeData-resolvedRoles-basics.colors.surface.darkGray.200",
+     "themeData-resolvedRoles-colorScheme.surface.level200",
+     "themeData-resolvedRoles-tabs.canvas.tab.active.backgroundColor"
+    ],
+    "themes": [
+     "dark"
+    ]
+   },
+   {
+    "hex": "#373737",
+    "rgb": [
+     55,
+     55,
+     55
+    ],
+    "hsl": [
+     0,
+     0,
+     22
+    ],
+    "oklch": "oklch(0.337 0.000 0.0)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 4,
+    "tokens": [
+     "themeData-resolvedRoles-basics.colors.surface.darkGray.250",
+     "themeData-resolvedRoles-colorScheme.surface.level250",
+     "themeData-resolvedRoles-datePicker.cell.borderColor"
+    ],
+    "themes": [
+     "dark"
+    ]
+   },
+   {
+    "hex": "#202020",
+    "rgb": [
+     32,
+     32,
+     32
+    ],
+    "hsl": [
+     0,
+     0,
+     13
+    ],
+    "oklch": "oklch(0.244 0.000 0.0)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 4,
+    "tokens": [
+     "themeData-resolvedRoles-basics.colors.surface.darkGray.350",
+     "themeData-resolvedRoles-colorScheme.surface.level350",
+     "themeData-resolvedRoles-illustration.colors.outline"
+    ],
+    "themes": [
+     "dark"
+    ]
+   },
+   {
+    "hex": "#BC2B2B",
+    "rgb": [
+     188,
+     43,
+     43
+    ],
+    "hsl": [
+     0,
+     63,
+     45
+    ],
+    "oklch": "oklch(0.523 0.182 26.2)",
+    "family": "orange",
+    "temperature": "warm",
+    "uses": 4,
+    "tokens": [
+     "themeData-resolvedRoles-avatar.backgroundColor1",
+     "themeData-resolvedRoles-dataVis.colors.red.b.80"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#871616",
+    "rgb": [
+     135,
+     22,
+     22
+    ],
+    "hsl": [
+     0,
+     72,
+     31
+    ],
+    "oklch": "oklch(0.405 0.148 27.0)",
+    "family": "orange",
+    "temperature": "warm",
+    "uses": 4,
+    "tokens": [
+     "themeData-resolvedRoles-avatar.backgroundColor2",
+     "themeData-resolvedRoles-dataVis.colors.red.b.100"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#CE6D3C",
+    "rgb": [
+     206,
+     109,
+     60
+    ],
+    "hsl": [
+     20,
+     60,
+     52
+    ],
+    "oklch": "oklch(0.638 0.138 45.8)",
+    "family": "orange",
+    "temperature": "warm",
+    "uses": 4,
+    "tokens": [
+     "themeData-resolvedRoles-avatar.backgroundColor3",
+     "themeData-resolvedRoles-dataVis.colors.orange.a.70"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#527C29",
+    "rgb": [
+     82,
+     124,
+     41
+    ],
+    "hsl": [
+     90,
+     50,
+     32
+    ],
+    "oklch": "oklch(0.537 0.122 132.2)",
+    "family": "green",
+    "temperature": "cool",
+    "uses": 4,
+    "tokens": [
+     "themeData-resolvedRoles-avatar.backgroundColor4",
+     "themeData-resolvedRoles-dataVis.colors.yellowGreen.c.90"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#1D6328",
+    "rgb": [
+     29,
+     99,
+     40
+    ],
+    "hsl": [
+     129,
+     55,
+     25
+    ],
+    "oklch": "oklch(0.442 0.115 146.0)",
+    "family": "green",
+    "temperature": "cool",
+    "uses": 4,
+    "tokens": [
+     "themeData-resolvedRoles-avatar.backgroundColor5",
+     "themeData-resolvedRoles-dataVis.colors.blueGreen.a.100"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#298080",
+    "rgb": [
+     41,
+     128,
+     128
+    ],
+    "hsl": [
+     180,
+     51,
+     33
+    ],
+    "oklch": "oklch(0.550 0.081 195.1)",
+    "family": "teal",
+    "temperature": "cool",
+    "uses": 4,
+    "tokens": [
+     "themeData-resolvedRoles-avatar.backgroundColor6",
+     "themeData-resolvedRoles-dataVis.colors.cyan.c.80"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#23688A",
+    "rgb": [
+     35,
+     104,
+     138
+    ],
+    "hsl": [
+     200,
+     60,
+     34
+    ],
+    "oklch": "oklch(0.490 0.087 234.2)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 4,
+    "tokens": [
+     "themeData-resolvedRoles-avatar.backgroundColor7",
+     "themeData-resolvedRoles-dataVis.colors.blueCyan.b.90"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#3D6AC2",
+    "rgb": [
+     61,
+     106,
+     194
+    ],
+    "hsl": [
+     220,
+     52,
+     50
+    ],
+    "oklch": "oklch(0.538 0.146 262.2)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 4,
+    "tokens": [
+     "themeData-resolvedRoles-avatar.backgroundColor8",
+     "themeData-resolvedRoles-dataVis.colors.blue.a.70"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#163B84",
+    "rgb": [
+     22,
+     59,
+     132
+    ],
+    "hsl": [
+     220,
+     71,
+     30
+    ],
+    "oklch": "oklch(0.373 0.130 262.0)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 4,
+    "tokens": [
+     "themeData-resolvedRoles-avatar.backgroundColor9",
+     "themeData-resolvedRoles-dataVis.colors.blue.a.100"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#5B5BC2",
+    "rgb": [
+     91,
+     91,
+     194
+    ],
+    "hsl": [
+     240,
+     46,
+     56
+    ],
+    "oklch": "oklch(0.526 0.157 279.5)",
+    "family": "violet",
+    "temperature": "cool",
+    "uses": 4,
+    "tokens": [
+     "themeData-resolvedRoles-avatar.backgroundColor10",
+     "themeData-resolvedRoles-dataVis.colors.blue.c.70"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   }
+  ]
+ },
+ "typography": {
+  "families": [
+   {
+    "stack": "ArtifaktElement, sans-serif",
+    "primary": "ArtifaktElement",
+    "uses": 62,
+    "generic_fallback": true,
+    "arabic": false,
+    "mono": false
+   },
+   {
+    "stack": "'Source Code Pro', monospace",
+    "primary": "Source Code Pro",
+    "uses": 2,
+    "generic_fallback": true,
+    "arabic": false,
+    "mono": true
+   }
+  ],
+  "arabic_family": null,
+  "mono_family": "Source Code Pro",
+  "ui_family": "ArtifaktElement",
+  "sizes_px": [
+   11.0,
+   12.0,
+   14.0,
+   16.0,
+   20.0,
+   22.0,
+   24.0,
+   26.0,
+   28.0,
+   30.0
+  ],
+  "size_count": 10,
+  "body_px_nearest_16": 16.0,
+  "scale_ratio": 1.091,
+  "weights": [
+   400,
+   500,
+   600,
+   700
+  ],
+  "line_heights": [
+   1.25,
+   1.273,
+   1.286,
+   1.3,
+   1.333,
+   1.375,
+   1.4,
+   1.429,
+   1.5,
+   16.0,
+   18.0,
+   20.0
+  ],
+  "letter_spacing": []
+ },
+ "spacing": {
+  "values_px": [
+   2.0,
+   4.0,
+   8.0,
+   12.0,
+   16.0,
+   20.0,
+   24.0,
+   28.0,
+   32.0,
+   40.0,
+   44.0,
+   48.0,
+   56.0,
+   60.0,
+   64.0,
+   80.0,
+   88.0,
+   120.0
+  ],
+  "base_px": 4,
+  "on_4px_grid_pct": 94.4
+ },
+ "radius": {
+  "values_px": [
+   0.0,
+   2.0,
+   4.0
+  ],
+  "pill": true
+ },
+ "shadow": {
+  "count": 2,
+  "examples": [
+   "4px",
+   "16px"
+  ]
+ },
+ "motion": {
+  "durations_ms": [],
+  "easings": []
+ },
+ "breakpoints_px": [],
+ "media_query_widths_px": [],
+ "z_index": [],
+ "border_widths_px": [
+  1.0,
+  2.0,
+  4.0
+ ],
+ "signals": {}
+}

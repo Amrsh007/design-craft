@@ -1,0 +1,29 @@
+{
+ "id": "mit",
+ "url": "https://www.mit.edu/",
+ "confidence": "Verified",
+ "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
+ "retrieved_at": "2026-12-14 13:23 UTC",
+ "status": "ok",
+ "top_nav": [
+  "Education",
+  "Research",
+  "Innovation",
+  "Admissions + Aid",
+  "Campus Life",
+  "News",
+  "Alumni",
+  "About MIT",
+  "Lifelong Learning",
+  "Give"
+ ],
+ "sections": [
+  "Spotlight: Dec 14, 2026",
+  "Research and Education that Matter"
+ ],
+ "features": [
+  "footer sitemap"
+ ],
+ "language_options": [],
+ "note": "stored copy; search only partly shown (link and prompt, no clear input); map is a link only"
+}

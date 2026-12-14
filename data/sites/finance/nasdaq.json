@@ -1,0 +1,45 @@
+{
+ "id": "nasdaq",
+ "name": "Nasdaq",
+ "url": "https://www.nasdaq.com/",
+ "domain": "nasdaq.com",
+ "sector": "finance",
+ "subsector": "stock-exchange",
+ "country": "US",
+ "languages": [
+  "en"
+ ],
+ "platform": "web",
+ "patterns": [
+  "market-data",
+  "charts",
+  "data-tables",
+  "tickers"
+ ],
+ "selection": {
+  "rationale_en": "Market quotes, charts and tables for a stock exchange.",
+  "rationale_ar": "أسعار السوق والرسوم والجداول لبورصة أسهم.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.nasdaq.com/",
+    "label": "Official site"
+   }
+  ]
+ },
+ "design_system": null,
+ "analysis": {
+  "depth": "page-structure",
+  "date": "2026-12-14",
+  "measurement": null,
+  "unavailable": [
+   "tokens",
+   "components",
+   "motion",
+   "imagery",
+   "live-page-capture"
+  ],
+  "pages": "data/pages/nasdaq.json"
+ },
+ "metadata_confidence": "Inferred"
+}

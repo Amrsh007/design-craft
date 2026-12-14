@@ -1,0 +1,56 @@
+{
+ "id": "wise",
+ "name": "Wise",
+ "url": "https://wise.com/",
+ "domain": "wise.com",
+ "sector": "finance",
+ "subsector": "fintech-payments",
+ "country": "GB",
+ "languages": [
+  "en",
+  "multi"
+ ],
+ "platform": "web",
+ "patterns": [
+  "currency-converter",
+  "step-by-step-forms",
+  "pricing-transparency",
+  "mobile-first"
+ ],
+ "selection": {
+  "rationale_en": "Money transfer with a fee calculator up front, on the Neptune system.",
+  "rationale_ar": "تحويل أموال مع حاسبة رسوم في الواجهة على نظام Neptune.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://wise.com/",
+    "label": "Official site"
+   },
+   {
+    "url": "https://transferwise.github.io/neptune-web",
+    "label": "Design system"
+   }
+  ]
+ },
+ "design_system": {
+  "name": "Neptune",
+  "docs_url": "https://transferwise.github.io/neptune-web",
+  "packages": [
+   "@transferwise/neptune-css"
+  ],
+  "scope": "Wise Neptune design system CSS.",
+  "confidence": "Verified",
+  "evidence": "npm registry metadata (package exists; homepage field)"
+ },
+ "analysis": {
+  "depth": "measured",
+  "date": "2026-12-14",
+  "measurement": "data/measurements/wise.json",
+  "unavailable": [
+   "live-page-capture",
+   "imagery",
+   "page-structure"
+  ]
+ },
+ "metadata_confidence": "Inferred"
+}

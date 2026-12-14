@@ -1,0 +1,45 @@
+{
+ "id": "max-planck",
+ "name": "Max Planck Society",
+ "url": "https://www.mpg.de/",
+ "domain": "mpg.de",
+ "sector": "science",
+ "subsector": "research-institutes",
+ "country": "DE",
+ "languages": [
+  "de",
+  "en"
+ ],
+ "platform": "web",
+ "patterns": [
+  "institute-directory",
+  "research-news",
+  "science-storytelling"
+ ],
+ "selection": {
+  "rationale_en": "Directory of research institutes with research news.",
+  "rationale_ar": "دليل معاهد بحثية مع أخبار الأبحاث.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.mpg.de/",
+    "label": "Official site"
+   }
+  ]
+ },
+ "design_system": null,
+ "analysis": {
+  "depth": "page-structure",
+  "date": "2026-12-14",
+  "measurement": null,
+  "unavailable": [
+   "tokens",
+   "components",
+   "motion",
+   "imagery",
+   "live-page-capture"
+  ],
+  "pages": "data/pages/max-planck.json"
+ },
+ "metadata_confidence": "Inferred"
+}

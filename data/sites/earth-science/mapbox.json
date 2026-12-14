@@ -1,0 +1,54 @@
+{
+ "id": "mapbox",
+ "name": "Mapbox",
+ "url": "https://www.mapbox.com/",
+ "domain": "mapbox.com",
+ "sector": "earth-science",
+ "subsector": "maps-platform",
+ "country": "US",
+ "languages": [
+  "en"
+ ],
+ "platform": "web",
+ "patterns": [
+  "interactive-maps",
+  "documentation",
+  "code-blocks"
+ ],
+ "selection": {
+  "rationale_en": "Mapping platform; Assembly is its CSS framework.",
+  "rationale_ar": "منصة خرائط؛ Assembly هو إطار CSS الخاص بها.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.mapbox.com/",
+    "label": "Official site"
+   },
+   {
+    "url": "https://github.com/mapbox/assembly#readme",
+    "label": "Design system"
+   }
+  ]
+ },
+ "design_system": {
+  "name": "Assembly",
+  "docs_url": "https://github.com/mapbox/assembly#readme",
+  "packages": [
+   "@mapbox/assembly"
+  ],
+  "scope": "Mapbox Assembly CSS framework.",
+  "confidence": "Verified",
+  "evidence": "npm registry metadata (package exists; homepage field)"
+ },
+ "analysis": {
+  "depth": "measured",
+  "date": "2026-12-14",
+  "measurement": "data/measurements/mapbox.json",
+  "unavailable": [
+   "live-page-capture",
+   "imagery",
+   "page-structure"
+  ]
+ },
+ "metadata_confidence": "Inferred"
+}

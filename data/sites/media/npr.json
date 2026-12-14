@@ -1,0 +1,44 @@
+{
+ "id": "npr",
+ "name": "NPR",
+ "url": "https://www.npr.org/",
+ "domain": "npr.org",
+ "sector": "media",
+ "subsector": "public-radio-podcasts",
+ "country": "US",
+ "languages": [
+  "en"
+ ],
+ "platform": "web",
+ "patterns": [
+  "audio-player",
+  "podcast-directory",
+  "editorial-layout"
+ ],
+ "selection": {
+  "rationale_en": "Audio-first news: persistent player, podcast directory and stories.",
+  "rationale_ar": "أخبار صوتية أولاً: مشغل ثابت ودليل بودكاست وقصص.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.npr.org/",
+    "label": "Official site"
+   }
+  ]
+ },
+ "design_system": null,
+ "analysis": {
+  "depth": "page-structure",
+  "date": "2026-12-14",
+  "measurement": null,
+  "unavailable": [
+   "tokens",
+   "components",
+   "motion",
+   "imagery",
+   "live-page-capture"
+  ],
+  "pages": "data/pages/npr.json"
+ },
+ "metadata_confidence": "Inferred"
+}

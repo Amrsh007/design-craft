@@ -1,0 +1,32 @@
+{
+ "id": "usgs",
+ "url": "https://www.usgs.gov/",
+ "confidence": "Verified",
+ "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
+ "retrieved_at": "2026-12-12 04:19 UTC",
+ "status": "ok",
+ "top_nav": [
+  "Science",
+  "Products",
+  "News",
+  "Connect",
+  "About"
+ ],
+ "sections": [
+  "USGS Releases Data From Airborne Survey of Central and Weste",
+  "Could Gas Hydrates Help Meet Future Energy Needs? New Alaska",
+  "USGS Projects World Production Capacity for 8 Critical Miner",
+  "USGS Awards $1.7 Million to 26 States to Preserve Data for E",
+  "USGS Study Outlines Scope and Severity of Bat Fatalities at ",
+  "U.S. Geological Survey",
+  "Latest Earthquake and Volcano Notifications",
+  "Real-time Data",
+  "Maps",
+  "Research",
+  "Critical Minerals",
+  "National Park Passes"
+ ],
+ "features": [],
+ "language_options": [],
+ "note": "stored copy; footer has a Site Map link only; maps, videos and charts are links only"
+}

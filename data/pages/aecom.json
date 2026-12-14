@@ -1,0 +1,30 @@
+{
+ "id": "aecom",
+ "url": "https://aecom.com/",
+ "confidence": "Verified",
+ "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
+ "retrieved_at": "2026-12-14 16:14 UTC",
+ "status": "ok",
+ "top_nav": [
+  "About Us",
+  "Our Work",
+  "Insights",
+  "Careers",
+  "News",
+  "Investors",
+  "Locations"
+ ],
+ "sections": [
+  "AECOM Delivering a better world",
+  "AECOM is the trusted global infrastructure leader committed ",
+  "News",
+  "At AECOM, we’re driven by a common purpose to deliver a bett",
+  "Redefining airport design",
+  "Connecting with tomorrow’s talent"
+ ],
+ "features": [
+  "footer sitemap"
+ ],
+ "language_options": [],
+ "note": "stored copy; footer sitemap reported as a Site Map link; location prompt with country list, no language selector"
+}

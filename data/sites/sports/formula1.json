@@ -1,0 +1,46 @@
+{
+ "id": "formula1",
+ "name": "Formula 1",
+ "url": "https://www.formula1.com/",
+ "domain": "formula1.com",
+ "sector": "sports",
+ "subsector": "motorsport",
+ "country": "GB",
+ "languages": [
+  "en"
+ ],
+ "platform": "web",
+ "patterns": [
+  "live-timing",
+  "standings",
+  "editorial-layout",
+  "video-player",
+  "dark-ui"
+ ],
+ "selection": {
+  "rationale_en": "Race calendar, standings and timing presented with a strong editorial identity.",
+  "rationale_ar": "تقويم السباقات والترتيب والتوقيت بهوية تحريرية قوية.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.formula1.com/",
+    "label": "Official site"
+   }
+  ]
+ },
+ "design_system": null,
+ "analysis": {
+  "depth": "page-structure",
+  "date": "2026-12-14",
+  "measurement": null,
+  "unavailable": [
+   "tokens",
+   "components",
+   "motion",
+   "imagery",
+   "live-page-capture"
+  ],
+  "pages": "data/pages/formula1.json"
+ },
+ "metadata_confidence": "Inferred"
+}

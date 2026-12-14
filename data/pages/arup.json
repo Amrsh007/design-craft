@@ -1,0 +1,37 @@
+{
+ "id": "arup",
+ "url": "https://www.arup.com/",
+ "confidence": "Verified",
+ "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
+ "retrieved_at": "2026-12-13 20:43 UTC",
+ "status": "ok",
+ "top_nav": [
+  "Markets",
+  "Services",
+  "Projects",
+  "Insights",
+  "About",
+  "Careers",
+  "News",
+  "Contact"
+ ],
+ "sections": [
+  "Creating safe, resilient and regenerative places",
+  "Designing with nature from the start",
+  "Our work",
+  "Our people",
+  "Issues"
+ ],
+ "features": [
+  "language selector",
+  "video",
+  "footer sitemap"
+ ],
+ "language_options": [
+  "English",
+  "Deutsch",
+  "Français",
+  "Español"
+ ],
+ "note": "stored copy; region option English (United States) also listed"
+}

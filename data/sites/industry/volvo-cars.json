@@ -1,0 +1,57 @@
+{
+ "id": "volvo-cars",
+ "name": "Volvo Cars",
+ "url": "https://www.volvocars.com/",
+ "domain": "volvocars.com",
+ "sector": "industry",
+ "subsector": "automotive",
+ "country": "SE",
+ "languages": [
+  "en",
+  "sv",
+  "multi"
+ ],
+ "platform": "web",
+ "patterns": [
+  "product-hero",
+  "product-configurator",
+  "comparison-table",
+  "minimal"
+ ],
+ "selection": {
+  "rationale_en": "Calm Scandinavian product pages and model comparison.",
+  "rationale_ar": "صفحات منتجات اسكندنافية هادئة ومقارنة الطرازات.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.volvocars.com/",
+    "label": "Official site"
+   },
+   {
+    "url": "https://www.npmjs.com/package/@volvo-cars/css",
+    "label": "Design system"
+   }
+  ]
+ },
+ "design_system": {
+  "name": "Volvo Cars CSS",
+  "docs_url": "https://www.npmjs.com/package/@volvo-cars/css",
+  "packages": [
+   "@volvo-cars/css"
+  ],
+  "scope": "Volvo Cars' published CSS package.",
+  "confidence": "Verified",
+  "evidence": "npm registry metadata (package exists; homepage field)"
+ },
+ "analysis": {
+  "depth": "measured",
+  "date": "2026-12-14",
+  "measurement": "data/measurements/volvo-cars.json",
+  "unavailable": [
+   "live-page-capture",
+   "imagery",
+   "page-structure"
+  ]
+ },
+ "metadata_confidence": "Inferred"
+}

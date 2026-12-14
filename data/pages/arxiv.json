@@ -1,0 +1,30 @@
+{
+ "id": "arxiv",
+ "url": "https://arxiv.org/",
+ "confidence": "Verified",
+ "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
+ "retrieved_at": "2026-12-04 07:36 UTC",
+ "status": "ok",
+ "top_nav": [
+  "Search",
+  "Submit",
+  "Donate",
+  "Log in"
+ ],
+ "sections": [
+  "Physics",
+  "Mathematics",
+  "Computer Science",
+  "Quantitative Biology",
+  "Quantitative Finance",
+  "Statistics",
+  "Electrical Engineering and Systems Science",
+  "Economics",
+  "About arXiv"
+ ],
+ "features": [
+  "sign-in link"
+ ],
+ "language_options": [],
+ "note": "stored copy (2026-12-04); search is a link only; footer has a few links, not a full sitemap"
+}

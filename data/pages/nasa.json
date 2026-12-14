@@ -1,0 +1,36 @@
+{
+ "id": "nasa",
+ "url": "https://www.nasa.gov/",
+ "confidence": "Verified",
+ "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
+ "retrieved_at": "2026-12-13 10:22 UTC",
+ "status": "ok",
+ "top_nav": [
+  "Explore",
+  "News & Events",
+  "Multimedia",
+  "NASA+"
+ ],
+ "sections": [
+  "Suggested Searches",
+  "Featured",
+  "NASA's Perseverance Returns to Normal Radio Operations",
+  "Highlights",
+  "Working for America",
+  "Featured News",
+  "New Views of the Cosmos",
+  "Welcome to the Universe",
+  "Image Of The Day",
+  "More NASA Images",
+  "Explore the Universe from your Inbox",
+  "Soar with Dragonfly"
+ ],
+ "features": [
+  "search box",
+  "video",
+  "newsletter signup",
+  "footer sitemap"
+ ],
+ "language_options": [],
+ "note": "stored copy; NASA en Español link only, no selector; footer sitemap is a Sitemap link"
+}

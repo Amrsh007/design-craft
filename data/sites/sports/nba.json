@@ -1,0 +1,46 @@
+{
+ "id": "nba",
+ "name": "NBA",
+ "url": "https://www.nba.com/",
+ "domain": "nba.com",
+ "sector": "sports",
+ "subsector": "basketball-league",
+ "country": "US",
+ "languages": [
+  "en"
+ ],
+ "platform": "web",
+ "patterns": [
+  "live-scores",
+  "statistics-dashboard",
+  "data-tables",
+  "video-player",
+  "dark-ui"
+ ],
+ "selection": {
+  "rationale_en": "Live game centre with box scores and deep stat tables.",
+  "rationale_ar": "مركز مباريات مباشر مع ملخصات النقاط وجداول إحصاءات عميقة.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.nba.com/",
+    "label": "Official site"
+   }
+  ]
+ },
+ "design_system": null,
+ "analysis": {
+  "depth": "page-structure",
+  "date": "2026-12-14",
+  "measurement": null,
+  "unavailable": [
+   "tokens",
+   "components",
+   "motion",
+   "imagery",
+   "live-page-capture"
+  ],
+  "pages": "data/pages/nba.json"
+ },
+ "metadata_confidence": "Inferred"
+}

@@ -1,0 +1,55 @@
+{
+ "id": "hashicorp",
+ "name": "HashiCorp",
+ "url": "https://www.hashicorp.com/",
+ "domain": "hashicorp.com",
+ "sector": "technology",
+ "subsector": "cloud-infrastructure",
+ "country": "US",
+ "languages": [
+  "en"
+ ],
+ "platform": "web",
+ "patterns": [
+  "documentation",
+  "code-blocks",
+  "dashboard",
+  "dark-ui"
+ ],
+ "selection": {
+  "rationale_en": "Cloud infrastructure tools with the Helios design system.",
+  "rationale_ar": "أدوات البنية السحابية بنظام Helios.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.hashicorp.com/",
+    "label": "Official site"
+   },
+   {
+    "url": "https://helios.hashicorp.design/",
+    "label": "Design system"
+   }
+  ]
+ },
+ "design_system": {
+  "name": "Helios",
+  "docs_url": "https://helios.hashicorp.design/",
+  "packages": [
+   "@hashicorp/design-system-tokens"
+  ],
+  "scope": "HashiCorp Helios design system tokens.",
+  "confidence": "Verified",
+  "evidence": "npm registry metadata (package exists; homepage field)"
+ },
+ "analysis": {
+  "depth": "measured",
+  "date": "2026-12-14",
+  "measurement": "data/measurements/hashicorp.json",
+  "unavailable": [
+   "live-page-capture",
+   "imagery",
+   "page-structure"
+  ]
+ },
+ "metadata_confidence": "Inferred"
+}

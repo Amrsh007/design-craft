@@ -1,0 +1,44 @@
+{
+ "id": "aecom",
+ "name": "AECOM",
+ "url": "https://aecom.com/",
+ "domain": "aecom.com",
+ "sector": "engineering",
+ "subsector": "infrastructure-consultancy",
+ "country": "US",
+ "languages": [
+  "en"
+ ],
+ "platform": "web",
+ "patterns": [
+  "project-portfolio",
+  "service-directory",
+  "editorial-layout"
+ ],
+ "selection": {
+  "rationale_en": "Infrastructure consultancy: services, sectors and project case studies.",
+  "rationale_ar": "استشارات البنية التحتية: الخدمات والقطاعات ودراسات الحالة.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://aecom.com/",
+    "label": "Official site"
+   }
+  ]
+ },
+ "design_system": null,
+ "analysis": {
+  "depth": "page-structure",
+  "date": "2026-12-14",
+  "measurement": null,
+  "unavailable": [
+   "tokens",
+   "components",
+   "motion",
+   "imagery",
+   "live-page-capture"
+  ],
+  "pages": "data/pages/aecom.json"
+ },
+ "metadata_confidence": "Inferred"
+}

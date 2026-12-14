@@ -1,0 +1,45 @@
+{
+ "id": "wolfram-alpha",
+ "name": "Wolfram|Alpha",
+ "url": "https://www.wolframalpha.com/",
+ "domain": "wolframalpha.com",
+ "sector": "science",
+ "subsector": "computational-knowledge",
+ "country": "US",
+ "languages": [
+  "en"
+ ],
+ "platform": "web",
+ "patterns": [
+  "search",
+  "equations",
+  "interactive-graphs",
+  "result-pods"
+ ],
+ "selection": {
+  "rationale_en": "Computational answers: equations, plots and step-by-step results.",
+  "rationale_ar": "إجابات حسابية: معادلات ورسوم وحلول خطوة بخطوة.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.wolframalpha.com/",
+    "label": "Official site"
+   }
+  ]
+ },
+ "design_system": null,
+ "analysis": {
+  "depth": "page-structure",
+  "date": "2026-12-14",
+  "measurement": null,
+  "unavailable": [
+   "tokens",
+   "components",
+   "motion",
+   "imagery",
+   "live-page-capture"
+  ],
+  "pages": "data/pages/wolfram-alpha.json"
+ },
+ "metadata_confidence": "Inferred"
+}

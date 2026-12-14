@@ -1,0 +1,45 @@
+{
+ "id": "revolut",
+ "name": "Revolut",
+ "url": "https://www.revolut.com/",
+ "domain": "revolut.com",
+ "sector": "finance",
+ "subsector": "fintech-banking",
+ "country": "GB",
+ "languages": [
+  "en",
+  "multi"
+ ],
+ "platform": "web",
+ "patterns": [
+  "product-hero",
+  "mobile-first",
+  "pricing-table"
+ ],
+ "selection": {
+  "rationale_en": "Mobile-first banking with plan comparison pages.",
+  "rationale_ar": "خدمات مصرفية للجوال أولاً مع صفحات مقارنة الخطط.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.revolut.com/",
+    "label": "Official site"
+   }
+  ]
+ },
+ "design_system": null,
+ "analysis": {
+  "depth": "page-structure",
+  "date": "2026-12-14",
+  "measurement": null,
+  "unavailable": [
+   "tokens",
+   "components",
+   "motion",
+   "imagery",
+   "live-page-capture"
+  ],
+  "pages": "data/pages/revolut.json"
+ },
+ "metadata_confidence": "Inferred"
+}

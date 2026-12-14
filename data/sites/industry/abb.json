@@ -1,0 +1,46 @@
+{
+ "id": "abb",
+ "name": "ABB",
+ "url": "https://new.abb.com/",
+ "domain": "new.abb.com",
+ "sector": "industry",
+ "subsector": "robotics-automation",
+ "country": "CH",
+ "languages": [
+  "en",
+  "multi"
+ ],
+ "platform": "web",
+ "patterns": [
+  "product-catalog",
+  "technical-specs",
+  "regional-selector",
+  "filters"
+ ],
+ "selection": {
+  "rationale_en": "Robotics and electrification catalogue with deep product filtering.",
+  "rationale_ar": "كتالوج الروبوتات والكهرباء مع تصفية عميقة للمنتجات.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://new.abb.com/",
+    "label": "Official site"
+   }
+  ]
+ },
+ "design_system": null,
+ "analysis": {
+  "depth": "page-structure",
+  "date": "2026-12-14",
+  "measurement": null,
+  "unavailable": [
+   "tokens",
+   "components",
+   "motion",
+   "imagery",
+   "live-page-capture"
+  ],
+  "pages": "data/pages/abb.json"
+ },
+ "metadata_confidence": "Inferred"
+}

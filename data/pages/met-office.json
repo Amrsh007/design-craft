@@ -1,0 +1,33 @@
+{
+ "id": "met-office",
+ "url": "https://www.metoffice.gov.uk/",
+ "confidence": "Verified",
+ "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
+ "retrieved_at": "2026-12-14 17:35 UTC",
+ "status": "ok",
+ "top_nav": [
+  "Weather & climate",
+  "Research programmes",
+  "Services",
+  "About us",
+  "Careers"
+ ],
+ "sections": [
+  "Find a forecast",
+  "UK weather",
+  "Daily video forecast",
+  "United Kingdom weather map",
+  "UK 5 day weather forecast",
+  "UK long range weather forecast",
+  "Top UK forecasts",
+  "World forecasts",
+  "How likely are you to recommend our website to someone?"
+ ],
+ "features": [
+  "search box",
+  "map",
+  "footer sitemap"
+ ],
+ "language_options": [],
+ "note": "stored copy; video heading and link only, no player seen"
+}

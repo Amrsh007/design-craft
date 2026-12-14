@@ -1,0 +1,45 @@
+{
+ "id": "arxiv",
+ "name": "arXiv",
+ "url": "https://arxiv.org/",
+ "domain": "arxiv.org",
+ "sector": "science",
+ "subsector": "preprint-repository",
+ "country": "US",
+ "languages": [
+  "en"
+ ],
+ "platform": "web",
+ "patterns": [
+  "research-papers",
+  "listings",
+  "search",
+  "minimal"
+ ],
+ "selection": {
+  "rationale_en": "Very lean listing and abstract pages for physics and maths preprints.",
+  "rationale_ar": "صفحات قوائم وملخصات بسيطة جداً لأبحاث الفيزياء والرياضيات.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://arxiv.org/",
+    "label": "Official site"
+   }
+  ]
+ },
+ "design_system": null,
+ "analysis": {
+  "depth": "page-structure",
+  "date": "2026-12-14",
+  "measurement": null,
+  "unavailable": [
+   "tokens",
+   "components",
+   "motion",
+   "imagery",
+   "live-page-capture"
+  ],
+  "pages": "data/pages/arxiv.json"
+ },
+ "metadata_confidence": "Inferred"
+}

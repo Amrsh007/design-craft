@@ -1,0 +1,56 @@
+{
+ "id": "khan-academy",
+ "name": "Khan Academy",
+ "url": "https://www.khanacademy.org/",
+ "domain": "khanacademy.org",
+ "sector": "education",
+ "subsector": "e-learning",
+ "country": "US",
+ "languages": [
+  "en",
+  "multi",
+  "ar"
+ ],
+ "platform": "web",
+ "patterns": [
+  "learning-player",
+  "progress-tracking",
+  "exercises"
+ ],
+ "selection": {
+  "rationale_en": "Free learning with exercises and progress; Wonder Blocks tokens.",
+  "rationale_ar": "تعلم مجاني بالتمارين وتتبع التقدم؛ رموز Wonder Blocks.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.khanacademy.org/",
+    "label": "Official site"
+   },
+   {
+    "url": "https://github.com/Khan/wonder-blocks#readme",
+    "label": "Design system"
+   }
+  ]
+ },
+ "design_system": {
+  "name": "Wonder Blocks",
+  "docs_url": "https://github.com/Khan/wonder-blocks#readme",
+  "packages": [
+   "@khanacademy/wonder-blocks-tokens"
+  ],
+  "scope": "Khan Academy Wonder Blocks tokens.",
+  "confidence": "Verified",
+  "evidence": "npm registry metadata (package exists; homepage field)"
+ },
+ "analysis": {
+  "depth": "measured",
+  "date": "2026-12-14",
+  "measurement": "data/measurements/khan-academy.json",
+  "unavailable": [
+   "live-page-capture",
+   "imagery",
+   "page-structure"
+  ]
+ },
+ "metadata_confidence": "Inferred"
+}

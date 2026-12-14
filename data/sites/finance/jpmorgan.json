@@ -1,0 +1,55 @@
+{
+ "id": "jpmorgan",
+ "name": "J.P. Morgan",
+ "url": "https://www.jpmorgan.com/",
+ "domain": "jpmorgan.com",
+ "sector": "finance",
+ "subsector": "investment-banking",
+ "country": "US",
+ "languages": [
+  "en"
+ ],
+ "platform": "web",
+ "patterns": [
+  "data-tables",
+  "dashboard",
+  "high-density",
+  "charts"
+ ],
+ "selection": {
+  "rationale_en": "Salt is J.P. Morgan's open design system for dense financial applications.",
+  "rationale_ar": "Salt هو نظام J.P. Morgan المفتوح لتطبيقات مالية كثيفة.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.jpmorgan.com/",
+    "label": "Official site"
+   },
+   {
+    "url": "https://www.saltdesignsystem.com/",
+    "label": "Design system"
+   }
+  ]
+ },
+ "design_system": {
+  "name": "Salt",
+  "docs_url": "https://www.saltdesignsystem.com/",
+  "packages": [
+   "@salt-ds/theme"
+  ],
+  "scope": "Salt design system from J.P. Morgan Chase, mainly for its business applications.",
+  "confidence": "Verified",
+  "evidence": "npm registry metadata (package exists; homepage field)"
+ },
+ "analysis": {
+  "depth": "measured",
+  "date": "2026-12-14",
+  "measurement": "data/measurements/jpmorgan.json",
+  "unavailable": [
+   "live-page-capture",
+   "imagery",
+   "page-structure"
+  ]
+ },
+ "metadata_confidence": "Inferred"
+}

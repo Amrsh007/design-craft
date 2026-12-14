@@ -1,0 +1,45 @@
+{
+ "id": "rijksmuseum",
+ "url": "https://www.rijksmuseum.nl/",
+ "confidence": "Verified",
+ "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
+ "retrieved_at": "2026-12-14 18:55 UTC",
+ "status": "ok",
+ "top_nav": [
+  "Bezoek en tickets",
+  "Agenda en activiteiten",
+  "Collectie",
+  "Stories",
+  "Podcast",
+  "Steun ons",
+  "Giftshop",
+  "Onderzoek"
+ ],
+ "sections": [
+  "Cookiegebruik",
+  "Ontdek de collectie",
+  "Bezoekersinformatie"
+ ],
+ "features": [
+  "language selector",
+  "sign-in link",
+  "newsletter signup",
+  "cookie banner",
+  "footer sitemap"
+ ],
+ "language_options": [
+  "Nederlands",
+  "English",
+  "Besucherinformationen",
+  "Service visiteur",
+  "Informacion para los visitantes",
+  "Informazioni per i visitatori",
+  "Informashon pa bishita",
+  "Ziyaretçi bilgileri",
+  "Информация для посетителей",
+  "訪問者のための情報",
+  "荷兰国立博物馆",
+  "Музей рембрандта, вермера і ван гога"
+ ],
+ "note": "live fetch, no retrieved_at in note (time of fetch used); newsletter is a link only; search is a link only; language list copied as returned (mixes language names and visitor-info labels)"
+}

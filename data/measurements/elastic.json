@@ -1,0 +1,1296 @@
+{
+ "id": "elastic",
+ "confidence": "Measured",
+ "measured_at": "2026-12-14",
+ "method": "Downloaded the exact package version from the npm registry, checked its sha512 integrity, read the listed token files as text (never run), resolved references and computed every value. Colour roles are read from token names, so they are Inferred.",
+ "sources": [
+  {
+   "package": "@elastic/eui-theme-borealis",
+   "version": "8.4.0",
+   "integrity": "sha512-6PWQxV0dhZBOvrIikomPBRcrJ0+f7m6GnKyAT/77qMij8m84pNofuz3QERgkMVVfGlAKdzTCn4dy6zUl5uSG4Q==",
+   "tarball": "https://registry.npmjs.org/@elastic/eui-theme-borealis/-/eui-theme-borealis-8.4.0.tgz",
+   "license": "SEE LICENSE IN LICENSE.txt",
+   "homepage": "https://github.com/elastic/eui#readme",
+   "files": [
+    "package/lib/eui_theme_borealis_dark.json",
+    "package/lib/eui_theme_borealis_light.json"
+   ]
+  }
+ ],
+ "counts": {
+  "tokens": 844,
+  "border-width": 8,
+  "breakpoint": 12,
+  "color": 497,
+  "duration": 0,
+  "easing": 0,
+  "font-family": 4,
+  "font-size": 26,
+  "font-weight": 26,
+  "letter-spacing": 12,
+  "line-height": 16,
+  "radius": 28,
+  "shadow": 36,
+  "spacing": 32,
+  "z-index": 0
+ },
+ "color": {
+  "unique": 122,
+  "token_count": 497,
+  "neutrals": 16,
+  "chromatic": 106,
+  "families": {
+   "blue": 39,
+   "orange": 16,
+   "neutral": 16,
+   "teal": 15,
+   "red": 12,
+   "violet": 12,
+   "yellow": 10,
+   "green": 2
+  },
+  "temperature": {
+   "cool": 68,
+   "warm": 38,
+   "neutral": 16
+  },
+  "lightness_quartiles": [
+   0.351,
+   0.574,
+   0.882
+  ],
+  "chroma_quartiles": [
+   0.042,
+   0.066,
+   0.119
+  ],
+  "harmony": "triadic",
+  "harmony_confidence": "Inferred",
+  "roles": {
+   "background": {
+    "hex": "#ECF1F9",
+    "token": "euiPageBackgroundColor",
+    "confidence": "Inferred"
+   },
+   "text": {
+    "hex": "#384861",
+    "token": "euiTextColor",
+    "confidence": "Inferred"
+   },
+   "border": {
+    "hex": "#E3E8F2",
+    "token": "euiBorderColor",
+    "confidence": "Inferred"
+   },
+   "accent": {
+    "hex": "#0B64DD",
+    "token": "euiLinkColor",
+    "confidence": "Inferred"
+   },
+   "success": {
+    "hex": "#008A5E",
+    "token": "euiColorSuccess",
+    "confidence": "Inferred"
+   },
+   "warning": {
+    "hex": "#FACB3D",
+    "token": "euiColorWarning",
+    "confidence": "Inferred"
+   },
+   "danger": {
+    "hex": "#C61E25",
+    "token": "euiColorDanger",
+    "confidence": "Inferred"
+   }
+  },
+  "role_notes": [],
+  "contrast": {
+   "text_on_background": {
+    "ratio": 8.17,
+    "wcag": "AAA"
+   },
+   "accent_on_background": {
+    "ratio": 4.77,
+    "wcag": "AA"
+   }
+  },
+  "semantic_present": [
+   "danger",
+   "success",
+   "warning"
+  ],
+  "dark_theme_tokens": 252,
+  "palette": [
+   {
+    "hex": "#61A2FF",
+    "rgb": [
+     97,
+     162,
+     255
+    ],
+    "hsl": [
+     215,
+     100,
+     69
+    ],
+    "oklch": "oklch(0.710 0.152 257.5)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 21,
+    "tokens": [
+     "euiButtonTypes-primary",
+     "euiColorBackgroundFilledPrimary",
+     "euiColorBorderStrongPrimary",
+     "euiColorPrimary"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#F6726A",
+    "rgb": [
+     246,
+     114,
+     106
+    ],
+    "hsl": [
+     3,
+     89,
+     69
+    ],
+    "oklch": "oklch(0.708 0.164 25.6)",
+    "family": "orange",
+    "temperature": "warm",
+    "uses": 19,
+    "tokens": [
+     "euiButtonTypes-danger",
+     "euiColorBackgroundFilledDanger",
+     "euiColorBorderStrongDanger",
+     "euiColorDanger"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#FCD883",
+    "rgb": [
+     252,
+     216,
+     131
+    ],
+    "hsl": [
+     42,
+     95,
+     75
+    ],
+    "oklch": "oklch(0.895 0.112 87.2)",
+    "family": "yellow",
+    "temperature": "warm",
+    "uses": 16,
+    "tokens": [
+     "euiColorBorderBaseWarning",
+     "euiColorSeverityWarning",
+     "euiColorTextWarning",
+     "euiColorVis9"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#EE72A6",
+    "rgb": [
+     238,
+     114,
+     166
+    ],
+    "hsl": [
+     335,
+     78,
+     69
+    ],
+    "oklch": "oklch(0.712 0.162 355.6)",
+    "family": "red",
+    "temperature": "warm",
+    "uses": 15,
+    "tokens": [
+     "euiButtonTypes-accent",
+     "euiColorAccent",
+     "euiColorAccentText",
+     "euiColorBackgroundFilledAccent"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#00BDA0",
+    "rgb": [
+     0,
+     189,
+     160
+    ],
+    "hsl": [
+     171,
+     100,
+     37
+    ],
+    "oklch": "oklch(0.713 0.133 176.4)",
+    "family": "teal",
+    "temperature": "cool",
+    "uses": 14,
+    "tokens": [
+     "euiButtonTypes-accentSecondary",
+     "euiColorAccentSecondary",
+     "euiColorBackgroundFilledAccentSecondary",
+     "euiColorBorderStrongAccentSecondary"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#FFC9C2",
+    "rgb": [
+     255,
+     201,
+     194
+    ],
+    "hsl": [
+     7,
+     100,
+     88
+    ],
+    "oklch": "oklch(0.882 0.063 26.9)",
+    "family": "orange",
+    "temperature": "warm",
+    "uses": 12,
+    "tokens": [
+     "euiColorBorderBaseDanger",
+     "euiColorVis7",
+     "euiColorVis7_behindText",
+     "euiColorVisDanger1"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#CAD3E2",
+    "rgb": [
+     202,
+     211,
+     226
+    ],
+    "hsl": [
+     218,
+     29,
+     84
+    ],
+    "oklch": "oklch(0.865 0.023 260.7)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 12,
+    "tokens": [
+     "euiColorBackgroundBaseFormsControlDisabled",
+     "euiColorBorderBaseDisabled",
+     "euiColorBorderBasePlain",
+     "euiColorChartLines"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#FFFFFF",
+    "rgb": [
+     255,
+     255,
+     255
+    ],
+    "hsl": [
+     0,
+     0,
+     100
+    ],
+    "oklch": "oklch(1.000 0.000 0.0)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 12,
+    "tokens": [
+     "euiButtonTypes-ghost",
+     "euiColorBackgroundBasePlain",
+     "euiColorEmptyShade",
+     "euiColorFullShade"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#EAAE01",
+    "rgb": [
+     234,
+     174,
+     1
+    ],
+    "hsl": [
+     45,
+     99,
+     46
+    ],
+    "oklch": "oklch(0.785 0.161 83.5)",
+    "family": "yellow",
+    "temperature": "warm",
+    "uses": 11,
+    "tokens": [
+     "euiColorVis8",
+     "euiColorVis8_behindText",
+     "euiColorVisComplementary1",
+     "euiColorVisText8"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#24C292",
+    "rgb": [
+     36,
+     194,
+     146
+    ],
+    "hsl": [
+     162,
+     69,
+     45
+    ],
+    "oklch": "oklch(0.725 0.143 166.3)",
+    "family": "teal",
+    "temperature": "cool",
+    "uses": 10,
+    "tokens": [
+     "euiButtonTypes-success",
+     "euiColorBackgroundFilledSuccess",
+     "euiColorBorderStrongSuccess",
+     "euiColorSeveritySuccess"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#93F0D9",
+    "rgb": [
+     147,
+     240,
+     217
+    ],
+    "hsl": [
+     165,
+     76,
+     76
+    ],
+    "oklch": "oklch(0.891 0.095 176.4)",
+    "family": "teal",
+    "temperature": "cool",
+    "uses": 10,
+    "tokens": [
+     "euiColorBorderBaseAccentSecondary",
+     "euiColorVis1",
+     "euiColorVis1_behindText",
+     "euiColorVisText1"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#FFC7DB",
+    "rgb": [
+     255,
+     199,
+     219
+    ],
+    "hsl": [
+     339,
+     100,
+     89
+    ],
+    "oklch": "oklch(0.885 0.068 355.3)",
+    "family": "red",
+    "temperature": "warm",
+    "uses": 10,
+    "tokens": [
+     "euiColorBorderBaseAccent",
+     "euiColorVis5",
+     "euiColorVis5_behindText",
+     "euiColorVisText5"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#B386F9",
+    "rgb": [
+     179,
+     134,
+     249
+    ],
+    "hsl": [
+     263,
+     91,
+     75
+    ],
+    "oklch": "oklch(0.711 0.167 300.3)",
+    "family": "violet",
+    "temperature": "cool",
+    "uses": 10,
+    "tokens": [
+     "euiColorBorderStrongAssistance",
+     "euiColorVis10",
+     "euiColorVis10_behindText",
+     "euiColorVisText10"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#E2D3FE",
+    "rgb": [
+     226,
+     211,
+     254
+    ],
+    "hsl": [
+     261,
+     96,
+     91
+    ],
+    "oklch": "oklch(0.893 0.060 301.1)",
+    "family": "violet",
+    "temperature": "cool",
+    "uses": 10,
+    "tokens": [
+     "euiColorBorderBaseAssistance",
+     "euiColorVis11",
+     "euiColorVis11_behindText",
+     "euiColorVisText11"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#E3E8F2",
+    "rgb": [
+     227,
+     232,
+     242
+    ],
+    "hsl": [
+     220,
+     37,
+     92
+    ],
+    "oklch": "oklch(0.930 0.015 264.5)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 10,
+    "tokens": [
+     "euiBorderColor",
+     "euiColorBackgroundLightText",
+     "euiColorBorderBaseSubdued",
+     "euiColorDisabled"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#ECF1F9",
+    "rgb": [
+     236,
+     241,
+     249
+    ],
+    "hsl": [
+     217,
+     52,
+     95
+    ],
+    "oklch": "oklch(0.957 0.012 259.8)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 10,
+    "tokens": [
+     "euiButtonColorDisabled",
+     "euiButtonColorGhostDisabled",
+     "euiColorBackgroundBaseDisabled",
+     "euiColorBackgroundBaseFormsPrepend"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#07101F",
+    "rgb": [
+     7,
+     16,
+     31
+    ],
+    "hsl": [
+     218,
+     63,
+     7
+    ],
+    "oklch": "oklch(0.173 0.034 259.5)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 9,
+    "tokens": [
+     "euiButtonTypes-ghost",
+     "euiColorBackgroundBaseRecessed",
+     "euiColorFullShade",
+     "euiColorPlainDark"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#8E9FBC",
+    "rgb": [
+     142,
+     159,
+     188
+    ],
+    "hsl": [
+     218,
+     26,
+     65
+    ],
+    "oklch": "oklch(0.699 0.047 261.1)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 9,
+    "tokens": [
+     "euiButtonTypes-text",
+     "euiColorBackgroundFilledText",
+     "euiColorBorderInteractiveFormsHoverProminent",
+     "euiColorBorderStrongText"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#111C2C",
+    "rgb": [
+     17,
+     28,
+     44
+    ],
+    "hsl": [
+     216,
+     44,
+     12
+    ],
+    "oklch": "oklch(0.225 0.035 257.7)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 9,
+    "tokens": [
+     "euiColorBackgroundBasePlain",
+     "euiColorEmptyShade",
+     "euiColorTextHeading",
+     "euiFormBackgroundColor"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#BFDBFF",
+    "rgb": [
+     191,
+     219,
+     255
+    ],
+    "hsl": [
+     214,
+     100,
+     87
+    ],
+    "oklch": "oklch(0.883 0.058 254.8)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 9,
+    "tokens": [
+     "euiColorBorderBasePrimary",
+     "euiColorVis3",
+     "euiColorVis3_behindText",
+     "euiColorVisText3"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#5A6D8C",
+    "rgb": [
+     90,
+     109,
+     140
+    ],
+    "hsl": [
+     217,
+     22,
+     45
+    ],
+    "oklch": "oklch(0.532 0.054 260.1)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 9,
+    "tokens": [
+     "euiButtonTypes-text",
+     "euiColorBackgroundFilledText",
+     "euiColorBorderInteractiveFormsHoverPlain",
+     "euiColorBorderStrongText"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#2B394F",
+    "rgb": [
+     43,
+     57,
+     79
+    ],
+    "hsl": [
+     217,
+     30,
+     24
+    ],
+    "oklch": "oklch(0.342 0.043 259.3)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 8,
+    "tokens": [
+     "euiBorderColor",
+     "euiColorBackgroundBaseFormsControlDisabled",
+     "euiColorBackgroundLightText",
+     "euiColorBorderBaseFloating"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#1D2A3E",
+    "rgb": [
+     29,
+     42,
+     62
+    ],
+    "hsl": [
+     216,
+     36,
+     18
+    ],
+    "oklch": "oklch(0.283 0.041 258.8)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 8,
+    "tokens": [
+     "euiButtonColorDisabled",
+     "euiButtonColorGhostDisabled",
+     "euiColorBackgroundBaseDisabled",
+     "euiColorDisabled"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#FACB3D",
+    "rgb": [
+     250,
+     203,
+     61
+    ],
+    "hsl": [
+     45,
+     95,
+     61
+    ],
+    "oklch": "oklch(0.860 0.158 89.5)",
+    "family": "yellow",
+    "temperature": "warm",
+    "uses": 7,
+    "tokens": [
+     "euiButtonTypes-warning",
+     "euiColorBackgroundFilledWarning",
+     "euiColorBorderStrongWarning",
+     "euiColorWarning"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#F6F9FC",
+    "rgb": [
+     246,
+     249,
+     252
+    ],
+    "hsl": [
+     210,
+     50,
+     98
+    ],
+    "oklch": "oklch(0.981 0.005 247.9)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 7,
+    "tokens": [
+     "euiColorBackgroundBaseHighlighted",
+     "euiColorBackgroundBaseRecessed",
+     "euiColorBackgroundBaseSubdued",
+     "euiColorChartBand"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#243147",
+    "rgb": [
+     36,
+     49,
+     71
+    ],
+    "hsl": [
+     218,
+     33,
+     21
+    ],
+    "oklch": "oklch(0.312 0.044 260.6)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 6,
+    "tokens": [
+     "euiColorBackgroundBaseFormsPrepend",
+     "euiColorChartBand",
+     "euiColorLightShade",
+     "euiFocusBackgroundColor"
+    ],
+    "themes": [
+     "dark"
+    ]
+   },
+   {
+    "hex": "#485975",
+    "rgb": [
+     72,
+     89,
+     117
+    ],
+    "hsl": [
+     217,
+     24,
+     37
+    ],
+    "oklch": "oklch(0.461 0.051 260.2)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 6,
+    "tokens": [
+     "euiColorBorderBaseDisabled",
+     "euiColorBorderBasePlain",
+     "euiFormBorderColor",
+     "euiFormBorderDisabledColor"
+    ],
+    "themes": [
+     "dark"
+    ]
+   },
+   {
+    "hex": "#F1F6FF",
+    "rgb": [
+     241,
+     246,
+     255
+    ],
+    "hsl": [
+     219,
+     100,
+     97
+    ],
+    "oklch": "oklch(0.972 0.013 262.4)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 6,
+    "tokens": [
+     "euiColorBackgroundBaseInteractiveSelect",
+     "euiColorBackgroundBasePrimary",
+     "euiColorHighlight",
+     "euiColorVisCool0"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#0B64DD",
+    "rgb": [
+     11,
+     100,
+     221
+    ],
+    "hsl": [
+     215,
+     91,
+     45
+    ],
+    "oklch": "oklch(0.532 0.200 259.1)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 6,
+    "tokens": [
+     "euiButtonTypes-primary",
+     "euiColorBackgroundFilledPrimary",
+     "euiColorBorderStrongPrimary",
+     "euiColorPrimary"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#6A7FA0",
+    "rgb": [
+     106,
+     127,
+     160
+    ],
+    "hsl": [
+     217,
+     22,
+     52
+    ],
+    "oklch": "oklch(0.592 0.056 259.3)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 5,
+    "tokens": [
+     "euiButtonColorDisabledText",
+     "euiColorBorderBaseProminent",
+     "euiColorDisabledText",
+     "euiColorTextDisabled"
+    ],
+    "themes": [
+     "dark"
+    ]
+   },
+   {
+    "hex": "#FF995E",
+    "rgb": [
+     255,
+     153,
+     94
+    ],
+    "hsl": [
+     22,
+     100,
+     68
+    ],
+    "oklch": "oklch(0.778 0.143 49.5)",
+    "family": "orange",
+    "temperature": "warm",
+    "uses": 5,
+    "tokens": [
+     "euiButtonTypes-risk",
+     "euiColorBackgroundFilledRisk",
+     "euiColorSeverityRisk",
+     "euiColorTextRisk"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#798EAF",
+    "rgb": [
+     121,
+     142,
+     175
+    ],
+    "hsl": [
+     217,
+     25,
+     58
+    ],
+    "oklch": "oklch(0.642 0.055 259.3)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 5,
+    "tokens": [
+     "euiButtonColorDisabledText",
+     "euiColorBorderInteractiveFormsHoverProminent",
+     "euiColorDisabledText",
+     "euiColorTextDisabled"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#FFF3F1",
+    "rgb": [
+     255,
+     243,
+     241
+    ],
+    "hsl": [
+     9,
+     100,
+     97
+    ],
+    "oklch": "oklch(0.973 0.013 28.9)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 4,
+    "tokens": [
+     "euiColorBackgroundBaseDanger",
+     "euiColorVisWarm0",
+     "euiPanelBackgroundColorModifiers-danger"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#1750BA",
+    "rgb": [
+     23,
+     80,
+     186
+    ],
+    "hsl": [
+     219,
+     78,
+     41
+    ],
+    "oklch": "oklch(0.464 0.177 261.5)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 4,
+    "tokens": [
+     "euiColorHighlight",
+     "euiColorPrimaryText",
+     "euiColorTextPrimary",
+     "euiFocusRingColor"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#BC1E70",
+    "rgb": [
+     188,
+     30,
+     112
+    ],
+    "hsl": [
+     329,
+     72,
+     43
+    ],
+    "oklch": "oklch(0.530 0.200 355.8)",
+    "family": "red",
+    "temperature": "warm",
+    "uses": 4,
+    "tokens": [
+     "euiButtonTypes-accent",
+     "euiColorAccent",
+     "euiColorBackgroundFilledAccent",
+     "euiColorBorderStrongAccent"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#00806B",
+    "rgb": [
+     0,
+     128,
+     107
+    ],
+    "hsl": [
+     170,
+     100,
+     25
+    ],
+    "oklch": "oklch(0.536 0.100 175.8)",
+    "family": "teal",
+    "temperature": "cool",
+    "uses": 4,
+    "tokens": [
+     "euiButtonTypes-accentSecondary",
+     "euiColorAccentSecondary",
+     "euiColorBackgroundFilledAccentSecondary",
+     "euiColorBorderStrongAccentSecondary"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#008A5E",
+    "rgb": [
+     0,
+     138,
+     94
+    ],
+    "hsl": [
+     161,
+     100,
+     27
+    ],
+    "oklch": "oklch(0.560 0.123 162.2)",
+    "family": "green",
+    "temperature": "cool",
+    "uses": 4,
+    "tokens": [
+     "euiButtonTypes-success",
+     "euiColorBackgroundFilledSuccess",
+     "euiColorBorderStrongSuccess",
+     "euiColorSuccess"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#C61E25",
+    "rgb": [
+     198,
+     30,
+     37
+    ],
+    "hsl": [
+     358,
+     74,
+     45
+    ],
+    "oklch": "oklch(0.532 0.200 26.0)",
+    "family": "orange",
+    "temperature": "warm",
+    "uses": 4,
+    "tokens": [
+     "euiButtonTypes-danger",
+     "euiColorBackgroundFilledDanger",
+     "euiColorBorderStrongDanger",
+     "euiColorDanger"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#0D2F5E",
+    "rgb": [
+     13,
+     47,
+     94
+    ],
+    "hsl": [
+     215,
+     76,
+     21
+    ],
+    "oklch": "oklch(0.310 0.093 257.6)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 3,
+    "tokens": [
+     "euiColorBackgroundBaseInteractiveSelect",
+     "euiColorBackgroundLightPrimary",
+     "euiHeaderBreadcrumbColor"
+    ],
+    "themes": [
+     "dark"
+    ]
+   },
+   {
+    "hex": "#AEE8D2",
+    "rgb": [
+     174,
+     232,
+     210
+    ],
+    "hsl": [
+     157,
+     56,
+     80
+    ],
+    "oklch": "oklch(0.885 0.066 169.4)",
+    "family": "teal",
+    "temperature": "cool",
+    "uses": 3,
+    "tokens": [
+     "euiColorBorderBaseSuccess",
+     "euiColorVisSuccess1"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   }
+  ]
+ },
+ "typography": {
+  "families": [
+   {
+    "stack": "'Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Helvetica', 'Arial', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'",
+    "primary": "Inter",
+    "uses": 2,
+    "generic_fallback": true,
+    "arabic": false,
+    "mono": false
+   },
+   {
+    "stack": "'Roboto Mono', 'Consolas', 'Menlo', 'Courier', monospace",
+    "primary": "Roboto Mono",
+    "uses": 2,
+    "generic_fallback": true,
+    "arabic": false,
+    "mono": true
+   }
+  ],
+  "arabic_family": null,
+  "mono_family": "Roboto Mono",
+  "ui_family": "Inter",
+  "sizes_px": [
+   12.0,
+   14.0,
+   16.0,
+   20.0,
+   24.0,
+   30.0
+  ],
+  "size_count": 6,
+  "body_px_nearest_16": 16.0,
+  "scale_ratio": 1.2,
+  "weights": [
+   300,
+   400,
+   450,
+   500,
+   600
+  ],
+  "line_heights": [
+   1.143,
+   1.5,
+   18.29,
+   22.86,
+   27.43,
+   32.0,
+   41.14
+  ],
+  "letter_spacing": [
+   "-0.2px"
+  ]
+ },
+ "spacing": {
+  "values_px": [
+   4.0,
+   6.0,
+   8.0,
+   12.0,
+   16.0,
+   24.0,
+   30.0,
+   32.0,
+   38.0,
+   40.0
+  ],
+  "base_px": 2,
+  "on_4px_grid_pct": 100.0
+ },
+ "radius": {
+  "values_px": [
+   0.0,
+   4.0,
+   6.0,
+   8.0,
+   12.0,
+   16.0
+  ],
+  "pill": false
+ },
+ "shadow": {
+  "count": 20,
+  "examples": [
+   "0px 1px 4px 0px hsla(0,0%,0%,0.4), 0px 2px 8px 0px hsla(0,0%,0%,0.24)",
+   "0px 1px 4px 0px hsla(0,0%,0%,0.4), 0px -2px 8px 0px hsla(0,0%,0%,0.24)",
+   "0px 2px 7px 0px hsla(0,0%,0%,0.46), 0px 4px 11px 0px hsla(0,0%,0%,0.26)"
+  ]
+ },
+ "motion": {
+  "durations_ms": [],
+  "easings": []
+ },
+ "breakpoints_px": [
+  575.0,
+  768.0,
+  992.0,
+  1200.0
+ ],
+ "media_query_widths_px": [],
+ "z_index": [],
+ "border_widths_px": [
+  1.0,
+  2.0
+ ],
+ "signals": {}
+}

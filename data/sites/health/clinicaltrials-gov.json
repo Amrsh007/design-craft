@@ -1,0 +1,47 @@
+{
+ "id": "clinicaltrials-gov",
+ "name": "ClinicalTrials.gov",
+ "url": "https://clinicaltrials.gov/",
+ "domain": "clinicaltrials.gov",
+ "sector": "health",
+ "subsector": "clinical-research",
+ "country": "US",
+ "languages": [
+  "en"
+ ],
+ "platform": "web",
+ "patterns": [
+  "search",
+  "filters",
+  "data-tables",
+  "study-records"
+ ],
+ "selection": {
+  "rationale_en": "Search and filter interface over a very large clinical study registry.",
+  "rationale_ar": "واجهة بحث وتصفية فوق سجل ضخم للدراسات السريرية.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://clinicaltrials.gov/",
+    "label": "Official site"
+   }
+  ]
+ },
+ "design_system": null,
+ "analysis": {
+  "depth": "registry",
+  "date": "2026-12-14",
+  "measurement": null,
+  "unavailable": [
+   "tokens",
+   "components",
+   "motion",
+   "imagery",
+   "live-page-capture",
+   "page-structure"
+  ],
+  "pages": "data/pages/clinicaltrials-gov.json",
+  "unavailable_reason": "blocked: bot check page (Checking your browser - reCAPTCHA) returned instead of content"
+ },
+ "metadata_confidence": "Inferred"
+}

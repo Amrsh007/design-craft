@@ -1,0 +1,56 @@
+{
+ "id": "astro-uxds",
+ "name": "Astro UX Design System",
+ "url": "https://www.astrouxds.com/",
+ "domain": "astrouxds.com",
+ "sector": "space",
+ "subsector": "space-operations",
+ "country": "US",
+ "languages": [
+  "en"
+ ],
+ "platform": "web",
+ "patterns": [
+  "dashboard",
+  "status-indicators",
+  "dark-ui",
+  "high-density",
+  "data-tables"
+ ],
+ "selection": {
+  "rationale_en": "Design system for space-operations software: status, alerts and dense dark consoles.",
+  "rationale_ar": "نظام تصميم لبرمجيات عمليات الفضاء: الحالات والتنبيهات ولوحات داكنة كثيفة.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.astrouxds.com/",
+    "label": "Official site"
+   },
+   {
+    "url": "https://www.astrouxds.com",
+    "label": "Design system"
+   }
+  ]
+ },
+ "design_system": {
+  "name": "Astro UXDS",
+  "docs_url": "https://www.astrouxds.com",
+  "packages": [
+   "@astrouxds/tokens"
+  ],
+  "scope": "Astro UXDS for space and ground-system operations software.",
+  "confidence": "Verified",
+  "evidence": "npm registry metadata (package exists; homepage field)"
+ },
+ "analysis": {
+  "depth": "measured",
+  "date": "2026-12-14",
+  "measurement": "data/measurements/astro-uxds.json",
+  "unavailable": [
+   "live-page-capture",
+   "imagery",
+   "page-structure"
+  ]
+ },
+ "metadata_confidence": "Inferred"
+}

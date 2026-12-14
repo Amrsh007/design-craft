@@ -1,0 +1,56 @@
+{
+ "id": "nature",
+ "name": "Nature",
+ "url": "https://www.nature.com/",
+ "domain": "nature.com",
+ "sector": "science",
+ "subsector": "scientific-publishing",
+ "country": "GB",
+ "languages": [
+  "en"
+ ],
+ "platform": "web",
+ "patterns": [
+  "research-papers",
+  "long-form-reading",
+  "figures",
+  "equations",
+  "search"
+ ],
+ "selection": {
+  "rationale_en": "Journal articles with figures, references and long-form reading on Springer Nature's system.",
+  "rationale_ar": "مقالات علمية بأشكال ومراجع وقراءة طويلة على نظام Springer Nature.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.nature.com/",
+    "label": "Official site"
+   },
+   {
+    "url": "https://www.npmjs.com/package/@springernature/brand-context",
+    "label": "Design system"
+   }
+  ]
+ },
+ "design_system": {
+  "name": "Springer Nature Elements",
+  "docs_url": "https://www.npmjs.com/package/@springernature/brand-context",
+  "packages": [
+   "@springernature/brand-context"
+  ],
+  "scope": "Springer Nature brand context used across nature.com and other journals.",
+  "confidence": "Verified",
+  "evidence": "npm registry metadata (package exists; homepage field)"
+ },
+ "analysis": {
+  "depth": "measured",
+  "date": "2026-12-14",
+  "measurement": "data/measurements/nature.json",
+  "unavailable": [
+   "live-page-capture",
+   "imagery",
+   "page-structure"
+  ]
+ },
+ "metadata_confidence": "Inferred"
+}

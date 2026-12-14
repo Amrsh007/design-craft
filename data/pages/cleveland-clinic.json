@@ -1,0 +1,34 @@
+{
+ "id": "cleveland-clinic",
+ "url": "https://my.clevelandclinic.org/",
+ "confidence": "Verified",
+ "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
+ "retrieved_at": "2026-12-13 22:54 UTC",
+ "status": "ok",
+ "top_nav": [
+  "Find a Provider",
+  "Locations and Directions",
+  "Services",
+  "Patients and Visitors",
+  "Health Library"
+ ],
+ "sections": [
+  "We're here when you need us — for every care in the world.",
+  "Cold or Flu Getting You Down",
+  "Not Sure Where To Go for Care?",
+  "Get Care",
+  "Need Help?",
+  "We don't just care for your health. We care about you.",
+  "We're stronger together.",
+  "We're focused on today — and tomorrow.",
+  "Health Information You Can Trust",
+  "Subscribe to Cleveland Clinic Health Essentials"
+ ],
+ "features": [
+  "video",
+  "newsletter signup",
+  "footer sitemap"
+ ],
+ "language_options": [],
+ "note": "stored copy; search is an icon link; MyChart link only (no explicit sign-in); appointments are links, not a form"
+}

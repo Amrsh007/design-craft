@@ -1,0 +1,45 @@
+{
+ "id": "aljazeera-net",
+ "name": "Al Jazeera Arabic",
+ "url": "https://www.aljazeera.net/",
+ "domain": "aljazeera.net",
+ "sector": "media",
+ "subsector": "news",
+ "country": "QA",
+ "languages": [
+  "ar"
+ ],
+ "platform": "web",
+ "patterns": [
+  "rtl",
+  "editorial-layout",
+  "live-blog",
+  "video-player"
+ ],
+ "selection": {
+  "rationale_en": "Large Arabic news site: RTL layout, breaking news and live coverage.",
+  "rationale_ar": "موقع أخبار عربي كبير: تخطيط من اليمين وأخبار عاجلة وتغطية مباشرة.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.aljazeera.net/",
+    "label": "Official site"
+   }
+  ]
+ },
+ "design_system": null,
+ "analysis": {
+  "depth": "page-structure",
+  "date": "2026-12-14",
+  "measurement": null,
+  "unavailable": [
+   "tokens",
+   "components",
+   "motion",
+   "imagery",
+   "live-page-capture"
+  ],
+  "pages": "data/pages/aljazeera-net.json"
+ },
+ "metadata_confidence": "Inferred"
+}

@@ -1,0 +1,45 @@
+{
+ "id": "weather-gov",
+ "name": "National Weather Service",
+ "url": "https://www.weather.gov/",
+ "domain": "weather.gov",
+ "sector": "earth-science",
+ "subsector": "meteorology",
+ "country": "US",
+ "languages": [
+  "en"
+ ],
+ "platform": "web",
+ "patterns": [
+  "forecasts",
+  "alerts",
+  "interactive-maps",
+  "radar"
+ ],
+ "selection": {
+  "rationale_en": "Forecasts, alerts and radar maps from the US weather service.",
+  "rationale_ar": "التنبؤات والتنبيهات وخرائط الرادار من خدمة الطقس الأمريكية.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.weather.gov/",
+    "label": "Official site"
+   }
+  ]
+ },
+ "design_system": null,
+ "analysis": {
+  "depth": "page-structure",
+  "date": "2026-12-14",
+  "measurement": null,
+  "unavailable": [
+   "tokens",
+   "components",
+   "motion",
+   "imagery",
+   "live-page-capture"
+  ],
+  "pages": "data/pages/weather-gov.json"
+ },
+ "metadata_confidence": "Inferred"
+}

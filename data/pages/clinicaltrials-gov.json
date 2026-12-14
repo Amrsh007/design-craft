@@ -1,0 +1,13 @@
+{
+ "id": "clinicaltrials-gov",
+ "url": "https://clinicaltrials.gov/",
+ "confidence": "Unavailable",
+ "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
+ "retrieved_at": "2026-12-14 18:57 UTC",
+ "status": "failed",
+ "top_nav": [],
+ "sections": [],
+ "features": [],
+ "language_options": [],
+ "note": "blocked: bot check page (Checking your browser - reCAPTCHA) returned instead of content"
+}

@@ -1,0 +1,46 @@
+{
+ "id": "maersk",
+ "name": "Maersk",
+ "url": "https://www.maersk.com/",
+ "domain": "maersk.com",
+ "sector": "industry",
+ "subsector": "shipping-logistics",
+ "country": "DK",
+ "languages": [
+  "en",
+  "multi"
+ ],
+ "platform": "web",
+ "patterns": [
+  "shipment-tracking",
+  "schedules",
+  "step-by-step-forms",
+  "dashboard"
+ ],
+ "selection": {
+  "rationale_en": "Container shipping: schedules, tracking and booking tools.",
+  "rationale_ar": "الشحن بالحاويات: الجداول والتتبع وأدوات الحجز.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.maersk.com/",
+    "label": "Official site"
+   }
+  ]
+ },
+ "design_system": null,
+ "analysis": {
+  "depth": "page-structure",
+  "date": "2026-12-14",
+  "measurement": null,
+  "unavailable": [
+   "tokens",
+   "components",
+   "motion",
+   "imagery",
+   "live-page-capture"
+  ],
+  "pages": "data/pages/maersk.json"
+ },
+ "metadata_confidence": "Inferred"
+}

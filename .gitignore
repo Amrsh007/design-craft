@@ -6,3 +6,8 @@ __pycache__/
 Thumbs.db
 .vscode/
 .idea/
+
+# Website database: downloaded packages and the rebuilt SQLite file
+data/.cache/
+data/build/
+local-captures/

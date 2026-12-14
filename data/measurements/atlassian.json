@@ -1,0 +1,1342 @@
+{
+ "id": "atlassian",
+ "confidence": "Measured",
+ "measured_at": "2026-12-14",
+ "method": "Downloaded the exact package version from the npm registry, checked its sha512 integrity, read the listed token files as text (never run), resolved references and computed every value. Colour roles are read from token names, so they are Inferred.",
+ "sources": [
+  {
+   "package": "@atlaskit/tokens",
+   "version": "20.15.1",
+   "integrity": "sha512-d0XQlLAdZtLz33iI0Md/EuPqIJ7yGRyA8S3L3GHSwwmALx+/4mqLlj5w8ot6b5oNqwUhBLuzlftBwdmrvx5WQA==",
+   "tarball": "https://registry.npmjs.org/@atlaskit/tokens/-/tokens-20.15.1.tgz",
+   "license": "Apache-2.0",
+   "homepage": "https://atlassian.design/components/tokens",
+   "files": [
+    "package/dist/esm/artifacts/tokens-raw/atlassian-dark.js",
+    "package/dist/esm/artifacts/tokens-raw/atlassian-light.js",
+    "package/dist/esm/artifacts/tokens-raw/atlassian-motion.js",
+    "package/dist/esm/artifacts/tokens-raw/atlassian-shape.js",
+    "package/dist/esm/artifacts/tokens-raw/atlassian-spacing.js",
+    "package/dist/esm/artifacts/tokens-raw/atlassian-typography.js"
+   ]
+  }
+ ],
+ "counts": {
+  "tokens": 11675,
+  "border-width": 3,
+  "breakpoint": 0,
+  "color": 963,
+  "duration": 126,
+  "easing": 121,
+  "font-family": 33,
+  "font-size": 28,
+  "font-weight": 32,
+  "letter-spacing": 14,
+  "line-height": 28,
+  "radius": 36,
+  "shadow": 4,
+  "spacing": 40,
+  "z-index": 0
+ },
+ "color": {
+  "unique": 136,
+  "token_count": 963,
+  "neutrals": 34,
+  "chromatic": 102,
+  "families": {
+   "neutral": 34,
+   "green": 24,
+   "blue": 21,
+   "yellow": 21,
+   "violet": 11,
+   "orange": 11,
+   "magenta": 11,
+   "teal": 3
+  },
+  "temperature": {
+   "cool": 56,
+   "warm": 46,
+   "neutral": 34
+  },
+  "lightness_quartiles": [
+   0.422,
+   0.634,
+   0.851
+  ],
+  "chroma_quartiles": [
+   0.028,
+   0.091,
+   0.14
+  ],
+  "harmony": "analogous",
+  "harmony_confidence": "Inferred",
+  "roles": {
+   "muted": {
+    "hex": "#505258",
+    "token": "color.text.subtle",
+    "confidence": "Inferred"
+   },
+   "accent": {
+    "hex": "#1868DB",
+    "token": "color.text.brand",
+    "confidence": "Inferred"
+   },
+   "success": {
+    "hex": "#37471F",
+    "token": "color.text.success.bolder",
+    "confidence": "Inferred"
+   },
+   "warning": {
+    "hex": "#693200",
+    "token": "color.text.warning.bolder",
+    "confidence": "Inferred"
+   },
+   "danger": {
+    "hex": "#5D1F1A",
+    "token": "color.text.danger.bolder",
+    "confidence": "Inferred"
+   },
+   "info": {
+    "hex": "#357DE8",
+    "token": "color.icon.information",
+    "confidence": "Inferred"
+   }
+  },
+  "role_notes": [],
+  "contrast": {},
+  "semantic_present": [
+   "danger",
+   "info",
+   "success",
+   "warning"
+  ],
+  "dark_theme_tokens": 484,
+  "palette": [
+   {
+    "hex": "#1558BC",
+    "rgb": [
+     21,
+     88,
+     188
+    ],
+    "hsl": [
+     216,
+     80,
+     41
+    ],
+    "oklch": "oklch(0.482 0.171 259.3)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 19,
+    "tokens": [
+     "color.background.accent.blue.bolder.hovered",
+     "color.background.accent.blue.subtle.[default]",
+     "color.background.accent.blue.subtler.pressed",
+     "color.background.brand.bold.hovered"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#1868DB",
+    "rgb": [
+     24,
+     104,
+     219
+    ],
+    "hsl": [
+     215,
+     80,
+     48
+    ],
+    "oklch": "oklch(0.541 0.191 259.0)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 19,
+    "tokens": [
+     "color.background.accent.blue.bolder.[default]",
+     "color.background.brand.bold.[default]",
+     "color.background.draghandle",
+     "color.background.information.bold.[default]"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#8FB8F6",
+    "rgb": [
+     143,
+     184,
+     246
+    ],
+    "hsl": [
+     216,
+     85,
+     76
+    ],
+    "oklch": "oklch(0.777 0.100 258.5)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 18,
+    "tokens": [
+     "color.background.accent.blue.bolder.hovered",
+     "color.background.accent.blue.subtle.hovered",
+     "color.background.accent.blue.subtler.pressed",
+     "color.background.brand.bold.hovered"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#669DF1",
+    "rgb": [
+     102,
+     157,
+     241
+    ],
+    "hsl": [
+     216,
+     83,
+     67
+    ],
+    "oklch": "oklch(0.695 0.137 258.6)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 17,
+    "tokens": [
+     "color.background.accent.blue.bolder.[default]",
+     "color.background.accent.blue.subtle.[default]",
+     "color.background.brand.bold.[default]",
+     "color.background.draghandle"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#B3DF72",
+    "rgb": [
+     179,
+     223,
+     114
+    ],
+    "hsl": [
+     84,
+     63,
+     66
+    ],
+    "oklch": "oklch(0.849 0.146 127.4)",
+    "family": "green",
+    "temperature": "cool",
+    "uses": 15,
+    "tokens": [
+     "color.background.accent.lime.bolder.hovered",
+     "color.background.accent.lime.subtle.hovered",
+     "color.background.accent.lime.subtler.pressed",
+     "color.background.success.bold.hovered"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#123263",
+    "rgb": [
+     18,
+     50,
+     99
+    ],
+    "hsl": [
+     216,
+     69,
+     23
+    ],
+    "oklch": "oklch(0.324 0.095 258.9)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 15,
+    "tokens": [
+     "color.background.accent.blue.subtle.pressed",
+     "color.background.accent.blue.subtler.[default]",
+     "color.background.accent.blue.subtlest.hovered",
+     "color.background.brand.boldest.hovered"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#4C6B1F",
+    "rgb": [
+     76,
+     107,
+     31
+    ],
+    "hsl": [
+     84,
+     55,
+     27
+    ],
+    "oklch": "oklch(0.487 0.109 129.0)",
+    "family": "green",
+    "temperature": "cool",
+    "uses": 14,
+    "tokens": [
+     "color.background.accent.lime.bolder.hovered",
+     "color.background.accent.lime.subtle.[default]",
+     "color.background.accent.lime.subtler.pressed",
+     "color.background.success.bold.hovered"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#FBC828",
+    "rgb": [
+     251,
+     200,
+     40
+    ],
+    "hsl": [
+     45,
+     96,
+     57
+    ],
+    "oklch": "oklch(0.854 0.166 88.9)",
+    "family": "yellow",
+    "temperature": "warm",
+    "uses": 14,
+    "tokens": [
+     "color.background.accent.orange.bolder.hovered",
+     "color.background.accent.orange.subtle.hovered",
+     "color.background.accent.orange.subtler.pressed",
+     "color.background.warning.bold.[default]"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#803FA5",
+    "rgb": [
+     128,
+     63,
+     165
+    ],
+    "hsl": [
+     278,
+     45,
+     45
+    ],
+    "oklch": "oklch(0.497 0.164 311.2)",
+    "family": "violet",
+    "temperature": "cool",
+    "uses": 14,
+    "tokens": [
+     "color.background.accent.purple.bolder.hovered",
+     "color.background.accent.purple.subtle.[default]",
+     "color.background.accent.purple.subtler.pressed",
+     "color.background.discovery.bold.hovered"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#D8A0F7",
+    "rgb": [
+     216,
+     160,
+     247
+    ],
+    "hsl": [
+     279,
+     84,
+     80
+    ],
+    "oklch": "oklch(0.789 0.133 313.0)",
+    "family": "violet",
+    "temperature": "cool",
+    "uses": 14,
+    "tokens": [
+     "color.background.accent.purple.bolder.hovered",
+     "color.background.accent.purple.subtle.hovered",
+     "color.background.accent.purple.subtler.pressed",
+     "color.background.discovery.bold.hovered"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#FD9891",
+    "rgb": [
+     253,
+     152,
+     145
+    ],
+    "hsl": [
+     4,
+     96,
+     78
+    ],
+    "oklch": "oklch(0.783 0.122 24.5)",
+    "family": "orange",
+    "temperature": "warm",
+    "uses": 13,
+    "tokens": [
+     "color.background.accent.red.bolder.hovered",
+     "color.background.accent.red.subtle.hovered",
+     "color.background.accent.red.subtler.pressed",
+     "color.background.danger.bold.hovered"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#FCA700",
+    "rgb": [
+     252,
+     167,
+     0
+    ],
+    "hsl": [
+     40,
+     100,
+     49
+    ],
+    "oklch": "oklch(0.793 0.169 72.8)",
+    "family": "yellow",
+    "temperature": "warm",
+    "uses": 13,
+    "tokens": [
+     "color.background.accent.orange.bolder.[default]",
+     "color.background.accent.orange.subtle.[default]",
+     "color.background.warning.bold.hovered",
+     "color.chart.categorical.4.[default]"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#CFE1FD",
+    "rgb": [
+     207,
+     225,
+     253
+    ],
+    "hsl": [
+     217,
+     92,
+     90
+    ],
+    "oklch": "oklch(0.905 0.043 259.2)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 13,
+    "tokens": [
+     "color.background.accent.blue.subtler.[default]",
+     "color.background.accent.blue.subtlest.hovered",
+     "color.background.brand.boldest.hovered",
+     "color.background.brand.subtlest.hovered"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#357DE8",
+    "rgb": [
+     53,
+     125,
+     232
+    ],
+    "hsl": [
+     216,
+     80,
+     56
+    ],
+    "oklch": "oklch(0.601 0.177 258.5)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 13,
+    "tokens": [
+     "color.border.accent.blue.[default]",
+     "color.border.dropindicator.[default]",
+     "color.border.information.[default]",
+     "color.chart.blue.bold.[default]"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#AE2E24",
+    "rgb": [
+     174,
+     46,
+     36
+    ],
+    "hsl": [
+     4,
+     66,
+     41
+    ],
+    "oklch": "oklch(0.500 0.166 28.9)",
+    "family": "orange",
+    "temperature": "warm",
+    "uses": 12,
+    "tokens": [
+     "color.background.accent.red.bolder.hovered",
+     "color.background.accent.red.subtle.[default]",
+     "color.background.accent.red.subtler.pressed",
+     "color.background.danger.bold.hovered"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#9E4C00",
+    "rgb": [
+     158,
+     76,
+     0
+    ],
+    "hsl": [
+     29,
+     100,
+     31
+    ],
+    "oklch": "oklch(0.510 0.130 52.5)",
+    "family": "yellow",
+    "temperature": "warm",
+    "uses": 12,
+    "tokens": [
+     "color.background.accent.orange.bolder.hovered",
+     "color.background.accent.orange.subtle.[default]",
+     "color.background.accent.orange.subtler.pressed",
+     "color.background.warning.subtle.[default]"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#4688EC",
+    "rgb": [
+     70,
+     136,
+     236
+    ],
+    "hsl": [
+     216,
+     81,
+     60
+    ],
+    "oklch": "oklch(0.633 0.165 258.6)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 12,
+    "tokens": [
+     "color.border.accent.blue.[default]",
+     "color.border.dropindicator.[default]",
+     "color.border.focused",
+     "color.border.information.[default]"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#BF63F3",
+    "rgb": [
+     191,
+     99,
+     243
+    ],
+    "hsl": [
+     278,
+     86,
+     67
+    ],
+    "oklch": "oklch(0.668 0.216 311.4)",
+    "family": "violet",
+    "temperature": "cool",
+    "uses": 12,
+    "tokens": [
+     "color.border.accent.purple.[default]",
+     "color.border.discovery.[default]",
+     "color.chart.categorical.3.[default]",
+     "color.chart.discovery.[default].[default]"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#AF59E1",
+    "rgb": [
+     175,
+     89,
+     225
+    ],
+    "hsl": [
+     278,
+     69,
+     62
+    ],
+    "oklch": "oklch(0.626 0.206 311.0)",
+    "family": "violet",
+    "temperature": "cool",
+    "uses": 12,
+    "tokens": [
+     "color.border.accent.purple.[default]",
+     "color.border.discovery.[default]",
+     "color.chart.categorical.3.hovered",
+     "color.chart.categorical.6.hovered"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#FFFFFF",
+    "rgb": [
+     255,
+     255,
+     255
+    ],
+    "hsl": [
+     0,
+     0,
+     100
+    ],
+    "oklch": "oklch(1.000 0.000 0.0)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 11,
+    "tokens": [
+     "color.background.code.default",
+     "color.background.input.[default]",
+     "color.background.input.pressed",
+     "color.border.inverse"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#144794",
+    "rgb": [
+     20,
+     71,
+     148
+    ],
+    "hsl": [
+     216,
+     76,
+     33
+    ],
+    "oklch": "oklch(0.413 0.138 259.1)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 10,
+    "tokens": [
+     "color.background.accent.blue.bolder.pressed",
+     "color.background.accent.blue.subtle.hovered",
+     "color.background.accent.blue.subtler.hovered",
+     "color.background.accent.blue.subtlest.pressed"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#ADCBFB",
+    "rgb": [
+     173,
+     203,
+     251
+    ],
+    "hsl": [
+     217,
+     91,
+     83
+    ],
+    "oklch": "oklch(0.837 0.075 259.7)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 10,
+    "tokens": [
+     "color.background.accent.blue.bolder.pressed",
+     "color.background.accent.blue.subtle.pressed",
+     "color.background.accent.blue.subtler.hovered",
+     "color.background.accent.blue.subtlest.pressed"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#F68909",
+    "rgb": [
+     246,
+     137,
+     9
+    ],
+    "hsl": [
+     32,
+     93,
+     50
+    ],
+    "oklch": "oklch(0.734 0.172 58.9)",
+    "family": "yellow",
+    "temperature": "warm",
+    "uses": 10,
+    "tokens": [
+     "color.background.warning.bold.pressed",
+     "color.border.accent.orange.[default]",
+     "color.border.dropindicator.warning",
+     "color.border.warning.[default]"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#82B536",
+    "rgb": [
+     130,
+     181,
+     54
+    ],
+    "hsl": [
+     84,
+     54,
+     46
+    ],
+    "oklch": "oklch(0.712 0.164 128.9)",
+    "family": "green",
+    "temperature": "cool",
+    "uses": 10,
+    "tokens": [
+     "color.border.accent.lime.[default]",
+     "color.border.success.[default]",
+     "color.chart.categorical.2.[default]",
+     "color.chart.lime.bold.[default]"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#5D1F1A",
+    "rgb": [
+     93,
+     31,
+     26
+    ],
+    "hsl": [
+     4,
+     56,
+     23
+    ],
+    "oklch": "oklch(0.334 0.092 27.7)",
+    "family": "orange",
+    "temperature": "warm",
+    "uses": 9,
+    "tokens": [
+     "color.background.accent.red.subtle.pressed",
+     "color.background.accent.red.subtler.[default]",
+     "color.background.accent.red.subtlest.hovered",
+     "color.background.danger.[default].hovered"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#FBD779",
+    "rgb": [
+     251,
+     215,
+     121
+    ],
+    "hsl": [
+     43,
+     94,
+     73
+    ],
+    "oklch": "oklch(0.891 0.120 88.9)",
+    "family": "yellow",
+    "temperature": "warm",
+    "uses": 9,
+    "tokens": [
+     "color.background.accent.orange.bolder.pressed",
+     "color.background.accent.orange.subtle.pressed",
+     "color.background.accent.orange.subtler.hovered",
+     "color.background.accent.orange.subtlest.pressed"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#EED12B",
+    "rgb": [
+     238,
+     209,
+     43
+    ],
+    "hsl": [
+     51,
+     85,
+     55
+    ],
+    "oklch": "oklch(0.860 0.169 98.3)",
+    "family": "yellow",
+    "temperature": "warm",
+    "uses": 9,
+    "tokens": [
+     "color.background.accent.yellow.bolder.hovered",
+     "color.background.accent.yellow.subtle.[default]",
+     "color.background.accent.yellow.subtler.pressed",
+     "color.border.accent.yellow.subtle"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#48245D",
+    "rgb": [
+     72,
+     36,
+     93
+    ],
+    "hsl": [
+     278,
+     44,
+     25
+    ],
+    "oklch": "oklch(0.337 0.102 311.3)",
+    "family": "violet",
+    "temperature": "cool",
+    "uses": 9,
+    "tokens": [
+     "color.background.accent.purple.subtle.pressed",
+     "color.background.accent.purple.subtler.[default]",
+     "color.background.accent.purple.subtlest.hovered",
+     "color.background.discovery.[default].hovered"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#A9ABAF",
+    "rgb": [
+     169,
+     171,
+     175
+    ],
+    "hsl": [
+     220,
+     4,
+     67
+    ],
+    "oklch": "oklch(0.741 0.006 264.5)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 9,
+    "tokens": [
+     "color.background.accent.gray.bolder.hovered",
+     "color.background.neutral.bold.pressed",
+     "color.chart.gray.bolder.hovered",
+     "color.chart.gray.boldest.[default]"
+    ],
+    "themes": [
+     "dark"
+    ]
+   },
+   {
+    "hex": "#EED7FC",
+    "rgb": [
+     238,
+     215,
+     252
+    ],
+    "hsl": [
+     277,
+     86,
+     92
+    ],
+    "oklch": "oklch(0.909 0.055 312.8)",
+    "family": "violet",
+    "temperature": "cool",
+    "uses": 9,
+    "tokens": [
+     "color.background.accent.purple.subtler.[default]",
+     "color.background.accent.purple.subtlest.hovered",
+     "color.background.discovery.[default].hovered",
+     "color.background.discovery.subtler.[default]"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#E06C00",
+    "rgb": [
+     224,
+     108,
+     0
+    ],
+    "hsl": [
+     29,
+     100,
+     44
+    ],
+    "oklch": "oklch(0.658 0.171 51.3)",
+    "family": "yellow",
+    "temperature": "warm",
+    "uses": 9,
+    "tokens": [
+     "color.border.accent.orange.[default]",
+     "color.border.dropindicator.warning",
+     "color.border.warning.[default]",
+     "color.chart.categorical.4.hovered"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#6A9A23",
+    "rgb": [
+     106,
+     154,
+     35
+    ],
+    "hsl": [
+     84,
+     63,
+     37
+    ],
+    "oklch": "oklch(0.629 0.153 129.6)",
+    "family": "green",
+    "temperature": "cool",
+    "uses": 9,
+    "tokens": [
+     "color.border.accent.lime.[default]",
+     "color.border.success.[default]",
+     "color.chart.categorical.2.hovered",
+     "color.chart.lime.bold.[default]"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#37471F",
+    "rgb": [
+     55,
+     71,
+     31
+    ],
+    "hsl": [
+     84,
+     39,
+     20
+    ],
+    "oklch": "oklch(0.373 0.065 127.3)",
+    "family": "green",
+    "temperature": "cool",
+    "uses": 8,
+    "tokens": [
+     "color.background.accent.lime.subtle.pressed",
+     "color.background.accent.lime.subtler.[default]",
+     "color.background.accent.lime.subtlest.hovered",
+     "color.background.success.[default].hovered"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#872821",
+    "rgb": [
+     135,
+     40,
+     33
+    ],
+    "hsl": [
+     4,
+     61,
+     33
+    ],
+    "oklch": "oklch(0.423 0.131 28.2)",
+    "family": "orange",
+    "temperature": "warm",
+    "uses": 8,
+    "tokens": [
+     "color.background.accent.red.bolder.pressed",
+     "color.background.accent.red.subtle.hovered",
+     "color.background.accent.red.subtler.hovered",
+     "color.background.accent.red.subtlest.pressed"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#FFB8B2",
+    "rgb": [
+     255,
+     184,
+     178
+    ],
+    "hsl": [
+     5,
+     100,
+     85
+    ],
+    "oklch": "oklch(0.847 0.083 24.4)",
+    "family": "orange",
+    "temperature": "warm",
+    "uses": 8,
+    "tokens": [
+     "color.background.accent.red.bolder.pressed",
+     "color.background.accent.red.subtle.pressed",
+     "color.background.accent.red.subtler.hovered",
+     "color.background.accent.red.subtlest.pressed"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#693200",
+    "rgb": [
+     105,
+     50,
+     0
+    ],
+    "hsl": [
+     29,
+     100,
+     21
+    ],
+    "oklch": "oklch(0.383 0.096 54.1)",
+    "family": "yellow",
+    "temperature": "warm",
+    "uses": 8,
+    "tokens": [
+     "color.background.accent.orange.subtle.pressed",
+     "color.background.accent.orange.subtler.[default]",
+     "color.background.accent.orange.subtlest.hovered",
+     "color.background.warning.[default].hovered"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#7A3B00",
+    "rgb": [
+     122,
+     59,
+     0
+    ],
+    "hsl": [
+     29,
+     100,
+     24
+    ],
+    "oklch": "oklch(0.426 0.107 54.0)",
+    "family": "yellow",
+    "temperature": "warm",
+    "uses": 8,
+    "tokens": [
+     "color.background.accent.orange.bolder.pressed",
+     "color.background.accent.orange.subtle.hovered",
+     "color.background.accent.orange.subtler.hovered",
+     "color.background.accent.orange.subtlest.pressed"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#7F5F01",
+    "rgb": [
+     127,
+     95,
+     1
+    ],
+    "hsl": [
+     45,
+     98,
+     25
+    ],
+    "oklch": "oklch(0.505 0.103 85.5)",
+    "family": "yellow",
+    "temperature": "warm",
+    "uses": 8,
+    "tokens": [
+     "color.background.accent.yellow.bolder.hovered",
+     "color.background.accent.yellow.subtle.[default]",
+     "color.background.accent.yellow.subtler.pressed",
+     "color.border.accent.yellow.subtle"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#216E4E",
+    "rgb": [
+     33,
+     110,
+     78
+    ],
+    "hsl": [
+     155,
+     54,
+     28
+    ],
+    "oklch": "oklch(0.483 0.091 161.8)",
+    "family": "green",
+    "temperature": "cool",
+    "uses": 8,
+    "tokens": [
+     "color.background.accent.green.bolder.hovered",
+     "color.background.accent.green.subtle.[default]",
+     "color.background.accent.green.subtler.pressed",
+     "color.border.accent.green.subtle"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#7EE2B8",
+    "rgb": [
+     126,
+     226,
+     184
+    ],
+    "hsl": [
+     155,
+     63,
+     69
+    ],
+    "oklch": "oklch(0.840 0.113 164.8)",
+    "family": "green",
+    "temperature": "cool",
+    "uses": 8,
+    "tokens": [
+     "color.background.accent.green.bolder.hovered",
+     "color.background.accent.green.subtle.hovered",
+     "color.background.accent.green.subtler.pressed",
+     "color.border.accent.green.subtle"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   }
+  ]
+ },
+ "typography": {
+  "families": [
+   {
+    "stack": "\"Atlassian Sans\", ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, \"Helvetica Neue\", sans-serif",
+    "primary": "Atlassian Sans",
+    "uses": 15,
+    "generic_fallback": true,
+    "arabic": false,
+    "mono": false
+   },
+   {
+    "stack": "FontFamilyWebSansRefreshed",
+    "primary": "FontFamilyWebSansRefreshed",
+    "uses": 13,
+    "generic_fallback": false,
+    "arabic": false,
+    "mono": false
+   },
+   {
+    "stack": "\"Atlassian Mono\", ui-monospace, Menlo, \"Segoe UI Mono\", \"Ubuntu Mono\", monospace",
+    "primary": "Atlassian Mono",
+    "uses": 2,
+    "generic_fallback": true,
+    "arabic": false,
+    "mono": true
+   },
+   {
+    "stack": "FontFamilyWebMonoRefreshed",
+    "primary": "FontFamilyWebMonoRefreshed",
+    "uses": 1,
+    "generic_fallback": false,
+    "arabic": false,
+    "mono": true
+   },
+   {
+    "stack": "\"Charlie Display\", ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, \"Helvetica Neue\", sans-serif",
+    "primary": "Charlie Display",
+    "uses": 1,
+    "generic_fallback": true,
+    "arabic": false,
+    "mono": false
+   },
+   {
+    "stack": "\"Charlie Text\", ui-sans-serif, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Ubuntu, \"Helvetica Neue\", sans-serif",
+    "primary": "Charlie Text",
+    "uses": 1,
+    "generic_fallback": true,
+    "arabic": false,
+    "mono": false
+   }
+  ],
+  "arabic_family": null,
+  "mono_family": "Atlassian Mono",
+  "ui_family": "Atlassian Sans",
+  "sizes_px": [
+   12.0,
+   14.0,
+   16.0,
+   20.0,
+   24.0,
+   28.0,
+   32.0
+  ],
+  "size_count": 7,
+  "body_px_nearest_16": 16.0,
+  "scale_ratio": 1.167,
+  "weights": [
+   400,
+   500,
+   600,
+   653
+  ],
+  "line_heights": [
+   1.0,
+   16.0,
+   20.0,
+   24.0,
+   28.0,
+   32.0,
+   36.0
+  ],
+  "letter_spacing": []
+ },
+ "spacing": {
+  "values_px": [
+   2.0,
+   4.0,
+   6.0,
+   8.0,
+   12.0,
+   16.0,
+   20.0,
+   24.0,
+   32.0,
+   40.0,
+   48.0,
+   64.0,
+   80.0
+  ],
+  "base_px": 2,
+  "on_4px_grid_pct": 100.0
+ },
+ "radius": {
+  "values_px": [
+   0.0,
+   1.0,
+   2.0,
+   4.0,
+   6.0,
+   8.0,
+   12.0,
+   16.0
+  ],
+  "pill": true
+ },
+ "shadow": {
+  "count": 0,
+  "examples": []
+ },
+ "motion": {
+  "durations_ms": [
+   50.0,
+   100.0,
+   150.0,
+   200.0,
+   250.0,
+   400.0,
+   600.0
+  ],
+  "easings": [
+   "cubic-bezier(0.4, 1, 0.6, 1)",
+   "cubic-bezier(0.6, 0, 0.8, 0.6)",
+   "cubic-bezier(0.4, 0, 0, 1)",
+   "cubic-bezier(0.16, 1, 0.3, 1)",
+   "cubic-bezier(0.25, 1, 0.5, 1)",
+   "cubic-bezier(0, 0.4, 0, 1)",
+   "cubic-bezier(0.65, 0, 0.35, 1)"
+  ]
+ },
+ "breakpoints_px": [],
+ "media_query_widths_px": [],
+ "z_index": [],
+ "border_widths_px": [
+  1.0,
+  2.0
+ ],
+ "signals": {}
+}

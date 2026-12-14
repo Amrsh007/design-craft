@@ -1,0 +1,37 @@
+{
+ "id": "cern",
+ "url": "https://home.cern/",
+ "confidence": "Verified",
+ "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
+ "retrieved_at": "2026-12-14 18:58 UTC",
+ "status": "ok",
+ "top_nav": [
+  "About",
+  "News",
+  "Science"
+ ],
+ "sections": [
+  "European Laboratory for Particle Physics",
+  "How AI-powered solutions could make research infrastructures",
+  "ATLAS refines measurement of rare Higgs boson decay",
+  "CERN invites the public to its 2027 Open Days",
+  "Latest News",
+  "Read more news",
+  "What's going on at CERN?",
+  "Explore CERN",
+  "Visit CERN",
+  "Accelerating science",
+  "HiLumi LHC",
+  "Future Circular Collider"
+ ],
+ "features": [
+  "language selector",
+  "sign-in link",
+  "footer sitemap"
+ ],
+ "language_options": [
+  "English",
+  "Français"
+ ],
+ "note": "no retrieved_at in note (time of fetch used); search is a link only; cookie link in footer only"
+}

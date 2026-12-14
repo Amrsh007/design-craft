@@ -1,0 +1,46 @@
+{
+ "id": "nasa",
+ "name": "NASA",
+ "url": "https://www.nasa.gov/",
+ "domain": "nasa.gov",
+ "sector": "space",
+ "subsector": "space-agency",
+ "country": "US",
+ "languages": [
+  "en",
+  "es"
+ ],
+ "platform": "web",
+ "patterns": [
+  "mission-pages",
+  "image-gallery",
+  "live-stream",
+  "science-storytelling"
+ ],
+ "selection": {
+  "rationale_en": "Space agency hub: missions, imagery and live broadcasts.",
+  "rationale_ar": "مركز وكالة الفضاء: البعثات والصور والبث المباشر.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.nasa.gov/",
+    "label": "Official site"
+   }
+  ]
+ },
+ "design_system": null,
+ "analysis": {
+  "depth": "page-structure",
+  "date": "2026-12-14",
+  "measurement": null,
+  "unavailable": [
+   "tokens",
+   "components",
+   "motion",
+   "imagery",
+   "live-page-capture"
+  ],
+  "pages": "data/pages/nasa.json"
+ },
+ "metadata_confidence": "Inferred"
+}

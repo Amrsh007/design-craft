@@ -1,0 +1,56 @@
+{
+ "id": "gov-uk",
+ "name": "GOV.UK",
+ "url": "https://www.gov.uk/",
+ "domain": "gov.uk",
+ "sector": "government",
+ "subsector": "national-government",
+ "country": "GB",
+ "languages": [
+  "en",
+  "cy"
+ ],
+ "platform": "web",
+ "patterns": [
+  "step-by-step-forms",
+  "service-finder",
+  "plain-language",
+  "accessibility-first"
+ ],
+ "selection": {
+  "rationale_en": "The reference for government service design and plain language.",
+  "rationale_ar": "المرجع لتصميم الخدمات الحكومية واللغة الواضحة.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.gov.uk/",
+    "label": "Official site"
+   },
+   {
+    "url": "https://frontend.design-system.service.gov.uk/",
+    "label": "Design system"
+   }
+  ]
+ },
+ "design_system": {
+  "name": "GOV.UK Design System",
+  "docs_url": "https://frontend.design-system.service.gov.uk/",
+  "packages": [
+   "govuk-frontend"
+  ],
+  "scope": "GOV.UK Frontend used on gov.uk services.",
+  "confidence": "Verified",
+  "evidence": "npm registry metadata (package exists; homepage field)"
+ },
+ "analysis": {
+  "depth": "measured",
+  "date": "2026-12-14",
+  "measurement": "data/measurements/gov-uk.json",
+  "unavailable": [
+   "live-page-capture",
+   "imagery",
+   "page-structure"
+  ]
+ },
+ "metadata_confidence": "Inferred"
+}

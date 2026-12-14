@@ -1,0 +1,13 @@
+{
+ "id": "morningstar",
+ "url": "https://www.morningstar.com/",
+ "confidence": "Verified",
+ "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
+ "retrieved_at": null,
+ "status": "ok",
+ "top_nav": [],
+ "sections": [],
+ "features": [],
+ "language_options": [],
+ "note": "stored copy, retrieved_at unknown; no navigation labels in content; sections are article headlines The section list was the day's headlines, so it was not kept."
+}

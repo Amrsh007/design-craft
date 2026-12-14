@@ -1,0 +1,41 @@
+{
+ "id": "esa",
+ "url": "https://www.esa.int/",
+ "confidence": "Verified",
+ "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
+ "retrieved_at": "2026-12-14 06:16 UTC",
+ "status": "ok",
+ "top_nav": [
+  "about us",
+  "what we do",
+  "careers",
+  "education",
+  "business",
+  "News & Media"
+ ],
+ "sections": [
+  "Select your language",
+  "All languages",
+  "European Space Agency: Elevating the Future of Europe",
+  "ESA Intermediate Ministerial Meeting 2026",
+  "Arrival: BepiColombo becomes first two-spacecraft mission at",
+  "Gaia unveils two-billion-star map of our galaxy and beyond",
+  "Hera reveals stadium-sized asteroid crater from spacecraft i",
+  "Latest news",
+  "images",
+  "VIDEOS",
+  "Discover and explore our missions",
+  "PRESS"
+ ],
+ "features": [
+  "search box",
+  "language selector",
+  "video",
+  "newsletter signup",
+  "cookie banner"
+ ],
+ "language_options": [
+  "EN"
+ ],
+ "note": "stored copy; only current language EN named, others not listed; video as thumbnails with durations; footer sitemap partial"
+}

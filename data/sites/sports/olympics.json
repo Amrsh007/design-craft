@@ -1,0 +1,50 @@
+{
+ "id": "olympics",
+ "name": "Olympics",
+ "url": "https://www.olympics.com/",
+ "domain": "olympics.com",
+ "sector": "sports",
+ "subsector": "multi-sport-federation",
+ "country": "CH",
+ "languages": [
+  "en",
+  "fr",
+  "multi"
+ ],
+ "platform": "web",
+ "patterns": [
+  "results",
+  "athlete-profiles",
+  "video-player",
+  "multilingual",
+  "editorial-layout"
+ ],
+ "selection": {
+  "rationale_en": "Multilingual results and athlete pages across many sports.",
+  "rationale_ar": "نتائج وصفحات رياضيين بعدة لغات عبر رياضات كثيرة.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.olympics.com/",
+    "label": "Official site"
+   }
+  ]
+ },
+ "design_system": null,
+ "analysis": {
+  "depth": "registry",
+  "date": "2026-12-14",
+  "measurement": null,
+  "unavailable": [
+   "tokens",
+   "components",
+   "motion",
+   "imagery",
+   "live-page-capture",
+   "page-structure"
+  ],
+  "pages": "data/pages/olympics.json",
+  "unavailable_reason": "not fetched: robots_disallowed at the site"
+ },
+ "metadata_confidence": "Inferred"
+}

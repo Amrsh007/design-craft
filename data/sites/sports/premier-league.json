@@ -1,0 +1,47 @@
+{
+ "id": "premier-league",
+ "name": "Premier League",
+ "url": "https://www.premierleague.com/",
+ "domain": "premierleague.com",
+ "sector": "sports",
+ "subsector": "football-league",
+ "country": "GB",
+ "languages": [
+  "en"
+ ],
+ "platform": "web",
+ "patterns": [
+  "live-scores",
+  "fixtures-results",
+  "statistics-dashboard",
+  "match-timeline",
+  "video-player",
+  "high-density"
+ ],
+ "selection": {
+  "rationale_en": "Dense football hub: fixtures, live scores, tables and player statistics in one navigation.",
+  "rationale_ar": "مركز كرة قدم كثيف: المباريات والنتائج المباشرة والجداول وإحصاءات اللاعبين في تنقل واحد.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.premierleague.com/",
+    "label": "Official site"
+   }
+  ]
+ },
+ "design_system": null,
+ "analysis": {
+  "depth": "page-structure",
+  "date": "2026-12-14",
+  "measurement": null,
+  "unavailable": [
+   "tokens",
+   "components",
+   "motion",
+   "imagery",
+   "live-page-capture"
+  ],
+  "pages": "data/pages/premier-league.json"
+ },
+ "metadata_confidence": "Inferred"
+}

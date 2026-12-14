@@ -1,0 +1,41 @@
+{
+ "id": "who",
+ "url": "https://www.who.int/",
+ "confidence": "Verified",
+ "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
+ "retrieved_at": "2026-12-14 18:57 UTC",
+ "status": "ok",
+ "top_nav": [
+  "Health topics",
+  "Countries",
+  "Newsroom",
+  "Emergencies",
+  "Data",
+  "About WHO"
+ ],
+ "sections": [
+  "World Malaria Report 2026",
+  "Latest news",
+  "Latest on emergencies",
+  "Highlights",
+  "Invest in WHO",
+  "Publications",
+  "Videos",
+  "Speeches",
+  "Campaigns",
+  "Events"
+ ],
+ "features": [
+  "language selector",
+  "footer sitemap"
+ ],
+ "language_options": [
+  "English",
+  "العربية",
+  "中文",
+  "Français",
+  "Русский",
+  "Español"
+ ],
+ "note": "no retrieved_at in note (time of fetch used); videos section has thumbnails linking out, no embedded player"
+}

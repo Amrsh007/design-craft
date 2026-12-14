@@ -1,0 +1,1354 @@
+{
+ "id": "uae-gov",
+ "confidence": "Measured",
+ "measured_at": "2026-12-14",
+ "method": "Downloaded the exact package version from the npm registry, checked its sha512 integrity, read the listed token files as text (never run), resolved references and computed every value. Colour roles are read from token names, so they are Inferred.",
+ "sources": [
+  {
+   "package": "@aegov/design-system",
+   "version": "3.0.7",
+   "integrity": "sha512-96AqtOiCj69SSFjPiN/2AGVJ16/g+wkxiYJzzhVCHSLC+SzDNgCbnTNSqIqY8TwRi8NrLiSiftOYYantB0woew==",
+   "tarball": "https://registry.npmjs.org/@aegov/design-system/-/design-system-3.0.7.tgz",
+   "license": "MIT",
+   "homepage": "https://www.tdra.ae/",
+   "files": [
+    "package/dist/plugin.js",
+    "package/src/theme/colors.js",
+    "package/src/theme/dark-tokens.css"
+   ]
+  }
+ ],
+ "counts": {
+  "tokens": 3083,
+  "border-width": 16,
+  "breakpoint": 1,
+  "color": 621,
+  "duration": 11,
+  "easing": 10,
+  "font-family": 241,
+  "font-size": 139,
+  "font-weight": 115,
+  "letter-spacing": 0,
+  "line-height": 163,
+  "radius": 82,
+  "shadow": 67,
+  "spacing": 386,
+  "z-index": 10
+ },
+ "color": {
+  "unique": 125,
+  "token_count": 621,
+  "neutrals": 36,
+  "chromatic": 89,
+  "families": {
+   "neutral": 36,
+   "blue": 29,
+   "orange": 20,
+   "yellow": 19,
+   "green": 9,
+   "magenta": 8,
+   "violet": 3,
+   "red": 1
+  },
+  "temperature": {
+   "neutral": 36,
+   "warm": 40,
+   "cool": 49
+  },
+  "lightness_quartiles": [
+   0.427,
+   0.657,
+   0.895
+  ],
+  "chroma_quartiles": [
+   0.023,
+   0.069,
+   0.141
+  ],
+  "harmony": "mixed",
+  "harmony_confidence": "Inferred",
+  "roles": {
+   "background": {
+    "hex": "#E5E7EB",
+    "token": "module.exports-@layer aegov-components-.aegov-hero---hero-dot-bg",
+    "confidence": "Inferred"
+   },
+   "text": {
+    "hex": "#0E0F12",
+    "token": "module.exports-@layer aegov-components-.aegov-hero---hero-hero-title-fg",
+    "confidence": "Inferred"
+   },
+   "border": {
+    "hex": "#101828",
+    "token": "module.exports-@layer aegov-components-.rounded-bordered-borderColor",
+    "confidence": "Inferred"
+   },
+   "accent": {
+    "hex": "#422AD5",
+    "token": "module.exports-primary-DEFAULT",
+    "confidence": "Inferred"
+   },
+   "success": {
+    "hex": "#F3FAF4",
+    "token": "module.exports-@layer aegov-components-.aegov-alert-&.alert-success---alert-bg",
+    "confidence": "Inferred"
+   },
+   "warning": {
+    "hex": "#FFFBEB",
+    "token": "module.exports-@layer aegov-components-.aegov-alert-&.alert-warning---alert-bg",
+    "confidence": "Inferred"
+   },
+   "danger": {
+    "hex": "#030712",
+    "token": "module.exports-@layer aegov-components-.aegov-alert---alert-bg",
+    "confidence": "Inferred"
+   },
+   "info": {
+    "hex": "#E7F5FF",
+    "token": "module.exports-@layer aegov-components-.aegov-alert-&.alert-info---alert-bg",
+    "confidence": "Inferred"
+   }
+  },
+  "role_notes": [],
+  "contrast": {
+   "text_on_background": {
+    "ratio": 15.48,
+    "wcag": "AAA"
+   },
+   "accent_on_background": {
+    "ratio": 6.72,
+    "wcag": "AA"
+   }
+  },
+  "semantic_present": [
+   "danger",
+   "info",
+   "success",
+   "warning"
+  ],
+  "dark_theme_tokens": 141,
+  "palette": [
+   {
+    "hex": "#0E0F12",
+    "rgb": [
+     14,
+     15,
+     18
+    ],
+    "hsl": [
+     225,
+     12,
+     6
+    ],
+    "oklch": "oklch(0.169 0.006 271.0)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 42,
+    "tokens": [
+     "--color-whitely-50",
+     "brandColors-aeblack-950",
+     "module.exports-@layer aegov-base-input[type=\"file\"]-&::file-selector-button-backgroundColor",
+     "module.exports-@layer aegov-components-.aegov-alert-&.alert-error-&.alert-solid---alert-fg"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#CBA344",
+    "rgb": [
+     203,
+     163,
+     68
+    ],
+    "hsl": [
+     42,
+     56,
+     53
+    ],
+    "oklch": "oklch(0.734 0.121 85.9)",
+    "family": "yellow",
+    "temperature": "warm",
+    "uses": 35,
+    "tokens": [
+     "--color-aegold-600",
+     "--color-primary-600",
+     "brandColors-aegold-400",
+     "module.exports-@layer aegov-base-a-color"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#E5E7EB",
+    "rgb": [
+     229,
+     231,
+     235
+    ],
+    "hsl": [
+     220,
+     13,
+     91
+    ],
+    "oklch": "oklch(0.928 0.006 264.5)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 30,
+    "tokens": [
+     "--color-aeblack-800",
+     "--color-secondary-800",
+     "module.exports-@layer aegov-base-body-color",
+     "module.exports-@layer aegov-base-input[type=\"range\"]-.control-secondary &---range-thumb-bg"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#030712",
+    "rgb": [
+     3,
+     7,
+     18
+    ],
+    "hsl": [
+     224,
+     71,
+     4
+    ],
+    "oklch": "oklch(0.130 0.027 261.7)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 22,
+    "tokens": [
+     "--color-aeblack-50",
+     "--color-secondary-50",
+     "module.exports-@layer aegov-base-.aegov-modal-close-&:hover-backgroundColor",
+     "module.exports-@layer aegov-base-input[type=\"file\"]-.control-secondary &---file-btn-bg"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#B68A35",
+    "rgb": [
+     182,
+     138,
+     53
+    ],
+    "hsl": [
+     40,
+     55,
+     46
+    ],
+    "oklch": "oklch(0.660 0.114 80.7)",
+    "family": "yellow",
+    "temperature": "warm",
+    "uses": 20,
+    "tokens": [
+     "--color-aegold-500",
+     "--color-primary-500",
+     "brandColors-aegold-500",
+     "module.exports-@layer aegov-base-a-&:hover-color"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#6A7282",
+    "rgb": [
+     106,
+     114,
+     130
+    ],
+    "hsl": [
+     220,
+     10,
+     46
+    ],
+    "oklch": "oklch(0.551 0.027 264.3)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 19,
+    "tokens": [
+     "--color-aeblack-400",
+     "--color-aeblack-500",
+     "--color-secondary-400",
+     "--color-secondary-500"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#F1F5F9",
+    "rgb": [
+     241,
+     245,
+     249
+    ],
+    "hsl": [
+     210,
+     40,
+     96
+    ],
+    "oklch": "oklch(0.968 0.007 247.9)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 16,
+    "tokens": [
+     "--color-aeblack-900",
+     "--color-secondary-900",
+     "--color-slate-100",
+     "brandColors-slate-100"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#D7BC6D",
+    "rgb": [
+     215,
+     188,
+     109
+    ],
+    "hsl": [
+     45,
+     57,
+     64
+    ],
+    "oklch": "oklch(0.802 0.104 91.1)",
+    "family": "yellow",
+    "temperature": "warm",
+    "uses": 16,
+    "tokens": [
+     "--color-aegold-700",
+     "--color-primary-700",
+     "brandColors-aegold-300",
+     "module.exports-@layer aegov-base-input[type=\"file\"]---file-btn-fg"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#D83731",
+    "rgb": [
+     216,
+     55,
+     49
+    ],
+    "hsl": [
+     2,
+     68,
+     52
+    ],
+    "oklch": "oklch(0.584 0.199 27.5)",
+    "family": "orange",
+    "temperature": "warm",
+    "uses": 16,
+    "tokens": [
+     "--color-aered-600",
+     "brandColors-aered-600",
+     "module.exports-@layer aegov-base-input[type=\"file\"]-.control-error &---file-focus-ring-color",
+     "module.exports-@layer aegov-components-.aegov-alert-&.alert-error-&.alert-solid---alert-bg"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#101828",
+    "rgb": [
+     16,
+     24,
+     40
+    ],
+    "hsl": [
+     220,
+     43,
+     11
+    ],
+    "oklch": "oklch(0.210 0.034 263.4)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 15,
+    "tokens": [
+     "--color-aeblack-100",
+     "--color-secondary-100",
+     "module.exports-@layer aegov-base-input[type=\"file\"]-.control-secondary &---file-btn-bg-hover",
+     "module.exports-@layer aegov-components-.aegov-accordion---accordion-item-border"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#D1D5DC",
+    "rgb": [
+     209,
+     213,
+     220
+    ],
+    "hsl": [
+     218,
+     14,
+     84
+    ],
+    "oklch": "oklch(0.872 0.011 261.8)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 14,
+    "tokens": [
+     "--color-aeblack-700",
+     "--color-secondary-700",
+     "module.exports-@layer aegov-base-input[type=\"file\"]-.control-secondary &---file-btn-fg",
+     "module.exports-@layer aegov-base-input[type=\"range\"]-.control-secondary &---range-thumb-bg-hover"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#361E12",
+    "rgb": [
+     54,
+     30,
+     18
+    ],
+    "hsl": [
+     20,
+     50,
+     14
+    ],
+    "oklch": "oklch(0.264 0.043 46.9)",
+    "family": "orange",
+    "temperature": "warm",
+    "uses": 13,
+    "tokens": [
+     "--color-aegold-50",
+     "--color-primary-50",
+     "brandColors-aegold-950",
+     "module.exports-@layer aegov-base-input[type=\"file\"]---file-btn-bg"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#5D3B26",
+    "rgb": [
+     93,
+     59,
+     38
+    ],
+    "hsl": [
+     23,
+     42,
+     26
+    ],
+    "oklch": "oklch(0.387 0.058 52.0)",
+    "family": "yellow",
+    "temperature": "warm",
+    "uses": 12,
+    "tokens": [
+     "--color-aegold-100",
+     "--color-primary-100",
+     "brandColors-aegold-900",
+     "module.exports-@layer aegov-base-input[type=\"file\"]---file-btn-bg-hover"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#99A1AF",
+    "rgb": [
+     153,
+     161,
+     175
+    ],
+    "hsl": [
+     218,
+     12,
+     64
+    ],
+    "oklch": "oklch(0.707 0.022 261.7)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 10,
+    "tokens": [
+     "--color-aeblack-600",
+     "--color-secondary-600",
+     "module.exports-@layer aegov-base-.aegov-modal-close-&:hover-color",
+     "module.exports-@layer aegov-components-.aegov-footer---footer-accordion-icon-fg"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#B52520",
+    "rgb": [
+     181,
+     37,
+     32
+    ],
+    "hsl": [
+     2,
+     70,
+     42
+    ],
+    "oklch": "oklch(0.504 0.181 28.0)",
+    "family": "orange",
+    "temperature": "warm",
+    "uses": 10,
+    "tokens": [
+     "--color-aered-700",
+     "brandColors-aered-700",
+     "module.exports-@layer aegov-base-input[type=\"file\"]-.control-error &---file-btn-fg",
+     "module.exports-@layer aegov-base-input[type=\"range\"]-.control-error &---range-thumb-bg-hover"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#1E2939",
+    "rgb": [
+     30,
+     41,
+     57
+    ],
+    "hsl": [
+     216,
+     31,
+     17
+    ],
+    "oklch": "oklch(0.278 0.034 257.7)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 9,
+    "tokens": [
+     "--color-aeblack-200",
+     "--color-secondary-200",
+     "module.exports-@layer aegov-base-input[type=\"range\"]---range-track-bg",
+     "module.exports-@layer aegov-base-input[type=\"range\"]-.control-secondary &---range-track-bg"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#7C5E24",
+    "rgb": [
+     124,
+     94,
+     36
+    ],
+    "hsl": [
+     40,
+     55,
+     31
+    ],
+    "oklch": "oklch(0.501 0.084 81.0)",
+    "family": "yellow",
+    "temperature": "warm",
+    "uses": 9,
+    "tokens": [
+     "--color-aegold-300",
+     "--color-primary-300",
+     "brandColors-aegold-700",
+     "module.exports-@layer aegov-base-input[type=\"range\"]---range-progress-from"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#FEF2F2",
+    "rgb": [
+     254,
+     242,
+     242
+    ],
+    "hsl": [
+     0,
+     86,
+     97
+    ],
+    "oklch": "oklch(0.971 0.013 17.4)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 9,
+    "tokens": [
+     "--color-aered-50",
+     "brandColors-aered-50",
+     "module.exports-@layer aegov-base-input[type=\"file\"]-.control-error &---file-btn-bg",
+     "module.exports-@layer aegov-components-.aegov-alert-&.alert-error---alert-bg"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#92722A",
+    "rgb": [
+     146,
+     114,
+     42
+    ],
+    "hsl": [
+     42,
+     55,
+     37
+    ],
+    "oklch": "oklch(0.570 0.097 84.4)",
+    "family": "yellow",
+    "temperature": "warm",
+    "uses": 9,
+    "tokens": [
+     "--color-aegold-400",
+     "--color-primary-400",
+     "brandColors-aegold-600",
+     "module.exports-@layer aegov-base-input[type=\"file\"]---file-ring-color"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#B2550A",
+    "rgb": [
+     178,
+     85,
+     10
+    ],
+    "hsl": [
+     27,
+     89,
+     37
+    ],
+    "oklch": "oklch(0.555 0.142 50.6)",
+    "family": "yellow",
+    "temperature": "warm",
+    "uses": 9,
+    "tokens": [
+     "--color-camel-700",
+     "brandColors-camel-700",
+     "module.exports-@layer aegov-components-.aegov-alert-&.alert-warning---alert-fg",
+     "module.exports-@layer aegov-components-.aegov-alert-&.alert-warning---alert-focus-ring"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#364153",
+    "rgb": [
+     54,
+     65,
+     83
+    ],
+    "hsl": [
+     217,
+     21,
+     27
+    ],
+    "oklch": "oklch(0.373 0.034 260.2)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 8,
+    "tokens": [
+     "--color-aeblack-300",
+     "--color-secondary-300",
+     "module.exports-@layer aegov-base-input[type=\"range\"]-.control-secondary &---range-progress-from",
+     "module.exports-@layer aegov-components-.aegov-check-item, .aegov-check-group-&:has(input:disabled)-& label-color"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#2F663C",
+    "rgb": [
+     47,
+     102,
+     60
+    ],
+    "hsl": [
+     134,
+     37,
+     29
+    ],
+    "oklch": "oklch(0.461 0.090 149.4)",
+    "family": "green",
+    "temperature": "cool",
+    "uses": 8,
+    "tokens": [
+     "--color-aegreen-700",
+     "brandColors-aegreen-700",
+     "module.exports-@layer aegov-components-.aegov-alert-&.alert-success---alert-fg",
+     "module.exports-@layer aegov-components-.aegov-alert-&.alert-success---alert-focus-ring"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#003CFF",
+    "rgb": [
+     0,
+     60,
+     255
+    ],
+    "hsl": [
+     226,
+     100,
+     50
+    ],
+    "oklch": "oklch(0.496 0.284 263.9)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 8,
+    "tokens": [
+     "--color-techblue-700",
+     "brandColors-techblue-700",
+     "module.exports-@layer aegov-components-.aegov-alert-&.alert-info---alert-fg",
+     "module.exports-@layer aegov-components-.aegov-alert-&.alert-info---alert-focus-ring"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#F2ECCF",
+    "rgb": [
+     242,
+     236,
+     207
+    ],
+    "hsl": [
+     50,
+     57,
+     88
+    ],
+    "oklch": "oklch(0.940 0.039 97.4)",
+    "family": "yellow",
+    "temperature": "warm",
+    "uses": 8,
+    "tokens": [
+     "--color-aegold-900",
+     "--color-primary-900",
+     "brandColors-aegold-100",
+     "module.exports-@layer aegov-components-.aegov-form-control---form-input-focus-prefix-fg"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#E6D7A2",
+    "rgb": [
+     230,
+     215,
+     162
+    ],
+    "hsl": [
+     47,
+     58,
+     77
+    ],
+    "oklch": "oklch(0.879 0.071 94.2)",
+    "family": "yellow",
+    "temperature": "warm",
+    "uses": 7,
+    "tokens": [
+     "--color-aegold-800",
+     "--color-primary-800",
+     "brandColors-aegold-200",
+     "module.exports-@layer aegov-base-input[type=\"range\"]---range-thumb-bg"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#F8FAFC",
+    "rgb": [
+     248,
+     250,
+     252
+    ],
+    "hsl": [
+     210,
+     40,
+     98
+    ],
+    "oklch": "oklch(0.984 0.003 247.9)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 7,
+    "tokens": [
+     "--color-aeblack-950",
+     "--color-secondary-950",
+     "--color-slate-50",
+     "brandColors-slate-50"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#EA4F49",
+    "rgb": [
+     234,
+     79,
+     73
+    ],
+    "hsl": [
+     2,
+     79,
+     60
+    ],
+    "oklch": "oklch(0.640 0.192 26.3)",
+    "family": "orange",
+    "temperature": "warm",
+    "uses": 6,
+    "tokens": [
+     "--color-aered-500",
+     "brandColors-aered-500",
+     "module.exports-@layer aegov-base-input[type=\"file\"]-.control-error &---file-focus-outline-color",
+     "module.exports-@layer aegov-base-input[type=\"range\"]-.control-error &---range-progress-to"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#3F8E50",
+    "rgb": [
+     63,
+     142,
+     80
+    ],
+    "hsl": [
+     133,
+     39,
+     40
+    ],
+    "oklch": "oklch(0.581 0.122 148.5)",
+    "family": "green",
+    "temperature": "cool",
+    "uses": 6,
+    "tokens": [
+     "--color-aegreen-600",
+     "brandColors-aegreen-600",
+     "module.exports-@layer aegov-components-.aegov-alert-&.alert-success-&.alert-solid---alert-bg",
+     "module.exports-@layer aegov-components-.aegov-alert-&.alert-success---alert-link-hover-fg"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#1B1D21",
+    "rgb": [
+     27,
+     29,
+     33
+    ],
+    "hsl": [
+     220,
+     10,
+     12
+    ],
+    "oklch": "oklch(0.230 0.008 264.4)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 6,
+    "tokens": [
+     "--color-whitely-100",
+     "brandColors-aeblack-900",
+     "module.exports-@layer aegov-components-.aegov-alert-&.alert-error-&.alert-solid---alert-link-hover-fg",
+     "module.exports-@layer aegov-components-.aegov-alert-&.alert-info-&.alert-solid---alert-link-hover-fg"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#D67907",
+    "rgb": [
+     214,
+     121,
+     7
+    ],
+    "hsl": [
+     33,
+     94,
+     43
+    ],
+    "oklch": "oklch(0.665 0.154 60.3)",
+    "family": "yellow",
+    "temperature": "warm",
+    "uses": 6,
+    "tokens": [
+     "--color-camel-600",
+     "brandColors-camel-600",
+     "module.exports-@layer aegov-components-.aegov-alert-&.alert-warning-&.alert-solid---alert-bg",
+     "module.exports-@layer aegov-components-.aegov-alert-&.alert-warning---alert-link-hover-fg"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#FDE4E3",
+    "rgb": [
+     253,
+     228,
+     227
+    ],
+    "hsl": [
+     2,
+     87,
+     94
+    ],
+    "oklch": "oklch(0.939 0.028 20.4)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 5,
+    "tokens": [
+     "--color-aered-100",
+     "brandColors-aered-100",
+     "module.exports-@layer aegov-base-input[type=\"file\"]-.control-error &---file-btn-bg-hover",
+     "module.exports-@layer aegov-components-.aegov-modal-&.modal-serious .aegov-btn-&.btn-outline---btn-bg-hover"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#043DFF",
+    "rgb": [
+     4,
+     61,
+     255
+    ],
+    "hsl": [
+     226,
+     100,
+     51
+    ],
+    "oklch": "oklch(0.498 0.283 264.1)",
+    "family": "blue",
+    "temperature": "cool",
+    "uses": 5,
+    "tokens": [
+     "--color-techblue-600",
+     "brandColors-techblue-600",
+     "module.exports-@layer aegov-components-.aegov-alert-&.alert-info-&.alert-solid---alert-bg",
+     "module.exports-@layer aegov-components-.aegov-alert-&.alert-info---alert-link-hover-fg"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#FFFBEB",
+    "rgb": [
+     255,
+     251,
+     235
+    ],
+    "hsl": [
+     48,
+     100,
+     96
+    ],
+    "oklch": "oklch(0.987 0.021 95.3)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 5,
+    "tokens": [
+     "--color-camel-50",
+     "brandColors-camel-50",
+     "module.exports-@layer aegov-components-.aegov-alert-&.alert-warning---alert-bg",
+     "module.exports-@layer aegov-components-.aegov-badge-&.badge-warning---badge-bg"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#6C4527",
+    "rgb": [
+     108,
+     69,
+     39
+    ],
+    "hsl": [
+     26,
+     47,
+     29
+    ],
+    "oklch": "oklch(0.428 0.069 57.1)",
+    "family": "yellow",
+    "temperature": "warm",
+    "uses": 5,
+    "tokens": [
+     "--color-aegold-200",
+     "--color-primary-200",
+     "brandColors-aegold-800",
+     "module.exports-@layer aegov-components-.aegov-badge---badge-bg-hover"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#FDCDCB",
+    "rgb": [
+     253,
+     205,
+     203
+    ],
+    "hsl": [
+     2,
+     93,
+     89
+    ],
+    "oklch": "oklch(0.889 0.055 21.0)",
+    "family": "orange",
+    "temperature": "warm",
+    "uses": 4,
+    "tokens": [
+     "--color-aered-200",
+     "brandColors-aered-200",
+     "module.exports-@layer aegov-base-input[type=\"range\"]-.control-error &---range-track-bg",
+     "module.exports-@layer aegov-components-.aegov-badge-&.badge-error---badge-bg-hover"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#F47A75",
+    "rgb": [
+     244,
+     122,
+     117
+    ],
+    "hsl": [
+     2,
+     85,
+     71
+    ],
+    "oklch": "oklch(0.719 0.151 24.0)",
+    "family": "orange",
+    "temperature": "warm",
+    "uses": 4,
+    "tokens": [
+     "--color-aered-400",
+     "brandColors-aered-400",
+     "module.exports-@layer aegov-base-input[type=\"file\"]-.control-error &---file-ring-color",
+     "module.exports-@layer aegov-components-.aegov-form-control-&.control-error---form-dropbox-border"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#F3FAF4",
+    "rgb": [
+     243,
+     250,
+     244
+    ],
+    "hsl": [
+     129,
+     41,
+     97
+    ],
+    "oklch": "oklch(0.978 0.011 149.9)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 4,
+    "tokens": [
+     "--color-aegreen-50",
+     "brandColors-aegreen-50",
+     "module.exports-@layer aegov-components-.aegov-alert-&.alert-success---alert-bg",
+     "module.exports-@layer aegov-components-.aegov-badge-&.badge-success---badge-bg"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#E7F5FF",
+    "rgb": [
+     231,
+     245,
+     255
+    ],
+    "hsl": [
+     205,
+     100,
+     95
+    ],
+    "oklch": "oklch(0.963 0.020 238.7)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 4,
+    "tokens": [
+     "--color-techblue-50",
+     "brandColors-techblue-50",
+     "module.exports-@layer aegov-components-.aegov-alert-&.alert-info---alert-bg",
+     "module.exports-@layer aegov-components-.aegov-badge-&.badge-info---badge-bg"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#7C2320",
+    "rgb": [
+     124,
+     35,
+     32
+    ],
+    "hsl": [
+     2,
+     59,
+     31
+    ],
+    "oklch": "oklch(0.397 0.124 26.4)",
+    "family": "orange",
+    "temperature": "warm",
+    "uses": 4,
+    "tokens": [
+     "--color-aered-900",
+     "brandColors-aered-900",
+     "module.exports-@layer aegov-components-.aegov-form-control-&.control-error---form-input-focus-prefix-fg",
+     "module.exports-@layer aegov-components-.aegov-form-control-&.control-error---form-input-text"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   },
+   {
+    "hex": "#CAE8CF",
+    "rgb": [
+     202,
+     232,
+     207
+    ],
+    "hsl": [
+     130,
+     39,
+     85
+    ],
+    "oklch": "oklch(0.902 0.046 150.1)",
+    "family": "green",
+    "temperature": "cool",
+    "uses": 4,
+    "tokens": [
+     "--color-aegreen-200",
+     "brandColors-aegreen-200",
+     "module.exports-@layer aegov-components-.aegov-badge-&.badge-success---badge-bg-hover",
+     "module.exports-@layer aegov-components-.aegov-toggle-&.toggle-success---toggle-focus-ring"
+    ],
+    "themes": [
+     "dark",
+     "default"
+    ]
+   }
+  ]
+ },
+ "typography": {
+  "families": [
+   {
+    "stack": "\"Alexandria\"",
+    "primary": "Alexandria",
+    "uses": 12,
+    "generic_fallback": false,
+    "arabic": false,
+    "mono": false
+   },
+   {
+    "stack": "\"Roboto\"",
+    "primary": "Roboto",
+    "uses": 10,
+    "generic_fallback": false,
+    "arabic": false,
+    "mono": false
+   },
+   {
+    "stack": "\"Inter\"",
+    "primary": "Inter",
+    "uses": 8,
+    "generic_fallback": false,
+    "arabic": false,
+    "mono": false
+   },
+   {
+    "stack": "\"Noto Kufi Arabic\"",
+    "primary": "Noto Kufi Arabic",
+    "uses": 6,
+    "generic_fallback": false,
+    "arabic": true,
+    "mono": false
+   },
+   {
+    "stack": "'Inter', 'Helvetica Neue', ui-sans-serif, system-ui, sans-serif",
+    "primary": "Inter",
+    "uses": 1,
+    "generic_fallback": true,
+    "arabic": false,
+    "mono": false
+   },
+   {
+    "stack": "'Roboto', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif",
+    "primary": "Roboto",
+    "uses": 1,
+    "generic_fallback": true,
+    "arabic": false,
+    "mono": false
+   }
+  ],
+  "arabic_family": "Noto Kufi Arabic",
+  "mono_family": null,
+  "ui_family": "Alexandria",
+  "sizes_px": [
+   32.0,
+   40.0,
+   48.0
+  ],
+  "size_count": 3,
+  "body_px_nearest_16": 32.0,
+  "scale_ratio": 1.225,
+  "weights": [
+   600,
+   700,
+   800
+  ],
+  "line_heights": [
+   1.05,
+   1.1,
+   1.15,
+   1.2,
+   16.0,
+   20.0,
+   24.0,
+   28.0,
+   34.0,
+   38.0
+  ],
+  "letter_spacing": []
+ },
+ "spacing": {
+  "values_px": [
+   1.0,
+   10.0,
+   14.0,
+   20.0,
+   22.0,
+   28.0,
+   68.0
+  ],
+  "base_px": null,
+  "on_4px_grid_pct": 42.9
+ },
+ "radius": {
+  "values_px": [
+   0.0,
+   1.0,
+   4.0
+  ],
+  "pill": false
+ },
+ "shadow": {
+  "count": 14,
+  "examples": [
+   "0px 0px 0px 6px",
+   "var(--tw-ring-inset,) 0 0 0 calc(0px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor)",
+   "0 1px 3px 0 var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 1px 2px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1))"
+  ]
+ },
+ "motion": {
+  "durations_ms": [
+   200.0,
+   300.0
+  ],
+  "easings": [
+   "cubic-bezier(.4, 0, .2, 1)"
+  ]
+ },
+ "breakpoints_px": [],
+ "media_query_widths_px": [],
+ "z_index": [
+  1,
+  10,
+  20,
+  40,
+  50
+ ],
+ "border_widths_px": [
+  1.0,
+  2.0
+ ],
+ "signals": {
+  "reduced_motion": 0,
+  "dark_theme": 1,
+  "focus_visible": 0,
+  "logical_properties": 0,
+  "rtl_selectors": 0,
+  "fluid_type_clamp": 0,
+  "high_contrast": 0
+ }
+}

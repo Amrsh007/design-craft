@@ -1,0 +1,55 @@
+{
+ "id": "seb",
+ "name": "SEB",
+ "url": "https://sebgroup.com/",
+ "domain": "sebgroup.com",
+ "sector": "finance",
+ "subsector": "bank",
+ "country": "SE",
+ "languages": [
+  "en",
+  "sv"
+ ],
+ "platform": "web",
+ "patterns": [
+  "forms",
+  "data-tables",
+  "dashboard"
+ ],
+ "selection": {
+  "rationale_en": "Nordic bank with the open Green design system.",
+  "rationale_ar": "بنك اسكندنافي بنظام Green المفتوح.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://sebgroup.com/",
+    "label": "Official site"
+   },
+   {
+    "url": "https://storybook.seb.io/latest/core/",
+    "label": "Design system"
+   }
+  ]
+ },
+ "design_system": {
+  "name": "Green",
+  "docs_url": "https://storybook.seb.io/latest/core/",
+  "packages": [
+   "@sebgroup/green-core"
+  ],
+  "scope": "SEB Green design system.",
+  "confidence": "Verified",
+  "evidence": "npm registry metadata (package exists; homepage field)"
+ },
+ "analysis": {
+  "depth": "measured",
+  "date": "2026-12-14",
+  "measurement": "data/measurements/seb.json",
+  "unavailable": [
+   "live-page-capture",
+   "imagery",
+   "page-structure"
+  ]
+ },
+ "metadata_confidence": "Inferred"
+}

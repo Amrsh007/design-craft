@@ -1,0 +1,44 @@
+{
+ "id": "arup",
+ "name": "Arup",
+ "url": "https://www.arup.com/",
+ "domain": "arup.com",
+ "sector": "engineering",
+ "subsector": "engineering-consultancy",
+ "country": "GB",
+ "languages": [
+  "en"
+ ],
+ "platform": "web",
+ "patterns": [
+  "project-portfolio",
+  "editorial-layout",
+  "image-gallery"
+ ],
+ "selection": {
+  "rationale_en": "Engineering consultancy portfolio with large project imagery.",
+  "rationale_ar": "محفظة مشاريع لشركة استشارات هندسية بصور كبيرة.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.arup.com/",
+    "label": "Official site"
+   }
+  ]
+ },
+ "design_system": null,
+ "analysis": {
+  "depth": "page-structure",
+  "date": "2026-12-14",
+  "measurement": null,
+  "unavailable": [
+   "tokens",
+   "components",
+   "motion",
+   "imagery",
+   "live-page-capture"
+  ],
+  "pages": "data/pages/arup.json"
+ },
+ "metadata_confidence": "Inferred"
+}

@@ -1,0 +1,48 @@
+{
+ "id": "windy",
+ "name": "Windy",
+ "url": "https://www.windy.com/",
+ "domain": "windy.com",
+ "sector": "earth-science",
+ "subsector": "weather-visualization",
+ "country": "CZ",
+ "languages": [
+  "en",
+  "multi"
+ ],
+ "platform": "web",
+ "patterns": [
+  "interactive-maps",
+  "layer-switcher",
+  "dark-ui",
+  "timeline-scrubber"
+ ],
+ "selection": {
+  "rationale_en": "Animated wind and weather layers on a full-screen map.",
+  "rationale_ar": "طبقات رياح وطقس متحركة على خريطة بملء الشاشة.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.windy.com/",
+    "label": "Official site"
+   }
+  ]
+ },
+ "design_system": null,
+ "analysis": {
+  "depth": "registry",
+  "date": "2026-12-14",
+  "measurement": null,
+  "unavailable": [
+   "tokens",
+   "components",
+   "motion",
+   "imagery",
+   "live-page-capture",
+   "page-structure"
+  ],
+  "pages": "data/pages/windy.json",
+  "unavailable_reason": "stored copy had no navigation, headings or features (script-rendered app); nothing useful returned"
+ },
+ "metadata_confidence": "Inferred"
+}

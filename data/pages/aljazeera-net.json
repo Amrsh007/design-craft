@@ -1,0 +1,39 @@
+{
+ "id": "aljazeera-net",
+ "url": "https://www.aljazeera.net/",
+ "confidence": "Verified",
+ "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
+ "retrieved_at": "2026-12-14 14:11 UTC",
+ "status": "ok",
+ "top_nav": [
+  "الرئيسية",
+  "أخبار",
+  "اقتصاد",
+  "رياضة",
+  "رأي",
+  "قراءات طويلة",
+  "متخصصة",
+  "محليات",
+  "فيديو"
+ ],
+ "sections": [
+  "الجزيرة نت: آخر أخبار اليوم حول العالم",
+  "تغطية مباشرة: إيران.. طهران تعلن انفجار 3 ناقلات بهرمز وتندي",
+  "مقالات الرأي",
+  "ضهر البيدر تشعل لبنان",
+  "اختيارات المحررين",
+  "اقتصاد",
+  "صحافة",
+  "يتصدر الآن",
+  "رياضة",
+  "جدول مباريات",
+  "قراءات طويلة",
+  "من برامجنا"
+ ],
+ "features": [
+  "video",
+  "footer sitemap"
+ ],
+ "language_options": [],
+ "note": "stored copy; account link الحساب (no explicit sign-in); newsletter and cookie preferences are footer links only; footer sitemap is a خريطة الموقع link"
+}

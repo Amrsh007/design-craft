@@ -1,0 +1,13 @@
+{
+ "id": "olympics",
+ "url": "https://www.olympics.com/",
+ "confidence": "Unavailable",
+ "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
+ "retrieved_at": "2026-12-14 19:00 UTC",
+ "status": "failed",
+ "top_nav": [],
+ "sections": [],
+ "features": [],
+ "language_options": [],
+ "note": "not fetched: robots_disallowed at the site"
+}

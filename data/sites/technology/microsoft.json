@@ -1,0 +1,56 @@
+{
+ "id": "microsoft",
+ "name": "Microsoft",
+ "url": "https://www.microsoft.com/",
+ "domain": "microsoft.com",
+ "sector": "technology",
+ "subsector": "operating-systems-cloud",
+ "country": "US",
+ "languages": [
+  "en",
+  "multi"
+ ],
+ "platform": "web",
+ "patterns": [
+  "dashboard",
+  "forms",
+  "sidebar-navigation",
+  "dark-ui"
+ ],
+ "selection": {
+  "rationale_en": "Fluent 2 tokens behind Windows, Microsoft 365 and web products.",
+  "rationale_ar": "رموز Fluent 2 خلف Windows وMicrosoft 365 ومنتجات الويب.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.microsoft.com/",
+    "label": "Official site"
+   },
+   {
+    "url": "https://fluent2.microsoft.design/",
+    "label": "Design system"
+   }
+  ]
+ },
+ "design_system": {
+  "name": "Fluent 2",
+  "docs_url": "https://fluent2.microsoft.design/",
+  "packages": [
+   "@fluentui/tokens"
+  ],
+  "scope": "Fluent UI tokens for Microsoft products.",
+  "confidence": "Verified",
+  "evidence": "npm registry metadata (package exists; homepage field)"
+ },
+ "analysis": {
+  "depth": "measured",
+  "date": "2026-12-14",
+  "measurement": "data/measurements/microsoft.json",
+  "unavailable": [
+   "live-page-capture",
+   "imagery",
+   "page-structure"
+  ]
+ },
+ "metadata_confidence": "Inferred"
+}

@@ -833,6 +833,8 @@ HYGIENE_REGEXES = [
     ("private Gmail address", re.compile(r"\b[A-Za-z0-9._%+-]+@gmail\.com\b", re.IGNORECASE)),
 ]
 FORBIDDEN_EXTENSIONS = {".env", ".pem", ".key", ".p12", ".docx"}
+# Git-ignored working folders (downloaded package cache, local SQLite index, local captures): never committed.
+LOCAL_ONLY_DIRS = ("data/.cache/", "data/build/", "local-captures/")
 
 
 def check_hygiene() -> list[dict]:
@@ -843,6 +845,8 @@ def check_hygiene() -> list[dict]:
         if not path.is_file() or ".git" in path.parts or "__pycache__" in path.parts:
             continue
         rel = path.relative_to(SKILL_ROOT).as_posix()
+        if rel.startswith(LOCAL_ONLY_DIRS):
+            continue
         if path.suffix.lower() in FORBIDDEN_EXTENSIONS:
             forbidden.append(rel)
             continue

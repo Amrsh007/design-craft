@@ -1,0 +1,38 @@
+{
+ "id": "coursera",
+ "url": "https://www.coursera.org/",
+ "confidence": "Verified",
+ "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
+ "retrieved_at": "2026-10-27 14:45 UTC",
+ "status": "ok",
+ "top_nav": [
+  "For Individuals",
+  "For Businesses",
+  "For Universities",
+  "For Governments",
+  "Explore",
+  "Degrees",
+  "Log In",
+  "Join for Free"
+ ],
+ "sections": [
+  "Learn without limits",
+  "AI is reshaping Data Analytics",
+  "Unlock 3 months of Google AI Pro when you enroll in any Goog",
+  "Start, switch, or advance your career",
+  "New and popular",
+  "Learn from 350+ leading universities and companies",
+  "Introducing AI Series",
+  "Explore categories",
+  "Trending searches",
+  "Stay ahead of how AI is reshaping your role",
+  "Unlock 10,000+ courses with a subscription",
+  "What brings you to Coursera today?"
+ ],
+ "features": [
+  "sign-in link",
+  "footer sitemap"
+ ],
+ "language_options": [],
+ "note": "stored copy (2026-10-27); chart not confirmed"
+}

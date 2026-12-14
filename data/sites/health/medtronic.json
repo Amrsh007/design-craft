@@ -1,0 +1,45 @@
+{
+ "id": "medtronic",
+ "name": "Medtronic",
+ "url": "https://www.medtronic.com/",
+ "domain": "medtronic.com",
+ "sector": "health",
+ "subsector": "medical-devices",
+ "country": "IE",
+ "languages": [
+  "en",
+  "multi"
+ ],
+ "platform": "web",
+ "patterns": [
+  "product-catalog",
+  "technical-specs",
+  "regional-selector"
+ ],
+ "selection": {
+  "rationale_en": "Medical device catalogue with region selection and product specifications.",
+  "rationale_ar": "كتالوج أجهزة طبية مع اختيار المنطقة ومواصفات المنتجات.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.medtronic.com/",
+    "label": "Official site"
+   }
+  ]
+ },
+ "design_system": null,
+ "analysis": {
+  "depth": "page-structure",
+  "date": "2026-12-14",
+  "measurement": null,
+  "unavailable": [
+   "tokens",
+   "components",
+   "motion",
+   "imagery",
+   "live-page-capture"
+  ],
+  "pages": "data/pages/medtronic.json"
+ },
+ "metadata_confidence": "Inferred"
+}

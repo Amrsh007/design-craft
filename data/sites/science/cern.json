@@ -1,0 +1,46 @@
+{
+ "id": "cern",
+ "name": "CERN",
+ "url": "https://home.cern/",
+ "domain": "home.cern",
+ "sector": "science",
+ "subsector": "particle-physics",
+ "country": "CH",
+ "languages": [
+  "en",
+  "fr"
+ ],
+ "platform": "web",
+ "patterns": [
+  "science-storytelling",
+  "news",
+  "image-gallery",
+  "data-portal"
+ ],
+ "selection": {
+  "rationale_en": "Particle physics lab explaining complex research to the public.",
+  "rationale_ar": "مختبر فيزياء الجسيمات يشرح أبحاثاً معقدة للجمهور.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://home.cern/",
+    "label": "Official site"
+   }
+  ]
+ },
+ "design_system": null,
+ "analysis": {
+  "depth": "page-structure",
+  "date": "2026-12-14",
+  "measurement": null,
+  "unavailable": [
+   "tokens",
+   "components",
+   "motion",
+   "imagery",
+   "live-page-capture"
+  ],
+  "pages": "data/pages/cern.json"
+ },
+ "metadata_confidence": "Inferred"
+}

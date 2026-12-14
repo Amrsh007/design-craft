@@ -1,0 +1,56 @@
+{
+ "id": "bentley",
+ "name": "Bentley Systems",
+ "url": "https://www.bentley.com/",
+ "domain": "bentley.com",
+ "sector": "engineering",
+ "subsector": "infrastructure-engineering",
+ "country": "US",
+ "languages": [
+  "en",
+  "multi"
+ ],
+ "platform": "web",
+ "patterns": [
+  "3d-viewer",
+  "digital-twin",
+  "dashboard",
+  "data-tables"
+ ],
+ "selection": {
+  "rationale_en": "Infrastructure engineering and digital twins; iTwinUI powers its web apps.",
+  "rationale_ar": "هندسة البنية التحتية والتوائم الرقمية؛ iTwinUI يشغّل تطبيقاتها.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.bentley.com/",
+    "label": "Official site"
+   },
+   {
+    "url": "https://github.com/iTwin/iTwinUI",
+    "label": "Design system"
+   }
+  ]
+ },
+ "design_system": {
+  "name": "iTwinUI",
+  "docs_url": "https://github.com/iTwin/iTwinUI",
+  "packages": [
+   "@itwin/itwinui-variables"
+  ],
+  "scope": "iTwinUI design variables for Bentley iTwin applications.",
+  "confidence": "Verified",
+  "evidence": "npm registry metadata (package exists; homepage field)"
+ },
+ "analysis": {
+  "depth": "measured",
+  "date": "2026-12-14",
+  "measurement": "data/measurements/bentley.json",
+  "unavailable": [
+   "live-page-capture",
+   "imagery",
+   "page-structure"
+  ]
+ },
+ "metadata_confidence": "Inferred"
+}

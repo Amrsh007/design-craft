@@ -1,0 +1,45 @@
+{
+ "id": "eso",
+ "name": "ESO",
+ "url": "https://www.eso.org/",
+ "domain": "eso.org",
+ "sector": "space",
+ "subsector": "observatory",
+ "country": "DE",
+ "languages": [
+  "en",
+  "multi"
+ ],
+ "platform": "web",
+ "patterns": [
+  "image-gallery",
+  "science-storytelling",
+  "press-releases"
+ ],
+ "selection": {
+  "rationale_en": "Observatory with a large public astronomy image archive.",
+  "rationale_ar": "مرصد بأرشيف كبير من صور الفلك للعامة.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.eso.org/",
+    "label": "Official site"
+   }
+  ]
+ },
+ "design_system": null,
+ "analysis": {
+  "depth": "page-structure",
+  "date": "2026-12-14",
+  "measurement": null,
+  "unavailable": [
+   "tokens",
+   "components",
+   "motion",
+   "imagery",
+   "live-page-capture"
+  ],
+  "pages": "data/pages/eso.json"
+ },
+ "metadata_confidence": "Inferred"
+}

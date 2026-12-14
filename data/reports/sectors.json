@@ -1,0 +1,729 @@
+{
+ "_about": "Built by: python3 scripts/sitedb.py report. Do not edit by hand.",
+ "sectors": {
+  "sports": {
+   "en": "Sports",
+   "ar": "الرياضة",
+   "sites": 8,
+   "depth": {
+    "page-structure": 7,
+    "registry": 1
+   },
+   "measured_sites": [],
+   "confidence": "Unavailable",
+   "median_text_contrast": null,
+   "geometry": {},
+   "density": {},
+   "temperature": {},
+   "accent_families": {},
+   "dark_theme_share": null,
+   "spacing_base": {},
+   "median_body_px": null,
+   "median_scale_ratio": null,
+   "ui_families": {},
+   "patterns": {
+    "video-player": 6,
+    "live-scores": 4,
+    "editorial-layout": 3,
+    "dark-ui": 3,
+    "high-density": 2,
+    "standings": 2,
+    "brackets": 2,
+    "statistics-dashboard": 2,
+    "match-timeline": 2,
+    "scoreboard-strip": 1
+   }
+  },
+  "media": {
+   "en": "Media and news",
+   "ar": "الإعلام والأخبار",
+   "sites": 10,
+   "depth": {
+    "page-structure": 2,
+    "measured": 7,
+    "registry": 1
+   },
+   "measured_sites": [
+    "bbc-arabic",
+    "bbc",
+    "economist",
+    "ft",
+    "guardian",
+    "pinterest",
+    "washington-post"
+   ],
+   "confidence": "Measured",
+   "median_text_contrast": 13.95,
+   "geometry": {
+    "sharp": 7
+   },
+   "density": {
+    "regular": 6,
+    "airy": 1
+   },
+   "temperature": {
+    "cool": 3,
+    "neutral": 1,
+    "warm": 3
+   },
+   "accent_families": {
+    "yellow": 1,
+    "blue": 2
+   },
+   "dark_theme_share": 0.57,
+   "spacing_base": {
+    "4": 6,
+    "2": 1
+   },
+   "median_body_px": 16.0,
+   "median_scale_ratio": 1.15,
+   "ui_families": {
+    "Noto Sans Ethiopic": 1,
+    "MetricWeb": 1,
+    "GuardianTextSans": 1,
+    "georgia": 1
+   },
+   "patterns": {
+    "editorial-layout": 9,
+    "long-form-reading": 5,
+    "data-visualization": 4,
+    "live-blog": 3,
+    "video-player": 3,
+    "rtl": 2,
+    "audio-player": 2,
+    "accessibility-first": 2,
+    "charts": 2,
+    "multiscript-typography": 1
+   }
+  },
+  "health": {
+   "en": "Health and medicine",
+   "ar": "الصحة والطب",
+   "sites": 10,
+   "depth": {
+    "page-structure": 6,
+    "registry": 1,
+    "measured": 3
+   },
+   "measured_sites": [
+    "healthcare-gov",
+    "nhs",
+    "va-gov"
+   ],
+   "confidence": "Measured",
+   "median_text_contrast": 15.12,
+   "geometry": {
+    "soft": 2,
+    "rounded": 1
+   },
+   "density": {
+    "regular": 3
+   },
+   "temperature": {
+    "cool": 3
+   },
+   "accent_families": {
+    "blue": 3
+   },
+   "dark_theme_share": 1.0,
+   "spacing_base": {
+    "4": 2,
+    "2": 1
+   },
+   "median_body_px": 16.0,
+   "median_scale_ratio": 1.18,
+   "ui_families": {
+    "Open Sans": 1,
+    "Public Sans": 1
+   },
+   "patterns": {
+    "appointment-booking": 4,
+    "step-by-step-forms": 3,
+    "accessibility-first": 3,
+    "condition-library": 2,
+    "doctor-directory": 2,
+    "search": 2,
+    "filters": 2,
+    "multilingual": 2,
+    "patient-portal-entry": 1,
+    "data-tables": 1
+   }
+  },
+  "industry": {
+   "en": "Industry and manufacturing",
+   "ar": "الصناعة والتصنيع",
+   "sites": 10,
+   "depth": {
+    "page-structure": 3,
+    "measured": 6,
+    "registry": 1
+   },
+   "measured_sites": [
+    "deutsche-bahn",
+    "equinor",
+    "porsche",
+    "siemens",
+    "swiss-post",
+    "volvo-cars"
+   ],
+   "confidence": "Measured",
+   "median_text_contrast": 20.02,
+   "geometry": {
+    "rounded": 4,
+    "soft": 2
+   },
+   "density": {
+    "regular": 5,
+    "airy": 1
+   },
+   "temperature": {
+    "warm": 2,
+    "cool": 4
+   },
+   "accent_families": {
+    "blue": 3,
+    "neutral": 2
+   },
+   "dark_theme_share": 1.0,
+   "spacing_base": {
+    "2": 3,
+    "None": 3
+   },
+   "median_body_px": 16.0,
+   "median_scale_ratio": 1.16,
+   "ui_families": {
+    "OpenSans": 1,
+    "Inter": 1,
+    "Porsche Next": 1,
+    "Arial": 1,
+    "Swiss Post Sans": 1,
+    "Volvo Centum": 1
+   },
+   "patterns": {
+    "technical-specs": 4,
+    "product-hero": 4,
+    "step-by-step-forms": 3,
+    "dashboard": 3,
+    "product-configurator": 3,
+    "data-tables": 2,
+    "dark-ui": 2,
+    "minimal": 2,
+    "product-catalog": 1,
+    "regional-selector": 1
+   }
+  },
+  "engineering": {
+   "en": "Engineering and architecture",
+   "ar": "الهندسة والعمارة",
+   "sites": 8,
+   "depth": {
+    "page-structure": 3,
+    "measured": 4,
+    "registry": 1
+   },
+   "measured_sites": [
+    "autodesk",
+    "bentley",
+    "procore",
+    "trimble"
+   ],
+   "confidence": "Measured",
+   "median_text_contrast": 15.0,
+   "geometry": {
+    "soft": 3,
+    "sharp": 1
+   },
+   "density": {
+    "airy": 2,
+    "regular": 2
+   },
+   "temperature": {
+    "cool": 4
+   },
+   "accent_families": {
+    "blue": 3
+   },
+   "dark_theme_share": 0.75,
+   "spacing_base": {
+    "4": 2,
+    "2": 1,
+    "None": 1
+   },
+   "median_body_px": 16.0,
+   "median_scale_ratio": 1.09,
+   "ui_families": {
+    "ArtifaktElement": 1,
+    "Noto Sans": 1
+   },
+   "patterns": {
+    "project-portfolio": 4,
+    "image-gallery": 3,
+    "dashboard": 3,
+    "data-tables": 3,
+    "editorial-layout": 2,
+    "service-directory": 1,
+    "product-hero": 1,
+    "pricing-table": 1,
+    "dark-ui": 1,
+    "toolbar-panels": 1
+   }
+  },
+  "science": {
+   "en": "Science and physics",
+   "ar": "العلوم والفيزياء",
+   "sites": 8,
+   "depth": {
+    "page-structure": 7,
+    "measured": 1
+   },
+   "measured_sites": [
+    "nature"
+   ],
+   "confidence": "Measured",
+   "median_text_contrast": 21.0,
+   "geometry": {
+    "soft": 1
+   },
+   "density": {
+    "regular": 1
+   },
+   "temperature": {
+    "cool": 1
+   },
+   "accent_families": {
+    "blue": 1
+   },
+   "dark_theme_share": 1.0,
+   "spacing_base": {
+    "4": 1
+   },
+   "median_body_px": 16.0,
+   "median_scale_ratio": 1.14,
+   "ui_families": {},
+   "patterns": {
+    "search": 4,
+    "research-papers": 3,
+    "science-storytelling": 3,
+    "news": 2,
+    "data-portal": 2,
+    "equations": 2,
+    "listings": 1,
+    "minimal": 1,
+    "image-gallery": 1,
+    "research-programs": 1
+   }
+  },
+  "earth-science": {
+   "en": "Geology and earth sciences",
+   "ar": "الجيولوجيا وعلوم الأرض",
+   "sites": 8,
+   "depth": {
+    "page-structure": 5,
+    "measured": 2,
+    "registry": 1
+   },
+   "measured_sites": [
+    "esri",
+    "mapbox"
+   ],
+   "confidence": "Measured",
+   "median_text_contrast": 17.2,
+   "geometry": {
+    "soft": 2
+   },
+   "density": {
+    "regular": 2
+   },
+   "temperature": {
+    "cool": 1,
+    "warm": 1
+   },
+   "accent_families": {
+    "blue": 1
+   },
+   "dark_theme_share": 1.0,
+   "spacing_base": {
+    "2": 1,
+    "None": 1
+   },
+   "median_body_px": 16.0,
+   "median_scale_ratio": 1.18,
+   "ui_families": {
+    "Avenir Next": 1,
+    "Open Sans": 1
+   },
+   "patterns": {
+    "interactive-maps": 7,
+    "data-portal": 3,
+    "alerts": 3,
+    "dark-ui": 2,
+    "forecasts": 2,
+    "charts": 1,
+    "research-papers": 1,
+    "gis": 1,
+    "dashboard": 1,
+    "data-tables": 1
+   }
+  },
+  "space": {
+   "en": "Astronomy and space",
+   "ar": "الفلك والفضاء",
+   "sites": 8,
+   "depth": {
+    "measured": 2,
+    "page-structure": 4,
+    "registry": 2
+   },
+   "measured_sites": [
+    "astro-uxds",
+    "nasa-jpl"
+   ],
+   "confidence": "Measured",
+   "median_text_contrast": 14.35,
+   "geometry": {
+    "soft": 1,
+    "sharp": 1
+   },
+   "density": {
+    "regular": 1,
+    "airy": 1
+   },
+   "temperature": {
+    "cool": 1,
+    "warm": 1
+   },
+   "accent_families": {
+    "neutral": 1
+   },
+   "dark_theme_share": 0.5,
+   "spacing_base": {
+    "2": 2
+   },
+   "median_body_px": 16.0,
+   "median_scale_ratio": 1.15,
+   "ui_families": {
+    "Roboto": 1
+   },
+   "patterns": {
+    "dark-ui": 5,
+    "image-gallery": 5,
+    "mission-pages": 4,
+    "science-storytelling": 4,
+    "dashboard": 1,
+    "status-indicators": 1,
+    "high-density": 1,
+    "data-tables": 1,
+    "multilingual": 1,
+    "press-releases": 1
+   }
+  },
+  "technology": {
+   "en": "Technology and software",
+   "ar": "التقنية والبرمجيات",
+   "sites": 9,
+   "depth": {
+    "measured": 8,
+    "page-structure": 1
+   },
+   "measured_sites": [
+    "adobe",
+    "atlassian",
+    "elastic",
+    "github",
+    "hashicorp",
+    "ibm",
+    "microsoft",
+    "ubuntu"
+   ],
+   "confidence": "Measured",
+   "median_text_contrast": 18.3,
+   "geometry": {
+    "rounded": 3,
+    "soft": 3,
+    "sharp": 2
+   },
+   "density": {
+    "regular": 8
+   },
+   "temperature": {
+    "cool": 7,
+    "warm": 1
+   },
+   "accent_families": {
+    "blue": 6,
+    "yellow": 1
+   },
+   "dark_theme_share": 0.88,
+   "spacing_base": {
+    "None": 4,
+    "2": 4
+   },
+   "median_body_px": 16.0,
+   "median_scale_ratio": 1.18,
+   "ui_families": {
+    "Adobe Clean Spectrum VF": 1,
+    "Atlassian Sans": 1,
+    "Inter": 1,
+    "Mona Sans VF": 1,
+    "IBM Plex Serif": 1,
+    "Segoe UI": 1
+   },
+   "patterns": {
+    "dashboard": 5,
+    "dark-ui": 4,
+    "data-tables": 4,
+    "high-density": 3,
+    "sidebar-navigation": 3,
+    "forms": 3,
+    "pricing-table": 2,
+    "product-hero": 2,
+    "charts": 2,
+    "code-blocks": 2
+   }
+  },
+  "finance": {
+   "en": "Finance and banking",
+   "ar": "المال والمصارف",
+   "sites": 8,
+   "depth": {
+    "page-structure": 5,
+    "measured": 3
+   },
+   "measured_sites": [
+    "jpmorgan",
+    "seb",
+    "wise"
+   ],
+   "confidence": "Measured",
+   "median_text_contrast": 5.75,
+   "geometry": {
+    "sharp": 1,
+    "rounded": 1,
+    "very-rounded": 1
+   },
+   "density": {
+    "regular": 3
+   },
+   "temperature": {
+    "cool": 3
+   },
+   "accent_families": {
+    "blue": 1
+   },
+   "dark_theme_share": 0.67,
+   "spacing_base": {
+    "None": 2,
+    "2": 1
+   },
+   "median_body_px": 16.0,
+   "median_scale_ratio": 1.11,
+   "ui_families": {
+    "Open Sans": 1,
+    "SEB SansSerif": 1,
+    "Wise Sans": 1
+   },
+   "patterns": {
+    "charts": 4,
+    "data-tables": 4,
+    "dashboard": 2,
+    "high-density": 2,
+    "product-hero": 2,
+    "mobile-first": 2,
+    "pricing-table": 2,
+    "data-portal": 1,
+    "reports": 1,
+    "multilingual": 1
+   }
+  },
+  "education": {
+   "en": "Education",
+   "ar": "التعليم",
+   "sites": 6,
+   "depth": {
+    "page-structure": 2,
+    "measured": 4
+   },
+   "measured_sites": [
+    "edx",
+    "instructure-canvas",
+    "khan-academy",
+    "wikipedia"
+   ],
+   "confidence": "Measured",
+   "median_text_contrast": 7.05,
+   "geometry": {
+    "rounded": 2,
+    "soft": 1,
+    "sharp": 1
+   },
+   "density": {
+    "compact": 1,
+    "regular": 2,
+    "airy": 1
+   },
+   "temperature": {
+    "cool": 3,
+    "warm": 1
+   },
+   "accent_families": {
+    "blue": 3,
+    "violet": 1
+   },
+   "dark_theme_share": 1.0,
+   "spacing_base": {
+    "None": 3,
+    "2": 1
+   },
+   "median_body_px": 16.0,
+   "median_scale_ratio": 1.16,
+   "ui_families": {
+    "Lato": 2,
+    "Helvetica Neue": 1
+   },
+   "patterns": {
+    "course-catalog": 3,
+    "learning-player": 3,
+    "search": 2,
+    "filters": 2,
+    "dashboard": 1,
+    "forms": 1,
+    "gradebook-tables": 1,
+    "progress-tracking": 1,
+    "exercises": 1,
+    "editorial-layout": 1
+   }
+  },
+  "government": {
+   "en": "Government and public services",
+   "ar": "الحكومة والخدمات العامة",
+   "sites": 3,
+   "depth": {
+    "measured": 3
+   },
+   "measured_sites": [
+    "european-commission",
+    "gov-uk",
+    "uae-gov"
+   ],
+   "confidence": "Measured",
+   "median_text_contrast": 15.48,
+   "geometry": {
+    "soft": 2,
+    "sharp": 1
+   },
+   "density": {
+    "regular": 2,
+    "airy": 1
+   },
+   "temperature": {
+    "cool": 2,
+    "warm": 1
+   },
+   "accent_families": {
+    "blue": 2,
+    "violet": 1
+   },
+   "dark_theme_share": 0.67,
+   "spacing_base": {
+    "2": 1,
+    "None": 2
+   },
+   "median_body_px": 16.0,
+   "median_scale_ratio": 1.14,
+   "ui_families": {
+    "Inter": 1,
+    "GDS Transport": 1,
+    "Alexandria": 1
+   },
+   "patterns": {
+    "service-finder": 3,
+    "accessibility-first": 2,
+    "step-by-step-forms": 2,
+    "multilingual": 1,
+    "editorial-layout": 1,
+    "plain-language": 1,
+    "rtl": 1,
+    "bilingual": 1
+   }
+  },
+  "commerce": {
+   "en": "Commerce and services",
+   "ar": "التجارة والخدمات",
+   "sites": 3,
+   "depth": {
+    "measured": 3
+   },
+   "measured_sites": [
+    "ebay",
+    "kiwi",
+    "telekom"
+   ],
+   "confidence": "Measured",
+   "median_text_contrast": 17.58,
+   "geometry": {
+    "rounded": 2,
+    "soft": 1
+   },
+   "density": {
+    "regular": 3
+   },
+   "temperature": {
+    "cool": 2,
+    "warm": 1
+   },
+   "accent_families": {
+    "blue": 1,
+    "red": 1
+   },
+   "dark_theme_share": 1.0,
+   "spacing_base": {
+    "2": 2,
+    "None": 1
+   },
+   "median_body_px": 16.0,
+   "median_scale_ratio": 1.2,
+   "ui_families": {
+    "Market Sans": 1,
+    "Roboto": 1,
+    "TeleNeoWeb": 1
+   },
+   "patterns": {
+    "product-grid": 2,
+    "search": 2,
+    "filters": 2,
+    "checkout": 1,
+    "booking": 1,
+    "itinerary-timeline": 1,
+    "pricing-table": 1,
+    "comparison-table": 1,
+    "forms": 1
+   }
+  },
+  "culture": {
+   "en": "Culture and heritage",
+   "ar": "الثقافة والتراث",
+   "sites": 1,
+   "depth": {
+    "page-structure": 1
+   },
+   "measured_sites": [],
+   "confidence": "Unavailable",
+   "median_text_contrast": null,
+   "geometry": {},
+   "density": {},
+   "temperature": {},
+   "accent_families": {},
+   "dark_theme_share": null,
+   "spacing_base": {},
+   "median_body_px": null,
+   "median_scale_ratio": null,
+   "ui_families": {},
+   "patterns": {
+    "image-gallery": 1,
+    "collection-search": 1,
+    "zoomable-images": 1,
+    "editorial-layout": 1
+   }
+  }
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "id": "adobe",
+ "name": "Adobe",
+ "url": "https://www.adobe.com/",
+ "domain": "adobe.com",
+ "sector": "technology",
+ "subsector": "creative-software",
+ "country": "US",
+ "languages": [
+  "en",
+  "multi"
+ ],
+ "platform": "web",
+ "patterns": [
+  "toolbar-panels",
+  "dark-ui",
+  "high-density",
+  "pricing-table"
+ ],
+ "selection": {
+  "rationale_en": "Spectrum tokens for dense creative tools and the web.",
+  "rationale_ar": "رموز Spectrum للأدوات الإبداعية الكثيفة والويب.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.adobe.com/",
+    "label": "Official site"
+   },
+   {
+    "url": "https://spectrum.adobe.com/",
+    "label": "Design system"
+   }
+  ]
+ },
+ "design_system": {
+  "name": "Spectrum",
+  "docs_url": "https://spectrum.adobe.com/",
+  "packages": [
+   "@adobe/spectrum-tokens"
+  ],
+  "scope": "Adobe Spectrum design tokens.",
+  "confidence": "Verified",
+  "evidence": "npm registry metadata (package exists; homepage field)"
+ },
+ "analysis": {
+  "depth": "measured",
+  "date": "2026-12-14",
+  "measurement": "data/measurements/adobe.json",
+  "unavailable": [
+   "live-page-capture",
+   "imagery",
+   "page-structure"
+  ]
+ },
+ "metadata_confidence": "Inferred"
+}

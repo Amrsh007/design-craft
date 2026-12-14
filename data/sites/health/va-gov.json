@@ -1,0 +1,56 @@
+{
+ "id": "va-gov",
+ "name": "VA.gov",
+ "url": "https://www.va.gov/",
+ "domain": "va.gov",
+ "sector": "health",
+ "subsector": "veterans-health-benefits",
+ "country": "US",
+ "languages": [
+  "en",
+  "es"
+ ],
+ "platform": "web",
+ "patterns": [
+  "step-by-step-forms",
+  "appointment-booking",
+  "benefits-finder",
+  "accessibility-first"
+ ],
+ "selection": {
+  "rationale_en": "Health care and benefits for veterans, with heavy form and booking flows.",
+  "rationale_ar": "رعاية صحية ومزايا للمحاربين القدامى مع نماذج وحجوزات كثيرة.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.va.gov/",
+    "label": "Official site"
+   },
+   {
+    "url": "https://design.va.gov/",
+    "label": "Design system"
+   }
+  ]
+ },
+ "design_system": {
+  "name": "VA.gov design system",
+  "docs_url": "https://design.va.gov/",
+  "packages": [
+   "@department-of-veterans-affairs/css-library"
+  ],
+  "scope": "The VA.gov design system CSS library.",
+  "confidence": "Verified",
+  "evidence": "npm registry metadata (package exists; homepage field)"
+ },
+ "analysis": {
+  "depth": "measured",
+  "date": "2026-12-14",
+  "measurement": "data/measurements/va-gov.json",
+  "unavailable": [
+   "live-page-capture",
+   "imagery",
+   "page-structure"
+  ]
+ },
+ "metadata_confidence": "Inferred"
+}

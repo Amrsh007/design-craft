@@ -1,0 +1,58 @@
+{
+ "id": "swiss-post",
+ "name": "Swiss Post",
+ "url": "https://www.post.ch/",
+ "domain": "post.ch",
+ "sector": "industry",
+ "subsector": "logistics",
+ "country": "CH",
+ "languages": [
+  "de",
+  "fr",
+  "it",
+  "en"
+ ],
+ "platform": "web",
+ "patterns": [
+  "parcel-tracking",
+  "step-by-step-forms",
+  "service-finder",
+  "multilingual"
+ ],
+ "selection": {
+  "rationale_en": "Parcel tracking and postal services in four languages.",
+  "rationale_ar": "تتبع الطرود والخدمات البريدية بأربع لغات.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.post.ch/",
+    "label": "Official site"
+   },
+   {
+    "url": "https://design-system.post.ch",
+    "label": "Design system"
+   }
+  ]
+ },
+ "design_system": {
+  "name": "Swiss Post design system",
+  "docs_url": "https://design-system.post.ch",
+  "packages": [
+   "@swisspost/design-system-styles"
+  ],
+  "scope": "Swiss Post design system styles.",
+  "confidence": "Verified",
+  "evidence": "npm registry metadata (package exists; homepage field)"
+ },
+ "analysis": {
+  "depth": "measured",
+  "date": "2026-12-14",
+  "measurement": "data/measurements/swiss-post.json",
+  "unavailable": [
+   "live-page-capture",
+   "imagery",
+   "page-structure"
+  ]
+ },
+ "metadata_confidence": "Inferred"
+}

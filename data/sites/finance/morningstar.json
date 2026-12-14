@@ -1,0 +1,45 @@
+{
+ "id": "morningstar",
+ "name": "Morningstar",
+ "url": "https://www.morningstar.com/",
+ "domain": "morningstar.com",
+ "sector": "finance",
+ "subsector": "investment-research",
+ "country": "US",
+ "languages": [
+  "en"
+ ],
+ "platform": "web",
+ "patterns": [
+  "data-tables",
+  "charts",
+  "ratings",
+  "high-density"
+ ],
+ "selection": {
+  "rationale_en": "Fund and stock research with dense tables and rating badges.",
+  "rationale_ar": "أبحاث الصناديق والأسهم بجداول كثيفة وشارات تقييم.",
+  "confidence": "Inferred",
+  "evidence": [
+   {
+    "url": "https://www.morningstar.com/",
+    "label": "Official site"
+   }
+  ]
+ },
+ "design_system": null,
+ "analysis": {
+  "depth": "page-structure",
+  "date": "2026-12-14",
+  "measurement": null,
+  "unavailable": [
+   "tokens",
+   "components",
+   "motion",
+   "imagery",
+   "live-page-capture"
+  ],
+  "pages": "data/pages/morningstar.json"
+ },
+ "metadata_confidence": "Inferred"
+}
