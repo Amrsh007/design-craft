@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مواقيت الصلاة والأذكار — design-craft</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&amp;family=Amiri:wght@400;700&amp;display=swap">
+  <style>
+:root {
+  --bg: #EDF2F0;
+  --surface: #FAFCFB;
+  --surface-2: #E0E9E5;
+  --ink: #132320;
+  --muted: #4A5C58;
+  --line: #D2DDD9;
+  --accent: #0E6B5F;
+  --accent-ink: #F1FBF8;
+  --accent-text: #0D6359;
+  --accent-soft: #D9EBE6;
+  --success: #0E6B5F;
+  --danger: #A3261B;
+  --warn: #7A5A12;
+  --font-ui: "Almarai", system-ui, "Segoe UI", Tahoma, sans-serif;
+  --font-display: "Almarai", system-ui, sans-serif;
+  --font-latin: "Almarai", system-ui, sans-serif;
+  --font-quote: "Amiri", "Noto Naskh Arabic", serif;
+  --focus-ring: var(--accent-text);
+  --r-sm: 8px; --r-md: 12px; --r-lg: 18px;
+  --ease: cubic-bezier(.16,1,.3,1);
+  --dir: -1;
+}
+[data-theme="dark"] {
+  --bg: #0B1211;
+  --surface: #121C1A;
+  --surface-2: #192523;
+  --ink: #E4EFEC;
+  --muted: #93A8A3;
+  --line: #23312E;
+  --accent: #5CC7B4;
+  --accent-ink: #05211C;
+  --accent-text: #6CD3C0;
+  --accent-soft: #15302B;
+  --success: #6CD3C0;
+  --danger: #FF8A7E;
+  --warn: #E2C27A;
+  --focus-ring: var(--accent);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { color-scheme: light dark; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-ui);
+  font-size: 16px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.35; margin: 0; font-weight: 700; }
+h1 { font-size: 26px; } h2 { font-size: 19px; } h3 { font-size: 16px; }
+p { margin: 0; }
+:lang(en) { font-family: var(--font-latin); }
+bdi { unicode-bidi: isolate; }
+.num { font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+.icon { flex: none; vertical-align: -0.2em; }
+[dir="rtl"] .icon--mirror { transform: scaleX(-1); }
+a { color: var(--accent-text); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: var(--r-sm); }
+.wrap { max-width: 1180px; margin-inline: auto; padding-inline: 24px; }
+.topbar { position: sticky; inset-block-start: 0; z-index: 5; background: var(--surface);
+  border-block-end: 1px solid var(--line); }
+.topbar-inner { display: flex; align-items: center; gap: 16px; min-height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700;
+  font-size: 18px; color: var(--ink); text-decoration: none; }
+.brand-mark { display: grid; place-items: center; inline-size: 36px; block-size: 36px; border-radius: 10px;
+  background: var(--accent); color: var(--accent-ink); }
+.spacer { flex: 1; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px;
+  padding-inline: 18px; border-radius: var(--r-md); border: 1px solid var(--line); background: var(--surface);
+  color: var(--ink); font: inherit; font-weight: 600; font-size: 15px; cursor: pointer; text-decoration: none;
+  transition: transform .15s var(--ease), background-color .2s var(--ease); }
+.btn:active { transform: scale(.97); }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn-quiet { background: transparent; border-color: transparent; }
+.icon-btn { inline-size: 44px; min-height: 44px; padding: 0; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px; }
+.badge { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px;
+  font-size: 13px; font-weight: 600; background: var(--surface-2); color: var(--muted); }
+.badge-ok { background: var(--accent-soft); color: var(--accent-text); }
+.badge-warn { color: var(--warn); }
+.badge-bad { color: var(--danger); }
+.section-head { display: flex; align-items: center; gap: 12px; margin-block-end: 14px; }
+.foot { padding-block: 32px; color: var(--muted); font-size: 14px; }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { background: var(--surface-2); }
+  .btn-primary:hover { background: var(--accent); filter: brightness(1.08); }
+  .row-link:hover { background: var(--surface-2); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+.stage { display: grid; place-items: center; padding-block: 28px; }
+.phone { inline-size: min(390px, 100%); background: var(--surface); border: 1px solid var(--line); border-radius: 32px;
+  padding: 20px 18px 12px; box-shadow: 0 1px 2px rgba(10,20,18,.06), 0 18px 40px -18px rgba(10,20,18,.25); }
+.app-head { display: flex; align-items: center; gap: 10px; margin-block-end: 14px; }
+.app-head p { font-size: 14px; }
+.next { background: var(--accent); color: var(--accent-ink); border-radius: 22px; padding: 18px; margin-block-end: 14px; }
+.next p { opacity: .92; font-size: 14px; }
+.next .time { font-size: 38px; font-weight: 800; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.next .left { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
+.times { list-style: none; margin: 0 0 14px; padding: 0; }
+.times li { display: flex; align-items: center; gap: 12px; min-height: 52px; padding-inline: 12px; border-radius: 14px; }
+.times li.now { background: var(--accent-soft); color: var(--accent-text); font-weight: 700; }
+.times .t { margin-inline-start: auto; font-variant-numeric: tabular-nums; font-size: 17px; }
+.dhikr { background: var(--surface-2); border-radius: 22px; padding: 18px; text-align: center; margin-block-end: 14px; }
+.dhikr q { display: block; font-family: var(--font-quote); font-size: 26px; line-height: 2; quotes: none; }
+.dhikr .src { font-size: 13px; color: var(--muted); }
+.counter { display: grid; place-items: center; inline-size: 96px; block-size: 96px; margin: 12px auto 0; border-radius: 50%;
+  border: 0; background: var(--accent); color: var(--accent-ink); font: inherit; font-size: 28px; font-weight: 800; cursor: pointer;
+  transition: transform .12s var(--ease); font-variant-numeric: tabular-nums; }
+.counter:active { transform: scale(.94); }
+.progress { block-size: 6px; background: var(--line); border-radius: 999px; overflow: hidden; margin-block-start: 12px; }
+.progress i { display: block; block-size: 100%; inline-size: 0; background: var(--accent); transition: inline-size .2s var(--ease); }
+.tabs { display: flex; border-block-start: 1px solid var(--line); margin-inline: -18px; padding-inline: 8px; padding-block-start: 6px; }
+.tabs a { flex: 1; display: grid; justify-items: center; gap: 2px; min-height: 56px; padding-block: 6px; font-size: 12px;
+  color: var(--muted); text-decoration: none; border-radius: 12px; }
+.tabs a[aria-current="page"] { color: var(--accent-text); font-weight: 700; }
+.note { max-inline-size: 390px; text-align: center; font-size: 14px; }
+
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html"><span class="brand-mark"><svg class="icon" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></span>سكينة</a>
+      <span class="spacer"></span>
+      <a class="btn btn-quiet" href="index.html"><svg class="icon icon--mirror" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>كل النماذج العربية</a>
+      <button type="button" class="btn icon-btn" onclick="toggleTheme()" aria-label="تبديل الوضع الداكن"><svg class="icon" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+    </div>
+  </header>
+
+  <main class="wrap stage">
+    <div class="phone">
+      <div class="app-head">
+        <div>
+          <h1 style="font-size:20px">الرياض</h1>
+          <p class="muted"><span data-hijri="ar-SA-u-ca-islamic-umalqura">التاريخ الهجري</span> هـ</p>
+        </div>
+        <button type="button" class="btn icon-btn" style="margin-inline-start:auto" aria-label="اتجاه القبلة"><svg class="icon" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg></button>
+      </div>
+
+      <section class="next" aria-label="الصلاة القادمة">
+        <p>الصلاة القادمة · العصر</p>
+        <p class="time">٢:٥٨ م</p>
+        <p class="left"><svg class="icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></svg>بعد ١ ساعة و٢٤ دقيقة</p>
+      </section>
+
+      <ul class="times" aria-label="مواقيت اليوم"><li class=""><svg class="icon" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v6"/><path d="M16 17a4 4 0 0 0-8 0"/><path d="m19.07 9.93-1.41 1.41"/><path d="M2 17h2"/><path d="M20 17h2"/><path d="M22 21H2"/><path d="m4.93 9.93 1.41 1.41"/><path d="m9 6 3-3 3 3"/></svg><span>الفجر</span><span class="t">٥:١٢</span></li><li class=""><svg class="icon" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><span>الشروق</span><span class="t">٦:٣٥</span></li><li class=""><svg class="icon" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><span>الظهر</span><span class="t">١١:٥٨</span></li><li class="now" aria-current="time"><svg class="icon" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><span>العصر</span><span class="t">٢:٥٨</span></li><li class=""><svg class="icon" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9V3"/><path d="m15 6-3 3-3-3"/><path d="M16 17a4 4 0 0 0-8 0"/><path d="m19.07 9.93-1.41 1.41"/><path d="M2 17h2"/><path d="M20 17h2"/><path d="M22 21H2"/><path d="m4.93 9.93 1.41 1.41"/></svg><span>المغرب</span><span class="t">٥:٢٠</span></li><li class=""><svg class="icon" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg><span>العشاء</span><span class="t">٦:٥٠</span></li></ul>
+
+      <section class="dhikr" aria-label="ذكر">
+        <q>سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</q>
+        <p class="src">مئة مرة في اليوم</p>
+        <button type="button" class="counter" id="counter" aria-live="polite" aria-label="عدّاد التسبيح">٠</button>
+        <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+      </section>
+
+      <nav class="tabs" aria-label="أقسام التطبيق">
+        <a href="#" aria-current="page"><svg class="icon" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>المواقيت</a>
+        <a href="#"><svg class="icon" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>الأذكار</a>
+        <a href="#"><svg class="icon" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg>القبلة</a>
+        <a href="#"><svg class="icon" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg>الإعدادات</a>
+      </nav>
+    </div>
+    <p class="note muted" style="margin-block-start:16px">مواقيت تجريبية للعرض. هذا النموذج يستخدم الأرقام الهندية (٠–٩) في كل الشاشات، والنماذج الثلاثة الأخرى تستخدم الأرقام الغربية: نظام أرقام واحد لكل منتج.</p>
+  </main>
+
+  <footer class="wrap foot">
+    <p>نموذج من design-craft · بيانات تجريبية للعرض فقط · الأيقونات من <span lang="en">Lucide</span> (<span lang="en">ISC</span>).</p>
+  </footer>
+  <script>
+(function () {
+  var root = document.documentElement;
+  var saved = null;
+  try { saved = localStorage.getItem('dc-ar-theme'); } catch (e) {}
+  var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  if (dark) root.setAttribute('data-theme', 'dark');
+  window.toggleTheme = function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    if (next === 'dark') root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
+    try { localStorage.setItem('dc-ar-theme', next); } catch (e) {}
+  };
+  document.querySelectorAll('[data-hijri]').forEach(function (el) {
+    try {
+      el.textContent = new Intl.DateTimeFormat(el.getAttribute('data-hijri'), { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
+    } catch (e) {}
+  });
+  document.querySelectorAll('[data-greg]').forEach(function (el) {
+    try {
+      el.textContent = new Intl.DateTimeFormat(el.getAttribute('data-greg'), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
+    } catch (e) {}
+  });
+})();
+
+(function () {
+  var n = 0, target = 100;
+  var fmt = new Intl.NumberFormat('ar-SA');
+  var btn = document.getElementById('counter'), bar = document.getElementById('bar');
+  btn.addEventListener('click', function () {
+    n = n >= target ? 0 : n + 1;
+    btn.textContent = fmt.format(n);
+    bar.style.inlineSize = (n / target * 100) + '%';
+  });
+})();
+</script>
+</body>
+</html>
