@@ -40,6 +40,26 @@ class Exporters(unittest.TestCase):
         out = export_tokens.to_flutter(export_tokens.gather(export_tokens.load_systems()[0]))
         self.assertRegex(out, r"Color\(0x[0-9A-F]{8}\)")
 
+    def test_brand_colour_replaces_the_style_colours(self):
+        import palette
+        base = export_tokens.gather(export_tokens.load_systems()[0])
+        sets = palette.build("#1F7A6D")
+        for mode in ("light", "dark"):
+            d = export_tokens.with_brand(base, "#1F7A6D", mode)
+            with self.subTest(mode=mode):
+                self.assertEqual(d["mode"], mode)
+                self.assertEqual(d["colors"]["accent"], palette.hexa(sets[mode]["accent"]))
+                self.assertEqual(d["colors"]["background"], palette.hexa(sets[mode]["bg"]))
+                self.assertEqual(d["type"], base["type"])  # type, radii and motion stay the style's
+                for fmt, writer in export_tokens.WRITERS.items():
+                    self.assertNotIn("None", writer(d), fmt)
+                self.assertIn("darkTheme" if mode == "dark" else "theme:", export_tokens.to_flutter(d))
+        out = run(SCRIPTS / "export_tokens.py", "--style", base["id"], "--brand", "#1F7A6D", "--mode", "dark", "--format", "qss")
+        self.assertEqual(out.returncode, 0, out.stderr)
+        self.assertIn(palette.hexa(sets["dark"]["bg"]).upper(), out.stdout.upper())
+        self.assertEqual(run(SCRIPTS / "export_tokens.py", "--style", base["id"], "--mode", "dark").returncode, 2)
+        self.assertEqual(run(SCRIPTS / "export_tokens.py", "--style", base["id"], "--brand", "nope").returncode, 2)
+
     def test_translucent_line_keeps_alpha(self):
         self.assertEqual(export_tokens.argb_hex("rgba(255,255,255,0.10)"), "0x1AFFFFFF")
         self.assertEqual(export_tokens.css_hex("rgba(255,255,255,0.10)"), "#FFFFFF1A")

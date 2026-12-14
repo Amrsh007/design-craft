@@ -139,6 +139,8 @@ python3 scripts/icons.py svg shopping-cart --size 20 --label "السلة"
 #    (flutter, qss, compose, swiftui, tailwind4, dtcg, css)
 python3 scripts/export_tokens.py --style ember-paper --format flutter --out lib/theme.dart
 python3 scripts/export_tokens.py --style ember-paper --format qss --out app.qss
+# ...or keep a style's type, radii and motion but use your own brand colour, one file per mode
+python3 scripts/export_tokens.py --style ember-paper --brand "#1F7A6D" --mode dark --format flutter --out lib/theme_dark.dart
 
 # 8) Search the 35 styles in Arabic or English, or draw three at random
 python3 scripts/query_styles.py "متجر هادئ"
@@ -261,7 +263,7 @@ design-craft/
 - **مفاتيح الأسلوب:** الكثافة والحركة والشخصية من 0 إلى 100 في `PRODUCT.md`، وكل قيمة تقابلها رموز محددة (`references/11-style-dials.md`).
 - **CSS الحديث أولاً:** مرجع لما يفعله المتصفح اليوم دون JavaScript (استعلامات الحاويات و`:has()` و`<dialog>` والنوافذ المنبثقة وتثبيت العناصر وانتقالات الصفحات والحركة المرتبطة بالتمرير)، مع حالة الدعم في ديسمبر 2026 وبديل لكل ميزة (`references/12-modern-css.md`).
 - **لوحة ألوان من لون واحد (`scripts/palette.py`):** تعطيه لون العلامة فيبني tokens كاملة للوضعين الفاتح والداكن، وكل زوج نص فيها ناجح في WCAG و APCA مع الحفاظ على درجة اللون.
-- **تصدير الرموز لمنصات أخرى (`scripts/export_tokens.py`):** `Flutter` و`Qt/PySide6 QSS` و`Jetpack Compose` و`SwiftUI` و`Tailwind 4` ورموز W3C.
+- **تصدير الرموز لمنصات أخرى (`scripts/export_tokens.py`):** `Flutter` و`Qt/PySide6 QSS` و`Jetpack Compose` و`SwiftUI` و`Tailwind 4` ورموز W3C، ومع `--brand` يأخذ ألوانك من لون علامتك للوضعين.
 - **أوامر مراجعة (`commands/`):** كتابة `PRODUCT.md`، استخراج الألوان والمسافات من CSS الموجود كمسودة رموز (مع ألوان الوضع الداكن على حدة)، نقل التصميم إلى منصة أخرى، تحسين نصوص الواجهة، مراجعة بمبادئ نيلسن العشرة، نقد بخمسة محاور، فحص، تلميع، تقوية الحالات، اختبار ببيانات عربية وإنجليزية صعبة، تهدئة، وجرأة أكثر.
 - **فحص بعد كل تعديل وفي CI:** في الوكلاء التي تدعم ذلك يُفحص كل ملف HTML أو CSS بعد كتابته، و`action.yml` يشغّل الفحص على GitHub مع مخرجات SARIF، ولكل قاعدة رقم يمكن تجاهله بسبب مكتوب.
 - **العمل مع [`vibe-kit`](https://github.com/Amrsh007/vibe-kit):** عند تثبيت المهارتين تتولى `design-craft` التصميم البصري، وتتولى `vibe-kit` الهندسة ومراجعة المتاجر والإطلاق.
