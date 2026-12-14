@@ -262,17 +262,16 @@ nav.cat-bar::-webkit-scrollbar { display: none; }
 .tag { font-family: var(--font-mono); font-size: 11px; color: var(--faint); flex: none; background: transparent; padding: 0; }
 .pager { display: flex; gap: 8px; align-items: center; justify-content: center; margin-top: 28px; flex-wrap: wrap; }
 
-.modal-backdrop {
-  position: fixed; inset: 0; z-index: 99; background: var(--modal-bg); backdrop-filter: blur(8px);
-  display: none; place-items: center; padding: 16px;
-}
-.modal-backdrop.open { display: grid; }
-.demo-modal-box {
-  width: min(97vw, 1400px); height: min(94vh, 960px);
+/* Native <dialog> opened with showModal(): the page behind is inert, Escape closes it and
+   focus returns to the button that opened it, with no focus-trap script. */
+.demo-modal {
+  width: min(97vw, 1400px); height: min(94vh, 960px); max-width: none; max-height: none;
+  padding: 0; color: var(--ink);
   background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
-  overflow: hidden; display: flex; flex-direction: column;
-  box-shadow: var(--shadow-float);
+  overflow: hidden; box-shadow: var(--shadow-float);
 }
+.demo-modal[open] { display: flex; flex-direction: column; }
+.demo-modal::backdrop { background: var(--modal-bg); backdrop-filter: blur(8px); }
 .demo-modal-bar {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--surface); flex-wrap: wrap;
@@ -1206,18 +1205,16 @@ footer.foot {
         
   </main>
 
-  <div class="modal-backdrop" id="demoModal" role="dialog" aria-modal="true" aria-label="Full screen design viewer">
-    <div class="demo-modal-box">
+  <dialog class="demo-modal" id="demoModal" aria-labelledby="demoTitle">
       <div class="demo-modal-bar">
         <strong id="demoTitle" style="font-size:14px;font-weight:600" data-ar="معاينة التصميم متعدد الصفحات" data-en="Live Multi-Page Design">Live Multi-Page Design</strong>
         <div style="display:flex;gap:8px">
           <a class="btn btn-primary" id="demoOpenTab" href="#" target="_blank" rel="noopener" data-ar="فتح بملء الشاشة" data-en="Open Full Tab">Open Full Tab</a>
-          <button type="button" class="btn" onclick="closeFullDemo()" data-ar="إغلاق" data-en="Close">Close</button>
+          <button type="button" class="btn" autofocus onclick="closeFullDemo()" data-ar="إغلاق" data-en="Close">Close</button>
         </div>
       </div>
       <iframe class="demo-modal-frame" id="demoFrame" src="about:blank" title="Full screen live design"></iframe>
-    </div>
-  </div>
+  </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -1357,19 +1354,18 @@ function openFullDemo(url, titleAr, titleEn) {
   demoTitle.textContent = isArLang() ? tAr : tEn;
   demoFrame.src = fullUrl;
   demoOpenTab.href = fullUrl;
-  demoModal.classList.add('open');
+  if (demoModal.showModal) demoModal.showModal(); else demoModal.setAttribute('open', '');
 }
 function closeFullDemo() {
   if (!demoModal) return;
-  demoModal.classList.remove('open');
-  demoFrame.src = 'about:blank';
+  if (demoModal.close) demoModal.close(); else demoModal.removeAttribute('open');
 }
-document.addEventListener('click', (e) => {
-  if (e.target === demoModal) closeFullDemo();
-});
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') closeFullDemo();
-});
+if (demoModal) {
+  // Escape is handled by the dialog itself; the close event also covers it.
+  demoModal.addEventListener('close', () => { demoFrame.src = 'about:blank'; });
+  // A click on the backdrop lands on the dialog element itself.
+  demoModal.addEventListener('click', (e) => { if (e.target === demoModal) closeFullDemo(); });
+}
 
         let lastSysShown = 35;
         function updateSysCountLabel() {

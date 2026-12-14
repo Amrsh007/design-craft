@@ -31,7 +31,7 @@ browsers lack it, so use it only as an extra. Refresh these lines before quoting
 
 | Job | Feature | Since | Fallback |
 |---|---|---|---|
-| Menus, tooltips, toasts on the top layer | `popover` attribute, `popovertarget` | Jan 2025 | Light dismiss and Esc come free; older browsers show nothing, so keep a script path for critical menus. |
+| Menus, pickers and hints on the top layer | `popover` attribute, `popovertarget` | Jan 2025 | Light dismiss and Esc come free; older browsers show nothing, so keep a script path for critical menus. |
 | Animate an element in from `display: none` | `@starting-style` + `transition-behavior: allow-discrete` | Aug 2024 | It just appears without the fade. |
 | Page and state changes that morph | `document.startViewTransition()` (same page) | Oct 2025 | Run the update without the transition when the function is missing. |
 | Animations between pages | `@view-transition { navigation: auto; }` | Dec 2026 | Normal navigation. |

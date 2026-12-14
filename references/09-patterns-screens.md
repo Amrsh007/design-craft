@@ -81,3 +81,18 @@ Any proof on the page must be real (see DC-021). With nothing real yet, use the 
 - A status bar shows counts and sync state and never blocks work.
 - Context menus: icon, label, shortcut; dividers between groups; destructive items last in the danger colour.
 - A sidebar uses `aria-current="page"` for the active item and collapses to icons, never to nothing.
+
+## 7. Overlays: let the browser build them
+
+Live versions are in `showcase/library/overlays.html`; support dates are in file 12.
+
+| Need | Use | Get this right |
+| --- | --- | --- |
+| Stop and decide (confirm, delete) | `<dialog>` opened with `showModal()` or `command="show-modal"` | The safe button gets `autofocus`; a `<form method="dialog">` closes it and returns the button's `value`; focus goes back to the opener by itself |
+| Menu, picker, hint | `popover` + `popovertarget` | No `z-index`; outside click and Esc close it; tie it to its button with `position-anchor` where supported and centre it otherwise |
+| Filters or details from the edge | `<dialog>` styled as a side sheet | Enter from the inline end so it mirrors in Arabic; animate with `@starting-style`; stop the motion under reduced motion |
+| Questions, long settings groups | `<details name="…">` | Same `name` makes an exclusive accordion; find-in-page still opens it |
+| Toast | A `role="status"` region | Never a dialog or popover: it must not take focus, and important results also stay on the page |
+
+A panel that hides with `transform` alone leaves its buttons in the tab order. Close it with `<dialog>` (closed
+is `display: none`) or the `inert` attribute.

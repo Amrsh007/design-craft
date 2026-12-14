@@ -617,6 +617,148 @@ def tv_page() -> str:
                 f'{screen}{keys}<div style="margin-block-start:14px">{notes}</div>', TV_CSS, js)
 
 
+# ---------------------------------------------------------------------------------------------
+# Native overlays: dialog, popover, details. Built by the browser, so focus, Escape and
+# the top layer come for free; the only script is a fallback for invoker commands.
+# ---------------------------------------------------------------------------------------------
+OVERLAY_CSS = """
+.ov-dialog { inline-size: min(420px, calc(100vw - 32px)); padding: 24px; border: 1px solid var(--line);
+  border-radius: var(--r-lg); background: var(--surface); color: var(--ink);
+  box-shadow: 0 24px 64px -24px color-mix(in srgb, var(--ink) 40%, transparent);
+  opacity: 0; transform: translateY(8px) scale(.98);
+  transition: opacity .2s var(--ease), transform .2s var(--ease), overlay .2s allow-discrete, display .2s allow-discrete; }
+.ov-dialog[open] { opacity: 1; transform: none; }
+@starting-style { .ov-dialog[open] { opacity: 0; transform: translateY(8px) scale(.98); } }
+.ov-dialog::backdrop { background: color-mix(in srgb, var(--ink) 45%, transparent); }
+.ov-dialog form { display: grid; gap: 12px; }
+.ov-dialog p { color: var(--muted); }
+.ov-sheet { position: fixed; inset-block: 0; inset-inline: auto 0; margin: 0; block-size: 100dvh; max-block-size: none;
+  inline-size: min(380px, 92vw); padding: 24px; border: 0; border-inline-start: 1px solid var(--line);
+  background: var(--surface); color: var(--ink); transform: translateX(calc(100% * var(--dir)));
+  transition: transform .25s var(--ease), overlay .25s allow-discrete, display .25s allow-discrete; }
+.ov-sheet[open] { transform: none; }
+@starting-style { .ov-sheet[open] { transform: translateX(calc(100% * var(--dir))); } }
+.ov-sheet::backdrop { background: color-mix(in srgb, var(--ink) 30%, transparent); }
+.ov-sheet form { display: grid; gap: 14px; }
+.ov-menu { margin: 0; padding: 4px; inline-size: 220px; border: 1px solid var(--line); border-radius: var(--r-md);
+  background: var(--surface); color: var(--ink); box-shadow: 0 12px 32px -12px color-mix(in srgb, var(--ink) 35%, transparent);
+  inset: auto; position: fixed; inset-block-start: 30%; inset-inline-start: 50%; translate: calc(-50% * var(--dir)) 0; }
+@supports (position-anchor: --a) {
+  .ov-menu { position-anchor: --row-actions; position-area: block-end span-inline-start; translate: none;
+    inset: auto; margin-block-start: 6px; position-try-fallbacks: flip-block; }
+  #rowActions { anchor-name: --row-actions; }
+}
+.ov-menu button { display: flex; align-items: center; gap: 10px; inline-size: 100%; min-height: 44px; padding-inline: 10px;
+  border: 0; border-radius: var(--r-sm); background: transparent; color: inherit; font: inherit; font-size: 15px;
+  text-align: start; cursor: pointer; }
+.ov-menu button.danger { color: var(--danger); }
+.ov-menu hr { border: 0; border-block-start: 1px solid var(--line); margin: 4px 6px; }
+@media (hover: hover) and (pointer: fine) { .ov-menu button:hover { background: var(--surface-2); } }
+.faq { display: grid; gap: 8px; }
+.faq details { border: 1px solid var(--line); border-radius: var(--r-md); background: var(--bg); }
+.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px;
+  padding-inline: 14px; font-weight: 600; cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary .icon { transition: transform .2s var(--ease); }
+.faq details[open] summary .icon { transform: rotate(180deg); }
+.faq details p { padding: 0 14px 14px; color: var(--muted); }
+.code-note { font-family: var(--font-mono); font-size: 13px; color: var(--muted); direction: ltr; text-align: start; }
+@media (prefers-reduced-motion: reduce) { .ov-dialog, .ov-sheet { transition: none; transform: none; } }
+"""
+
+OVERLAY_JS = """
+(function () {
+  // Invoker commands (command / commandfor) arrived in every engine in December 2025.
+  // Older browsers get the same behaviour from this short fallback.
+  if ('command' in HTMLButtonElement.prototype) return;
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('button[commandfor]');
+    if (!b) return;
+    var d = document.getElementById(b.getAttribute('commandfor'));
+    var c = b.getAttribute('command');
+    if (!d) return;
+    if (c === 'show-modal' && d.showModal) d.showModal();
+    if (c === 'close' && d.close) d.close();
+  });
+})();
+(function () {
+  // closedby="any" (click outside closes) is not in every engine yet; a backdrop click lands on the dialog itself.
+  document.querySelectorAll('dialog[closedby="any"]').forEach(function (d) {
+    if ('closedBy' in d) return;
+    d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+  });
+})();
+"""
+
+
+def overlays_page() -> str:
+    open_confirm = 'commandfor="confirmDel" command="show-modal"'
+    open_filters = 'commandfor="filters" command="show-modal"'
+    confirm = mock("نافذة تأكيد", "Confirm dialog", "زر الأمان يأخذ التركيز أولاً، وEscape يغلق، والتركيز يعود للزر الذي فتحها.",
+                   "The safe button gets focus first, Escape closes, and focus returns to the button that opened it.",
+                   f'<div class="row">{btn("حذف المشروع", "Delete project", "btn btn-danger", "trash", open_confirm)}</div>'
+                   '<p class="code-note">&lt;dialog&gt; + command="show-modal"</p>'
+                   '<dialog class="ov-dialog" id="confirmDel" closedby="any" aria-labelledby="confirmTitle">'
+                   '<form method="dialog">'
+                   + t("حذف «تقرير الربع الثالث»؟", "Delete “Q3 report”?", "h2", extra='id="confirmTitle"')
+                   + t("سيُحذف المشروع و14 ملفاً بداخله. لا يمكن التراجع.", "The project and its 14 files will be deleted. This can’t be undone.", "p")
+                   + '<div class="row end">'
+                   + f'<button class="btn" value="cancel" autofocus>{t("إلغاء", "Cancel")}</button>'
+                   + f'<button class="btn btn-danger" value="delete">{ic("trash", 18)}{t("حذف", "Delete")}</button>'
+                   + '</div></form></dialog>')
+    menu = mock("قائمة منبثقة", "Popover menu", "تفتح فوق كل شيء دون z-index، وتغلق بالنقر خارجها أو Escape، وتلتصق بزرها حيث يدعم المتصفح.",
+                "Opens above everything with no z-index, closes on outside click or Escape, and sticks to its button where supported.",
+                '<div class="list">'
+                + "".join(f'<div class="list-row">{ic(i, 20)}<span class="grow">{t(a, e)}<small>{t(sa, se)}</small></span>'
+                          + (f'<button type="button" class="btn icon-btn" id="rowActions" popovertarget="rowMenu" data-ar-label="إجراءات" data-en-label="Actions" aria-label="إجراءات">{ic("ellipsis", 20)}</button>' if n == 0 else "")
+                          + '</div>'
+                          for n, (i, a, e, sa, se) in enumerate([("file-text", "عقد المورد", "Supplier contract", "عُدّل اليوم", "Edited today"),
+                                                                ("file", "ملاحظات الاجتماع", "Meeting notes", "عُدّل أمس", "Edited yesterday")]))
+                + '</div><p class="code-note">popover + popovertarget + position-anchor</p>'
+                '<div class="ov-menu" id="rowMenu" popover>'
+                + "".join(f'<button type="button" popovertarget="rowMenu" popovertargetaction="hide">{ic(i, 18)}{t(a, e)}</button>'
+                          for i, a, e in [("pencil", "إعادة تسمية", "Rename"), ("copy", "نسخ", "Duplicate"), ("share-2", "مشاركة", "Share")])
+                + f'<hr><button type="button" class="danger" popovertarget="rowMenu" popovertargetaction="hide">{ic("trash", 18)}{t("حذف", "Delete")}</button></div>')
+    sheet = mock("لوحة جانبية", "Side sheet", "نافذة من الحافة لعوامل التصفية: تدخل من بداية السطر في الاتجاهين وتُطفأ حركتها عند طلب تقليل الحركة.",
+                 "A dialog from the edge for filters: it enters from the inline end in both directions, and its motion stops when reduced motion is asked for.",
+                 f'<div class="row">{btn("عوامل التصفية", "Filters", "btn", "sliders-horizontal", open_filters)}</div>'
+                 '<p class="code-note">&lt;dialog&gt; + @starting-style</p>'
+                 '<dialog class="ov-sheet" id="filters" closedby="any" aria-labelledby="filtersTitle"><form method="dialog">'
+                 + t("عوامل التصفية", "Filters", "h2", extra='id="filtersTitle"')
+                 + '<div class="plans">'
+                 + "".join(f'<label class="plan"><input type="checkbox"{" checked" if n == 0 else ""}><span class="grow">{t(a, e)}</span></label>'
+                           for n, (a, e) in enumerate([("مدفوعة", "Paid"), ("بانتظار الدفع", "Pending"), ("متأخرة", "Overdue")]))
+                 + '</div><div class="row end">'
+                 + f'<button class="btn" value="reset">{t("مسح", "Clear")}</button>'
+                 + f'<button class="btn btn-primary" value="apply">{t("عرض 18 فاتورة", "Show 18 invoices")}</button>'
+                 + '</div></form></dialog>')
+    faq = mock("أسئلة قابلة للطي", "Accordion", "عناصر details بنفس الاسم: يفتح واحد فقط، وتعمل بلوحة المفاتيح والبحث داخل الصفحة.",
+               "details elements that share a name: one opens at a time, and they work with the keyboard and find-in-page.",
+               '<div class="faq">'
+               + "".join(f'<details name="faq"{" open" if n == 0 else ""}><summary>{t(q, qe)}{ic("chevron-down", 18)}</summary>{t(a, ae, "p")}</details>'
+                         for n, (q, qe, a, ae) in enumerate([
+                             ("هل يمكنني تغيير الباقة لاحقاً؟", "Can I change plans later?", "نعم، ويُحسب الفرق عن الأيام المتبقية فقط.", "Yes. You only pay the difference for the days left."),
+                             ("أين تُحفظ بياناتي؟", "Where is my data stored?", "في مراكز بيانات داخل المنطقة التي تختارها عند التسجيل.", "In data centres inside the region you pick at sign-up."),
+                             ("هل توجد فترة تجربة؟", "Is there a trial?", "14 يوماً بكل الميزات، دون بطاقة.", "14 days with every feature, no card needed.")]))
+               + '</div><p class="code-note">&lt;details name="…"&gt;</p>')
+    notes = ('<div class="card" style="margin-block-start:20px">'
+             + t("متى تستخدم ماذا", "Which one when", "h2")
+             + '<ul class="muted">'
+             + "".join(f'<li>{t(a, e)}</li>' for a, e in [
+                 ("dialog مع showModal: عندما يجب أن يتوقف المستخدم ويقرر. الصفحة خلفها تصبح غير تفاعلية تلقائياً.",
+                  "dialog with showModal: when the user has to stop and decide. The page behind becomes inert on its own."),
+                 ("popover: قوائم وتلميحات واختيارات تُغلق بالنقر خارجها. لا يحبس التركيز.",
+                  "popover: menus, hints and pickers that close on an outside click. It does not trap focus."),
+                 ("details: محتوى يُطوى داخل الصفحة. ليس نافذة.", "details: content that folds inside the page. Not an overlay."),
+                 ("الإشعار المؤقت ليس popover: منطقة role=status لا تأخذ التركيز.", "A toast is not a popover: a role=status region that never takes focus.")])
+             + '</ul></div>')
+    body = f'<div class="mock-grid">{confirm}{menu}{sheet}{faq}</div>{notes}'
+    return page("النوافذ الأصلية", "Native overlays",
+                "نوافذ وقوائم ولوحات يبنيها المتصفح: التركيز وEscape والطبقة العليا مجاناً، دون مكتبة.",
+                "Dialogs, menus and sheets the browser builds: focus, Escape and the top layer for free, with no library.",
+                body, PATTERN_CSS + OVERLAY_CSS, OVERLAY_JS)
+
+
 PATTERN_PAGES = [
     ("states.html", "layout-grid", "حالات الشاشة", "Screen states", "فارغ، خطأ، بلا اتصال، تحميل، نجاح، إذن.", "Empty, error, offline, loading, success, permission.", states_page),
     ("screens.html", "smartphone", "شاشات شائعة", "Common screens", "دخول، تعريف، اشتراك، إعدادات، جدول، نموذج، أوامر، إشعارات، دفع.", "Sign-in, onboarding, paywall, settings, table, form, palette, notifications, checkout.", screens_page),
@@ -626,4 +768,5 @@ PATTERN_PAGES = [
     ("charts.html", "chart-column", "الرسوم البيانية", "Charts", "ألوان آمنة لعمى الألوان وتسميات مباشرة.", "Colour-blind-safe palette and direct labels.", charts_page),
     ("tv.html", "monitor", "أنماط التلفاز", "TV patterns", "تركيز بالأسهم وصفوف وهامش آمن.", "Arrow-key focus, rows and a safe margin.", tv_page),
     ("desktop.html", "panel-left", "أنماط سطح المكتب", "Desktop patterns", "شريط جانبي وقائمة سياقية وشريط حالة.", "Sidebar, context menu and status bar.", desktop_page),
+    ("overlays.html", "maximize-2", "النوافذ الأصلية", "Native overlays", "dialog وpopover وdetails دون مكتبة.", "dialog, popover and details with no library.", overlays_page),
 ]

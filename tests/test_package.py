@@ -86,6 +86,26 @@ class Library(unittest.TestCase):
         self.assertIn("scale(1.05)", page)
         self.assertIn("prefers-reduced-motion", page)
 
+    def test_overlays_use_the_browser_not_scripts(self):
+        page = (ROOT / "showcase" / "library" / "overlays.html").read_text(encoding="utf-8")
+        self.assertEqual(page.count('command="show-modal">'), 2)
+        self.assertEqual(page.count('<form method="dialog">'), 2)
+        self.assertIn('popovertarget="rowMenu"', page)
+        self.assertIn('<details name="faq"', page)
+        self.assertIn("@starting-style", page)
+        self.assertIn("autofocus", page)  # the safe choice in the confirm dialog gets focus first
+
+    def test_viewers_and_drawers_are_native_dialogs(self):
+        index = (ROOT / "showcase" / "index.html").read_text(encoding="utf-8")
+        self.assertIn('<dialog class="demo-modal" id="demoModal"', index)
+        self.assertIn("showModal()", index)
+        self.assertNotIn('role="dialog"', index)
+        for demo in sorted((ROOT / "showcase" / "demos").glob("*.html")):
+            with self.subTest(demo=demo.name):
+                text = demo.read_text(encoding="utf-8")
+                self.assertIn('<dialog class="spec-drawer" id="specDrawer"', text)
+                self.assertNotIn('<aside class="spec-drawer"', text)
+
 
 class PlatformReference(unittest.TestCase):
     def test_platform_numbers_match_the_prompts(self):
