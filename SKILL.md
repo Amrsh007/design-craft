@@ -29,16 +29,17 @@ description: UI/UX design engineering for apps, websites, desktop software, dash
 ## Progressive Disclosure (load only when needed)
 | Need | File |
 |---|---|
-| Optical math, concentric radius, grids | `references/01-geometry-optical-math.md` |
+| Optical math, radii, grids | `references/01-geometry-optical-math.md` |
 | Color, OKLCH, WCAG, dark mode, type | `references/02-color-type-darkmode.md` |
 | Motion, states, touch & a11y | `references/03-motion-states-a11y.md` |
 | De-AI checklist, P0–P2 audit | `references/04-de-ai-audit-checklist.md` |
 | Apps, Web, Desktop, Dashboards, Icons, Print | `references/05-domains-apps-web-desktop-icons.md` |
 | 35 style systems (tokens & specs) | `references/06-style-systems-index.md`, `references/catalog-data.json` |
-| Arabic & RTL: bidi, digits, mirroring | `references/07-arabic-rtl.md` |
+| Arabic & RTL | `references/07-arabic-rtl.md` |
 | Icons: sizes, RTL, Lucide, app icons | `references/08-icon-system.md` |
 | Platform targets, desktop, TV | `references/10-platform-conventions.md` |
 | Style dials | `references/11-style-dials.md` |
+| Native CSS over scripts | `references/12-modern-css.md` |
 | States, screens, landing, charts, frames | `references/09-patterns-screens.md`, `showcase/library/` |
 | Review and workflow commands | `commands/` |
-| Templates: deliverables, `DESIGN.md`, `PRODUCT.md` | `templates/` |
+| Templates | `templates/` |
