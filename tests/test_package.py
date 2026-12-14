@@ -109,5 +109,17 @@ class StyleDials(unittest.TestCase):
             self.assertIn("11-style-dials.md", (ROOT / "commands" / f"{cmd}.md").read_text(encoding="utf-8"))
 
 
+class ModernCss(unittest.TestCase):
+    def test_reference_is_wired_and_dated(self):
+        ref = (ROOT / "references" / "12-modern-css.md").read_text(encoding="utf-8")
+        for part in ("## Widely available", "## Newly available", "## Limited", "web-features", "@supports",
+                     "prefers-reduced-motion", "position-area"):
+            self.assertIn(part, ref)
+        self.assertIn("12-modern-css.md", (ROOT / "SKILL.md").read_text(encoding="utf-8"))
+        self.assertIn("12-modern-css.md", (ROOT / "platforms" / "cursor-rule.mdc").read_text(encoding="utf-8"))
+        for prompt in ("system-prompt-en.md", "system-prompt-ar.md"):
+            self.assertIn("popover", (ROOT / "platforms" / prompt).read_text(encoding="utf-8"), prompt)
+
+
 if __name__ == "__main__":
     unittest.main()
