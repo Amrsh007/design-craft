@@ -135,7 +135,7 @@ def descriptors(m: dict | None) -> dict:
         density = "regular"
     chroma = [p for p in m["color"]["palette"] if p["family"] != "neutral"]
     temps = [p["temperature"] for p in chroma for _ in range(min(p["uses"], 5))]
-    temperature = max(set(temps), key=temps.count) if temps else "neutral"
+    temperature = max(sorted(set(temps)), key=temps.count) if temps else "neutral"
     bg = m["color"]["roles"].get("background")
     theme_default = None
     if bg:

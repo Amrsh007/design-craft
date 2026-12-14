@@ -177,8 +177,8 @@
     "airy": 1
    },
    "temperature": {
-    "warm": 3,
-    "cool": 3
+    "warm": 2,
+    "cool": 4
    },
    "accent_families": {
     "blue": 3,
