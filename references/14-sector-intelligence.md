@@ -26,7 +26,18 @@ bank, a ministry) and you need to know what works there before drawing anything.
 python3 scripts/sector_brief.py "hospital appointment booking app"
 python3 scripts/sector_brief.py "تطبيق لنادي كرة قدم ونتائج المباريات" --lang ar --html brief.html
 python3 scripts/sector_brief.py "observatory dashboard" --sector space --json
+python3 scripts/sector_brief.py "tax filing service" --sector government --remix culture,sports
+python3 scripts/sector_brief.py "clinic booking" --seed 7
 ```
+
+### Thinking outside the sector
+A brief that only studies its own sector tends to rebuild what that sector already has. `--remix`
+names donor sectors and `--seed` picks two at random (the same seed always gives the same answer).
+Either one adds three patterns that real sites in the donor sectors use and no site in this sector
+does, each with the sites it was seen on and a question to ask of the product. Two come from the
+patterns donors share most; the third is a random wild card. A tax service that borrows a museum's
+"exhibitions" or a sports site's "live scores" may end up with a filing-season timeline or a live
+queue counter. The ideas are prompts (`Inferred`), never findings, and the sites are for study only.
 
 The HTML preview passes the UI audit in Arabic (RTL) and English (LTR). Then carry the chosen
 direction on with `generate_design_board.py` (style systems), `export_tokens.py` (Flutter, Qt,
@@ -61,3 +72,7 @@ layout. The brief's directions are design-craft's own (`Inferred`), and the gall
 المواقع المرجعية، يلخّص ما تشترك فيه أنظمتها المقيسة، يضيف إرشاد القطاع، ثم يبني ثلاثة اتجاهات أصلية
 بألوان مفحوصة للوضعين الفاتح والداكن، بعيدة 20 درجة على الأقل عن ألوان المراجع، مع أيقونات القطاع.
 المعاينة HTML تنجح في الفحص بالعربية والإنجليزية.
+ولكي لا يعيد الموجز ما في القطاع نفسه، أضف `--remix culture,sports` لتسمية قطاعات تستعير منها، أو `--seed 7`
+لاختيار قطاعين عشوائياً (البذرة نفسها تعطي النتيجة نفسها). يضيف ثلاثة أنماط تستخدمها مواقع حقيقية هناك ولا
+يستخدمها قطاعك، مع أسماء المواقع وسؤال تطرحه على منتجك. اثنان من الأكثر شيوعاً والثالث عشوائي. هذه أفكار
+للتفكير (مقترحة)، لا نتائج قياس.
