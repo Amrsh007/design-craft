@@ -64,6 +64,15 @@ bdi { unicode-bidi: isolate; }
 a { color: var(--accent-text); text-underline-offset: 3px; }
 :focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: var(--r-sm); }
 .wrap { max-width: 1180px; margin-inline: auto; padding-inline: 24px; }
+.dc-hud { background: var(--surface-2); border-block-end: 1px solid var(--line); font-size: 13px; }
+.dc-hud-inner { display: flex; align-items: center; gap: 10px; min-height: 46px; }
+.dc-hud-brand { display: inline-flex; align-items: center; gap: 7px; text-decoration: none; color: var(--ink); font-weight: 700; min-height: 44px; flex: none; }
+.dc-hud-mark { display: grid; place-items: center; inline-size: 24px; block-size: 24px; border-radius: 6px; background: var(--ink); color: var(--surface); font-size: 10.5px; font-weight: 700; }
+.dc-hud-tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: thin; flex: 1 1 auto; min-inline-size: 0; }
+.dc-hud-pill { flex: none; white-space: nowrap; display: inline-flex; align-items: center; min-height: 44px; padding-inline: 11px; border-radius: 8px; color: var(--muted); text-decoration: none; font-weight: 600; }
+.dc-hud-pill[aria-current="page"] { color: var(--accent-text); background: var(--accent-soft); }
+body.embed-mode { overflow: hidden; }
+body.embed-mode .dc-hud { display: none; }
 .topbar { position: sticky; inset-block-start: 0; z-index: 5; background: var(--surface);
   border-block-end: 1px solid var(--line); }
 .topbar-inner { display: flex; align-items: center; gap: 16px; min-height: 64px; }
@@ -128,6 +137,12 @@ a { color: var(--accent-text); text-underline-offset: 3px; }
   </style>
 </head>
 <body>
+  <div class="dc-hud">
+    <div class="wrap dc-hud-inner">
+      <a class="dc-hud-brand" href="../index.html"><span class="dc-hud-mark" lang="en">DC</span><span>المعرض الرئيسي</span></a>
+      <nav class="dc-hud-tabs" aria-label="النماذج العربية"><a class="dc-hud-pill" href="index.html">كل النماذج العربية</a><a class="dc-hud-pill" href="saas-dashboard.html">لوحة الاشتراكات</a><a class="dc-hud-pill" href="gov-service.html">تجديد الهوية</a><a class="dc-hud-pill" href="store.html">متجر الضيافة</a><a class="dc-hud-pill" href="prayer-adhkar.html" aria-current="page">مواقيت الصلاة</a></nav>
+    </div>
+  </div>
   <header class="topbar">
     <div class="wrap topbar-inner">
       <a class="brand" href="index.html"><span class="brand-mark"><svg class="icon" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></span>سكينة</a>
@@ -142,7 +157,7 @@ a { color: var(--accent-text); text-underline-offset: 3px; }
       <div class="app-head">
         <div>
           <h1 style="font-size:20px">الرياض</h1>
-          <p class="muted"><span data-hijri="ar-SA-u-ca-islamic-umalqura">التاريخ الهجري</span> هـ</p>
+          <p class="muted"><span data-hijri="ar-SA-u-ca-islamic-umalqura">التاريخ الهجري هـ</span></p>
         </div>
         <button type="button" class="btn icon-btn" style="margin-inline-start:auto" aria-label="اتجاه القبلة"><svg class="icon" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></svg></button>
       </div>
@@ -178,18 +193,49 @@ a { color: var(--accent-text); text-underline-offset: 3px; }
   <script>
 (function () {
   var root = document.documentElement;
+  var sp = new URLSearchParams(location.search);
+  if (sp.get('embed') === '1') document.body.classList.add('embed-mode');
+  var wp = {};
+  try { if (window.name && window.name.indexOf('DC_PREFS:') === 0) wp = JSON.parse(window.name.slice(9)); } catch (e) {}
   var saved = null;
-  try { saved = localStorage.getItem('dc-ar-theme'); } catch (e) {}
-  var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-  if (dark) root.setAttribute('data-theme', 'dark');
+  try { saved = sp.get('theme') || wp.theme || localStorage.getItem('dc-theme') || localStorage.getItem('dc-ar-theme'); } catch (e) {}
+  var dark = saved ? saved === 'dark' : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  if (dark) root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
+  function syncLinks(theme) {
+    document.querySelectorAll('a[href$=".html"], a[href*=".html?"]').forEach(function (a) {
+      var raw = a.getAttribute('href');
+      if (!raw || raw.indexOf('http') === 0) return;
+      var pq = raw.split('?');
+      var q = new URLSearchParams(pq[1] || '');
+      q.set('theme', theme);
+      a.setAttribute('href', pq[0] + '?' + q.toString());
+    });
+  }
+  syncLinks(dark ? 'dark' : 'light');
   window.toggleTheme = function () {
     var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     if (next === 'dark') root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
-    try { localStorage.setItem('dc-ar-theme', next); } catch (e) {}
+    try { localStorage.setItem('dc-theme', next); localStorage.setItem('dc-ar-theme', next); } catch (e) {}
+    try { window.name = 'DC_PREFS:' + JSON.stringify({ lang: wp.lang || 'ar', theme: next }); } catch (e) {}
+    syncLinks(next);
   };
+  document.querySelectorAll('.dc-hud-tabs').forEach(function (bar) {
+    var active = bar.querySelector('[aria-current="page"]');
+    if (active && bar.scrollWidth > bar.clientWidth + 2) {
+      var br = bar.getBoundingClientRect(), ar = active.getBoundingClientRect();
+      bar.scrollLeft += (ar.left + ar.width / 2) - (br.left + br.width / 2);
+    }
+    bar.addEventListener('wheel', function (e) {
+      if (bar.scrollWidth > bar.clientWidth + 2 && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        e.preventDefault();
+        bar.scrollLeft += -e.deltaY;
+      }
+    }, { passive: false });
+  });
   document.querySelectorAll('[data-hijri]').forEach(function (el) {
     try {
-      el.textContent = new Intl.DateTimeFormat(el.getAttribute('data-hijri'), { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
+      var s = new Intl.DateTimeFormat(el.getAttribute('data-hijri'), { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
+      el.textContent = /هـ/.test(s) ? s : (s + ' هـ');
     } catch (e) {}
   });
   document.querySelectorAll('[data-greg]').forEach(function (el) {
