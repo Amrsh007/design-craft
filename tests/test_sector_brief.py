@@ -86,6 +86,26 @@ class Brief(unittest.TestCase):
         with self.assertRaises(ValueError):
             sector_brief.make_brief("x", sector="nope")
 
+    def test_remix_borrows_only_patterns_the_sector_lacks(self):
+        own = {p for s in db.load_sites() if s["sector"] == "government" for p in s["patterns"]}
+        cp = sector_brief.cross_pollinate("government", ["culture", "sports"], seed=1)
+        self.assertEqual(cp["donors"], ["culture", "sports"])
+        self.assertTrue(cp["ideas"])
+        for idea in cp["ideas"]:
+            self.assertNotIn(idea["pattern"], own)
+            self.assertTrue(set(idea["from_sectors"]) <= {"culture", "sports"})
+            self.assertTrue(idea["seen_on"])
+            self.assertEqual(idea["confidence"], "Inferred")
+
+    def test_seed_is_repeatable_and_random_donors_differ_from_the_sector(self):
+        a = sector_brief.cross_pollinate("health", seed=7)
+        self.assertEqual(a, sector_brief.cross_pollinate("health", seed=7))
+        self.assertNotIn("health", a["donors"])
+        self.assertIn("cross_pollination", sector_brief.make_brief("clinic", "health", seed=7))
+        self.assertNotIn("cross_pollination", sector_brief.make_brief("clinic", "health"))
+        with self.assertRaises(ValueError):
+            sector_brief.cross_pollinate("health", ["nope"])
+
     def test_html_preview_passes_the_audit_in_rtl_and_ltr(self):
         with tempfile.TemporaryDirectory() as tmp:
             for lang in ("ar", "en"):
