@@ -2,11 +2,11 @@
 
 # Design Craft (`design-craft`)
 
-**A UI/UX design engineering skill for AI agents, with 35 original multi-page design systems (175 live pages), 4 Arabic-first product demos, a pattern library, a 277-icon Lucide set with RTL flags, token exports for web, Flutter, Qt, Compose and SwiftUI, and a database of 100 real websites in 14 sectors with tokens measured from their published design systems, and a deterministic UI auditor that runs in CI and after every edit.**
+**A UI/UX design engineering skill for AI agents, with 35 original multi-page design systems (175 live pages), 4 Arabic-first product demos, a pattern library, a 277-icon Lucide set with RTL flags, token exports for web, Flutter, Qt, Compose and SwiftUI, and a database of 118 real websites in 14 sectors with tokens measured from their published design systems, and a deterministic UI auditor that runs in CI and after every edit.**
 
 [**Live Showcase**](https://amrsh007.github.io/design-craft/) · [English](#why-design-craft) · [Screenshots](#visual-showcase) · [Installation](#installation) · [العربية](#arabic)
 
-`35 systems` · `175 live pages` · `4 Arabic-first demos` · `10 pattern pages` · `277 icons` · `100 reference sites` · `28 audit rules` · `350-word core` · `English LTR + Arabic RTL` · `MIT License`
+`35 systems` · `175 live pages` · `4 Arabic-first demos` · `10 pattern pages` · `277 icons` · `118 reference sites` · `28 audit rules` · `350-word core` · `English LTR + Arabic RTL` · `MIT License`
 
 <br />
 
@@ -120,10 +120,10 @@ python3 scripts/generate_design_board.py --title "Sample Wallet" --brief "Arabic
 # 2) Audit any generated HTML/CSS file against the design-craft guardrails
 python3 scripts/validate_ui.py --ui board.html
 
-# 3) Audit the skill, hygiene, and every showcase page (hubs, 35 demos, Arabic demos, pattern library, intelligence)
+# 3) Audit the skill, the showcase pages, the 35 demos and the Arabic demos
 python3 scripts/validate_ui.py --all
 
-# 4) Rebuild the entire showcase (main hub, generator, 35 demos, Arabic demos, pattern library and intelligence pages)
+# 4) Rebuild the showcase (8 category pages, the generator, the 35 demos and the Arabic demos)
 python3 scripts/build_showcase.py
 
 # 5) Export a chosen style as DESIGN.md for coding agents, then lint it
@@ -164,7 +164,7 @@ python3 scripts/extract_tokens.py src/ --format design-md --out DESIGN.md
 python3 scripts/palette.py "#1F7A6D"
 python3 scripts/palette.py "oklch(0.55 0.15 250)" --scheme media --format report
 
-# 13) Real-site references: search, compare and rank the 100-site database
+# 13) Real-site references: search, compare and rank the site database
 python3 scripts/sitedb.py validate
 python3 scripts/sitedb.py search --sector health --geometry soft
 python3 scripts/sitedb.py search --brief "تطبيق مواعيد مستشفى"
@@ -212,11 +212,11 @@ When the skill is installed elsewhere, run the scripts from its folder, e.g. `py
 
 ## Site Design Database and Design Intelligence
 
-- **100 real websites in 14 sectors** (`data/sites/`): sports, media, health, industry, engineering, science, earth science, space, technology, finance, education, government, commerce and culture, each with sources, a reason it was picked in Arabic and English, and its public design system when it has one.
-- **How deep each one goes, said plainly:** 46 are *measured* from their published npm design-system packages at a locked version (colours and their contrast, type families and sizes, scale ratio, spacing, radius, shadow, motion, breakpoints); 46 have their home page structure read as text (navigation, sections, features, languages); 8 could not be read (a block, robots.txt, a CAPTCHA or a script-only page) and say so. Nothing was guessed and no block was bypassed.
+- **118 real websites in 14 sectors** (`data/sites/`): sports, media, health, industry, engineering, science, earth science, space, technology, finance, education, government, commerce and culture, each with sources, a reason it was picked in Arabic and English, and its public design system when it has one.
+- **How deep each one goes, said plainly:** 57 are *measured* from their published npm design-system packages at a locked version (colours and their contrast, type families and sizes, scale ratio, spacing, radius, shadow, motion, breakpoints); 53 have their home page structure read (and 11 measured sites have it too) as text (navigation, sections, features, languages); 8 could not be read (a block, robots.txt, a CAPTCHA or a script-only page) and say so. Nothing was guessed and no block was bypassed.
 - **Confidence on every value:** `Verified`, `Measured`, `Inferred` or `Unavailable`. Scores use the weights from the brief, but visual quality, UX and performance need a live review, so a site is scored only on the points that could be checked and never gets a made-up total out of 100.
 - **`scripts/sitedb.py`** (standard library): `validate`, `build` (SQLite index), `search` with 14 filters and nearest-colour search, `show`, `compare`, `rank`, `sector`, `icons`, `export`, `report`, `measure` and `check-links`. Method and limits: [`references/13-site-database.md`](references/13-site-database.md).
-- **`scripts/sector_brief.py`**: reads a request in Arabic or English, picks the sector, lists the best references, sums up what their measured systems share, and builds three original directions whose brand hues stay at least 20° away from every reference accent, with light and dark tokens that pass the auditor. Workflow: [`references/14-sector-intelligence.md`](references/14-sector-intelligence.md).
+- **`scripts/sector_brief.py`**: reads a request in Arabic or English, picks the sector, lists the best references, sums up what their measured systems share, and builds three original directions whose brand hues stay at least 20° away from every reference accent, with light and dark tokens that pass the auditor. Add `--remix culture,sports` to borrow patterns that real sites in other sectors use and this one does not, or `--seed 7` to pick the donor sectors at random, repeatably. Workflow: [`references/14-sector-intelligence.md`](references/14-sector-intelligence.md).
 - **Design intelligence pages** (`showcase/intelligence/`): a site directory, industry library, design-systems explorer, colour, type, geometry, components, icons and motion explorers, galleries of original dashboard, science, medical, industrial, sports and Arabic samples, a comparison tool and one report per site, all with filters and in light and dark.
 - **Optional local captures:** `scripts/capture_site.py` uses Playwright when it is installed, reads robots.txt first and writes only to the ignored `local-captures/` folder.
 
@@ -250,8 +250,9 @@ design-craft/
 │   ├── 10-platform-conventions.md       # iOS, Android, Windows, macOS, web and TV conventions
 │   ├── 11-style-dials.md                # Density, motion and character dials (0–100) mapped to tokens
 │   ├── 12-modern-css.md                 # Native browser UI & CSS features with Baseline support and fallbacks
-│   ├── 13-site-database.md              # The 100-site database: method, confidence, scores, sitedb commands
+│   ├── 13-site-database.md              # The site database: method, confidence, scores, sitedb commands
 │   ├── 14-sector-intelligence.md        # From a request to sector references and original directions
+│   ├── 15-research-notes.md             # Papers and niche sources on data colour, Arabic reading, line length, targets
 │   └── catalog-data.json                # Tokens and engineering specs of the 35 systems
 ├── showcase/                            # Static HTML showcase, generated with one unified theme
 │   ├── index.html + 7 category pages    # The Style Library
@@ -261,8 +262,8 @@ design-craft/
 │   ├── library/*.html                   # 11 pattern library pages: states, screens, landing, frames, TV, icons
 │   └── intelligence/*.html              # 12 design intelligence pages: directory, explorers, galleries, reports
 ├── data/
-│   ├── sites/<sector>/*.json            # 100 sites with sources and analysis depth
-│   ├── measurements/*.json              # Tokens measured from 46 published design-system packages
+│   ├── sites/<sector>/*.json            # 118 sites with sources and analysis depth
+│   ├── measurements/*.json              # Tokens measured from 57 published design-system packages
 │   ├── pages/*.json                     # Home page structure of 54 sites (or why it was unavailable)
 │   ├── sources/                         # Measured packages and their lock file (version, sha512, licence)
 │   ├── schema/*.schema.json             # JSON Schemas for sites, measurements, pages and captures
@@ -275,7 +276,7 @@ design-craft/
 ├── hooks/                               # Post-edit HTML/CSS validator hook for coding agents
 ├── evals/                               # 8 fixed bilingual briefs and A/B eval runner
 ├── scripts/
-│   ├── build_showcase.py                # Builds the unified showcase/ shell and pages
+│   ├── build_showcase.py + showcase_shell.py # Unified showcase shell, scrollable tabs and page builder
 │   ├── full_demos.py                    # Writes the 35 multi-page demos
 │   ├── arabic_demos.py                  # Writes the Arabic-first hub and 4 product demos
 │   ├── library_pages.py + library_patterns.py # Writes showcase/library/
@@ -285,7 +286,7 @@ design-craft/
 │   ├── export_tokens.py + export_design_md.py # Multi-platform token & DESIGN.md exporters
 │   ├── query_styles.py + generate_design_board.py # Style search & redesign direction boards
 │   ├── sitedb.py + dbkit/               # Site database: validate, search, compare, rank, measure, report
-│   ├── sector_brief.py                  # Sector references and three original directions from a request
+│   ├── sector_brief.py                  # Sector references, remix patterns and three original directions
 │   ├── capture_site.py + render_check.py # Optional Playwright local captures & browser audit
 │   ├── font_links.py                    # Google Fonts links for the generated pages
 │   └── validate_ui.py                   # Deterministic 28-rule UI + skill + hygiene auditor
@@ -313,8 +314,8 @@ design-craft/
 - **أدوات حتمية:** مولّد لوحات مقارنة لإعادة التصميم (`scripts/generate_design_board.py`) وسكربت فحص للواجهات (`scripts/validate_ui.py`) يكشف الألوان الخام خارج `:root` وأيقونات الإيموجي وغياب حالات التركيز وتقليل الحركة، ويقيس تباين ألوان الـ tokens حسب WCAG وأهداف اللمس الأصغر من 44px.
 - **مرجع عربي كامل (`references/07-arabic-rtl.md`):** عزل الأرقام والرموز اللاتينية داخل النص العربي، الأرقام الغربية والهندية، التاريخ الهجري، الخطوط العربية المفتوحة ونسب أحجامها، ما يُعكس وما لا يُعكس، النماذج والبحث، وبيانات اختبار عربية. والفاحص يكشف تلقائياً `left`/`right` وتباعد الأحرف والأحرف الكبيرة على النص العربي.
 - **4 نماذج عربية أولاً (`showcase/arabic/`):** لوحة تحكم اشتراكات، خدمة حكومية لتجديد الهوية، متجر، وتطبيق مواقيت صلاة وأذكار بالأرقام الهندية.
-- **قاعدة بيانات تصميم لـ100 موقع حقيقي في 14 قطاعاً (`data/`):** 46 موقعاً قِيست من حزم أنظمة تصميمها المنشورة بنسخ مقفلة (ألوان وتباين وخطوط ومسافات وزوايا وحركة)، و46 قُرئت بنية صفحتها الرئيسية، و8 لم نصل إليها فسُجّلت "غير متاحة" مع السبب. لكل قيمة درجة ثقة، ولا درجة مخترعة من 100. الأداة `scripts/sitedb.py` تبحث وتقارن وترتب (`references/13-site-database.md`).
-- **موجز القطاع (`scripts/sector_brief.py`):** تكتب طلبك بالعربية أو الإنجليزية فيحدد القطاع ويختار المراجع ويلخّص ما تشترك فيه، ثم يبني ثلاثة اتجاهات أصلية بألوان بعيدة عن ألوان المراجع وناجحة في الفحص (`references/14-sector-intelligence.md`). وصفحات `showcase/intelligence/` تعرض الدليل والمستكشفات والمعارض والتقارير.
+- **قاعدة بيانات تصميم لـ118 موقعاً حقيقياً في 14 قطاعاً (`data/`):** 57 موقعاً قِيست من حزم أنظمة تصميمها المنشورة بنسخ مقفلة (ألوان وتباين وخطوط ومسافات وزوايا وحركة)، و53 قُرئت بنية صفحتها الرئيسية فقط، و8 لم نصل إليها فسُجّلت "غير متاحة" مع السبب. لكل قيمة درجة ثقة، ولا درجة مخترعة من 100. الأداة `scripts/sitedb.py` تبحث وتقارن وترتب (`references/13-site-database.md`).
+- **موجز القطاع (`scripts/sector_brief.py`):** تكتب طلبك بالعربية أو الإنجليزية فيحدد القطاع ويختار المراجع ويلخّص ما تشترك فيه، ثم يبني ثلاثة اتجاهات أصلية بألوان بعيدة عن ألوان المراجع وناجحة في الفحص (`references/14-sector-intelligence.md`). ومع `--remix` أو `--seed` يقترح أنماطاً من قطاعات أخرى لم يستخدمها قطاعك، مع المواقع التي تستخدمها. وملف `references/15-research-notes.md` يجمع أبحاثاً ومصادر أقل شهرة عن ألوان البيانات والقراءة العربية وطول السطر وحجم الأزرار. وصفحات `showcase/intelligence/` تعرض الدليل والمستكشفات والمعارض والتقارير.
 - **أيقونات:** `277` أيقونة من `Lucide` في 18 مجالاً (رخصة `ISC`) بكلمات بحث عربية وإنجليزية وعلامة لكل أيقونة تقول هل تُعكس في الواجهة العربية، مع `scripts/icons.py`.
 - **تصدير `DESIGN.md`:** يحوّل النمط المختار إلى ملف `DESIGN.md` بصيغة Google القابلة للفحص (`scripts/export_design_md.py`) ليبقى مرجع الرموز ثابتاً بين الجلسات، ومع `--brand` و`--mode` تُبنى ألوانه من لون علامتك للوضع الفاتح أو الداكن.
 - **مكتبة أنماط (`showcase/library/`):** حالات الشاشة الست، شاشات شائعة (دخول، تعريف، اشتراك، إعدادات، جدول، نموذج، لوحة أوامر، إشعارات، دفع)، 12 شكلاً لصفحات الهبوط، إطارات أجهزة، قالب لقطات متجر بمقاس 1320×2868، رسوم بيانية بألوان آمنة لعمى الألوان، أنماط سطح المكتب، نوافذ وقوائم أصلية بـ dialog وpopover وdetails دون مكتبة، وشاشة تلفاز تتنقل فيها بالأسهم مع مقاسات كل منصة في `references/10-platform-conventions.md`.
