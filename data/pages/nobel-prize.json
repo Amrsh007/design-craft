@@ -2,22 +2,43 @@
  "id": "nobel-prize",
  "url": "https://www.nobelprize.org/",
  "confidence": "Verified",
- "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
- "retrieved_at": null,
+ "method": "Live browser render inspection (1280x800): read visible navigation, headings, interactive features and language options from the rendered DOM without bypassing access controls.",
+ "retrieved_at": "2026-12-15 05:40 UTC",
  "status": "ok",
  "top_nav": [
-  "Follow the celebrations",
-  "What's on"
+  "Nobel Prize",
+  "Nobel Prizes & laureates",
+  "All Nobel Prizes",
+  "All Nobel Prizes 2026",
+  "Physics prize",
+  "Chemistry prize",
+  "Medicine prize",
+  "Literature prize",
+  "Peace prize",
+  "Prize in economic sciences",
+  "About",
+  "About the prize"
  ],
  "sections": [
-  "Nobel Prize Concert 2026",
+  "Nobel Prize",
+  "Nobel Prize award ceremony 2026",
+  "Nobel Peace Prize 2026",
+  "Nobel Prize banquet 2026",
+  "Nobel Week economics seminar 2026",
+  "Information for the media",
   "What do the laureates receive?",
-  "Nobel Prizes 2026",
-  "Explore prizes and laureates",
-  "Play and learn",
-  "In memoriam"
+  "Watch the 2026 lectures",
+  "Nobel Week Dialogue: Life with AI",
+  "“The pace at which it’s changing… is mind-blowing”",
+  "Nobel Prize Concert 2026",
+  "The man behind the prize"
  ],
- "features": [],
+ "features": [
+  "cookie notice",
+  "newsletter",
+  "search",
+  "video"
+ ],
  "language_options": [],
- "note": "stored copy, retrieved_at unknown; nav not clearly separated, only two nav-like labels"
+ "note": "Verified from live browser DOM render (2026-12-15)."
 }

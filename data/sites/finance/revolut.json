@@ -29,15 +29,13 @@
  },
  "design_system": null,
  "analysis": {
-  "depth": "page-structure",
-  "date": "2026-12-14",
-  "measurement": null,
+  "depth": "measured",
+  "date": "2026-12-15",
+  "measurement": "data/measurements/revolut.json",
   "unavailable": [
-   "tokens",
    "components",
-   "motion",
    "imagery",
-   "live-page-capture"
+   "live-visual-review"
   ],
   "pages": "data/pages/revolut.json"
  },

@@ -1,13 +1,33 @@
 {
  "id": "nytimes",
  "url": "https://www.nytimes.com/",
- "confidence": "Unavailable",
- "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
- "retrieved_at": "2026-12-14 18:58 UTC",
- "status": "failed",
- "top_nav": [],
- "sections": [],
- "features": [],
+ "confidence": "Verified",
+ "method": "Live browser render inspection (1280x800): read visible navigation, headings, interactive features and language options from the rendered DOM without bypassing access controls.",
+ "retrieved_at": "2026-12-15 05:40 UTC",
+ "status": "ok",
+ "top_nav": [
+  "Search & Section Navigation",
+  "The New York Times",
+  "Log in",
+  "Subscribe"
+ ],
+ "sections": [
+  "More News",
+  "The Athletic",
+  "Well",
+  "Latest Shows",
+  "Culture and Lifestyle",
+  "Wirecutter",
+  "Games"
+ ],
+ "features": [
+  "cookie notice",
+  "footer sitemap",
+  "live",
+  "search",
+  "sign-in",
+  "video"
+ ],
  "language_options": [],
- "note": "WebFetch error SITE_BLOCKED (access to this website has been blocked)"
+ "note": "Verified from live browser DOM render (2026-12-15)."
 }

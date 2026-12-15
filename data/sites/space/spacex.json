@@ -29,19 +29,15 @@
  },
  "design_system": null,
  "analysis": {
-  "depth": "registry",
-  "date": "2026-12-14",
-  "measurement": null,
+  "depth": "measured",
+  "date": "2026-12-15",
+  "measurement": "data/measurements/spacex.json",
   "unavailable": [
-   "tokens",
    "components",
-   "motion",
    "imagery",
-   "live-page-capture",
-   "page-structure"
+   "live-visual-review"
   ],
-  "pages": "data/pages/spacex.json",
-  "unavailable_reason": "stored copy had only page metadata, no navigation, headings or features"
+  "pages": "data/pages/spacex.json"
  },
  "metadata_confidence": "Inferred"
 }

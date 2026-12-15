@@ -2,16 +2,33 @@
  "id": "fermilab",
  "url": "https://www.fnal.gov/",
  "confidence": "Verified",
- "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
- "retrieved_at": null,
+ "method": "Live browser render inspection (1280x800): read visible navigation, headings, interactive features and language options from the rendered DOM without bypassing access controls.",
+ "retrieved_at": "2026-12-15 05:40 UTC",
  "status": "ok",
- "top_nav": [],
- "sections": [
-  "What we do",
-  "Fermilab news",
-  "In The Media"
+ "top_nav": [
+  "Fermilab",
+  "About",
+  "Science",
+  "News",
+  "Visit",
+  "Work With Us"
  ],
- "features": [],
+ "sections": [
+  "Fermilab is America's particle physics and accelerator laboratory",
+  "Spotlight",
+  "DUNE at LBNF",
+  "PIP-II",
+  "CMS",
+  "SQMS Center",
+  "SBN Program",
+  "Artificial Intelligence"
+ ],
+ "features": [
+  "cookie notice",
+  "footer sitemap",
+  "newsletter",
+  "video"
+ ],
  "language_options": [],
- "note": "stored copy, retrieved_at unknown; no navigation labels returned; video and podcast only mentioned, no player"
+ "note": "Verified from live browser DOM render (2026-12-15)."
 }

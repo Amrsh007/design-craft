@@ -28,19 +28,15 @@
  },
  "design_system": null,
  "analysis": {
-  "depth": "registry",
-  "date": "2026-12-14",
-  "measurement": null,
+  "depth": "measured",
+  "date": "2026-12-15",
+  "measurement": "data/measurements/webb-telescope.json",
   "unavailable": [
-   "tokens",
    "components",
-   "motion",
    "imagery",
-   "live-page-capture",
-   "page-structure"
+   "live-visual-review"
   ],
-  "pages": "data/pages/webb-telescope.json",
-  "unavailable_reason": "WebFetch error ROBOTS_UNREACHABLE (robots.txt could not be read, page not fetched)"
+  "pages": "data/pages/webb-telescope.json"
  },
  "metadata_confidence": "Inferred"
 }

@@ -61,14 +61,22 @@ INTEL_SUB_TABS = [
     ("reports.html", "التقارير", "Reports"),
 ]
 
+def _src_kind(m: dict | None) -> str:
+    if not m:
+        return "none"
+    return "npm" if any(s.get("kind", "npm") == "npm" for s in m.get("sources", [])) else "live-css"
+
+
 def _intel_stats() -> list[tuple[str, str, str, str | None]]:
-    sites = db.load_sites()
-    total = len(sites)
-    sectors = len({s["sector"] for s in sites})
-    measured = sum(1 for s in sites if s["analysis"]["depth"] == "measured")
+    recs = db.full_records()
+    total = len(recs)
+    sectors = len({r["site"]["sector"] for r in recs})
+    npm_n = sum(1 for r in recs if _src_kind(r["measurement"]) == "npm")
+    live_n = sum(1 for r in recs if _src_kind(r["measurement"]) == "live-css")
+    meas = npm_n + live_n
     return [
         ("المواقع المرجعية", "Reference Sites", f"{total} · {sectors} Sectors", f"{total} موقعاً · {sectors} قطاعاً"),
-        ("أنظمة مقيسة من حزمها", "Measured Packages", f"{measured} npm locked", f"{measured} حزمة مقفلة"),
+        ("مواقع مقيسة (حزم + CSS حي)", "Measured Sites", f"{meas} ({npm_n} npm + {live_n} live)", f"{meas} ({npm_n} حزمة + {live_n} حي)"),
         ("درجات الثقة", "Confidence Labels", "Zero Guessed", "بلا تخمين"),
     ]
 
@@ -97,7 +105,12 @@ thead th { background: var(--surface-2); font-family: var(--font-mono); font-siz
 .bar { block-size: 10px; border-radius: 5px; background: var(--accent); min-inline-size: 2px; }
 .bars { display: grid; gap: 8px; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius-outer); background: var(--surface); }
 .bars div { display: grid; grid-template-columns: 7.5rem 1fr 3rem; gap: 10px; align-items: center; font-size: 13px; }
-.report { display: grid; gap: 10px; scroll-margin-block-start: 120px; }
+.report { display: grid; gap: 10px; scroll-margin-block-start: 140px; }
+.reports-grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); }
+@media (max-width: 520px) { .reports-grid { grid-template-columns: 1fr; } }
+.report table { font-size: 12.5px; }
+.report th, .report td { padding: 8px 9px; }
+.report thead th { font-size: 11px; white-space: normal; }
 .report h2 { font-size: 17px; }
 .report details summary { cursor: pointer; font-weight: 500; color: var(--accent-text); min-height: 44px; display: inline-flex; align-items: center; }
 .legend { display: grid; gap: 8px; padding: 16px; margin: 0; list-style: none; border: 1px solid var(--line); border-radius: var(--radius-outer); background: var(--surface); }
@@ -233,7 +246,7 @@ def build(name: str, title: tuple, lead: tuple, body: str, back: bool = True, js
 SECTIONS = [
     ("directory.html", "globe", "دليل المواقع العالمي", "Global website directory", "{sites} موقعاً في {sectors} قطاعاً مع فلاتر.", "{sites} sites in {sectors} sectors, with filters."),
     ("industries.html", "factory", "مكتبة تصميم القطاعات", "Industry design library", "إرشادات كل قطاع وما تقيسه مراجعه.", "Guidance per sector and what its references measure."),
-    ("systems.html", "layers", "مستكشف أنظمة التصميم", "Design systems explorer", "{measured} نظاماً منشوراً مقيساً من حزمها.", "{measured} published systems measured from their packages."),
+    ("systems.html", "layers", "مستكشف الأنظمة والقياسات", "Measured systems explorer", "{measured} موقعاً مقيساً (حزم npm و CSS حي).", "{measured} measured sites (npm packages + live CSS)."),
     ("colors.html", "droplets", "مستكشف الألوان", "Colour palette explorer", "ألوان مقيسة، عائلات، وبحث بأقرب لون.", "Measured colours, families and nearest-colour search."),
     ("type.html", "type", "مستكشف الخطوط", "Typography explorer", "العائلات والمقاسات ونسبة السلم والعربية.", "Families, sizes, scale ratio and Arabic support."),
     ("geometry.html", "ruler", "مستكشف الهندسة والشبكة", "Geometry and grid explorer", "الزوايا والمسافات ونقاط التوقف.", "Radius, spacing and breakpoints."),
@@ -253,12 +266,15 @@ SECTIONS = [
 
 def index_page(records: list[dict]) -> str:
     depth = Counter(r["site"]["analysis"]["depth"] for r in records)
+    npm_n = sum(1 for r in records if _src_kind(r["measurement"]) == "npm")
+    live_n = sum(1 for r in records if _src_kind(r["measurement"]) == "live-css")
     icons = load_manifest()["count"]
     counts = {"sites": len(records), "sectors": len({r["site"]["sector"] for r in records}), "measured": depth["measured"]}
     stats = [(str(counts["sites"]), "موقع", "sites"), (str(counts["sectors"]), "قطاعاً", "sectors"),
-             (str(depth["measured"]), "مقيس من حزمه", "measured from packages"),
+             (str(npm_n), "مقيس من حزمة npm", "measured from npm"),
+             (str(live_n), "مقيس من CSS حي بالمتصفح", "measured from live CSS"),
              (str(depth["page-structure"]), "بنية صفحة فقط", "page structure only"),
-             (str(depth["registry"]), "غير متاح", "unavailable"), (str(icons), "أيقونة", "icons")]
+             (str(depth["registry"]), "محجوب / غير متاح", "blocked / unavailable"), (str(icons), "أيقونة", "icons")]
     stat_html = "".join(f'<div class="tile"><strong class="num" style="font-size:24px">{val}</strong>{t(ar, en, "span", "muted")}</div>'
                         for val, ar, en in stats)
     tiles = "".join(
@@ -266,7 +282,7 @@ def index_page(records: list[dict]) -> str:
         for href, icon, ar, en, lar, len_ in SECTIONS)
     legend = "".join(f"<li>{conf(k)} {t(ar, en)}</li>" for k, (ar, en) in {
         "Verified": ("قرأناه من مصدر عام وذكرنا رابطه.", "Read from a public source, with its link."),
-        "Measured": ("حُسب فعلاً من ملفات منشورة بنسخة مقفلة.", "Computed from published files at a locked version."),
+        "Measured": ("حُسب فعلاً من حزمة npm مقفلة أو من ملفات CSS الحية للموقع.", "Computed from a locked npm package or live browser stylesheets."),
         "Inferred": ("حكم تصميمي مبني على المقيس، وليس قياساً.", "A design judgement built on measured values, not a measurement."),
         "Unavailable": ("لم نصل إليه، فلم نخمّنه.", "Not reached, so not guessed."),
     }.items())
@@ -376,16 +392,21 @@ def systems_page(records: list[dict]) -> str:
         m, s, d = r["measurement"], r["site"], r["descriptors"]
         if not m:
             continue
+        skind = _src_kind(m)
         roles = "".join(sw(v["hex"], label=k) for k, v in m["color"]["roles"].items())
-        pkgs = "<br>".join(f"<bdi>{E(x['package'])}@{E(x['version'])}</bdi> <span class=\"note\">{E(x['license'] or '')}</span>"
-                           for x in m["sources"])
+        pkgs = "<br>".join(
+            (f"<bdi>{E(x['package'])}@{E(x['version'])}</bdi> <span class=\"note\">{E(x.get('license') or '')}</span>")
+            if x.get("kind", "npm") == "npm"
+            else (f'{t("CSS حي بالمتصفح", "Live browser CSS", "span", "conf conf-Measured")} <span class="note"><bdi>{E(s["domain"])}</bdi> · {len(x["files"])} CSS</span>')
+            for x in m["sources"]
+        )
         c = m["counts"]
         rows.append(
-            f'<tr data-item data-sector="{s["sector"]}" data-geometry="{E(d["geometry"])}" '
-            f'data-dark="{"yes" if d["has_dark_theme"] else "no"}" data-q="{E(s["name"] + " " + (s["design_system"] or {}).get("name", ""))}">'
-            f'<td>{site_link(s)}<div class="note">{E((s["design_system"] or {}).get("name", ""))}</div></td>'
+            f'<tr data-item data-sector="{s["sector"]}" data-source="{skind}" data-geometry="{E(d["geometry"])}" '
+            f'data-dark="{"yes" if d["has_dark_theme"] else "no"}" data-q="{E(s["name"] + " " + s["domain"] + " " + (s["design_system"] or {}).get("name", ""))}">'
+            f'<td>{site_link(s)}<div class="note">{E((s["design_system"] or {}).get("name", "Live stylesheet tokens"))}</div></td>'
             f"<td>{t(names[s['sector']]['ar'], names[s['sector']]['en'])}</td><td>{pkgs}</td>"
-            f'<td class="num">{c.get("colors", 0)} / {c.get("tokens", 0)}</td><td><span class="strip">{roles}</span></td>'
+            f'<td class="num">{c.get("colors", m["color"]["unique"])} / {c.get("tokens", 0)}</td><td><span class="strip">{roles}</span></td>'
             f"<td>{E(d['ui_family'] or '—')}</td><td>{E(d['geometry'])} · {E(d['density'])}</td>"
             f'<td>{t("نعم", "Yes") if d["has_dark_theme"] else t("لا", "No")}</td><td>{report_link(s)}</td></tr>')
     body = f"""
@@ -393,23 +414,24 @@ def systems_page(records: list[dict]) -> str:
       <div class="filters">
         {search_box()}
         {select("sector", ("القطاع", "Sector"), sector_options([r for r in records if r["measurement"]]))}
+        {select("source", ("مصدر القياس", "Measurement source"), [("npm", "حزمة npm مقفلة", "Locked npm package"), ("live-css", "CSS حي بالمتصفح", "Live browser CSS")])}
         {select("geometry", ("الهندسة", "Geometry"), [(g, *GEOM_LABELS.get(g, (g, g))) for g in sector_brief.GEOMETRY_ORDER])}
         {select("dark", ("ثيم داكن", "Dark theme"), [("yes", "موجود", "Present"), ("no", "غير موجود", "Absent")])}
       </div>
       {count_line(len(rows))}
       <div class="table-wrap"><table>
         <thead><tr><th scope="col">{t("الموقع", "Site")}</th><th scope="col">{t("القطاع", "Sector")}</th>
-        <th scope="col">{t("الحزمة المقيسة", "Measured package")}</th><th scope="col">{t("ألوان / رموز", "Colours / tokens")}</th>
+        <th scope="col">{t("المصدر المقيس", "Measured source")}</th><th scope="col">{t("ألوان / رموز", "Colours / tokens")}</th>
         <th scope="col">{t("أدوار الألوان", "Colour roles")}</th><th scope="col">{t("خط الواجهة", "UI family")}</th>
         <th scope="col">{t("الشكل", "Shape")}</th><th scope="col">{t("داكن", "Dark")}</th><th scope="col">{t("تقرير", "Report")}</th></tr></thead>
         <tbody>{"".join(rows)}</tbody>
       </table></div>
-      {t("الأرقام مقيسة من الحزم المنشورة بنسخ مقفلة؛ أدوار الألوان وخط الواجهة والشكل مستنتجة منها.",
-         "Numbers are Measured from published packages at locked versions; colour roles, UI family and shape are Inferred from them.", "p", "note")}
+      {t("الأرقام مقيسة من حزم npm المقفلة أو من ملفات CSS الحية للمواقع عبر المتصفح؛ أدوار الألوان وخط الواجهة والشكل مستنتجة منها.",
+         "Numbers are Measured from locked npm packages or live browser stylesheets; colour roles, UI family and shape are Inferred from them.", "p", "note")}
     </div>"""
-    return build("systems", ("مستكشف أنظمة التصميم", "Design systems explorer"),
-                 ("أنظمة التصميم العامة للمواقع المقيسة، مع الحزمة والنسخة والترخيص.",
-                  "The public design systems of the measured sites, with package, version and licence."), body)
+    return build("systems", ("مستكشف الأنظمة والقياسات", "Measured systems explorer"),
+                 ("جميع المواقع المقيسة: أنظمة التصميم المنشورة على npm والمواقع المقيسة من ملفات CSS الحية عبر المتصفح.",
+                  "Every measured site: published npm design systems and live browser-inspected stylesheets, filterable by source."), body)
 
 
 OKLAB_JS = """
@@ -891,10 +913,16 @@ def reports_page(records: list[dict]) -> str:
                        f"{conf(c['confidence'])} <span class=\"note\">{E('; '.join(c['notes'][:3]))}</span></li>"
                        for k, c in sc["criteria"].items())
         ds = s.get("design_system")
-        ds_line = (f'<a href="{E(ds["docs_url"])}" rel="noopener">{E(ds["name"])}</a> {conf(ds["confidence"])}' if ds else "—")
+        if ds:
+            ds_line = f'<a href="{E(ds["docs_url"])}" rel="noopener">{E(ds["name"])}</a> {conf(ds["confidence"])}'
+        elif m and _src_kind(m) == "live-css":
+            ds_line = f'{t("CSS حي بالمتصفح", "Live browser CSS")} {conf("Measured")}'
+        else:
+            ds_line = "—"
+        role_strip = f'<div class="strip">{"".join(sw(v["hex"], label=k) for k, v in m["color"]["roles"].items())}</div>' if m and m["color"]["roles"] else ""
         srcs = ""
         if m:
-            srcs = "".join(f"<li><bdi>{E(x['package'])}@{E(x['version'])}</bdi> · {E(x['license'] or '')} · "
+            srcs = "".join(f"<li><bdi>{E(x['package'])}@{E(x['version'])}</bdi> · {E(x.get('license') or '')} · "
                            f"<span class=\"num\">{len(x['files'])}</span> {t('ملفات', 'files')}</li>" for x in m["sources"])
         pg = ""
         if page_rec:
@@ -909,12 +937,13 @@ def reports_page(records: list[dict]) -> str:
         <h2>{site_link(s)}</h2>
         <p class="note">{t(names[s['sector']]['ar'], names[s['sector']]['en'])} · {E(s['subsector'])} · {t(*DEPTH[s['analysis']['depth']])} · {E(s['analysis']['date'])}</p>
         <p>{t(s['selection']['rationale_ar'], s['selection']['rationale_en'])} {conf(s['selection']['confidence'])}</p>
+        {role_strip}
         <dl class="kv">
-          <dt>{t("نظام التصميم", "Design system")}</dt><dd>{ds_line}</dd>
+          <dt>{t("المصدر / النظام", "Source / system")}</dt><dd>{ds_line}</dd>
           <dt>{t("نتيجة المفحوص", "Score of checked")}</dt><dd>{f"<span class=num>{sc['earned']:g} / {sc['checked']:g}</span> ({sc['percent_of_checked']}%)" if sc['checked'] else '—'}</dd>
           <dt>{t("غير مقيس", "Not measured")}</dt><dd>{E(unavailable)}</dd>
         </dl>
-        <div class="table-wrap"><table><thead><tr><th scope="col">{t("المجموعة", "Group")}</th><th scope="col">{t("المكتسب / المفحوص", "Earned / checked")}</th><th scope="col">{t("الممكن", "Possible")}</th><th scope="col">{t("الثقة", "Confidence")}</th></tr></thead><tbody>{groups}</tbody></table></div>
+        <div class="table-wrap"><table><thead><tr><th scope="col">{t("المجموعة", "Group")}</th><th scope="col">{t("النتيجة", "Score")}</th><th scope="col">{t("الممكن", "Max")}</th><th scope="col">{t("الثقة", "Confidence")}</th></tr></thead><tbody>{groups}</tbody></table></div>
         <details><summary>{t("المعايير والمصادر", "Criteria and sources")}</summary><ul>{crit}</ul>{f'<ul>{srcs}</ul>' if srcs else ''}{pg}</details>
       </article>""")
     body = f"""
@@ -925,7 +954,7 @@ def reports_page(records: list[dict]) -> str:
         {select("depth", ("عمق التحليل", "Analysis depth"), [(k, *v) for k, v in DEPTH.items()])}
       </div>
       {count_line(len(arts))}
-      <div class="grid">{"".join(arts)}</div>
+      <div class="reports-grid">{"".join(arts)}</div>
     </div>"""
     return build("reports", ("تقارير تحليل المواقع", "Website analysis reports"),
                  ("لكل موقع: لماذا اخترناه، ونتيجته من النقاط التي أمكن فحصها فقط، وما لم يُقَس ولماذا.",

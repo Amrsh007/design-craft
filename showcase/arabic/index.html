@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title data-ar="نماذج عربية أولاً — هندسة التصميم" data-en="Arabic-First Product Demos — Design Craft">نماذج عربية أولاً — هندسة التصميم</title>
-  <script>(function(){try{var s=new URLSearchParams(location.search),w=window.name&&window.name.indexOf('DC_PREFS:')===0?JSON.parse(window.name.slice(9)):{},l=s.get('lang')||w.lang||localStorage.getItem('dc-lang'),t=s.get('theme')||w.theme||localStorage.getItem('dc-theme'),r=document.documentElement;if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark'||t==='light')r.setAttribute('data-theme',t);if(l==='ar'||l==='en'){r.setAttribute('lang',l);r.setAttribute('dir',l==='ar'?'rtl':'ltr');}}catch(e){}})();</script>
+  <script>(function(){try{var s=new URLSearchParams(location.search),w=window.name&&window.name.indexOf('DC_PREFS:')===0?JSON.parse(window.name.slice(9)):{},l=s.get('lang')||w.lang||localStorage.getItem('dc-lang'),t=s.get('theme')||w.theme||localStorage.getItem('dc-theme'),r=document.documentElement;if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark'||t==='light'){r.setAttribute('data-theme',t);r.style.colorScheme=t;localStorage.setItem('dc-theme',t);localStorage.setItem('dc-ar-theme',t);}if(l==='ar'||l==='en'){r.setAttribute('lang',l);r.setAttribute('dir',l==='ar'?'rtl':'ltr');localStorage.setItem('dc-lang',l);}}catch(e){}})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700;800&amp;display=swap">
@@ -91,8 +91,9 @@ code, .mono { font-family: var(--font-mono); font-size: 12.5px; font-variant-num
 .ico { width: 16px; height: 16px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .icon { flex: none; vertical-align: -0.2em; }
 [dir="rtl"] .icon--mirror { transform: scaleX(-1); }
+.ico-sun { display: none; }
 [data-theme="dark"] .ico-moon { display: none; }
-html:not([data-theme="dark"]) .ico-sun { display: none; }
+[data-theme="dark"] .ico-sun { display: inline-block; }
 
 .wrap {
   max-width: 1280px;
@@ -249,6 +250,7 @@ nav.cat-bar.fade-left.fade-right, nav.sub-bar.fade-left.fade-right {
   border: 1px solid var(--accent);
   background: color-mix(in srgb, var(--accent) 7%, transparent);
 }
+:lang(ar) .sel-frame { padding-block: 4px 6px; padding-inline: 10px; }
 .sel-frame::before, .sel-frame::after {
   content: ""; position: absolute; inline-size: 6px; block-size: 6px;
   background: var(--surface); border: 1.5px solid var(--accent);
@@ -287,7 +289,8 @@ nav.cat-bar.fade-left.fade-right, nav.sub-bar.fade-left.fade-right {
 }
 select.field { padding-block: 8px; }
 .search-input { flex: 1 1 280px; padding-inline: 14px; }
-.field { display: block; inline-size: 100%; }
+.field { inline-size: 100%; }
+input.field, textarea.field { display: block; }
 @media (min-width: 768px) {
   .search-input, .field { font-size: 13.5px; }
 }
@@ -311,6 +314,53 @@ select.field { padding-block: 8px; }
 .tile .icon { color: var(--accent-text); }
 .tile strong { font-size: 15px; font-weight: 600; color: var(--ink); }
 .tile .muted { font-size: 13.5px; line-height: 1.55; }
+
+/* Directory & Catalog Map (non-nested boxes, clean visual hierarchy) */
+.dir-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+@media (max-width: 520px) { .dir-grid { grid-template-columns: 1fr; } }
+.dir-box {
+  display: flex; flex-direction: column; gap: 12px; padding: 20px;
+  border-radius: var(--radius-outer); border: 1px solid var(--line);
+  background: var(--surface);
+  transition: border-color 150ms var(--ease);
+}
+.dir-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.dir-title { display: flex; align-items: center; gap: 10px; }
+.dir-ico {
+  inline-size: 36px; block-size: 36px; border-radius: 9px; flex: none;
+  display: grid; place-items: center;
+  background: var(--accent-soft); color: var(--accent-text);
+}
+.dir-box h3 { font-size: 16px; font-weight: 600; color: var(--ink); }
+.dir-box p { font-size: 13.5px; color: var(--muted); line-height: 1.58; }
+.dir-links { display: flex; flex-wrap: wrap; gap: 6px; margin-block-start: auto; padding-block-start: 4px; }
+.dir-link {
+  display: inline-flex; align-items: center; gap: 5px;
+  min-height: 44px; padding-inline: 11px; border-radius: 7px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+  font-size: 12.5px; font-weight: 500; text-decoration: none;
+  transition: border-color 140ms var(--ease), background-color 140ms var(--ease), color 140ms var(--ease);
+}
+.dir-link-main {
+  border-color: var(--accent); background: var(--accent-soft); color: var(--accent-text); font-weight: 600;
+}
+.chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 0 16px; }
+.filter-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 44px; padding-inline: 14px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+  font: 500 13px/1 var(--font-ui); cursor: pointer;
+  transition: border-color 140ms var(--ease), background-color 140ms var(--ease), color 140ms var(--ease);
+}
+.filter-chip[aria-pressed="true"], .filter-chip.is-active {
+  background: var(--cta-bg); border-color: var(--cta-bg); color: var(--cta-ink); font-weight: 600;
+}
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-outer); background: var(--surface); }
+.index-table { inline-size: 100%; border-collapse: collapse; font-size: 13.5px; }
+.index-table th, .index-table td { text-align: start; padding: 11px 14px; border-block-end: 1px solid var(--line); vertical-align: top; }
+.index-table tbody tr:last-child td { border-block-end: 0; }
+.index-table thead th { background: var(--surface-2); font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+select.mode-select { min-inline-size: 176px; flex: 0 0 auto; inline-size: auto; cursor: pointer; padding-inline: 12px; }
 
 .badge {
   display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px;
@@ -411,6 +461,10 @@ footer.foot {
   .cat-pill:hover { color: var(--ink); }
   .sub-pill:hover { color: var(--ink); background: color-mix(in srgb, var(--surface-2) 65%, transparent); }
   .tile:hover { border-color: var(--accent); }
+  .dir-box:hover { border-color: var(--line-strong); }
+  .dir-link:hover { border-color: var(--accent); color: var(--accent-text); background: var(--surface); }
+  .filter-chip:hover { border-color: var(--line-strong); color: var(--ink); }
+  .filter-chip[aria-pressed="true"]:hover, .filter-chip.is-active:hover { background: var(--cta-bg-hover); border-color: var(--cta-bg-hover); color: var(--cta-ink); }
   .sys-card:hover { border-color: var(--line-strong); }
   .sys-card:hover .frame-overlay-badge { opacity: 1; }
   .swatch:hover { border-color: var(--line-strong); }
@@ -418,12 +472,6 @@ footer.foot {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
-
-.rules-card { margin-block-start: 28px; display: grid; gap: 14px; }
-.rules-card h2 { font-size: 17px; }
-.rules { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px 24px; list-style: none; padding: 0; margin: 0; font-size: 14px; color: var(--muted); }
-.rules li { display: flex; gap: 8px; align-items: flex-start; }
-.rules .icon { color: var(--accent-text); margin-block-start: 3px; }
 </style>
 </head>
 <body>
@@ -432,7 +480,7 @@ footer.foot {
       <a class="brand" href="../index.html">
         <span class="brand-mark">DC</span>
         <span data-ar="هندسة التصميم" data-en="Design Craft">هندسة التصميم</span>
-        <span class="brand-sub" data-ar="35 نظاماً · 118 موقعاً · مفتوح المصدر" data-en="35 SYSTEMS · 118 SITES · OPEN SOURCE">35 نظاماً · 118 موقعاً · مفتوح المصدر</span>
+        <span class="brand-sub" data-ar="35 نظاماً · 118 موقعاً · 277 أيقونة" data-en="35 SYSTEMS · 118 SITES · 277 ICONS">35 نظاماً · 118 موقعاً · 277 أيقونة</span>
       </a>
       <div class="controls">
         <button type="button" class="btn btn-ghost" onclick="toggleLang()" data-ar="English" data-en="العربية">English</button>
@@ -443,20 +491,13 @@ footer.foot {
     <div class="wrap">
       <div class="tab-strip-shell" data-tab-shell>
         <button type="button" class="tab-step" data-tab-step="-1" hidden aria-label="تمرير التبويبات للخلف" data-ar-label="تمرير التبويبات للخلف" data-en-label="Scroll tabs backward"><svg class="icon icon--mirror" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
-        <nav class="cat-bar" data-tab-bar aria-label="أقسام المعرض" data-ar-label="أقسام المعرض" data-en-label="Design categories">
-          <a class="cat-pill" href="../index.html" data-ar="نظرة عامة" data-en="Overview">نظرة عامة</a>
-          <a class="cat-pill" href="../apps.html" data-ar="تطبيقات الجوال" data-en="Mobile Apps">تطبيقات الجوال</a>
-          <a class="cat-pill" href="../websites.html" data-ar="المواقع وصفحات الهبوط" data-en="Websites">المواقع وصفحات الهبوط</a>
-          <a class="cat-pill" href="../dashboards.html" data-ar="لوحات التحكم والأنظمة السحابية" data-en="Dashboards &amp; SaaS">لوحات التحكم والأنظمة السحابية</a>
-          <a class="cat-pill" href="../desktop.html" data-ar="برامج سطح المكتب" data-en="Desktop Software">برامج سطح المكتب</a>
-          <a class="cat-pill" href="../components.html" data-ar="مكوّنات الواجهة" data-en="UI Components">مكوّنات الواجهة</a>
-          <a class="cat-pill" href="../branding-icons.html" data-ar="الهوية والأيقونات" data-en="Icons &amp; Brand">الهوية والأيقونات</a>
-          <a class="cat-pill" href="../motion-shaders.html" data-ar="الموشن والحركة" data-en="Motion &amp; Shaders">الموشن والحركة</a>
-          <span class="nav-sep" aria-hidden="true"></span>
-          <a class="cat-pill" href="../generator.html" data-ar="المولّد" data-en="Generator">المولّد</a>
-          <a class="cat-pill active" href="index.html" aria-current="page" data-ar="نماذج عربية أولاً" data-en="Arabic-first demos">نماذج عربية أولاً</a>
-          <a class="cat-pill" href="../library/index.html" data-ar="مكتبة الأنماط" data-en="Pattern library">مكتبة الأنماط</a>
-          <a class="cat-pill" href="../intelligence/index.html" data-ar="ذكاء التصميم" data-en="Design intelligence">ذكاء التصميم</a>
+        <nav class="cat-bar" data-tab-bar aria-label="أقسام المعرض الرئيسية" data-ar-label="أقسام المعرض الرئيسية" data-en-label="Primary showcase sections">
+          <a class="cat-pill" href="../index.html" data-ar="نظرة عامة والفهرس" data-en="Overview &amp; Catalog">نظرة عامة والفهرس</a>
+          <a class="cat-pill" href="../systems.html" data-ar="أنظمة التصميم (35)" data-en="Style Systems (35)">أنظمة التصميم (35)</a>
+          <a class="cat-pill active" href="index.html" aria-current="page" data-ar="نماذج عربية (4)" data-en="Arabic-First (4)">نماذج عربية (4)</a>
+          <a class="cat-pill" href="../library/index.html" data-ar="مكتبة الأنماط (11)" data-en="Pattern Library (11)">مكتبة الأنماط (11)</a>
+          <a class="cat-pill" href="../intelligence/index.html" data-ar="ذكاء التصميم (118)" data-en="Design Intelligence (118)">ذكاء التصميم (118)</a>
+          <a class="cat-pill" href="../generator.html" data-ar="المولّد والتصدير" data-en="Generator">المولّد والتصدير</a>
         </nav>
         <button type="button" class="tab-step" data-tab-step="1" hidden aria-label="تمرير التبويبات للأمام" data-ar-label="تمرير التبويبات للأمام" data-en-label="Scroll tabs forward"><svg class="icon icon--mirror" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
       </div>
@@ -466,123 +507,129 @@ footer.foot {
   <main class="wrap">
     <section class="hero">
       <div>
-        <div class="eyebrow"><span class="eyebrow-dot"></span><span data-ar="هندسة الواجهات العربية · RTL من الجذور · 4 منتجات" data-en="ARABIC RTL ENGINEERING · NATIVE ARABIC-FIRST PRODUCTS">هندسة الواجهات العربية · RTL من الجذور · 4 منتجات</span></div>
+        <div class="eyebrow"><span class="eyebrow-dot"></span><span data-ar="هندسة الواجهات العربية · RTL من الجذور · 4 منتجات حيّة" data-en="ARABIC RTL ENGINEERING · 4 NATIVE ARABIC-FIRST PRODUCTS">هندسة الواجهات العربية · RTL من الجذور · 4 منتجات حيّة</span></div>
         <h1><span data-ar="نماذج عربية أولاً" data-en="Arabic-First Product Demos">نماذج عربية أولاً</span></h1>
-        <p data-ar="أربعة منتجات صُممت بالعربية من البداية، لا مترجمة عن الإنجليزية. كل نموذج يطبّق قواعد references/07-arabic-rtl.md ويمر على فاحص validate_ui.py بجميع قواعد RTL والتباين الفاتح والداكن." data-en="Four products designed natively in Arabic from the start — never translated over an English layout. Each applies references/07-arabic-rtl.md and passes every RTL and light/dark contrast check in validate_ui.py.">أربعة منتجات صُممت بالعربية من البداية، لا مترجمة عن الإنجليزية. كل نموذج يطبّق قواعد references/07-arabic-rtl.md ويمر على فاحص validate_ui.py بجميع قواعد RTL والتباين الفاتح والداكن.</p>
+        <p data-ar="أربعة منتجات صُممت بالعربية من البداية بخصائص منطقية 100% وعزل &lt;bdi&gt; وتاريخ هجري وأرقام متسقة (غربية وهندية)، بنفس عرض أنظمة التصميم مع معاينة حيّة وتصدير فوري لرموز CSS و JSON." data-en="Four products designed natively in Arabic RTL from scratch with 100% logical CSS, &lt;bdi&gt; isolation, Hijri dates, and consistent numerals — presented in the exact same live-card format with instant CSS and JSON token export.">أربعة منتجات صُممت بالعربية من البداية بخصائص منطقية 100% وعزل &lt;bdi&gt; وتاريخ هجري وأرقام متسقة (غربية وهندية)، بنفس عرض أنظمة التصميم مع معاينة حيّة وتصدير فوري لرموز CSS و JSON.</p>
         
       </div>
       <div class="stat-strip">
         <div class="stat-chip"><span data-ar="منتجات عربية أصيلة" data-en="Native RTL Products">منتجات عربية أصيلة</span><strong data-ar="4 منتجات حيّة" data-en="4 Live Apps">4 منتجات حيّة</strong></div>
-        <div class="stat-chip"><span data-ar="عائلات خطوط مفتوحة" data-en="Open Arabic Fonts">عائلات خطوط مفتوحة</span><strong data-ar="6 خطوط مفتوحة" data-en="6 OFL Families">6 خطوط مفتوحة</strong></div>
-        <div class="stat-chip"><span data-ar="فحص RTL الآلي" data-en="Automated RTL Audit">فحص RTL الآلي</span><strong>DC-013 → DC-017</strong></div>
+        <div class="stat-chip"><span data-ar="الوضع الفاتح · الداكن" data-en="Light · Dark Modes">الوضع الفاتح · الداكن</span><strong data-ar="4 · 4 (كلاهما)" data-en="4 · 4 (Both)">4 · 4 (كلاهما)</strong></div>
+        <div class="stat-chip"><span data-ar="فحص RTL والتباين" data-en="RTL &amp; Contrast Audit">فحص RTL والتباين</span><strong>DC-001 → DC-028</strong></div>
       </div>
     </section>
-    <div class="tab-strip-shell sub-strip-shell" data-tab-shell>
-        <button type="button" class="tab-step" data-tab-step="-1" hidden aria-label="تمرير التبويبات للخلف" data-ar-label="تمرير التبويبات للخلف" data-en-label="Scroll tabs backward"><svg class="icon icon--mirror" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
-        <nav class="sub-bar" data-tab-bar aria-label="النماذج العربية" data-ar-label="النماذج العربية" data-en-label="Arabic-first demos">
-          <a class="sub-pill active" href="index.html" aria-current="page" data-ar="نظرة عامة" data-en="Overview">نظرة عامة</a>
-          <a class="sub-pill" href="saas-dashboard.html" data-ar="لوحة الاشتراكات" data-en="Subscriptions SaaS">لوحة الاشتراكات</a>
-          <a class="sub-pill" href="gov-service.html" data-ar="تجديد الهوية" data-en="E-Gov ID Renewal">تجديد الهوية</a>
-          <a class="sub-pill" href="store.html" data-ar="متجر الضيافة" data-en="Hospitality Store">متجر الضيافة</a>
-          <a class="sub-pill" href="prayer-adhkar.html" data-ar="مواقيت الصلاة" data-en="Prayer &amp; Adhkar">مواقيت الصلاة</a>
-        </nav>
-        <button type="button" class="tab-step" data-tab-step="1" hidden aria-label="تمرير التبويبات للأمام" data-ar-label="تمرير التبويبات للأمام" data-en-label="Scroll tabs forward"><svg class="icon icon--mirror" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
-      </div>
+    
     <div class="content-body">
 
-    <h2 class="section-title" style="margin-block-start:0;padding-block-start:0;border-block-start:0">
-      <span data-ar="المنتجات العربية الأربعة (مصممة بالعربية من الجذور · فاتح وداكن)" data-en="Four Arabic-First Products (Designed Natively in RTL · Light &amp; Dark)">المنتجات العربية الأربعة (مصممة بالعربية من الجذور · فاتح وداكن)</span>
-      <span class="count" data-ar="4 منتجات تفاعلية" data-en="4 live products">4 منتجات تفاعلية</span>
+    <div class="filter-row">
+      <input id="searchBox" class="search-input" type="search" placeholder="ابحث في 4 منتجات عربية أولاً (مثلاً: اشتراكات، هوية، متجر، صلاة، هجري)..." aria-label="ابحث في 4 منتجات عربية أولاً (مثلاً: اشتراكات، هوية، متجر، صلاة، هجري)..." data-ph-ar="ابحث في 4 منتجات عربية أولاً (مثلاً: اشتراكات، هوية، متجر، صلاة، هجري)..." data-ph-en="Search 4 Arabic-first product demos (e.g., SaaS, government, store, prayer, Hijri)..." oninput="filterArabicDemos()">
+      <select id="modeFilter" class="field mode-select" onchange="filterArabicDemos()" aria-label="تصفية ومعاينة نمط الإضاءة" data-ar-label="تصفية ومعاينة نمط الإضاءة" data-en-label="Preview light or dark mode">
+        <option value="all" data-ar="فاتح وداكن" data-en="Light &amp; Dark">فاتح وداكن</option>
+        <option value="light" data-ar="معاينة الفاتح" data-en="Preview Light">معاينة الفاتح</option>
+        <option value="dark" data-ar="معاينة الداكن" data-en="Preview Dark">معاينة الداكن</option>
+      </select>
+    </div>
+
+    <h2 class="section-title" style="margin-block-start:12px">
+      <span data-ar="المنتجات العربية الأربعة (مصممة بالعربية من الجذور · فاتح وداكن + تصدير CSS و JSON)" data-en="Native Arabic-First Product Systems (RTL From Scratch · Light &amp; Dark + CSS/JSON Export)">المنتجات العربية الأربعة (مصممة بالعربية من الجذور · فاتح وداكن + تصدير CSS و JSON)</span>
+      <span class="count" id="sysCountLbl">4 منتجات حيّة · فاتح + داكن</span>
     </h2>
-    <section class="systems-grid" aria-label="النماذج">
-      <article class="sys-card">
-        <div class="live-frame-wrap" onclick="openFullDemo(&quot;saas-dashboard.html&quot;, &quot;لوحة تحكم اشتراكات (مِرصاد)&quot;, &quot;Subscriptions SaaS Dashboard (Mirsad)&quot;)" data-title-ar="معاينة النموذج العربي الحي" data-title-en="Preview live Arabic-first demo" title="معاينة النموذج العربي الحي">
-          <iframe src="saas-dashboard.html?embed=1" loading="lazy" tabindex="-1" title="Subscriptions SaaS Dashboard (Mirsad)"></iframe>
+    <section class="systems-grid" aria-label="النماذج العربية" data-ar-label="النماذج العربية" data-en-label="Arabic-first product demos">
+      <article class="sys-card" data-sys-search="Subscriptions SaaS Dashboard (Mirsad) لوحة تحكم اشتراكات (مِرصاد) Tabular KPIs, RTL reading-order chart, invoice table with isolated &lt;bdi&gt; IDs, and an actionable empty state. مؤشرات بالأرقام الجدولية، رسم بياني يسير مع اتجاه القراءة، جدول بأرقام فواتير معزولة بـ bdi، وحالة فارغة مفيدة. IBM Plex Sans Arabic · Western Digits arabic rtl light dark saas" data-sys-mode="both">
+        <div class="live-frame-wrap" onclick="openFullDemo(&quot;saas-dashboard.html&quot;, &quot;لوحة تحكم اشتراكات (مِرصاد)&quot;, &quot;Subscriptions SaaS Dashboard (Mirsad)&quot;)" data-title-ar="فتح النموذج العربي الحي" data-title-en="Open live Arabic-first demo" title="فتح النموذج العربي الحي">
+          <iframe src="saas-dashboard.html?embed=1" loading="eager" tabindex="-1" title="Subscriptions SaaS Dashboard (Mirsad)"></iframe>
           <span class="frame-overlay-badge" data-ar="معاينة حيّة" data-en="Live Preview">معاينة حيّة</span>
         </div>
         <div class="sys-body">
           <div class="sys-meta">
             <div class="sys-head">
               <h3 data-ar="لوحة تحكم اشتراكات (مِرصاد)" data-en="Subscriptions SaaS Dashboard (Mirsad)">لوحة تحكم اشتراكات (مِرصاد)</h3>
-              <span class="sys-pages-tag" data-ar="فاتح + داكن" data-en="Light + Dark">فاتح + داكن</span>
+              <span class="sys-pages-tag" data-ar="RTL · فاتح + داكن" data-en="RTL · Light + Dark">RTL · فاتح + داكن</span>
             </div>
             <p data-ar="مؤشرات بالأرقام الجدولية، رسم بياني يسير مع اتجاه القراءة، جدول بأرقام فواتير معزولة بـ bdi، وحالة فارغة مفيدة." data-en="Tabular KPIs, RTL reading-order chart, invoice table with isolated &lt;bdi&gt; IDs, and an actionable empty state.">مؤشرات بالأرقام الجدولية، رسم بياني يسير مع اتجاه القراءة، جدول بأرقام فواتير معزولة بـ bdi، وحالة فارغة مفيدة.</p>
           </div>
-          <div class="eng-line" dir="ltr">IBM Plex Sans Arabic · Western Digits</div>
+          <div class="eng-line" data-ar="الشبكة 8 بكسل · الزوايا 18←12 بكسل · اللمس ≥44 بكسل · IBM Plex Sans Arabic · Western Digits" data-en="Grid 8px · R 18→12px · Tap ≥44px · IBM Plex Sans Arabic · Western Digits">الشبكة 8 بكسل · الزوايا 18←12 بكسل · اللمس ≥44 بكسل · IBM Plex Sans Arabic · Western Digits</div>
           <div class="swatches"><button type="button" class="swatch" onclick="copyText(&quot;#F4F4F6&quot;, &quot;تم نسخ اللون #F4F4F6&quot;, &quot;Copied #F4F4F6&quot;)"><i data-swatch-bg="#F4F4F6"></i><bdi dir="ltr">#F4F4F6</bdi></button><button type="button" class="swatch" onclick="copyText(&quot;#FCFCFD&quot;, &quot;تم نسخ اللون #FCFCFD&quot;, &quot;Copied #FCFCFD&quot;)"><i data-swatch-bg="#FCFCFD"></i><bdi dir="ltr">#FCFCFD</bdi></button><button type="button" class="swatch" onclick="copyText(&quot;#17171C&quot;, &quot;تم نسخ اللون #17171C&quot;, &quot;Copied #17171C&quot;)"><i data-swatch-bg="#17171C"></i><bdi dir="ltr">#17171C</bdi></button><button type="button" class="swatch" onclick="copyText(&quot;#4B3FB5&quot;, &quot;تم نسخ اللون #4B3FB5&quot;, &quot;Copied #4B3FB5&quot;)"><i data-swatch-bg="#4B3FB5"></i><bdi dir="ltr">#4B3FB5</bdi></button></div>
           <div class="card-actions">
-            <button type="button" class="btn btn-primary" onclick="openFullDemo(&quot;saas-dashboard.html&quot;, &quot;لوحة تحكم اشتراكات (مِرصاد)&quot;, &quot;Subscriptions SaaS Dashboard (Mirsad)&quot;)" data-ar="معاينة النموذج" data-en="Inspect Demo">معاينة النموذج</button>
-            <a class="btn btn-ghost" href="saas-dashboard.html" data-ar="فتح الصفحة" data-en="Open Page">فتح الصفحة</a>
+            <button type="button" class="btn btn-primary" onclick="openFullDemo(&quot;saas-dashboard.html&quot;, &quot;لوحة تحكم اشتراكات (مِرصاد)&quot;, &quot;Subscriptions SaaS Dashboard (Mirsad)&quot;)" data-ar="معاينة النموذج" data-en="Open Live Demo">معاينة النموذج</button>
+            <a class="btn btn-ghost" href="saas-dashboard.html" target="_blank" rel="noopener" data-ar="تبويب" data-en="Tab">تبويب</a>
+            <button type="button" class="btn btn-ghost" onclick="copyText(&quot;/* Subscriptions SaaS Dashboard (Mirsad) — design-craft Arabic-first tokens (Light + Dark) */\n:root {\n  --bg: #F4F4F6;\n  --surface: #FCFCFD;\n  --surface-2: #ECECF1;\n  --ink: #17171C;\n  --muted: #575A66;\n  --line: #E0E0E7;\n  --accent: #4B3FB5;\n  --accent-ink: #F6F5FF;\n  --accent-text: #4334A8;\n  --accent-soft: #E9E7FA;\n  --success: #17663E;\n  --danger: #A3261B;\n  --warn: #8A5A00;\n  --font-ui: \&quot;IBM Plex Sans Arabic\&quot;, \&quot;IBM Plex Sans\&quot;, system-ui, \&quot;Segoe UI\&quot;, Tahoma, sans-serif;\n  --font-display: \&quot;IBM Plex Sans Arabic\&quot;, \&quot;IBM Plex Sans\&quot;, system-ui, sans-serif;\n  --font-latin: \&quot;IBM Plex Sans\&quot;, system-ui, sans-serif;\n  --focus-ring: var(--accent-text);\n  --r-sm: 8px; --r-md: 12px; --r-lg: 18px;\n  --ease: cubic-bezier(.16,1,.3,1);\n  --dir: -1;\n}\n[data-theme=\&quot;dark\&quot;] {\n  --bg: #0F0F13;\n  --surface: #16161C;\n  --surface-2: #1E1E26;\n  --ink: #ECECF2;\n  --muted: #B7B9C8;\n  --line: #2A2A34;\n  --accent: #A9A1FF;\n  --accent-ink: #15123A;\n  --accent-text: #B7B0FF;\n  --accent-soft: #25223F;\n  --success: #6FD39C;\n  --danger: #FF8A7E;\n  --warn: #E7B65C;\n  --focus-ring: var(--accent);\n}\n&quot;, &quot;تم نسخ رموز الأنماط!&quot;, &quot;CSS Tokens copied!&quot;)" data-ar="الأنماط" data-en="CSS">الأنماط</button>
+            <button type="button" class="btn btn-ghost" onclick="downloadJsonObj({&quot;system&quot;: &quot;arabic-saas&quot;, &quot;direction&quot;: &quot;rtl&quot;, &quot;language&quot;: &quot;ar&quot;, &quot;tokens&quot;: {&quot;light&quot;: {&quot;bg&quot;: &quot;#F4F4F6&quot;, &quot;surface&quot;: &quot;#FCFCFD&quot;, &quot;surface_2&quot;: &quot;#ECECF1&quot;, &quot;ink&quot;: &quot;#17171C&quot;, &quot;muted&quot;: &quot;#575A66&quot;, &quot;line&quot;: &quot;#E0E0E7&quot;, &quot;accent&quot;: &quot;#4B3FB5&quot;, &quot;accent_ink&quot;: &quot;#F6F5FF&quot;, &quot;accent_text&quot;: &quot;#4334A8&quot;, &quot;accent_soft&quot;: &quot;#E9E7FA&quot;, &quot;success&quot;: &quot;#17663E&quot;, &quot;danger&quot;: &quot;#A3261B&quot;, &quot;warn&quot;: &quot;#8A5A00&quot;}, &quot;dark&quot;: {&quot;bg&quot;: &quot;#0F0F13&quot;, &quot;surface&quot;: &quot;#16161C&quot;, &quot;surface_2&quot;: &quot;#1E1E26&quot;, &quot;ink&quot;: &quot;#ECECF2&quot;, &quot;muted&quot;: &quot;#B7B9C8&quot;, &quot;line&quot;: &quot;#2A2A34&quot;, &quot;accent&quot;: &quot;#A9A1FF&quot;, &quot;accent_ink&quot;: &quot;#15123A&quot;, &quot;accent_text&quot;: &quot;#B7B0FF&quot;, &quot;accent_soft&quot;: &quot;#25223F&quot;, &quot;success&quot;: &quot;#6FD39C&quot;, &quot;danger&quot;: &quot;#FF8A7E&quot;, &quot;warn&quot;: &quot;#E7B65C&quot;}}, &quot;fonts&quot;: {&quot;font_ui&quot;: &quot;\&quot;IBM Plex Sans Arabic\&quot;, \&quot;IBM Plex Sans\&quot;, system-ui, \&quot;Segoe UI\&quot;, Tahoma, sans-serif&quot;, &quot;font_display&quot;: &quot;\&quot;IBM Plex Sans Arabic\&quot;, \&quot;IBM Plex Sans\&quot;, system-ui, sans-serif&quot;, &quot;font_latin&quot;: &quot;\&quot;IBM Plex Sans\&quot;, system-ui, sans-serif&quot;}, &quot;engineering&quot;: {&quot;base_grid_px&quot;: 8, &quot;outer_radius_px&quot;: 18, &quot;inner_radius_px&quot;: 12, &quot;min_tap_target_px&quot;: 44}}, &quot;arabic-saas.tokens.json&quot;)" data-ar="الرموز" data-en="JSON">الرموز</button>
           </div>
         </div>
       </article>
-      <article class="sys-card">
-        <div class="live-frame-wrap" onclick="openFullDemo(&quot;gov-service.html&quot;, &quot;خدمة حكومية: تجديد الهوية&quot;, &quot;E-Government: National ID Renewal&quot;)" data-title-ar="معاينة النموذج العربي الحي" data-title-en="Preview live Arabic-first demo" title="معاينة النموذج العربي الحي">
-          <iframe src="gov-service.html?embed=1" loading="lazy" tabindex="-1" title="E-Government: National ID Renewal"></iframe>
+
+      <article class="sys-card" data-sys-search="E-Government: National ID Renewal خدمة حكومية: تجديد الهوية Mirrored stepper, LTR phone and email inputs inside an Arabic form, constructive validation error, and Hijri + Gregorian dates. خطوات معكوسة الاتجاه، حقول جوال وبريد من اليسار لليمين داخل نموذج عربي، رسالة خطأ تشرح الحل، وتاريخ هجري وميلادي. Noto Kufi Arabic + Noto Sans Arabic arabic rtl light dark gov" data-sys-mode="both">
+        <div class="live-frame-wrap" onclick="openFullDemo(&quot;gov-service.html&quot;, &quot;خدمة حكومية: تجديد الهوية&quot;, &quot;E-Government: National ID Renewal&quot;)" data-title-ar="فتح النموذج العربي الحي" data-title-en="Open live Arabic-first demo" title="فتح النموذج العربي الحي">
+          <iframe src="gov-service.html?embed=1" loading="eager" tabindex="-1" title="E-Government: National ID Renewal"></iframe>
           <span class="frame-overlay-badge" data-ar="معاينة حيّة" data-en="Live Preview">معاينة حيّة</span>
         </div>
         <div class="sys-body">
           <div class="sys-meta">
             <div class="sys-head">
               <h3 data-ar="خدمة حكومية: تجديد الهوية" data-en="E-Government: National ID Renewal">خدمة حكومية: تجديد الهوية</h3>
-              <span class="sys-pages-tag" data-ar="فاتح + داكن" data-en="Light + Dark">فاتح + داكن</span>
+              <span class="sys-pages-tag" data-ar="RTL · فاتح + داكن" data-en="RTL · Light + Dark">RTL · فاتح + داكن</span>
             </div>
             <p data-ar="خطوات معكوسة الاتجاه، حقول جوال وبريد من اليسار لليمين داخل نموذج عربي، رسالة خطأ تشرح الحل، وتاريخ هجري وميلادي." data-en="Mirrored stepper, LTR phone and email inputs inside an Arabic form, constructive validation error, and Hijri + Gregorian dates.">خطوات معكوسة الاتجاه، حقول جوال وبريد من اليسار لليمين داخل نموذج عربي، رسالة خطأ تشرح الحل، وتاريخ هجري وميلادي.</p>
           </div>
-          <div class="eng-line" dir="ltr">Noto Kufi Arabic + Noto Sans Arabic</div>
+          <div class="eng-line" data-ar="الشبكة 8 بكسل · الزوايا 18←12 بكسل · اللمس ≥44 بكسل · Noto Kufi Arabic + Noto Sans Arabic" data-en="Grid 8px · R 18→12px · Tap ≥44px · Noto Kufi Arabic + Noto Sans Arabic">الشبكة 8 بكسل · الزوايا 18←12 بكسل · اللمس ≥44 بكسل · Noto Kufi Arabic + Noto Sans Arabic</div>
           <div class="swatches"><button type="button" class="swatch" onclick="copyText(&quot;#F6F4EF&quot;, &quot;تم نسخ اللون #F6F4EF&quot;, &quot;Copied #F6F4EF&quot;)"><i data-swatch-bg="#F6F4EF"></i><bdi dir="ltr">#F6F4EF</bdi></button><button type="button" class="swatch" onclick="copyText(&quot;#FDFCF9&quot;, &quot;تم نسخ اللون #FDFCF9&quot;, &quot;Copied #FDFCF9&quot;)"><i data-swatch-bg="#FDFCF9"></i><bdi dir="ltr">#FDFCF9</bdi></button><button type="button" class="swatch" onclick="copyText(&quot;#1B1A17&quot;, &quot;تم نسخ اللون #1B1A17&quot;, &quot;Copied #1B1A17&quot;)"><i data-swatch-bg="#1B1A17"></i><bdi dir="ltr">#1B1A17</bdi></button><button type="button" class="swatch" onclick="copyText(&quot;#1F5D3A&quot;, &quot;تم نسخ اللون #1F5D3A&quot;, &quot;Copied #1F5D3A&quot;)"><i data-swatch-bg="#1F5D3A"></i><bdi dir="ltr">#1F5D3A</bdi></button></div>
           <div class="card-actions">
-            <button type="button" class="btn btn-primary" onclick="openFullDemo(&quot;gov-service.html&quot;, &quot;خدمة حكومية: تجديد الهوية&quot;, &quot;E-Government: National ID Renewal&quot;)" data-ar="معاينة النموذج" data-en="Inspect Demo">معاينة النموذج</button>
-            <a class="btn btn-ghost" href="gov-service.html" data-ar="فتح الصفحة" data-en="Open Page">فتح الصفحة</a>
+            <button type="button" class="btn btn-primary" onclick="openFullDemo(&quot;gov-service.html&quot;, &quot;خدمة حكومية: تجديد الهوية&quot;, &quot;E-Government: National ID Renewal&quot;)" data-ar="معاينة النموذج" data-en="Open Live Demo">معاينة النموذج</button>
+            <a class="btn btn-ghost" href="gov-service.html" target="_blank" rel="noopener" data-ar="تبويب" data-en="Tab">تبويب</a>
+            <button type="button" class="btn btn-ghost" onclick="copyText(&quot;/* E-Government: National ID Renewal — design-craft Arabic-first tokens (Light + Dark) */\n:root {\n  --bg: #F6F4EF;\n  --surface: #FDFCF9;\n  --surface-2: #EEEAE1;\n  --ink: #1B1A17;\n  --muted: #59554D;\n  --line: #E2DDD2;\n  --accent: #1F5D3A;\n  --accent-ink: #F5FAF6;\n  --accent-text: #1F5D3A;\n  --accent-soft: #E3EEE6;\n  --success: #1F5D3A;\n  --danger: #A3261B;\n  --warn: #7D5200;\n  --font-ui: \&quot;Noto Sans Arabic\&quot;, \&quot;Noto Sans\&quot;, system-ui, \&quot;Segoe UI\&quot;, Tahoma, sans-serif;\n  --font-display: \&quot;Noto Kufi Arabic\&quot;, \&quot;Noto Sans Arabic\&quot;, system-ui, sans-serif;\n  --font-latin: \&quot;Noto Sans Arabic\&quot;, system-ui, sans-serif;\n  --focus-ring: var(--accent-text);\n  --r-sm: 8px; --r-md: 12px; --r-lg: 18px;\n  --ease: cubic-bezier(.16,1,.3,1);\n  --dir: -1;\n}\n[data-theme=\&quot;dark\&quot;] {\n  --bg: #12110E;\n  --surface: #1A1915;\n  --surface-2: #23211C;\n  --ink: #EEEAE1;\n  --muted: #C0BAAC;\n  --line: #302D26;\n  --accent: #6CC08E;\n  --accent-ink: #0B2415;\n  --accent-text: #7FCB9D;\n  --accent-soft: #1C2B21;\n  --success: #7FCB9D;\n  --danger: #FF8A7E;\n  --warn: #E2B65E;\n  --focus-ring: var(--accent);\n}\n&quot;, &quot;تم نسخ رموز الأنماط!&quot;, &quot;CSS Tokens copied!&quot;)" data-ar="الأنماط" data-en="CSS">الأنماط</button>
+            <button type="button" class="btn btn-ghost" onclick="downloadJsonObj({&quot;system&quot;: &quot;arabic-gov&quot;, &quot;direction&quot;: &quot;rtl&quot;, &quot;language&quot;: &quot;ar&quot;, &quot;tokens&quot;: {&quot;light&quot;: {&quot;bg&quot;: &quot;#F6F4EF&quot;, &quot;surface&quot;: &quot;#FDFCF9&quot;, &quot;surface_2&quot;: &quot;#EEEAE1&quot;, &quot;ink&quot;: &quot;#1B1A17&quot;, &quot;muted&quot;: &quot;#59554D&quot;, &quot;line&quot;: &quot;#E2DDD2&quot;, &quot;accent&quot;: &quot;#1F5D3A&quot;, &quot;accent_ink&quot;: &quot;#F5FAF6&quot;, &quot;accent_text&quot;: &quot;#1F5D3A&quot;, &quot;accent_soft&quot;: &quot;#E3EEE6&quot;, &quot;success&quot;: &quot;#1F5D3A&quot;, &quot;danger&quot;: &quot;#A3261B&quot;, &quot;warn&quot;: &quot;#7D5200&quot;}, &quot;dark&quot;: {&quot;bg&quot;: &quot;#12110E&quot;, &quot;surface&quot;: &quot;#1A1915&quot;, &quot;surface_2&quot;: &quot;#23211C&quot;, &quot;ink&quot;: &quot;#EEEAE1&quot;, &quot;muted&quot;: &quot;#C0BAAC&quot;, &quot;line&quot;: &quot;#302D26&quot;, &quot;accent&quot;: &quot;#6CC08E&quot;, &quot;accent_ink&quot;: &quot;#0B2415&quot;, &quot;accent_text&quot;: &quot;#7FCB9D&quot;, &quot;accent_soft&quot;: &quot;#1C2B21&quot;, &quot;success&quot;: &quot;#7FCB9D&quot;, &quot;danger&quot;: &quot;#FF8A7E&quot;, &quot;warn&quot;: &quot;#E2B65E&quot;}}, &quot;fonts&quot;: {&quot;font_ui&quot;: &quot;\&quot;Noto Sans Arabic\&quot;, \&quot;Noto Sans\&quot;, system-ui, \&quot;Segoe UI\&quot;, Tahoma, sans-serif&quot;, &quot;font_display&quot;: &quot;\&quot;Noto Kufi Arabic\&quot;, \&quot;Noto Sans Arabic\&quot;, system-ui, sans-serif&quot;, &quot;font_latin&quot;: &quot;\&quot;Noto Sans Arabic\&quot;, system-ui, sans-serif&quot;}, &quot;engineering&quot;: {&quot;base_grid_px&quot;: 8, &quot;outer_radius_px&quot;: 18, &quot;inner_radius_px&quot;: 12, &quot;min_tap_target_px&quot;: 44}}, &quot;arabic-gov.tokens.json&quot;)" data-ar="الرموز" data-en="JSON">الرموز</button>
           </div>
         </div>
       </article>
-      <article class="sys-card">
-        <div class="live-frame-wrap" onclick="openFullDemo(&quot;store.html&quot;, &quot;متجر أدوات الضيافة (دكّان)&quot;, &quot;Hospitality Store (Dukkan)&quot;)" data-title-ar="معاينة النموذج العربي الحي" data-title-en="Preview live Arabic-first demo" title="معاينة النموذج العربي الحي">
-          <iframe src="store.html?embed=1" loading="lazy" tabindex="-1" title="Hospitality Store (Dukkan)"></iframe>
+
+      <article class="sys-card" data-sys-search="Hospitality Store (Dukkan) متجر أدوات الضيافة (دكّان) Prices with currency and discount, RTL-mirrored half-star, cart and delivery truck icons, and safe long-name clamping. أسعار مع العملة والخصم، نجمة نصفية معكوسة، أيقونة سلة وشاحنة معكوستان، وأسماء منتجات طويلة تُقص بأمان. Readex Pro · Western Digits arabic rtl light dark store" data-sys-mode="both">
+        <div class="live-frame-wrap" onclick="openFullDemo(&quot;store.html&quot;, &quot;متجر أدوات الضيافة (دكّان)&quot;, &quot;Hospitality Store (Dukkan)&quot;)" data-title-ar="فتح النموذج العربي الحي" data-title-en="Open live Arabic-first demo" title="فتح النموذج العربي الحي">
+          <iframe src="store.html?embed=1" loading="eager" tabindex="-1" title="Hospitality Store (Dukkan)"></iframe>
           <span class="frame-overlay-badge" data-ar="معاينة حيّة" data-en="Live Preview">معاينة حيّة</span>
         </div>
         <div class="sys-body">
           <div class="sys-meta">
             <div class="sys-head">
               <h3 data-ar="متجر أدوات الضيافة (دكّان)" data-en="Hospitality Store (Dukkan)">متجر أدوات الضيافة (دكّان)</h3>
-              <span class="sys-pages-tag" data-ar="فاتح + داكن" data-en="Light + Dark">فاتح + داكن</span>
+              <span class="sys-pages-tag" data-ar="RTL · فاتح + داكن" data-en="RTL · Light + Dark">RTL · فاتح + داكن</span>
             </div>
             <p data-ar="أسعار مع العملة والخصم، نجمة نصفية معكوسة، أيقونة سلة وشاحنة معكوستان، وأسماء منتجات طويلة تُقص بأمان." data-en="Prices with currency and discount, RTL-mirrored half-star, cart and delivery truck icons, and safe long-name clamping.">أسعار مع العملة والخصم، نجمة نصفية معكوسة، أيقونة سلة وشاحنة معكوستان، وأسماء منتجات طويلة تُقص بأمان.</p>
           </div>
-          <div class="eng-line" dir="ltr">Readex Pro · Western Digits</div>
+          <div class="eng-line" data-ar="الشبكة 8 بكسل · الزوايا 18←12 بكسل · اللمس ≥44 بكسل · Readex Pro · Western Digits" data-en="Grid 8px · R 18→12px · Tap ≥44px · Readex Pro · Western Digits">الشبكة 8 بكسل · الزوايا 18←12 بكسل · اللمس ≥44 بكسل · Readex Pro · Western Digits</div>
           <div class="swatches"><button type="button" class="swatch" onclick="copyText(&quot;#F3F5F8&quot;, &quot;تم نسخ اللون #F3F5F8&quot;, &quot;Copied #F3F5F8&quot;)"><i data-swatch-bg="#F3F5F8"></i><bdi dir="ltr">#F3F5F8</bdi></button><button type="button" class="swatch" onclick="copyText(&quot;#FDFDFE&quot;, &quot;تم نسخ اللون #FDFDFE&quot;, &quot;Copied #FDFDFE&quot;)"><i data-swatch-bg="#FDFDFE"></i><bdi dir="ltr">#FDFDFE</bdi></button><button type="button" class="swatch" onclick="copyText(&quot;#14171F&quot;, &quot;تم نسخ اللون #14171F&quot;, &quot;Copied #14171F&quot;)"><i data-swatch-bg="#14171F"></i><bdi dir="ltr">#14171F</bdi></button><button type="button" class="swatch" onclick="copyText(&quot;#1E4FD8&quot;, &quot;تم نسخ اللون #1E4FD8&quot;, &quot;Copied #1E4FD8&quot;)"><i data-swatch-bg="#1E4FD8"></i><bdi dir="ltr">#1E4FD8</bdi></button></div>
           <div class="card-actions">
-            <button type="button" class="btn btn-primary" onclick="openFullDemo(&quot;store.html&quot;, &quot;متجر أدوات الضيافة (دكّان)&quot;, &quot;Hospitality Store (Dukkan)&quot;)" data-ar="معاينة النموذج" data-en="Inspect Demo">معاينة النموذج</button>
-            <a class="btn btn-ghost" href="store.html" data-ar="فتح الصفحة" data-en="Open Page">فتح الصفحة</a>
+            <button type="button" class="btn btn-primary" onclick="openFullDemo(&quot;store.html&quot;, &quot;متجر أدوات الضيافة (دكّان)&quot;, &quot;Hospitality Store (Dukkan)&quot;)" data-ar="معاينة النموذج" data-en="Open Live Demo">معاينة النموذج</button>
+            <a class="btn btn-ghost" href="store.html" target="_blank" rel="noopener" data-ar="تبويب" data-en="Tab">تبويب</a>
+            <button type="button" class="btn btn-ghost" onclick="copyText(&quot;/* Hospitality Store (Dukkan) — design-craft Arabic-first tokens (Light + Dark) */\n:root {\n  --bg: #F3F5F8;\n  --surface: #FDFDFE;\n  --surface-2: #E8EBF1;\n  --ink: #14171F;\n  --muted: #535A6A;\n  --line: #DCE0E8;\n  --accent: #1E4FD8;\n  --accent-ink: #F5F8FF;\n  --accent-text: #1A45C0;\n  --accent-soft: #E4EBFC;\n  --success: #17663E;\n  --danger: #B0241A;\n  --warn: #8A5A00;\n  --font-ui: \&quot;Readex Pro\&quot;, system-ui, \&quot;Segoe UI\&quot;, Tahoma, sans-serif;\n  --font-display: \&quot;Readex Pro\&quot;, system-ui, sans-serif;\n  --font-latin: \&quot;Readex Pro\&quot;, system-ui, sans-serif;\n  --focus-ring: var(--accent-text);\n  --r-sm: 8px; --r-md: 12px; --r-lg: 18px;\n  --ease: cubic-bezier(.16,1,.3,1);\n  --dir: -1;\n}\n[data-theme=\&quot;dark\&quot;] {\n  --bg: #0D0F14;\n  --surface: #151821;\n  --surface-2: #1C202B;\n  --ink: #E9ECF3;\n  --muted: #B3BBCD;\n  --line: #272C39;\n  --accent: #7FA2FF;\n  --accent-ink: #0A1433;\n  --accent-text: #93B1FF;\n  --accent-soft: #1B2340;\n  --success: #6FD39C;\n  --danger: #FF8A7E;\n  --warn: #E7B65C;\n  --focus-ring: var(--accent);\n}\n&quot;, &quot;تم نسخ رموز الأنماط!&quot;, &quot;CSS Tokens copied!&quot;)" data-ar="الأنماط" data-en="CSS">الأنماط</button>
+            <button type="button" class="btn btn-ghost" onclick="downloadJsonObj({&quot;system&quot;: &quot;arabic-store&quot;, &quot;direction&quot;: &quot;rtl&quot;, &quot;language&quot;: &quot;ar&quot;, &quot;tokens&quot;: {&quot;light&quot;: {&quot;bg&quot;: &quot;#F3F5F8&quot;, &quot;surface&quot;: &quot;#FDFDFE&quot;, &quot;surface_2&quot;: &quot;#E8EBF1&quot;, &quot;ink&quot;: &quot;#14171F&quot;, &quot;muted&quot;: &quot;#535A6A&quot;, &quot;line&quot;: &quot;#DCE0E8&quot;, &quot;accent&quot;: &quot;#1E4FD8&quot;, &quot;accent_ink&quot;: &quot;#F5F8FF&quot;, &quot;accent_text&quot;: &quot;#1A45C0&quot;, &quot;accent_soft&quot;: &quot;#E4EBFC&quot;, &quot;success&quot;: &quot;#17663E&quot;, &quot;danger&quot;: &quot;#B0241A&quot;, &quot;warn&quot;: &quot;#8A5A00&quot;}, &quot;dark&quot;: {&quot;bg&quot;: &quot;#0D0F14&quot;, &quot;surface&quot;: &quot;#151821&quot;, &quot;surface_2&quot;: &quot;#1C202B&quot;, &quot;ink&quot;: &quot;#E9ECF3&quot;, &quot;muted&quot;: &quot;#B3BBCD&quot;, &quot;line&quot;: &quot;#272C39&quot;, &quot;accent&quot;: &quot;#7FA2FF&quot;, &quot;accent_ink&quot;: &quot;#0A1433&quot;, &quot;accent_text&quot;: &quot;#93B1FF&quot;, &quot;accent_soft&quot;: &quot;#1B2340&quot;, &quot;success&quot;: &quot;#6FD39C&quot;, &quot;danger&quot;: &quot;#FF8A7E&quot;, &quot;warn&quot;: &quot;#E7B65C&quot;}}, &quot;fonts&quot;: {&quot;font_ui&quot;: &quot;\&quot;Readex Pro\&quot;, system-ui, \&quot;Segoe UI\&quot;, Tahoma, sans-serif&quot;, &quot;font_display&quot;: &quot;\&quot;Readex Pro\&quot;, system-ui, sans-serif&quot;, &quot;font_latin&quot;: &quot;\&quot;Readex Pro\&quot;, system-ui, sans-serif&quot;}, &quot;engineering&quot;: {&quot;base_grid_px&quot;: 8, &quot;outer_radius_px&quot;: 18, &quot;inner_radius_px&quot;: 12, &quot;min_tap_target_px&quot;: 44}}, &quot;arabic-store.tokens.json&quot;)" data-ar="الرموز" data-en="JSON">الرموز</button>
           </div>
         </div>
       </article>
-      <article class="sys-card">
-        <div class="live-frame-wrap" onclick="openFullDemo(&quot;prayer-adhkar.html&quot;, &quot;مواقيت الصلاة والأذكار (سكينة)&quot;, &quot;Prayer Times &amp; Adhkar App (Sakina)&quot;)" data-title-ar="معاينة النموذج العربي الحي" data-title-en="Preview live Arabic-first demo" title="معاينة النموذج العربي الحي">
-          <iframe src="prayer-adhkar.html?embed=1" loading="lazy" tabindex="-1" title="Prayer Times &amp; Adhkar App (Sakina)"></iframe>
+
+      <article class="sys-card" data-sys-search="Prayer Times &amp; Adhkar App (Sakina) مواقيت الصلاة والأذكار (سكينة) Mobile app using Arabic-Indic numerals, vocalised tashkeel adhkar in Amiri Naskh, live tasbih counter, and runtime Hijri date. تطبيق جوال بالأرقام الهندية، ذكر مشكول بخط أميري، عدّاد تسبيح، وتاريخ هجري يُحسب من المتصفح. Almarai + Amiri · Arabic-Indic Digits arabic rtl light dark prayer" data-sys-mode="both">
+        <div class="live-frame-wrap" onclick="openFullDemo(&quot;prayer-adhkar.html&quot;, &quot;مواقيت الصلاة والأذكار (سكينة)&quot;, &quot;Prayer Times &amp; Adhkar App (Sakina)&quot;)" data-title-ar="فتح النموذج العربي الحي" data-title-en="Open live Arabic-first demo" title="فتح النموذج العربي الحي">
+          <iframe src="prayer-adhkar.html?embed=1" loading="eager" tabindex="-1" title="Prayer Times &amp; Adhkar App (Sakina)"></iframe>
           <span class="frame-overlay-badge" data-ar="معاينة حيّة" data-en="Live Preview">معاينة حيّة</span>
         </div>
         <div class="sys-body">
           <div class="sys-meta">
             <div class="sys-head">
               <h3 data-ar="مواقيت الصلاة والأذكار (سكينة)" data-en="Prayer Times &amp; Adhkar App (Sakina)">مواقيت الصلاة والأذكار (سكينة)</h3>
-              <span class="sys-pages-tag" data-ar="فاتح + داكن" data-en="Light + Dark">فاتح + داكن</span>
+              <span class="sys-pages-tag" data-ar="RTL · فاتح + داكن" data-en="RTL · Light + Dark">RTL · فاتح + داكن</span>
             </div>
             <p data-ar="تطبيق جوال بالأرقام الهندية، ذكر مشكول بخط أميري، عدّاد تسبيح، وتاريخ هجري يُحسب من المتصفح." data-en="Mobile app using Arabic-Indic numerals, vocalised tashkeel adhkar in Amiri Naskh, live tasbih counter, and runtime Hijri date.">تطبيق جوال بالأرقام الهندية، ذكر مشكول بخط أميري، عدّاد تسبيح، وتاريخ هجري يُحسب من المتصفح.</p>
           </div>
-          <div class="eng-line" dir="ltr">Almarai + Amiri · Arabic-Indic Digits</div>
+          <div class="eng-line" data-ar="الشبكة 8 بكسل · الزوايا 18←12 بكسل · اللمس ≥44 بكسل · Almarai + Amiri · Arabic-Indic Digits" data-en="Grid 8px · R 18→12px · Tap ≥44px · Almarai + Amiri · Arabic-Indic Digits">الشبكة 8 بكسل · الزوايا 18←12 بكسل · اللمس ≥44 بكسل · Almarai + Amiri · Arabic-Indic Digits</div>
           <div class="swatches"><button type="button" class="swatch" onclick="copyText(&quot;#EDF2F0&quot;, &quot;تم نسخ اللون #EDF2F0&quot;, &quot;Copied #EDF2F0&quot;)"><i data-swatch-bg="#EDF2F0"></i><bdi dir="ltr">#EDF2F0</bdi></button><button type="button" class="swatch" onclick="copyText(&quot;#FAFCFB&quot;, &quot;تم نسخ اللون #FAFCFB&quot;, &quot;Copied #FAFCFB&quot;)"><i data-swatch-bg="#FAFCFB"></i><bdi dir="ltr">#FAFCFB</bdi></button><button type="button" class="swatch" onclick="copyText(&quot;#132320&quot;, &quot;تم نسخ اللون #132320&quot;, &quot;Copied #132320&quot;)"><i data-swatch-bg="#132320"></i><bdi dir="ltr">#132320</bdi></button><button type="button" class="swatch" onclick="copyText(&quot;#0E6B5F&quot;, &quot;تم نسخ اللون #0E6B5F&quot;, &quot;Copied #0E6B5F&quot;)"><i data-swatch-bg="#0E6B5F"></i><bdi dir="ltr">#0E6B5F</bdi></button></div>
           <div class="card-actions">
-            <button type="button" class="btn btn-primary" onclick="openFullDemo(&quot;prayer-adhkar.html&quot;, &quot;مواقيت الصلاة والأذكار (سكينة)&quot;, &quot;Prayer Times &amp; Adhkar App (Sakina)&quot;)" data-ar="معاينة النموذج" data-en="Inspect Demo">معاينة النموذج</button>
-            <a class="btn btn-ghost" href="prayer-adhkar.html" data-ar="فتح الصفحة" data-en="Open Page">فتح الصفحة</a>
+            <button type="button" class="btn btn-primary" onclick="openFullDemo(&quot;prayer-adhkar.html&quot;, &quot;مواقيت الصلاة والأذكار (سكينة)&quot;, &quot;Prayer Times &amp; Adhkar App (Sakina)&quot;)" data-ar="معاينة النموذج" data-en="Open Live Demo">معاينة النموذج</button>
+            <a class="btn btn-ghost" href="prayer-adhkar.html" target="_blank" rel="noopener" data-ar="تبويب" data-en="Tab">تبويب</a>
+            <button type="button" class="btn btn-ghost" onclick="copyText(&quot;/* Prayer Times &amp; Adhkar App (Sakina) — design-craft Arabic-first tokens (Light + Dark) */\n:root {\n  --bg: #EDF2F0;\n  --surface: #FAFCFB;\n  --surface-2: #E0E9E5;\n  --ink: #132320;\n  --muted: #4A5C58;\n  --line: #D2DDD9;\n  --accent: #0E6B5F;\n  --accent-ink: #F1FBF8;\n  --accent-text: #0D6359;\n  --accent-soft: #D9EBE6;\n  --success: #0E6B5F;\n  --danger: #A3261B;\n  --warn: #7A5A12;\n  --font-ui: \&quot;Almarai\&quot;, system-ui, \&quot;Segoe UI\&quot;, Tahoma, sans-serif;\n  --font-display: \&quot;Almarai\&quot;, system-ui, sans-serif;\n  --font-latin: \&quot;Almarai\&quot;, system-ui, sans-serif;\n  --font-quote: \&quot;Amiri\&quot;, \&quot;Noto Naskh Arabic\&quot;, serif;\n  --focus-ring: var(--accent-text);\n  --r-sm: 8px; --r-md: 12px; --r-lg: 18px;\n  --ease: cubic-bezier(.16,1,.3,1);\n  --dir: -1;\n}\n[data-theme=\&quot;dark\&quot;] {\n  --bg: #0B1211;\n  --surface: #121C1A;\n  --surface-2: #192523;\n  --ink: #E4EFEC;\n  --muted: #AAC0BB;\n  --line: #23312E;\n  --accent: #5CC7B4;\n  --accent-ink: #05211C;\n  --accent-text: #6CD3C0;\n  --accent-soft: #15302B;\n  --success: #6CD3C0;\n  --danger: #FF8A7E;\n  --warn: #E2C27A;\n  --focus-ring: var(--accent);\n}\n&quot;, &quot;تم نسخ رموز الأنماط!&quot;, &quot;CSS Tokens copied!&quot;)" data-ar="الأنماط" data-en="CSS">الأنماط</button>
+            <button type="button" class="btn btn-ghost" onclick="downloadJsonObj({&quot;system&quot;: &quot;arabic-prayer&quot;, &quot;direction&quot;: &quot;rtl&quot;, &quot;language&quot;: &quot;ar&quot;, &quot;tokens&quot;: {&quot;light&quot;: {&quot;bg&quot;: &quot;#EDF2F0&quot;, &quot;surface&quot;: &quot;#FAFCFB&quot;, &quot;surface_2&quot;: &quot;#E0E9E5&quot;, &quot;ink&quot;: &quot;#132320&quot;, &quot;muted&quot;: &quot;#4A5C58&quot;, &quot;line&quot;: &quot;#D2DDD9&quot;, &quot;accent&quot;: &quot;#0E6B5F&quot;, &quot;accent_ink&quot;: &quot;#F1FBF8&quot;, &quot;accent_text&quot;: &quot;#0D6359&quot;, &quot;accent_soft&quot;: &quot;#D9EBE6&quot;, &quot;success&quot;: &quot;#0E6B5F&quot;, &quot;danger&quot;: &quot;#A3261B&quot;, &quot;warn&quot;: &quot;#7A5A12&quot;}, &quot;dark&quot;: {&quot;bg&quot;: &quot;#0B1211&quot;, &quot;surface&quot;: &quot;#121C1A&quot;, &quot;surface_2&quot;: &quot;#192523&quot;, &quot;ink&quot;: &quot;#E4EFEC&quot;, &quot;muted&quot;: &quot;#AAC0BB&quot;, &quot;line&quot;: &quot;#23312E&quot;, &quot;accent&quot;: &quot;#5CC7B4&quot;, &quot;accent_ink&quot;: &quot;#05211C&quot;, &quot;accent_text&quot;: &quot;#6CD3C0&quot;, &quot;accent_soft&quot;: &quot;#15302B&quot;, &quot;success&quot;: &quot;#6CD3C0&quot;, &quot;danger&quot;: &quot;#FF8A7E&quot;, &quot;warn&quot;: &quot;#E2C27A&quot;}}, &quot;fonts&quot;: {&quot;font_ui&quot;: &quot;\&quot;Almarai\&quot;, system-ui, \&quot;Segoe UI\&quot;, Tahoma, sans-serif&quot;, &quot;font_display&quot;: &quot;\&quot;Almarai\&quot;, system-ui, sans-serif&quot;, &quot;font_latin&quot;: &quot;\&quot;Almarai\&quot;, system-ui, sans-serif&quot;, &quot;font_quote&quot;: &quot;\&quot;Amiri\&quot;, \&quot;Noto Naskh Arabic\&quot;, serif&quot;}, &quot;engineering&quot;: {&quot;base_grid_px&quot;: 8, &quot;outer_radius_px&quot;: 18, &quot;inner_radius_px&quot;: 12, &quot;min_tap_target_px&quot;: 44}}, &quot;arabic-prayer.tokens.json&quot;)" data-ar="الرموز" data-en="JSON">الرموز</button>
           </div>
         </div>
       </article>
-    </section>
-    <section class="card rules-card">
-      <h2 data-ar="ما الذي تختبره هذه النماذج آلياً في validate_ui.py" data-en="What These Demos Verify in validate_ui.py">ما الذي تختبره هذه النماذج آلياً في validate_ui.py</h2>
-      <ul class="rules"><li><svg class="icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-ar="خصائص منطقية 100% بلا left أو right" data-en="100% logical CSS properties, zero physical left or right">خصائص منطقية 100% بلا left أو right</span></li><li><svg class="icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-ar="عزل الأرقام والرموز اللاتينية داخل النص العربي بـ &lt;bdi&gt;" data-en="Bidi isolation (&lt;bdi&gt;) for Latin codes, IDs, phones and amounts">عزل الأرقام والرموز اللاتينية داخل النص العربي بـ &lt;bdi&gt;</span></li><li><svg class="icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-ar="نظام أرقام واحد متسق لكل منتج (غربية أو هندية)" data-en="One consistent numeral system per product (Western or Arabic-Indic)">نظام أرقام واحد متسق لكل منتج (غربية أو هندية)</span></li><li><svg class="icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-ar="عكس أيقونات الاتجاه فقط، دون الساعة أو علامة الصح" data-en="Mirror directional icons only — never clocks, media or checkmarks">عكس أيقونات الاتجاه فقط، دون الساعة أو علامة الصح</span></li><li><svg class="icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-ar="بلا تباعد أحرف ولا أحرف كبيرة على الحروف العربية المتصلة" data-en="Zero letter-spacing or uppercase transforms on connected Arabic script">بلا تباعد أحرف ولا أحرف كبيرة على الحروف العربية المتصلة</span></li><li><svg class="icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span data-ar="ارتفاع سطر مريح للعربية وحقول بريد/جوال من اليسار لليمين" data-en="Generous Arabic line-height and explicit LTR phone/email fields">ارتفاع سطر مريح للعربية وحقول بريد/جوال من اليسار لليمين</span></li></ul>
     </section>
 
     </div>
@@ -702,16 +749,36 @@ function applyLang(lang) {
   if (titleEl) document.title = titleEl.getAttribute(isAr ? 'data-ar' : 'data-en');
   if (typeof window.onDcLangChange === 'function') window.onDcLangChange(code);
   document.dispatchEvent(new CustomEvent('dc-lang', { detail: code }));
+  syncPreviewIframes(code, document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
   requestAnimationFrame(() => {
     if (typeof window.refreshAllTabStrips === 'function') window.refreshAllTabStrips(true);
     if (typeof window.rescaleIframes === 'function') window.rescaleIframes();
+  });
+}
+function syncPreviewIframes(lang, theme) {
+  document.querySelectorAll('.live-frame-wrap iframe').forEach(frame => {
+    if (!frame.dataset.dcBound) {
+      frame.dataset.dcBound = '1';
+      frame.addEventListener('load', () => {
+        const curLang = document.documentElement.getAttribute('lang') === 'ar' ? 'ar' : 'en';
+        const curTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        try {
+          if (frame.contentWindow) frame.contentWindow.postMessage({ type: 'dc-sync', lang: curLang, theme: curTheme }, '*');
+        } catch (e) {}
+      });
+    }
+    try {
+      if (frame.contentWindow) frame.contentWindow.postMessage({ type: 'dc-sync', lang, theme }, '*');
+    } catch (e) {}
   });
 }
 function toggleTheme() {
   const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
   const lang = document.documentElement.getAttribute('lang') === 'ar' ? 'ar' : 'en';
   document.documentElement.setAttribute('data-theme', theme);
+  document.documentElement.style.colorScheme = theme;
   _savePrefs(lang, theme);
+  syncPreviewIframes(lang, theme);
 }
 function toggleLang() {
   const next = document.documentElement.getAttribute('lang') === 'ar' ? 'en' : 'ar';
@@ -762,8 +829,10 @@ function toggleLang() {
         if (active) {
           const br = bar.getBoundingClientRect();
           const ar = active.getBoundingClientRect();
-          const delta = (ar.left + ar.width / 2) - (br.left + br.width / 2);
-          if (Math.abs(delta) > 8) bar.scrollLeft += delta;
+          if (ar.left < br.left + 8 || ar.right > br.right - 8) {
+            const delta = (ar.left + ar.width / 2) - (br.left + br.width / 2);
+            bar.scrollLeft += delta;
+          }
         }
       }
       const st = getEdges();
@@ -880,6 +949,7 @@ function toggleLang() {
   const lang = sp.get('lang') || wp.lang || lsLang || defLang;
   const theme = sp.get('theme') || wp.theme || lsTheme || defTheme;
   document.documentElement.setAttribute('data-theme', theme);
+  document.documentElement.style.colorScheme = theme;
   applyLang(lang);
   _savePrefs(lang, theme);
   document.querySelectorAll('[data-swatch-bg]').forEach(el => {
@@ -927,6 +997,40 @@ if (demoModal) {
   demoModal.addEventListener('close', () => { demoFrame.src = 'about:blank'; });
   demoModal.addEventListener('click', (e) => { if (e.target === demoModal) closeFullDemo(); });
 }
-</script>
+
+    let lastArShown = 4;
+    function updateArCountLabel() {
+      const lbl = document.getElementById('sysCountLbl');
+      if (!lbl) return;
+      lbl.textContent = isArLang()
+        ? `${lastArShown} منتجات حيّة · فاتح + داكن`
+        : `${lastArShown} live products · light + dark`;
+    }
+    function filterArabicDemos() {
+      const q = (document.getElementById('searchBox')?.value || '').toLowerCase().trim();
+      const mode = document.getElementById('modeFilter')?.value || 'all';
+      let shown = 0;
+      document.querySelectorAll('[data-sys-search]').forEach(card => {
+        const hay = card.getAttribute('data-sys-search').toLowerCase();
+        const ok = !q || hay.includes(q);
+        card.style.display = ok ? '' : 'none';
+        if (ok) shown++;
+      });
+      if (mode === 'light' || mode === 'dark') {
+        document.querySelectorAll('.live-frame-wrap iframe').forEach(frame => {
+          try { if (frame.contentWindow) frame.contentWindow.postMessage({ type: 'dc-sync', theme: mode }, '*'); } catch (e) {}
+        });
+      } else {
+        const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        document.querySelectorAll('.live-frame-wrap iframe').forEach(frame => {
+          try { if (frame.contentWindow) frame.contentWindow.postMessage({ type: 'dc-sync', theme: cur }, '*'); } catch (e) {}
+        });
+      }
+      lastArShown = shown;
+      updateArCountLabel();
+    }
+    window.onDcLangChange = () => updateArCountLabel();
+    updateArCountLabel();
+    </script>
 </body>
 </html>

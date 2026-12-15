@@ -126,8 +126,8 @@ a { color: var(--accent-text); text-underline-offset: 3px; }
 .dc-hud-tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: thin; flex: 1 1 auto; min-inline-size: 0; }
 .dc-hud-pill { flex: none; white-space: nowrap; display: inline-flex; align-items: center; min-height: 44px; padding-inline: 11px; border-radius: 8px; color: var(--muted); text-decoration: none; font-weight: 600; }
 .dc-hud-pill[aria-current="page"] { color: var(--accent-text); background: var(--accent-soft); }
-body.embed-mode { overflow: hidden; }
-body.embed-mode .dc-hud { display: none; }
+html.embed-mode, body.embed-mode { overflow: hidden; }
+html.embed-mode .dc-hud, body.embed-mode .dc-hud { display: none; }
 .topbar { position: sticky; inset-block-start: 0; z-index: 5; background: var(--surface);
   border-block-end: 1px solid var(--line); }
 .topbar-inner { display: flex; align-items: center; gap: 16px; min-height: 64px; }
@@ -191,6 +191,11 @@ THEME_JS = """
     try { window.name = 'DC_PREFS:' + JSON.stringify({ lang: wp.lang || 'ar', theme: next }); } catch (e) {}
     syncLinks(next);
   };
+  window.addEventListener('message', function (ev) {
+    if (ev.data && ev.data.type === 'dc-sync' && (ev.data.theme === 'dark' || ev.data.theme === 'light')) {
+      if (ev.data.theme === 'dark') root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
+    }
+  });
   document.querySelectorAll('.dc-hud-tabs').forEach(function (bar) {
     var active = bar.querySelector('[aria-current="page"]');
     if (active && bar.scrollWidth > bar.clientWidth + 2) {
@@ -242,6 +247,7 @@ def page(key: str, title: str, brand: str, brand_icon: str, css: str, body: str,
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{html.escape(title)} — design-craft</title>
+  <script>(function(){{try{{var s=new URLSearchParams(location.search),r=document.documentElement;if(s.get('embed')==='1')r.classList.add('embed-mode');var t=s.get('theme');if(t==='dark')r.setAttribute('data-theme','dark');}}catch(e){{}}}})();</script>
 {font_link_tags(*stacks)}  <style>
 {_token_css(t)}{BASE_CSS}{css}
   </style>
@@ -564,7 +570,7 @@ def store() -> str:
 .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .products { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
 .product { display: flex; flex-direction: column; gap: 8px; padding: 14px; }
-.thumb { aspect-ratio: 4 / 3; border-radius: var(--r-md); background: var(--surface-2); display: grid; place-items: center; color: var(--muted); }
+.thumb { aspect-ratio: 4 / 3; border-radius: var(--r-md); background: var(--accent-soft); border: 1px solid var(--line); display: grid; place-items: center; color: var(--accent-text); }
 .name { font-size: 16px; font-weight: 600; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 3em; }
 .rating { display: flex; align-items: center; gap: 2px; color: var(--warn); font-size: 14px; }
 .rating span { color: var(--muted); margin-inline-start: 6px; }
@@ -590,17 +596,17 @@ def store() -> str:
 """
     stars = lambda full, half: ic("star", 16) * full + (ic("star-half", 16) if half else "")  # noqa: E731
     items = [
-        ("دلة قهوة عربية من النحاس المطلي، سعة لتر واحد", "coffee", "189.00", "245.00", "-23%", 4, True, "128", "توصيل غداً"),
+        ("دلة قهوة عربية من النحاس المطلي، سعة لتر واحد", "shopping-bag", "189.00", "245.00", "-23%", 4, True, "128", "توصيل غداً"),
         ("طقم فناجين بورسلين 12 قطعة بنقش هندسي", "package", "149.00", "", "", 5, False, "64", "توصيل خلال 2–3 أيام"),
         ("مبخرة كهربائية قابلة للشحن USB-C", "zap", "99.00", "129.00", "-23%", 4, False, "311", "توصيل غداً"),
         ("سجادة صلاة مبطنة مع حقيبة حمل", "book-open", "75.00", "", "", 4, True, "42", "توصيل خلال 2–3 أيام"),
     ]
     cards = []
-    for name, _icon, price, old, sale, full, half, reviews, ship in items:
+    for name, icon_name, price, old, sale, full, half, reviews, ship in items:
         old_html = f'<s>{bdi(old)} ر.س</s><span class="sale">{bdi(sale)}</span>' if old else ""
         cards.append(f"""
         <article class="card product">
-          <div class="thumb">{ic("image", 32)}</div>
+          <div class="thumb">{ic(icon_name, 34)}</div>
           <h2 class="name">{html.escape(name)}</h2>
           <p class="rating" aria-label="التقييم {full}{' ونصف' if half else ''} من 5">{stars(full, half)}<span>({bdi(reviews)})</span></p>
           <p class="price"><strong>{bdi(price)} ر.س</strong>{old_html}</p>
@@ -794,22 +800,31 @@ DEMOS = [
 ]
 
 
-def index_page() -> str:
+def _arabic_tokens_css(key: str, title_en: str) -> str:
+    return f"/* {title_en} — design-craft Arabic-first tokens (Light + Dark) */\n" + _token_css(TOKENS[key])
+
+
+def render_arabic_cards(href_prefix: str = "", default_lang: str = "ar") -> str:
+    """Render the 4 Arabic-first products using the exact same `.sys-card` layout as every other tab."""
     import json as _json
 
-    css = """
-.rules-card { margin-block-start: 28px; display: grid; gap: 14px; }
-.rules-card h2 { font-size: 17px; }
-.rules { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px 24px; list-style: none; padding: 0; margin: 0; font-size: 14px; color: var(--muted); }
-.rules li { display: flex; gap: 8px; align-items: flex-start; }
-.rules .icon { color: var(--accent-text); margin-block-start: 3px; }
-"""
     cards = []
     for key, href, _icon, title_ar, title_en, desc_ar, desc_en, font_spec in DEMOS:
-        tk = TOKENS[key]["light"]
+        tk_light = TOKENS[key]["light"]
+        full_href = f"{href_prefix}{href}"
+        embed_url = f"{full_href}?embed=1"
+        css_str = _arabic_tokens_css(key, title_en)
+        w3c_obj = {
+            "system": f"arabic-{key}",
+            "direction": "rtl",
+            "language": "ar",
+            "tokens": {"light": TOKENS[key]["light"], "dark": TOKENS[key]["dark"]},
+            "fonts": {k: v for k, v in TOKENS[key].items() if k.startswith("font_")},
+            "engineering": {"base_grid_px": 8, "outer_radius_px": 18, "inner_radius_px": 12, "min_tap_target_px": 44},
+        }
         swatches = []
         for col_key in ("bg", "surface", "ink", "accent"):
-            val = tk[col_key]
+            val = tk_light[col_key]
             sw_call = html.escape(
                 f"copyText({_json.dumps(val)}, {_json.dumps('تم نسخ اللون ' + val, ensure_ascii=False)}, {_json.dumps('Copied ' + val)})",
                 quote=True,
@@ -818,87 +833,134 @@ def index_page() -> str:
                 f'<button type="button" class="swatch" onclick="{sw_call}"><i data-swatch-bg="{html.escape(val)}"></i><bdi dir="ltr">{html.escape(val)}</bdi></button>'
             )
         open_call = html.escape(
-            f"openFullDemo({_json.dumps(href)}, {_json.dumps(title_ar, ensure_ascii=False)}, {_json.dumps(title_en, ensure_ascii=False)})",
+            f"openFullDemo({_json.dumps(full_href)}, {_json.dumps(title_ar, ensure_ascii=False)}, {_json.dumps(title_en, ensure_ascii=False)})",
             quote=True,
         )
+        css_call = html.escape(
+            f"copyText({_json.dumps(css_str, ensure_ascii=False)}, {_json.dumps('تم نسخ رموز الأنماط!', ensure_ascii=False)}, {_json.dumps('CSS Tokens copied!')})",
+            quote=True,
+        )
+        json_call = html.escape(
+            f"downloadJsonObj({_json.dumps(w3c_obj, ensure_ascii=False)}, {_json.dumps(f'arabic-{key}.tokens.json')})",
+            quote=True,
+        )
+        search_blob = f"{title_en} {title_ar} {desc_en} {desc_ar} {font_spec} arabic rtl light dark {key}"
+        eng_ar = f"الشبكة 8 بكسل · الزوايا 18←12 بكسل · اللمس ≥44 بكسل · {font_spec}"
+        eng_en = f"Grid 8px · R 18→12px · Tap ≥44px · {font_spec}"
+        init_eng = eng_ar if default_lang == "ar" else eng_en
+        init_tag = "RTL · فاتح + داكن" if default_lang == "ar" else "RTL · Light + Dark"
+        init_badge = "معاينة حيّة" if default_lang == "ar" else "Live Preview"
+        init_open = "معاينة النموذج" if default_lang == "ar" else "Open Live Demo"
+        init_tab = "تبويب" if default_lang == "ar" else "Tab"
+        init_css = "الأنماط" if default_lang == "ar" else "CSS"
+        init_json = "الرموز" if default_lang == "ar" else "JSON"
         cards.append(
             f"""
-      <article class="sys-card">
-        <div class="live-frame-wrap" onclick="{open_call}" data-title-ar="معاينة النموذج العربي الحي" data-title-en="Preview live Arabic-first demo" title="معاينة النموذج العربي الحي">
-          <iframe src="{html.escape(href)}?embed=1" loading="lazy" tabindex="-1" title="{html.escape(title_en)}"></iframe>
-          <span class="frame-overlay-badge" data-ar="معاينة حيّة" data-en="Live Preview">معاينة حيّة</span>
+      <article class="sys-card" data-sys-search="{html.escape(search_blob)}" data-sys-mode="both">
+        <div class="live-frame-wrap" onclick="{open_call}" data-title-ar="فتح النموذج العربي الحي" data-title-en="Open live Arabic-first demo" title="{html.escape('فتح النموذج العربي الحي' if default_lang == 'ar' else 'Open live Arabic-first demo')}">
+          <iframe src="{html.escape(embed_url)}" loading="eager" tabindex="-1" title="{html.escape(title_en)}"></iframe>
+          <span class="frame-overlay-badge" data-ar="معاينة حيّة" data-en="Live Preview">{init_badge}</span>
         </div>
         <div class="sys-body">
           <div class="sys-meta">
             <div class="sys-head">
-              {bi(title_ar, title_en, "h3", default_lang="ar")}
-              <span class="sys-pages-tag" data-ar="فاتح + داكن" data-en="Light + Dark">فاتح + داكن</span>
+              {bi(title_ar, title_en, "h3", default_lang=default_lang)}
+              <span class="sys-pages-tag" data-ar="RTL · فاتح + داكن" data-en="RTL · Light + Dark">{init_tag}</span>
             </div>
-            {bi(desc_ar, desc_en, "p", default_lang="ar")}
+            {bi(desc_ar, desc_en, "p", default_lang=default_lang)}
           </div>
-          <div class="eng-line" dir="ltr">{html.escape(font_spec)}</div>
+          <div class="eng-line" data-ar="{html.escape(eng_ar)}" data-en="{html.escape(eng_en)}">{html.escape(init_eng)}</div>
           <div class="swatches">{"".join(swatches)}</div>
           <div class="card-actions">
-            <button type="button" class="btn btn-primary" onclick="{open_call}" data-ar="معاينة النموذج" data-en="Inspect Demo">معاينة النموذج</button>
-            <a class="btn btn-ghost" href="{html.escape(href)}" data-ar="فتح الصفحة" data-en="Open Page">فتح الصفحة</a>
+            <button type="button" class="btn btn-primary" onclick="{open_call}" data-ar="معاينة النموذج" data-en="Open Live Demo">{init_open}</button>
+            <a class="btn btn-ghost" href="{html.escape(full_href)}" target="_blank" rel="noopener" data-ar="تبويب" data-en="Tab">{init_tab}</a>
+            <button type="button" class="btn btn-ghost" onclick="{css_call}" data-ar="الأنماط" data-en="CSS">{init_css}</button>
+            <button type="button" class="btn btn-ghost" onclick="{json_call}" data-ar="الرموز" data-en="JSON">{init_json}</button>
           </div>
         </div>
       </article>"""
         )
+    return "\n".join(cards)
 
-    rules_items = [
-        ("خصائص منطقية 100% بلا left أو right", "100% logical CSS properties, zero physical left or right"),
-        ("عزل الأرقام والرموز اللاتينية داخل النص العربي بـ <bdi>", "Bidi isolation (<bdi>) for Latin codes, IDs, phones and amounts"),
-        ("نظام أرقام واحد متسق لكل منتج (غربية أو هندية)", "One consistent numeral system per product (Western or Arabic-Indic)"),
-        ("عكس أيقونات الاتجاه فقط، دون الساعة أو علامة الصح", "Mirror directional icons only — never clocks, media or checkmarks"),
-        ("بلا تباعد أحرف ولا أحرف كبيرة على الحروف العربية المتصلة", "Zero letter-spacing or uppercase transforms on connected Arabic script"),
-        ("ارتفاع سطر مريح للعربية وحقول بريد/جوال من اليسار لليمين", "Generous Arabic line-height and explicit LTR phone/email fields"),
-    ]
-    rules_html = "".join(
-        f'<li>{ic("check", 18)}{bi(ar, en, default_lang="ar")}</li>' for ar, en in rules_items
-    )
+
+def index_page() -> str:
+    cards_html = render_arabic_cards(href_prefix="", default_lang="ar")
+    ph_ar = f"ابحث في {len(DEMOS)} منتجات عربية أولاً (مثلاً: اشتراكات، هوية، متجر، صلاة، هجري)..."
+    ph_en = f"Search {len(DEMOS)} Arabic-first product demos (e.g., SaaS, government, store, prayer, Hijri)..."
 
     body = f"""
-    <h2 class="section-title" style="margin-block-start:0;padding-block-start:0;border-block-start:0">
-      {bi("المنتجات العربية الأربعة (مصممة بالعربية من الجذور · فاتح وداكن)", "Four Arabic-First Products (Designed Natively in RTL · Light & Dark)", default_lang="ar")}
-      <span class="count" data-ar="4 منتجات تفاعلية" data-en="4 live products">4 منتجات تفاعلية</span>
+    <div class="filter-row">
+      <input id="searchBox" class="search-input" type="search" placeholder="{html.escape(ph_ar)}" aria-label="{html.escape(ph_ar)}" data-ph-ar="{html.escape(ph_ar)}" data-ph-en="{html.escape(ph_en)}" oninput="filterArabicDemos()">
+      <select id="modeFilter" class="field mode-select" onchange="filterArabicDemos()" aria-label="تصفية ومعاينة نمط الإضاءة" data-ar-label="تصفية ومعاينة نمط الإضاءة" data-en-label="Preview light or dark mode">
+        <option value="all" data-ar="فاتح وداكن" data-en="Light &amp; Dark">فاتح وداكن</option>
+        <option value="light" data-ar="معاينة الفاتح" data-en="Preview Light">معاينة الفاتح</option>
+        <option value="dark" data-ar="معاينة الداكن" data-en="Preview Dark">معاينة الداكن</option>
+      </select>
+    </div>
+
+    <h2 class="section-title" style="margin-block-start:12px">
+      {bi("المنتجات العربية الأربعة (مصممة بالعربية من الجذور · فاتح وداكن + تصدير CSS و JSON)", "Native Arabic-First Product Systems (RTL From Scratch · Light & Dark + CSS/JSON Export)", default_lang="ar")}
+      <span class="count" id="sysCountLbl">{len(DEMOS)} منتجات حيّة · فاتح + داكن</span>
     </h2>
-    <section class="systems-grid" aria-label="النماذج">{"".join(cards)}
-    </section>
-    <section class="card rules-card">
-      {bi("ما الذي تختبره هذه النماذج آلياً في validate_ui.py", "What These Demos Verify in validate_ui.py", "h2", default_lang="ar")}
-      <ul class="rules">{rules_html}</ul>
+    <section class="systems-grid" aria-label="النماذج العربية" data-ar-label="النماذج العربية" data-en-label="Arabic-first product demos">{cards_html}
     </section>
 """
-    sub_tabs = [
-        ("index.html", "نظرة عامة", "Overview"),
-        ("saas-dashboard.html", "لوحة الاشتراكات", "Subscriptions SaaS"),
-        ("gov-service.html", "تجديد الهوية", "E-Gov ID Renewal"),
-        ("store.html", "متجر الضيافة", "Hospitality Store"),
-        ("prayer-adhkar.html", "مواقيت الصلاة", "Prayer & Adhkar"),
-    ]
+    filter_js = f"""
+    let lastArShown = {len(DEMOS)};
+    function updateArCountLabel() {{
+      const lbl = document.getElementById('sysCountLbl');
+      if (!lbl) return;
+      lbl.textContent = isArLang()
+        ? `${{lastArShown}} منتجات حيّة · فاتح + داكن`
+        : `${{lastArShown}} live products · light + dark`;
+    }}
+    function filterArabicDemos() {{
+      const q = (document.getElementById('searchBox')?.value || '').toLowerCase().trim();
+      const mode = document.getElementById('modeFilter')?.value || 'all';
+      let shown = 0;
+      document.querySelectorAll('[data-sys-search]').forEach(card => {{
+        const hay = card.getAttribute('data-sys-search').toLowerCase();
+        const ok = !q || hay.includes(q);
+        card.style.display = ok ? '' : 'none';
+        if (ok) shown++;
+      }});
+      if (mode === 'light' || mode === 'dark') {{
+        document.querySelectorAll('.live-frame-wrap iframe').forEach(frame => {{
+          try {{ if (frame.contentWindow) frame.contentWindow.postMessage({{ type: 'dc-sync', theme: mode }}, '*'); }} catch (e) {{}}
+        }});
+      }} else {{
+        const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        document.querySelectorAll('.live-frame-wrap iframe').forEach(frame => {{
+          try {{ if (frame.contentWindow) frame.contentWindow.postMessage({{ type: 'dc-sync', theme: cur }}, '*'); }} catch (e) {{}}
+        }});
+      }}
+      lastArShown = shown;
+      updateArCountLabel();
+    }}
+    window.onDcLangChange = () => updateArCountLabel();
+    updateArCountLabel();
+    """
     stats = render_stat_chips(
         [
             ("منتجات عربية أصيلة", "Native RTL Products", "4 Live Apps", "4 منتجات حيّة"),
-            ("عائلات خطوط مفتوحة", "Open Arabic Fonts", "6 OFL Families", "6 خطوط مفتوحة"),
-            ("فحص RTL الآلي", "Automated RTL Audit", "DC-013 → DC-017", None),
+            ("الوضع الفاتح · الداكن", "Light · Dark Modes", "4 · 4 (Both)", "4 · 4 (كلاهما)"),
+            ("فحص RTL والتباين", "RTL & Contrast Audit", "DC-001 → DC-028", None),
         ],
         default_lang="ar",
     )
     return render_shell(
         title_ar="نماذج عربية أولاً",
         title_en="Arabic-First Product Demos",
-        desc_ar="أربعة منتجات صُممت بالعربية من البداية، لا مترجمة عن الإنجليزية. كل نموذج يطبّق قواعد references/07-arabic-rtl.md ويمر على فاحص validate_ui.py بجميع قواعد RTL والتباين الفاتح والداكن.",
-        desc_en="Four products designed natively in Arabic from the start — never translated over an English layout. Each applies references/07-arabic-rtl.md and passes every RTL and light/dark contrast check in validate_ui.py.",
+        desc_ar="أربعة منتجات صُممت بالعربية من البداية بخصائص منطقية 100% وعزل <bdi> وتاريخ هجري وأرقام متسقة (غربية وهندية)، بنفس عرض أنظمة التصميم مع معاينة حيّة وتصدير فوري لرموز CSS و JSON.",
+        desc_en="Four products designed natively in Arabic RTL from scratch with 100% logical CSS, <bdi> isolation, Hijri dates, and consistent numerals — presented in the exact same live-card format with instant CSS and JSON token export.",
         active_slug="arabic",
         body_html=body,
         root_prefix="../",
         default_lang="ar",
-        eyebrow_ar="هندسة الواجهات العربية · RTL من الجذور · 4 منتجات",
-        eyebrow_en="ARABIC RTL ENGINEERING · NATIVE ARABIC-FIRST PRODUCTS",
+        eyebrow_ar="هندسة الواجهات العربية · RTL من الجذور · 4 منتجات حيّة",
+        eyebrow_en="ARABIC RTL ENGINEERING · 4 NATIVE ARABIC-FIRST PRODUCTS",
         stats_html=stats,
-        sub_nav_html=render_sub_nav(sub_tabs, "index.html", "Arabic-first demos", "النماذج العربية", default_lang="ar"),
-        extra_css=css,
+        extra_js=filter_js,
         include_modal=True,
     )
 

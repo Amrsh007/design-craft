@@ -1,13 +1,32 @@
 {
  "id": "webb-telescope",
- "url": "https://webbtelescope.org/",
- "confidence": "Unavailable",
- "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
- "retrieved_at": "2026-12-14 19:00 UTC",
- "status": "failed",
- "top_nav": [],
- "sections": [],
- "features": [],
+ "url": "https://science.nasa.gov/mission/webb/",
+ "confidence": "Verified",
+ "method": "Live browser render inspection (1280x800): read visible navigation, headings, interactive features and language options from the rendered DOM without bypassing access controls.",
+ "retrieved_at": "2026-12-15 05:40 UTC",
+ "status": "ok",
+ "top_nav": [
+  "Menu",
+  "NASA",
+  "Search",
+  "Explore Webb"
+ ],
+ "sections": [
+  "James Webb Space Telescope",
+  "Key Facts",
+  "Largest, Most Powerful Space Telescope",
+  "Folding Design",
+  "Featured Image",
+  "Latest News",
+  "Latest 2026 Images",
+  "More Webb Images"
+ ],
+ "features": [
+  "footer sitemap",
+  "newsletter",
+  "search",
+  "sign-in"
+ ],
  "language_options": [],
- "note": "WebFetch error ROBOTS_UNREACHABLE (robots.txt could not be read, page not fetched)"
+ "note": "Verified from live browser DOM render (2026-12-15)."
 }

@@ -48,6 +48,13 @@
      "files"
     ],
     "properties": {
+     "kind": {
+      "type": "string",
+      "enum": [
+       "npm",
+       "live-css"
+      ]
+     },
      "package": {
       "type": "string"
      },
@@ -56,11 +63,11 @@
      },
      "integrity": {
       "type": "string",
-      "pattern": "^sha512-"
+      "pattern": "^sha(?:512|256)-"
      },
      "tarball": {
       "type": "string",
-      "pattern": "^https://registry\\.npmjs\\.org/"
+      "pattern": "^https://"
      },
      "files": {
       "type": "array",

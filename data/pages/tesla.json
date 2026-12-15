@@ -1,13 +1,42 @@
 {
  "id": "tesla",
  "url": "https://www.tesla.com/",
- "confidence": "Unavailable",
- "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
- "retrieved_at": "2026-12-14 11:37 UTC",
- "status": "failed",
- "top_nav": [],
- "sections": [],
- "features": [],
- "language_options": [],
- "note": "stored copy had no navigation, headings or features (only page title and a browser-upgrade notice)"
+ "confidence": "Verified",
+ "method": "Live browser render inspection (1280x800): read visible navigation, headings, interactive features and language options from the rendered DOM without bypassing access controls.",
+ "retrieved_at": "2026-12-15 05:40 UTC",
+ "status": "ok",
+ "top_nav": [
+  "Vehicles",
+  "Energy",
+  "Charging",
+  "Discover",
+  "Shop",
+  "Account",
+  "Menu"
+ ],
+ "sections": [
+  "Model Y",
+  "Model 3",
+  "Full Self-Driving (Supervised)",
+  "Certified Pre-Owned",
+  "Current Offers",
+  "Inventory",
+  "Solar Panels",
+  "Powerwall",
+  "Megapack"
+ ],
+ "features": [
+  "cookie notice",
+  "data table",
+  "footer sitemap",
+  "map",
+  "newsletter",
+  "sign-in",
+  "video"
+ ],
+ "language_options": [
+  "United States",
+  "Türkiye"
+ ],
+ "note": "Verified from live browser DOM render (2026-12-15)."
 }

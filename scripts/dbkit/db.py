@@ -74,9 +74,11 @@ def validate() -> list[str]:
             else:
                 errors += [f"measurements/{s['id']}.json: {e}" for e in check(m, schemas["measurement"])]
                 errors += [f"measurements/{s['id']}.json: {e}" for e in consistency(m)]
-                pk = {src["package"] for src in m["sources"]}
-                if s["design_system"] is None or not pk <= set(s["design_system"]["packages"]) | pk:
-                    errors.append(f"{f}: measured packages are not listed in design_system")
+                npm_srcs = [src for src in m["sources"] if src.get("kind", "npm") == "npm"]
+                if npm_srcs:
+                    pk = {src["package"] for src in npm_srcs}
+                    if s["design_system"] is None or not pk <= set(s["design_system"]["packages"]) | pk:
+                        errors.append(f"{f}: measured packages are not listed in design_system")
         else:
             page = load_page(s["id"])
             if not page:

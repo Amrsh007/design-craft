@@ -1,0 +1,249 @@
+{
+ "id": "spacex",
+ "confidence": "Measured",
+ "measured_at": "2026-12-15",
+ "method": "Inspected the live site in a browser session (1280x800) and read its loaded public CSS stylesheets as text (no third-party code executed, no blocks bypassed, no screenshots or assets committed). Resolved CSS custom properties and computed palette, contrast, typography, spacing, radius, shadow, motion, breakpoint and accessibility signals.",
+ "sources": [
+  {
+   "kind": "live-css",
+   "package": "live-css:spacex.com",
+   "version": "2026-12-15",
+   "integrity": "sha256-2a8903943be979523c4fb1036f4ccd6ef61085b902745f06b122a05be48678ad",
+   "tarball": "https://www.spacex.com/#inline-style",
+   "license": "Site CSS (measured numbers only)",
+   "homepage": "https://www.spacex.com/",
+   "files": [
+    "https://www.spacex.com/#inline-style",
+    "https://www.spacex.com/styles.1a4bd8588c6ea618.css"
+   ]
+  }
+ ],
+ "counts": {
+  "tokens": 338,
+  "colors": 3,
+  "custom_properties": 32,
+  "css_declarations": 306
+ },
+ "color": {
+  "unique": 3,
+  "token_count": 18,
+  "neutrals": 3,
+  "chromatic": 0,
+  "families": {
+   "neutral": 3
+  },
+  "temperature": {
+   "neutral": 3
+  },
+  "lightness_quartiles": null,
+  "chroma_quartiles": null,
+  "harmony": "achromatic",
+  "harmony_confidence": "Inferred",
+  "roles": {
+   "background": {
+    "hex": "#F0F0FA",
+    "token": "canvas neutral",
+    "confidence": "Inferred"
+   },
+   "surface": {
+    "hex": "#000000",
+    "token": "surface/card background",
+    "confidence": "Inferred"
+   },
+   "text": {
+    "hex": "#000000",
+    "token": "body text color",
+    "confidence": "Inferred"
+   }
+  },
+  "role_notes": [],
+  "contrast": {
+   "text_on_background": {
+    "ratio": 18.55,
+    "wcag": "AAA"
+   }
+  },
+  "semantic_present": [],
+  "dark_theme_tokens": 0,
+  "palette": [
+   {
+    "hex": "#F0F0FA",
+    "rgb": [
+     240,
+     240,
+     250
+    ],
+    "hsl": [
+     240,
+     50,
+     96
+    ],
+    "oklch": "oklch(0.958 0.013 286.1)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 14,
+    "tokens": [
+     "--white-100",
+     "color"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#000000",
+    "rgb": [
+     0,
+     0,
+     0
+    ],
+    "hsl": [
+     0,
+     0,
+     0
+    ],
+    "oklch": "oklch(0.000 0.000 0.0)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 3,
+    "tokens": [
+     "background-color"
+    ],
+    "themes": [
+     "default"
+    ]
+   },
+   {
+    "hex": "#CCCCCC",
+    "rgb": [
+     204,
+     204,
+     204
+    ],
+    "hsl": [
+     0,
+     0,
+     80
+    ],
+    "oklch": "oklch(0.845 0.000 0.0)",
+    "family": "neutral",
+    "temperature": "neutral",
+    "uses": 1,
+    "tokens": [
+     "color"
+    ],
+    "themes": [
+     "default"
+    ]
+   }
+  ]
+ },
+ "typography": {
+  "families": [
+   {
+    "stack": "D-DIN-Bold",
+    "primary": "D-DIN-Bold",
+    "uses": 3,
+    "generic_fallback": false,
+    "arabic": false,
+    "mono": false
+   },
+   {
+    "stack": "D-DIN",
+    "primary": "D-DIN",
+    "uses": 2,
+    "generic_fallback": false,
+    "arabic": false,
+    "mono": false
+   }
+  ],
+  "arabic_family": null,
+  "mono_family": null,
+  "ui_family": "D-DIN-Bold",
+  "sizes_px": [
+   10.0,
+   13.2,
+   16.0,
+   17.0,
+   20.0,
+   36.0,
+   48.0,
+   50.0,
+   80.0,
+   100.0
+  ],
+  "size_count": 10,
+  "body_px_nearest_16": 16.0,
+  "scale_ratio": 1.25,
+  "weights": [
+   400,
+   700
+  ],
+  "line_heights": [
+   1.6,
+   1.75,
+   12.0,
+   24.0,
+   36.0,
+   48.0,
+   60.0
+  ],
+  "letter_spacing": [
+   "-1px",
+   ".02em"
+  ]
+ },
+ "spacing": {
+  "values_px": [
+   1.0,
+   2.0,
+   15.0,
+   20.0,
+   25.0
+  ],
+  "base_px": null,
+  "on_4px_grid_pct": 20.0
+ },
+ "radius": {
+  "values_px": [
+   4.0
+  ],
+  "pill": false
+ },
+ "shadow": {
+  "count": 0,
+  "examples": []
+ },
+ "motion": {
+  "durations_ms": [
+   400.0,
+   750.0
+  ],
+  "easings": [
+   "cubic-bezier(.25,.8,.25,1)",
+   "ease-in-out"
+  ]
+ },
+ "breakpoints_px": [
+  961
+ ],
+ "media_query_widths_px": [
+  961
+ ],
+ "z_index": [
+  1,
+  3,
+  10,
+  1000
+ ],
+ "border_widths_px": [],
+ "signals": {
+  "reduced_motion": 0,
+  "dark_theme": 1,
+  "focus_visible": 0,
+  "logical_properties": 0,
+  "rtl_selectors": 0,
+  "fluid_type_clamp": 0,
+  "high_contrast": 1
+ }
+}

@@ -2,42 +2,37 @@
  "id": "espn",
  "url": "https://www.espn.com/",
  "confidence": "Verified",
- "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
- "retrieved_at": "2026-12-14 17:01 UTC",
+ "method": "Live browser render inspection (1280x800): read visible navigation, headings, interactive features and language options from the rendered DOM without bypassing access controls.",
+ "retrieved_at": "2026-12-15 05:40 UTC",
  "status": "ok",
  "top_nav": [
-  "scores",
   "NFL",
   "NBA",
-  "NCAAF",
-  "NCAAM",
-  "NCAAW",
+  "MLB",
   "NHL",
   "Soccer",
+  "NCAAF",
+  "NCAAM",
   "More Sports",
-  "Editions",
-  "Where to Watch",
-  "Fantasy"
+  "Fantasy",
+  "Watch"
  ],
  "sections": [
   "Top Headlines",
-  "Tempers are flaring",
-  "Tracking JSN's dominance",
   "College Football Playoff landscape",
-  "Around the Association",
-  "Top moments",
-  "Men's College Hoops Scoreboard",
-  "Men's College Hoops",
-  "Women's College Hoops Scoreboard",
-  "Top Videos",
-  "NFL Playoff Machine",
-  "Trending Now"
+  "Scoreboard",
+  "Live & Upcoming"
  ],
  "features": [
-  "sign-in link",
+  "cookie notice",
+  "footer sitemap",
+  "live",
   "live scores",
+  "newsletter",
+  "search",
+  "sign-in link",
   "video"
  ],
  "language_options": [],
- "note": "stored copy; 13th nav item Watch omitted by limit; ESPN Radio is a link only"
+ "note": "Verified from live browser DOM render (2026-12-15)."
 }

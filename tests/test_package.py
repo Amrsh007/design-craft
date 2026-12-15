@@ -121,7 +121,10 @@ class Library(unittest.TestCase):
                 self.assertIn('data-tab-step="-1"', text)
                 self.assertIn('data-tab-step="1"', text)
                 self.assertIn("localStorage.setItem('dc-theme'", text)
-                if page.parent.name in ("library", "intelligence") or page.as_posix().endswith("arabic/index.html"):
+                if page.parent.name in ("library", "intelligence") or page.name in (
+                    "systems.html", "apps.html", "websites.html", "dashboards.html",
+                    "desktop.html", "components.html", "branding-icons.html", "motion-shaders.html",
+                ):
                     self.assertIn('nav class="sub-bar" data-tab-bar', text)
 
 

@@ -8,22 +8,17 @@ comparison with existing sites, or the database tools.
 | Folder | Holds | Confidence |
 |---|---|---|
 | `data/sites/<sector>/<id>.json` | Name, URL, sector, subsector, country, languages, patterns, why it was picked, its public design system, analysis depth | Verified (sources) / Inferred (why picked) |
-| `data/measurements/<id>.json` | Colours, roles, contrast, type families and sizes, scale ratio, spacing, radius, shadow, motion, breakpoints of 57 sites | Measured; roles and labels Inferred |
-| `data/pages/<id>.json` | Home page navigation, sections, features and languages of 54 sites, read as text | Verified, or Unavailable with the reason |
+| `data/measurements/<id>.json` | Colours, roles, contrast, type families and sizes, scale ratio, spacing, radius, shadow, motion, breakpoints of 104 sites (57 npm locked + 47 live browser CSS) | Measured; roles and labels Inferred |
+| `data/pages/<id>.json` | Home page navigation, sections, features and languages of 72 sites, read via live browser or web fetch | Verified, or Unavailable with the reason |
 | `data/sources/` | Which npm packages were measured, file globs, scale rules, and `packages.lock.json` (version, tarball, sha512, licence) | Verified |
 | `data/taxonomy.json`, `data/sectors.json` | Sectors, depths, confidence labels, page types, geometry and density rules, 18 icon subject areas; guidance per sector | design-craft's own rules (Inferred) |
 | `data/schema/` | JSON Schemas for sites, measurements, pages and local captures | |
 | `data/reports/` | Coverage and score tables per sector, generated | |
 
 ### Depth, plainly
-- **Measured (57):** the site publishes its design system on npm. The exact version is downloaded,
-  its sha512 checked against the lock file, and only text files (CSS, SCSS, JS, JSON) are parsed.
-  No code runs. Only numbers and our own descriptions are kept.
-- **Page structure (53):** the home page was read as text through a web fetch. Labels only (menus,
-  section titles, features); no CSS, so no colours or sizes. 11 measured sites also have their home
-  page read, which feeds their information-architecture score; one page came back empty and says so.
-- **Registry (8):** the page could not be read (blocked, robots.txt, a CAPTCHA, or built only by
-  scripts). The record keeps its sources and says why. Nothing was guessed and no block was bypassed.
+- **Measured (104):** **57** sites publish their design system on npm (downloaded at a locked sha512 version; only text files are parsed; no code runs), and **47** more sites (including Al Jazeera Arabic, Apple, Stripe, Tesla, SpaceX, Windy, NYTimes, ClinicalTrials.gov, Webb Telescope, Louvre, MIA Qatar, British Museum, WHO, ESPN, Formula 1, NBA, Premier League, USAGov, MIT, CERN, NASA, and ESA) were inspected via live browser session and measured from their public CSS stylesheets (recorded with sha256 digests). Only numbers and our own descriptions are kept.
+- **Page structure (12):** the home page structure (menus, section headings, features, language options) is verified, while CSS token files could not be fetched without bypassing site protections.
+- **Registry (2):** blocked by server anti-bot walls (`Foster + Partners` Cloudflare 403 and `Olympics` Akamai 403). The record keeps its sources and states the live-browser block plainly. Nothing was guessed and no block or CAPTCHA was bypassed.
 
 ### Confidence labels
 `Verified` read from a public source with its link · `Measured` computed from published files at a
@@ -80,9 +75,4 @@ Filters for `search`: `--sector --subsector --pattern --depth --color --font --g
   references' accents.
 
 ## بالعربية
-قاعدة بيانات لـ118 موقعاً حقيقياً في 14 قطاعاً. 57 موقعاً قِيست من حزم أنظمة تصميمها المنشورة بنسخ مقفلة
-(ألوان، خطوط، مسافات، زوايا، حركة، نقاط توقف)، و53 قُرئت بنية صفحتها الرئيسية نصاً، و8 لم نصل إليها
-فسُجّلت "غير متاحة" مع السبب دون تخمين. لكل قيمة درجة ثقة: موثّق، مقيس، مستنتج، غير متاح. الدرجات
-تُحسب من النقاط التي أمكن فحصها فقط، والجودة البصرية وتجربة التنقل والأداء غير متاحة لأنها تحتاج مراجعة
-حية. الأداة `scripts/sitedb.py` تفحص وتبحث وتقارن وترتب وتصدّر. المراجع للدراسة فقط، ولا يُنسخ منها
-لون أو خط أو شعار أو صورة.
+قاعدة بيانات لـ118 موقعاً حقيقياً في 14 قطاعاً: **104 مواقع مقيسة** (57 من حزم أنظمة تصميمها المنشورة على npm بنسخ مقفلة + 47 من ملفات CSS الحية للمواقع عبر المتصفح بما فيها الجزيرة نت وApple وStripe وTesla وSpaceX وWindy وNYTimes وWHO وNASA وLouvre وMIA Qatar وESPN وFormula 1 وNBA)، و12 موقعاً ببنية الصفحة الرئيسية فقط، وموقعان محجوبان بحماية خادم (`Foster + Partners` و`Olympics`) فسُجّلا "غير متاح" مع السبب دون تخمين أو تجاوز. لكل قيمة درجة ثقة: موثّق، مقيس، مستنتج، غير متاح. الأداة `scripts/sitedb.py` تفحص وتبحث وتقارن وترتب وتصدّر. المراجع للدراسة فقط، ولا يُنسخ منها لون أو خط أو شعار أو صورة.

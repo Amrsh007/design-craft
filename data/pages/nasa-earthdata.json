@@ -2,17 +2,40 @@
  "id": "nasa-earthdata",
  "url": "https://www.earthdata.nasa.gov/",
  "confidence": "Verified",
- "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
- "retrieved_at": null,
+ "method": "Live browser render inspection (1280x800): read visible navigation, headings, interactive features and language options from the rendered DOM without bypassing access controls.",
+ "retrieved_at": "2026-12-15 05:40 UTC",
  "status": "ok",
- "top_nav": [],
+ "top_nav": [
+  "Home",
+  "Data",
+  "Data Catalog",
+  "Data Alerts and Outages",
+  "Projects",
+  "Harmonized Landsat and Sentinel-2 (HLS)",
+  "Platforms",
+  "Instruments",
+  "Space Geodesy Techniques",
+  "Data Tools",
+  "Earthdata Search",
+  "Worldview"
+ ],
  "sections": [
+  "Your Gateway to NASA Earth Observation Data",
   "Browse Data by Topic",
   "New on Earthdata",
+  "Featured Data Tools",
   "Open Science",
-  "Earth Science Data Systems 2025 Fiscal Year Highlights"
+  "Explore Learning Resources",
+  "Footer",
+  "Footer Submenu"
  ],
- "features": [],
+ "features": [
+  "footer sitemap",
+  "newsletter",
+  "search",
+  "sign-in",
+  "video"
+ ],
  "language_options": [],
- "note": "stored copy, retrieved_at unknown; no navigation labels returned"
+ "note": "Verified from live browser DOM render (2026-12-15)."
 }

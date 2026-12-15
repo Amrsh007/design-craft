@@ -590,7 +590,7 @@ def _ui_family(families: list[dict]) -> str | None:
     return cands[0]["primary"] if cands else None
 
 
-ARABIC_FONT_RE = re.compile(r"arab|naskh|kufi|noto sans arabic|cairo|tajawal|almarai|dubai|amiri|reem|harmattan|lateef|scheherazade|tahoma|bbc reith qalam|nassim|frutiger arabic|helvetica neue arabic", re.I)
+ARABIC_FONT_RE = re.compile(r"arab|naskh|kufi|noto sans arabic|cairo|tajawal|almarai|dubai|amiri|reem|harmattan|lateef|scheherazade|tahoma|bbc reith qalam|nassim|frutiger arabic|helvetica neue arabic|al ?jazeera|readex|ibm plex sans arabic|ge ss|din next lt arab", re.I)
 GENERIC = {"serif", "sans-serif", "monospace", "system-ui", "ui-sans-serif", "ui-serif", "ui-monospace", "cursive", "-apple-system", "blinkmacsystemfont"}
 
 

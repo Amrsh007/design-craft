@@ -2,36 +2,32 @@
  "id": "uefa",
  "url": "https://www.uefa.com/",
  "confidence": "Verified",
- "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
- "retrieved_at": "2026-12-14 13:36 UTC",
+ "method": "Live browser render inspection (1280x800): read visible navigation, headings, interactive features and language options from the rendered DOM without bypassing access controls.",
+ "retrieved_at": "2026-12-15 05:40 UTC",
  "status": "ok",
  "top_nav": [
-  "About",
-  "National associations",
-  "Running competitions",
-  "Development",
-  "Sustainability",
-  "News & media"
+  "UEFA Champions League",
+  "UEFA Europa League",
+  "UEFA Conference League",
+  "UEFA Women's Champions League",
+  "UEFA EURO",
+  "UEFA Nations League",
+  "UEFA Youth League",
+  "UEFA Futsal Champions League"
  ],
  "sections": [
-  "The official website for European football",
   "Welcome to the home of European football",
-  "We reinvest 97.5% of our net revenue back into the game",
-  "We run some of the best competitions in the world",
-  "We're creating a sustainable future for football",
-  "Clear Line: A guide to referee decisions in European footbal",
-  "How the UEFA Foundation supports children all over the world",
   "Matches and draws",
   "UEFA men's club competitions",
-  "Coefficient rankings",
-  "Association club coefficients - 2026/27 season (EPS)",
-  "Club coefficients - 2026/27 season"
+  "All Champions League 2026/27 fixtures and results"
  ],
  "features": [
-  "language selector",
-  "video",
+  "cookie notice",
   "data table",
-  "footer sitemap"
+  "footer sitemap",
+  "language selector",
+  "sign-in",
+  "video"
  ],
  "language_options": [
   "English",
@@ -42,5 +38,5 @@
   "Italiano",
   "Português"
  ],
- "note": "stored copy; data table is coefficient rankings in text form; MyUEFA link only, no explicit sign-in"
+ "note": "Verified from live browser DOM render (2026-12-15)."
 }

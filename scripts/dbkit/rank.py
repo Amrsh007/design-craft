@@ -50,7 +50,11 @@ def _ratio_band(r: float | None) -> float:
 
 def score_measurement(m: dict, page: dict | None = None) -> dict:
     c, t, sig = m["color"], m["typography"], m.get("signals", {})
-    has_css = any(f.endswith((".css", ".scss", ".less")) for s in m["sources"] for f in s["files"])
+    has_css = any(
+        f.endswith((".css", ".scss", ".less")) or ".css?" in f or s.get("kind") == "live-css"
+        for s in m["sources"]
+        for f in s["files"]
+    )
     out: dict[str, dict] = {}
 
     col = _Tally(WEIGHTS["color"])

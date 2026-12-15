@@ -52,6 +52,8 @@ def build_reports(out_dir=None) -> dict:
     (out_dir / "sectors.json").write_text(json.dumps({"_about": "Built by: python3 scripts/sitedb.py report. Do not edit by hand.",
                                                       "sectors": sectors}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     depth = Counter(r["site"]["analysis"]["depth"] for r in records)
+    npm_measured = sum(1 for r in records if r["measurement"] and any(s.get("kind", "npm") == "npm" for s in r["measurement"]["sources"]))
+    live_measured = sum(1 for r in records if r["measurement"] and all(s.get("kind", "npm") == "live-css" for s in r["measurement"]["sources"]))
     lines = [
         "# Site database report",
         "",
@@ -60,9 +62,9 @@ def build_reports(out_dir=None) -> dict:
         "## Coverage",
         "",
         f"- Sites: {len(records)} in {len(sectors)} sectors",
-        f"- Measured from a published design-system package: {depth.get('measured', 0)}",
-        f"- Home page structure read as text: {depth.get('page-structure', 0)}",
-        f"- Listed with sources only (page could not be read): {depth.get('registry', 0)}",
+        f"- Measured design tokens: {depth.get('measured', 0)} ({npm_measured} from locked npm design-system packages, {live_measured} from live browser stylesheets)",
+        f"- Home page structure read only: {depth.get('page-structure', 0)}",
+        f"- Listed with sources only (page blocked or inaccessible): {depth.get('registry', 0)}",
         "",
         "| Sector | Sites | Measured | Page read | Listed only | Median text contrast |",
         "|---|---|---|---|---|---|",
@@ -85,8 +87,8 @@ def build_reports(out_dir=None) -> dict:
         if r["site"]["analysis"]["depth"] == "registry":
             lines.append(f"- {r['site']['name']} ({r['site']['url']}): {r['site']['analysis'].get('unavailable_reason', 'page not read')}")
     lines += ["", "## How to read the confidence labels", "",
-              "- Measured: computed from package files downloaded from the npm registry and checked against their sha512 integrity.",
-              "- Verified: read directly from the named source (package metadata, or the home page text on the date given).",
+              "- Measured: computed from locked npm design-system packages (sha512 verified) or live browser stylesheets (sha256 recorded).",
+              "- Verified: read directly from the named source (package metadata, or the live home page DOM/text on the date given).",
               "- Inferred: a judgement from names or patterns (colour roles, style descriptors, sector guidance).",
               "- Unavailable: not read; the reason is recorded.", ""]
     (out_dir / "README.md").write_text("\n".join(lines), encoding="utf-8")

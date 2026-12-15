@@ -21,16 +21,59 @@ from pathlib import Path
 from font_links import font_link_tags
 from icons import inline_svg
 
-_SITES_DIR = Path(__file__).resolve().parent.parent / "data" / "sites"
-SITE_COUNT = sum(1 for _ in _SITES_DIR.rglob("*.json")) if _SITES_DIR.exists() else 118
+_ROOT = Path(__file__).resolve().parent.parent
+_SITES_DIR = _ROOT / "data" / "sites"
+_MEAS_DIR = _ROOT / "data" / "measurements"
+_ICONS_MANIFEST = _ROOT / "icons" / "manifest.json"
+
+
+def live_counts() -> dict[str, int]:
+    """Read real counts directly from data/ and icons/ so no page ever shows stale numbers."""
+    sites = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(_SITES_DIR.rglob("*.json"))] if _SITES_DIR.exists() else []
+    measured = [s for s in sites if s.get("analysis", {}).get("depth") == "measured"]
+    npm_n = 0
+    live_n = 0
+    for s in measured:
+        mp = _MEAS_DIR / f"{s['id']}.json"
+        if mp.exists():
+            md = json.loads(mp.read_text(encoding="utf-8"))
+            if any(src.get("kind", "npm") == "npm" for src in md.get("sources", [])):
+                npm_n += 1
+            else:
+                live_n += 1
+    icon_n = json.loads(_ICONS_MANIFEST.read_text(encoding="utf-8")).get("count", 277) if _ICONS_MANIFEST.exists() else 277
+    return {
+        "sites": len(sites) or 118,
+        "sectors": len({s["sector"] for s in sites}) or 14,
+        "measured": len(measured),
+        "npm_measured": npm_n,
+        "live_measured": live_n,
+        "page_only": sum(1 for s in sites if s.get("analysis", {}).get("depth") == "page-structure"),
+        "registry": sum(1 for s in sites if s.get("analysis", {}).get("depth") == "registry"),
+        "icons": icon_n,
+    }
+
+
+SITE_COUNT = live_counts()["sites"]
+
+STYLE_SUB_TABS = [
+    ("systems.html", "الكل (35)", "All Systems (35)"),
+    ("apps.html", "تطبيقات الجوال", "Mobile Apps"),
+    ("websites.html", "المواقع", "Websites"),
+    ("dashboards.html", "لوحات التحكم", "Dashboards & SaaS"),
+    ("desktop.html", "سطح المكتب", "Desktop Software"),
+    ("components.html", "المكوّنات", "UI Components"),
+    ("branding-icons.html", "الهوية والأيقونات", "Icons & Brand"),
+    ("motion-shaders.html", "الموشن والحركة", "Motion & Shaders"),
+]
 
 CATEGORIES = [
     {
-        "slug": "index",
-        "ar": "نظرة عامة",
-        "en": "Overview",
-        "desc_ar": "35 نظام تصميم أصلي متعدد الصفحات (175 صفحة حيّة) مع رموز وقياسات لكل نظام ومولّد تصاميم.",
-        "desc_en": "35 original multi-page design systems (175 live pages) with tokens, specs and a design generator.",
+        "slug": "systems",
+        "ar": "أنظمة التصميم (35)",
+        "en": "All Style Systems",
+        "desc_ar": "35 نظام تصميم أصلي متعدد الصفحات (175 صفحة حيّة) موزّعة على 7 مجالات، لكل نظام رموزه وقياساته ومعاينة حيّة وتصدير CSS وJSON.",
+        "desc_en": "35 original multi-page design systems (175 live pages) across 7 domains, each with tokens, optical specs, live previews, and CSS/JSON export.",
     },
     {
         "slug": "apps",
@@ -171,8 +214,9 @@ code, .mono { font-family: var(--font-mono); font-size: 12.5px; font-variant-num
 .ico { width: 16px; height: 16px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .icon { flex: none; vertical-align: -0.2em; }
 [dir="rtl"] .icon--mirror { transform: scaleX(-1); }
+.ico-sun { display: none; }
 [data-theme="dark"] .ico-moon { display: none; }
-html:not([data-theme="dark"]) .ico-sun { display: none; }
+[data-theme="dark"] .ico-sun { display: inline-block; }
 
 .wrap {
   max-width: 1280px;
@@ -329,6 +373,7 @@ nav.cat-bar.fade-left.fade-right, nav.sub-bar.fade-left.fade-right {
   border: 1px solid var(--accent);
   background: color-mix(in srgb, var(--accent) 7%, transparent);
 }
+:lang(ar) .sel-frame { padding-block: 4px 6px; padding-inline: 10px; }
 .sel-frame::before, .sel-frame::after {
   content: ""; position: absolute; inline-size: 6px; block-size: 6px;
   background: var(--surface); border: 1.5px solid var(--accent);
@@ -367,7 +412,8 @@ nav.cat-bar.fade-left.fade-right, nav.sub-bar.fade-left.fade-right {
 }
 select.field { padding-block: 8px; }
 .search-input { flex: 1 1 280px; padding-inline: 14px; }
-.field { display: block; inline-size: 100%; }
+.field { inline-size: 100%; }
+input.field, textarea.field { display: block; }
 @media (min-width: 768px) {
   .search-input, .field { font-size: 13.5px; }
 }
@@ -391,6 +437,53 @@ select.field { padding-block: 8px; }
 .tile .icon { color: var(--accent-text); }
 .tile strong { font-size: 15px; font-weight: 600; color: var(--ink); }
 .tile .muted { font-size: 13.5px; line-height: 1.55; }
+
+/* Directory & Catalog Map (non-nested boxes, clean visual hierarchy) */
+.dir-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+@media (max-width: 520px) { .dir-grid { grid-template-columns: 1fr; } }
+.dir-box {
+  display: flex; flex-direction: column; gap: 12px; padding: 20px;
+  border-radius: var(--radius-outer); border: 1px solid var(--line);
+  background: var(--surface);
+  transition: border-color 150ms var(--ease);
+}
+.dir-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.dir-title { display: flex; align-items: center; gap: 10px; }
+.dir-ico {
+  inline-size: 36px; block-size: 36px; border-radius: 9px; flex: none;
+  display: grid; place-items: center;
+  background: var(--accent-soft); color: var(--accent-text);
+}
+.dir-box h3 { font-size: 16px; font-weight: 600; color: var(--ink); }
+.dir-box p { font-size: 13.5px; color: var(--muted); line-height: 1.58; }
+.dir-links { display: flex; flex-wrap: wrap; gap: 6px; margin-block-start: auto; padding-block-start: 4px; }
+.dir-link {
+  display: inline-flex; align-items: center; gap: 5px;
+  min-height: 44px; padding-inline: 11px; border-radius: 7px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+  font-size: 12.5px; font-weight: 500; text-decoration: none;
+  transition: border-color 140ms var(--ease), background-color 140ms var(--ease), color 140ms var(--ease);
+}
+.dir-link-main {
+  border-color: var(--accent); background: var(--accent-soft); color: var(--accent-text); font-weight: 600;
+}
+.chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 0 16px; }
+.filter-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 44px; padding-inline: 14px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+  font: 500 13px/1 var(--font-ui); cursor: pointer;
+  transition: border-color 140ms var(--ease), background-color 140ms var(--ease), color 140ms var(--ease);
+}
+.filter-chip[aria-pressed="true"], .filter-chip.is-active {
+  background: var(--cta-bg); border-color: var(--cta-bg); color: var(--cta-ink); font-weight: 600;
+}
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-outer); background: var(--surface); }
+.index-table { inline-size: 100%; border-collapse: collapse; font-size: 13.5px; }
+.index-table th, .index-table td { text-align: start; padding: 11px 14px; border-block-end: 1px solid var(--line); vertical-align: top; }
+.index-table tbody tr:last-child td { border-block-end: 0; }
+.index-table thead th { background: var(--surface-2); font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+select.mode-select { min-inline-size: 176px; flex: 0 0 auto; inline-size: auto; cursor: pointer; padding-inline: 12px; }
 
 .badge {
   display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px;
@@ -491,6 +584,10 @@ footer.foot {
   .cat-pill:hover { color: var(--ink); }
   .sub-pill:hover { color: var(--ink); background: color-mix(in srgb, var(--surface-2) 65%, transparent); }
   .tile:hover { border-color: var(--accent); }
+  .dir-box:hover { border-color: var(--line-strong); }
+  .dir-link:hover { border-color: var(--accent); color: var(--accent-text); background: var(--surface); }
+  .filter-chip:hover { border-color: var(--line-strong); color: var(--ink); }
+  .filter-chip[aria-pressed="true"]:hover, .filter-chip.is-active:hover { background: var(--cta-bg-hover); border-color: var(--cta-bg-hover); color: var(--cta-ink); }
   .sys-card:hover { border-color: var(--line-strong); }
   .sys-card:hover .frame-overlay-badge { opacity: 1; }
   .swatch:hover { border-color: var(--line-strong); }
@@ -500,7 +597,7 @@ footer.foot {
 }
 """
 
-PREPAINT_JS = """(function(){try{var s=new URLSearchParams(location.search),w=window.name&&window.name.indexOf('DC_PREFS:')===0?JSON.parse(window.name.slice(9)):{},l=s.get('lang')||w.lang||localStorage.getItem('dc-lang'),t=s.get('theme')||w.theme||localStorage.getItem('dc-theme'),r=document.documentElement;if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark'||t==='light')r.setAttribute('data-theme',t);if(l==='ar'||l==='en'){r.setAttribute('lang',l);r.setAttribute('dir',l==='ar'?'rtl':'ltr');}}catch(e){}})();"""
+PREPAINT_JS = """(function(){try{var s=new URLSearchParams(location.search),w=window.name&&window.name.indexOf('DC_PREFS:')===0?JSON.parse(window.name.slice(9)):{},l=s.get('lang')||w.lang||localStorage.getItem('dc-lang'),t=s.get('theme')||w.theme||localStorage.getItem('dc-theme'),r=document.documentElement;if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark'||t==='light'){r.setAttribute('data-theme',t);r.style.colorScheme=t;localStorage.setItem('dc-theme',t);localStorage.setItem('dc-ar-theme',t);}if(l==='ar'||l==='en'){r.setAttribute('lang',l);r.setAttribute('dir',l==='ar'?'rtl':'ltr');localStorage.setItem('dc-lang',l);}}catch(e){}})();"""
 
 SHELL_JS = """
 const toastEl = document.getElementById('toast');
@@ -600,16 +697,36 @@ function applyLang(lang) {
   if (titleEl) document.title = titleEl.getAttribute(isAr ? 'data-ar' : 'data-en');
   if (typeof window.onDcLangChange === 'function') window.onDcLangChange(code);
   document.dispatchEvent(new CustomEvent('dc-lang', { detail: code }));
+  syncPreviewIframes(code, document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
   requestAnimationFrame(() => {
     if (typeof window.refreshAllTabStrips === 'function') window.refreshAllTabStrips(true);
     if (typeof window.rescaleIframes === 'function') window.rescaleIframes();
+  });
+}
+function syncPreviewIframes(lang, theme) {
+  document.querySelectorAll('.live-frame-wrap iframe').forEach(frame => {
+    if (!frame.dataset.dcBound) {
+      frame.dataset.dcBound = '1';
+      frame.addEventListener('load', () => {
+        const curLang = document.documentElement.getAttribute('lang') === 'ar' ? 'ar' : 'en';
+        const curTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        try {
+          if (frame.contentWindow) frame.contentWindow.postMessage({ type: 'dc-sync', lang: curLang, theme: curTheme }, '*');
+        } catch (e) {}
+      });
+    }
+    try {
+      if (frame.contentWindow) frame.contentWindow.postMessage({ type: 'dc-sync', lang, theme }, '*');
+    } catch (e) {}
   });
 }
 function toggleTheme() {
   const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
   const lang = document.documentElement.getAttribute('lang') === 'ar' ? 'ar' : 'en';
   document.documentElement.setAttribute('data-theme', theme);
+  document.documentElement.style.colorScheme = theme;
   _savePrefs(lang, theme);
+  syncPreviewIframes(lang, theme);
 }
 function toggleLang() {
   const next = document.documentElement.getAttribute('lang') === 'ar' ? 'en' : 'ar';
@@ -660,8 +777,10 @@ function toggleLang() {
         if (active) {
           const br = bar.getBoundingClientRect();
           const ar = active.getBoundingClientRect();
-          const delta = (ar.left + ar.width / 2) - (br.left + br.width / 2);
-          if (Math.abs(delta) > 8) bar.scrollLeft += delta;
+          if (ar.left < br.left + 8 || ar.right > br.right - 8) {
+            const delta = (ar.left + ar.width / 2) - (br.left + br.width / 2);
+            bar.scrollLeft += delta;
+          }
         }
       }
       const st = getEdges();
@@ -778,6 +897,7 @@ function toggleLang() {
   const lang = sp.get('lang') || wp.lang || lsLang || defLang;
   const theme = sp.get('theme') || wp.theme || lsTheme || defTheme;
   document.documentElement.setAttribute('data-theme', theme);
+  document.documentElement.style.colorScheme = theme;
   applyLang(lang);
   _savePrefs(lang, theme);
   document.querySelectorAll('[data-swatch-bg]').forEach(el => {
@@ -854,27 +974,24 @@ def render_tab_strip(pills_html: str, nav_cls: str, aria_en: str, aria_ar: str, 
 
 
 def render_global_nav(active_slug: str, root_prefix: str = "", default_lang: str = "en") -> str:
-    links = []
-    for c in CATEGORIES:
-        cls = "cat-pill active" if c["slug"] == active_slug else "cat-pill"
-        txt = c["ar"] if default_lang == "ar" else c["en"]
-        href = f"{root_prefix}{c['slug']}.html"
-        links.append(
-            f'<a class="{cls}" href="{href}" data-ar="{html.escape(c["ar"])}" data-en="{html.escape(c["en"])}">{html.escape(txt)}</a>'
-        )
-    links.append('<span class="nav-sep" aria-hidden="true"></span>')
-    extra_sections = [
-        ("generator", f"{root_prefix}generator.html", "المولّد", "Generator"),
-        ("arabic", "index.html" if active_slug == "arabic" and root_prefix == "../" else f"{root_prefix}arabic/index.html", "نماذج عربية أولاً", "Arabic-first demos"),
-        ("library", "index.html" if active_slug == "library" and root_prefix == "../" else f"{root_prefix}library/index.html", "مكتبة الأنماط", "Pattern library"),
-        ("intelligence", "index.html" if active_slug == "intelligence" and root_prefix == "../" else f"{root_prefix}intelligence/index.html", "ذكاء التصميم", "Design intelligence"),
+    counts = live_counts()
+    style_slugs = {"systems", "apps", "websites", "dashboards", "desktop", "components", "branding-icons", "motion-shaders"}
+    top_items = [
+        ("index", f"{root_prefix}index.html", "نظرة عامة والفهرس", "Overview & Catalog"),
+        ("systems", f"{root_prefix}systems.html", "أنظمة التصميم (35)", "Style Systems (35)"),
+        ("arabic", "index.html" if active_slug == "arabic" and root_prefix == "../" else f"{root_prefix}arabic/index.html", "نماذج عربية (4)", "Arabic-First (4)"),
+        ("library", "index.html" if active_slug == "library" and root_prefix == "../" else f"{root_prefix}library/index.html", "مكتبة الأنماط (11)", "Pattern Library (11)"),
+        ("intelligence", "index.html" if active_slug == "intelligence" and root_prefix == "../" else f"{root_prefix}intelligence/index.html", f"ذكاء التصميم ({counts['sites']})", f"Design Intelligence ({counts['sites']})"),
+        ("generator", f"{root_prefix}generator.html", "المولّد والتصدير", "Generator"),
     ]
-    for slug, href, ar, en in extra_sections:
-        cls = "cat-pill active" if active_slug == slug else "cat-pill"
+    links = []
+    for slug, href, ar, en in top_items:
+        is_act = (slug == active_slug) or (slug == "systems" and active_slug in style_slugs)
+        cls = "cat-pill active" if is_act else "cat-pill"
         txt = ar if default_lang == "ar" else en
-        aria = ' aria-current="page"' if active_slug == slug and href == "index.html" else ""
+        aria = ' aria-current="page"' if is_act else ""
         links.append(f'<a class="{cls}" href="{href}"{aria} data-ar="{html.escape(ar)}" data-en="{html.escape(en)}">{html.escape(txt)}</a>')
-    return render_tab_strip("\n          ".join(links), "cat-bar", "Design categories", "أقسام المعرض", default_lang=default_lang)
+    return render_tab_strip("\n          ".join(links), "cat-bar", "Primary showcase sections", "أقسام المعرض الرئيسية", default_lang=default_lang)
 
 
 def render_sub_nav(sub_tabs: list[tuple[str, str, str]], active_href: str, aria_en: str, aria_ar: str, default_lang: str = "ar") -> str:
@@ -913,8 +1030,8 @@ def render_shell(
     body_html: str,
     root_prefix: str = "",
     default_lang: str = "en",
-    eyebrow_ar: str = f"مهارة هندسة التصميم · 35 نظاماً · {SITE_COUNT} موقعاً مرجعياً",
-    eyebrow_en: str = f"DESIGN ENGINEERING SKILL · 35 SYSTEMS · {SITE_COUNT} REFERENCE SITES",
+    eyebrow_ar: str | None = None,
+    eyebrow_en: str | None = None,
     hero_h1_html: str = "",
     hero_cta_html: str = "",
     stats_html: str = "",
@@ -927,13 +1044,16 @@ def render_shell(
     foot_en: str = "design-craft — UI/UX design engineering skill · MIT License.",
     sys_count: int = 35,
 ) -> str:
+    counts = live_counts()
+    eyebrow_ar = eyebrow_ar or f"مهارة هندسة التصميم · {sys_count} نظاماً · {counts['sites']} موقعاً ({counts['measured']} مقيساً)"
+    eyebrow_en = eyebrow_en or f"DESIGN ENGINEERING SKILL · {sys_count} SYSTEMS · {counts['sites']} SITES ({counts['measured']} MEASURED)"
     is_ar = default_lang == "ar"
     dir_attr = "rtl" if is_ar else "ltr"
     lang_btn_txt = "English" if is_ar else "العربية"
     title_init = f"{title_ar} — هندسة التصميم" if is_ar else f"{title_en} — Design Craft"
     brand_init = "هندسة التصميم" if is_ar else "Design Craft"
-    sub_ar = f"{sys_count} نظاماً · {SITE_COUNT} موقعاً · مفتوح المصدر"
-    sub_en = f"{sys_count} SYSTEMS · {SITE_COUNT} SITES · OPEN SOURCE"
+    sub_ar = f"{sys_count} نظاماً · {counts['sites']} موقعاً · {counts['icons']} أيقونة"
+    sub_en = f"{sys_count} SYSTEMS · {counts['sites']} SITES · {counts['icons']} ICONS"
     sub_init = sub_ar if is_ar else sub_en
     gen_init = "المولّد" if is_ar else "Generator"
     eyebrow_init = eyebrow_ar if is_ar else eyebrow_en

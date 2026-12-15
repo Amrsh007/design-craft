@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title data-ar="لوحات التحكم والأنظمة السحابية — هندسة التصميم" data-en="Dashboards &amp; SaaS — Design Craft">Dashboards &amp; SaaS — Design Craft</title>
-  <script>(function(){try{var s=new URLSearchParams(location.search),w=window.name&&window.name.indexOf('DC_PREFS:')===0?JSON.parse(window.name.slice(9)):{},l=s.get('lang')||w.lang||localStorage.getItem('dc-lang'),t=s.get('theme')||w.theme||localStorage.getItem('dc-theme'),r=document.documentElement;if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark'||t==='light')r.setAttribute('data-theme',t);if(l==='ar'||l==='en'){r.setAttribute('lang',l);r.setAttribute('dir',l==='ar'?'rtl':'ltr');}}catch(e){}})();</script>
+  <script>(function(){try{var s=new URLSearchParams(location.search),w=window.name&&window.name.indexOf('DC_PREFS:')===0?JSON.parse(window.name.slice(9)):{},l=s.get('lang')||w.lang||localStorage.getItem('dc-lang'),t=s.get('theme')||w.theme||localStorage.getItem('dc-theme'),r=document.documentElement;if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark'||t==='light'){r.setAttribute('data-theme',t);r.style.colorScheme=t;localStorage.setItem('dc-theme',t);localStorage.setItem('dc-ar-theme',t);}if(l==='ar'||l==='en'){r.setAttribute('lang',l);r.setAttribute('dir',l==='ar'?'rtl':'ltr');localStorage.setItem('dc-lang',l);}}catch(e){}})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700;800&amp;display=swap">
@@ -91,8 +91,9 @@ code, .mono { font-family: var(--font-mono); font-size: 12.5px; font-variant-num
 .ico { width: 16px; height: 16px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .icon { flex: none; vertical-align: -0.2em; }
 [dir="rtl"] .icon--mirror { transform: scaleX(-1); }
+.ico-sun { display: none; }
 [data-theme="dark"] .ico-moon { display: none; }
-html:not([data-theme="dark"]) .ico-sun { display: none; }
+[data-theme="dark"] .ico-sun { display: inline-block; }
 
 .wrap {
   max-width: 1280px;
@@ -249,6 +250,7 @@ nav.cat-bar.fade-left.fade-right, nav.sub-bar.fade-left.fade-right {
   border: 1px solid var(--accent);
   background: color-mix(in srgb, var(--accent) 7%, transparent);
 }
+:lang(ar) .sel-frame { padding-block: 4px 6px; padding-inline: 10px; }
 .sel-frame::before, .sel-frame::after {
   content: ""; position: absolute; inline-size: 6px; block-size: 6px;
   background: var(--surface); border: 1.5px solid var(--accent);
@@ -287,7 +289,8 @@ nav.cat-bar.fade-left.fade-right, nav.sub-bar.fade-left.fade-right {
 }
 select.field { padding-block: 8px; }
 .search-input { flex: 1 1 280px; padding-inline: 14px; }
-.field { display: block; inline-size: 100%; }
+.field { inline-size: 100%; }
+input.field, textarea.field { display: block; }
 @media (min-width: 768px) {
   .search-input, .field { font-size: 13.5px; }
 }
@@ -311,6 +314,53 @@ select.field { padding-block: 8px; }
 .tile .icon { color: var(--accent-text); }
 .tile strong { font-size: 15px; font-weight: 600; color: var(--ink); }
 .tile .muted { font-size: 13.5px; line-height: 1.55; }
+
+/* Directory & Catalog Map (non-nested boxes, clean visual hierarchy) */
+.dir-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+@media (max-width: 520px) { .dir-grid { grid-template-columns: 1fr; } }
+.dir-box {
+  display: flex; flex-direction: column; gap: 12px; padding: 20px;
+  border-radius: var(--radius-outer); border: 1px solid var(--line);
+  background: var(--surface);
+  transition: border-color 150ms var(--ease);
+}
+.dir-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.dir-title { display: flex; align-items: center; gap: 10px; }
+.dir-ico {
+  inline-size: 36px; block-size: 36px; border-radius: 9px; flex: none;
+  display: grid; place-items: center;
+  background: var(--accent-soft); color: var(--accent-text);
+}
+.dir-box h3 { font-size: 16px; font-weight: 600; color: var(--ink); }
+.dir-box p { font-size: 13.5px; color: var(--muted); line-height: 1.58; }
+.dir-links { display: flex; flex-wrap: wrap; gap: 6px; margin-block-start: auto; padding-block-start: 4px; }
+.dir-link {
+  display: inline-flex; align-items: center; gap: 5px;
+  min-height: 44px; padding-inline: 11px; border-radius: 7px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+  font-size: 12.5px; font-weight: 500; text-decoration: none;
+  transition: border-color 140ms var(--ease), background-color 140ms var(--ease), color 140ms var(--ease);
+}
+.dir-link-main {
+  border-color: var(--accent); background: var(--accent-soft); color: var(--accent-text); font-weight: 600;
+}
+.chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 0 16px; }
+.filter-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 44px; padding-inline: 14px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+  font: 500 13px/1 var(--font-ui); cursor: pointer;
+  transition: border-color 140ms var(--ease), background-color 140ms var(--ease), color 140ms var(--ease);
+}
+.filter-chip[aria-pressed="true"], .filter-chip.is-active {
+  background: var(--cta-bg); border-color: var(--cta-bg); color: var(--cta-ink); font-weight: 600;
+}
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-outer); background: var(--surface); }
+.index-table { inline-size: 100%; border-collapse: collapse; font-size: 13.5px; }
+.index-table th, .index-table td { text-align: start; padding: 11px 14px; border-block-end: 1px solid var(--line); vertical-align: top; }
+.index-table tbody tr:last-child td { border-block-end: 0; }
+.index-table thead th { background: var(--surface-2); font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+select.mode-select { min-inline-size: 176px; flex: 0 0 auto; inline-size: auto; cursor: pointer; padding-inline: 12px; }
 
 .badge {
   display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px;
@@ -411,6 +461,10 @@ footer.foot {
   .cat-pill:hover { color: var(--ink); }
   .sub-pill:hover { color: var(--ink); background: color-mix(in srgb, var(--surface-2) 65%, transparent); }
   .tile:hover { border-color: var(--accent); }
+  .dir-box:hover { border-color: var(--line-strong); }
+  .dir-link:hover { border-color: var(--accent); color: var(--accent-text); background: var(--surface); }
+  .filter-chip:hover { border-color: var(--line-strong); color: var(--ink); }
+  .filter-chip[aria-pressed="true"]:hover, .filter-chip.is-active:hover { background: var(--cta-bg-hover); border-color: var(--cta-bg-hover); color: var(--cta-ink); }
   .sys-card:hover { border-color: var(--line-strong); }
   .sys-card:hover .frame-overlay-badge { opacity: 1; }
   .swatch:hover { border-color: var(--line-strong); }
@@ -418,9 +472,7 @@ footer.foot {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
-
-    select.mode-select { min-inline-size: 150px; flex: 0 0 auto; inline-size: auto; cursor: pointer; }
-    </style>
+</style>
 </head>
 <body>
   <header class="topbar">
@@ -428,7 +480,7 @@ footer.foot {
       <a class="brand" href="index.html">
         <span class="brand-mark">DC</span>
         <span data-ar="هندسة التصميم" data-en="Design Craft">Design Craft</span>
-        <span class="brand-sub" data-ar="35 نظاماً · 118 موقعاً · مفتوح المصدر" data-en="35 SYSTEMS · 118 SITES · OPEN SOURCE">35 SYSTEMS · 118 SITES · OPEN SOURCE</span>
+        <span class="brand-sub" data-ar="35 نظاماً · 118 موقعاً · 277 أيقونة" data-en="35 SYSTEMS · 118 SITES · 277 ICONS">35 SYSTEMS · 118 SITES · 277 ICONS</span>
       </a>
       <div class="controls">
         <button type="button" class="btn btn-ghost" onclick="toggleLang()" data-ar="English" data-en="العربية">العربية</button>
@@ -439,20 +491,13 @@ footer.foot {
     <div class="wrap">
       <div class="tab-strip-shell" data-tab-shell>
         <button type="button" class="tab-step" data-tab-step="-1" hidden aria-label="Scroll tabs backward" data-ar-label="تمرير التبويبات للخلف" data-en-label="Scroll tabs backward"><svg class="icon icon--mirror" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
-        <nav class="cat-bar" data-tab-bar aria-label="Design categories" data-ar-label="أقسام المعرض" data-en-label="Design categories">
-          <a class="cat-pill" href="index.html" data-ar="نظرة عامة" data-en="Overview">Overview</a>
-          <a class="cat-pill" href="apps.html" data-ar="تطبيقات الجوال" data-en="Mobile Apps">Mobile Apps</a>
-          <a class="cat-pill" href="websites.html" data-ar="المواقع وصفحات الهبوط" data-en="Websites">Websites</a>
-          <a class="cat-pill active" href="dashboards.html" data-ar="لوحات التحكم والأنظمة السحابية" data-en="Dashboards &amp; SaaS">Dashboards &amp; SaaS</a>
-          <a class="cat-pill" href="desktop.html" data-ar="برامج سطح المكتب" data-en="Desktop Software">Desktop Software</a>
-          <a class="cat-pill" href="components.html" data-ar="مكوّنات الواجهة" data-en="UI Components">UI Components</a>
-          <a class="cat-pill" href="branding-icons.html" data-ar="الهوية والأيقونات" data-en="Icons &amp; Brand">Icons &amp; Brand</a>
-          <a class="cat-pill" href="motion-shaders.html" data-ar="الموشن والحركة" data-en="Motion &amp; Shaders">Motion &amp; Shaders</a>
-          <span class="nav-sep" aria-hidden="true"></span>
-          <a class="cat-pill" href="generator.html" data-ar="المولّد" data-en="Generator">Generator</a>
-          <a class="cat-pill" href="arabic/index.html" data-ar="نماذج عربية أولاً" data-en="Arabic-first demos">Arabic-first demos</a>
-          <a class="cat-pill" href="library/index.html" data-ar="مكتبة الأنماط" data-en="Pattern library">Pattern library</a>
-          <a class="cat-pill" href="intelligence/index.html" data-ar="ذكاء التصميم" data-en="Design intelligence">Design intelligence</a>
+        <nav class="cat-bar" data-tab-bar aria-label="Primary showcase sections" data-ar-label="أقسام المعرض الرئيسية" data-en-label="Primary showcase sections">
+          <a class="cat-pill" href="index.html" data-ar="نظرة عامة والفهرس" data-en="Overview &amp; Catalog">Overview &amp; Catalog</a>
+          <a class="cat-pill active" href="systems.html" aria-current="page" data-ar="أنظمة التصميم (35)" data-en="Style Systems (35)">Style Systems (35)</a>
+          <a class="cat-pill" href="arabic/index.html" data-ar="نماذج عربية (4)" data-en="Arabic-First (4)">Arabic-First (4)</a>
+          <a class="cat-pill" href="library/index.html" data-ar="مكتبة الأنماط (11)" data-en="Pattern Library (11)">Pattern Library (11)</a>
+          <a class="cat-pill" href="intelligence/index.html" data-ar="ذكاء التصميم (118)" data-en="Design Intelligence (118)">Design Intelligence (118)</a>
+          <a class="cat-pill" href="generator.html" data-ar="المولّد والتصدير" data-en="Generator">Generator</a>
         </nav>
         <button type="button" class="tab-step" data-tab-step="1" hidden aria-label="Scroll tabs forward" data-ar-label="تمرير التبويبات للأمام" data-en-label="Scroll tabs forward"><svg class="icon icon--mirror" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
       </div>
@@ -462,7 +507,7 @@ footer.foot {
   <main class="wrap">
     <section class="hero">
       <div>
-        <div class="eyebrow"><span class="eyebrow-dot"></span><span data-ar="مهارة هندسة التصميم · 35 نظاماً · 175 صفحة تفاعلية" data-en="DESIGN ENGINEERING AGENT SKILL · 35 SYSTEMS · 175 LIVE PAGES">DESIGN ENGINEERING AGENT SKILL · 35 SYSTEMS · 175 LIVE PAGES</span></div>
+        <div class="eyebrow"><span class="eyebrow-dot"></span><span data-ar="أنظمة التصميم الأصلية · 35 نظاماً · 175 صفحة تفاعلية" data-en="ORIGINAL STYLE SYSTEMS · 35 SYSTEMS · 175 LIVE PAGES">ORIGINAL STYLE SYSTEMS · 35 SYSTEMS · 175 LIVE PAGES</span></div>
         <h1><span data-ar="لوحات التحكم والأنظمة السحابية" data-en="Dashboards &amp; SaaS">Dashboards &amp; SaaS</span></h1>
         <p data-ar="لوحات تحكم سحابية ومؤسسية كاملة متعددة الصفحات بأرقام مجدولة وتباين قراءة معتمد." data-en="Multi-page SaaS/ERP dashboard systems with tabular numerals, semantic status palettes, and WCAG AA contrast.">Multi-page SaaS/ERP dashboard systems with tabular numerals, semantic status palettes, and WCAG AA contrast.</p>
         
@@ -473,7 +518,20 @@ footer.foot {
         <div class="stat-chip"><span data-ar="تباين النصوص" data-en="Text Contrast">Text Contrast</span><strong>WCAG AA · APCA</strong></div>
       </div>
     </section>
-    
+    <div class="tab-strip-shell sub-strip-shell" data-tab-shell>
+        <button type="button" class="tab-step" data-tab-step="-1" hidden aria-label="Scroll tabs backward" data-ar-label="تمرير التبويبات للخلف" data-en-label="Scroll tabs backward"><svg class="icon icon--mirror" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+        <nav class="sub-bar" data-tab-bar aria-label="Style system categories" data-ar-label="تصنيفات أنظمة التصميم" data-en-label="Style system categories">
+          <a class="sub-pill" href="systems.html" data-ar="الكل (35)" data-en="All Systems (35)">All Systems (35)</a>
+          <a class="sub-pill" href="apps.html" data-ar="تطبيقات الجوال" data-en="Mobile Apps">Mobile Apps</a>
+          <a class="sub-pill" href="websites.html" data-ar="المواقع" data-en="Websites">Websites</a>
+          <a class="sub-pill active" href="dashboards.html" aria-current="page" data-ar="لوحات التحكم" data-en="Dashboards &amp; SaaS">Dashboards &amp; SaaS</a>
+          <a class="sub-pill" href="desktop.html" data-ar="سطح المكتب" data-en="Desktop Software">Desktop Software</a>
+          <a class="sub-pill" href="components.html" data-ar="المكوّنات" data-en="UI Components">UI Components</a>
+          <a class="sub-pill" href="branding-icons.html" data-ar="الهوية والأيقونات" data-en="Icons &amp; Brand">Icons &amp; Brand</a>
+          <a class="sub-pill" href="motion-shaders.html" data-ar="الموشن والحركة" data-en="Motion &amp; Shaders">Motion &amp; Shaders</a>
+        </nav>
+        <button type="button" class="tab-step" data-tab-step="1" hidden aria-label="Scroll tabs forward" data-ar-label="تمرير التبويبات للأمام" data-en-label="Scroll tabs forward"><svg class="icon icon--mirror" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+      </div>
     <div class="content-body">
 
         <div class="filter-row">
@@ -489,10 +547,10 @@ footer.foot {
           <span data-ar="أنظمة التصميم الكاملة متعددة الصفحات (5 صفحات لكل نظام + درج القياسات + تصدير)" data-en="Complete Multi-Page Interactive Design Systems (5 Pages Each + Spec Drawer + Export)">Complete Multi-Page Interactive Design Systems (5 Pages Each + Spec Drawer + Export)</span>
           <span class="count" id="sysCountLbl">13 systems · 65 live pages</span>
         </h2>
-        <section class="systems-grid">
-    <article class="sys-card" data-sys-search="Prism Bento بينتو المنشور Agency Bento Grid AI Product Large Radius Indigo Signal light websites dashboards branding-icons" data-sys-mode="light">
+        <section class="systems-grid" aria-label="Design systems" data-ar-label="أنظمة التصميم" data-en-label="Design systems">
+    <article class="sys-card" data-sys-search="Prism Bento بينتو المنشور Agency Bento Grid AI Product Large Radius Indigo Signal light websites dashboards branding-icons" data-sys-mode="light" data-sys-cats="websites dashboards branding-icons">
       <div class="live-frame-wrap" onclick="openFullDemo(&quot;demos/prism-bento.html&quot;, &quot;بينتو المنشور&quot;, &quot;Prism Bento&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
-        <iframe src="demos/prism-bento.html?embed=1" loading="lazy" tabindex="-1" title="Prism Bento"></iframe>
+        <iframe src="demos/prism-bento.html?embed=1" loading="eager" tabindex="-1" title="Prism Bento"></iframe>
         <span class="frame-overlay-badge" data-ar="معاينة 5 صفحات" data-en="Inspect 5 Pages">Inspect 5 Pages</span>
       </div>
       <div class="sys-body">
@@ -514,9 +572,9 @@ footer.foot {
       </div>
     </article>
 
-    <article class="sys-card" data-sys-search="Quiet Ledger الدفتر الهادئ Fintech SaaS Warm Paper Dot-Matrix KPI No Bounce light dashboards apps websites" data-sys-mode="light">
+    <article class="sys-card" data-sys-search="Quiet Ledger الدفتر الهادئ Fintech SaaS Warm Paper Dot-Matrix KPI No Bounce light dashboards apps websites" data-sys-mode="light" data-sys-cats="dashboards apps websites">
       <div class="live-frame-wrap" onclick="openFullDemo(&quot;demos/quiet-ledger.html&quot;, &quot;الدفتر الهادئ&quot;, &quot;Quiet Ledger&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
-        <iframe src="demos/quiet-ledger.html?embed=1" loading="lazy" tabindex="-1" title="Quiet Ledger"></iframe>
+        <iframe src="demos/quiet-ledger.html?embed=1" loading="eager" tabindex="-1" title="Quiet Ledger"></iframe>
         <span class="frame-overlay-badge" data-ar="معاينة 5 صفحات" data-en="Inspect 5 Pages">Inspect 5 Pages</span>
       </div>
       <div class="sys-body">
@@ -538,9 +596,9 @@ footer.foot {
       </div>
     </article>
 
-    <article class="sys-card" data-sys-search="Sky Pulse نبض السماء Health Wearables Sky Blue Readiness Ring Calm Alert light apps dashboards" data-sys-mode="light">
+    <article class="sys-card" data-sys-search="Sky Pulse نبض السماء Health Wearables Sky Blue Readiness Ring Calm Alert light apps dashboards" data-sys-mode="light" data-sys-cats="apps dashboards">
       <div class="live-frame-wrap" onclick="openFullDemo(&quot;demos/sky-pulse.html&quot;, &quot;نبض السماء&quot;, &quot;Sky Pulse&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
-        <iframe src="demos/sky-pulse.html?embed=1" loading="lazy" tabindex="-1" title="Sky Pulse"></iframe>
+        <iframe src="demos/sky-pulse.html?embed=1" loading="eager" tabindex="-1" title="Sky Pulse"></iframe>
         <span class="frame-overlay-badge" data-ar="معاينة 5 صفحات" data-en="Inspect 5 Pages">Inspect 5 Pages</span>
       </div>
       <div class="sys-body">
@@ -562,9 +620,9 @@ footer.foot {
       </div>
     </article>
 
-    <article class="sys-card" data-sys-search="Keyline Shell هيكل الخطوط الدقيقة App Shell Concentric Radius Accessibility Keyboard First Tabs dark components desktop dashboards" data-sys-mode="dark">
+    <article class="sys-card" data-sys-search="Keyline Shell هيكل الخطوط الدقيقة App Shell Concentric Radius Accessibility Keyboard First Tabs dark components desktop dashboards" data-sys-mode="dark" data-sys-cats="components desktop dashboards">
       <div class="live-frame-wrap" onclick="openFullDemo(&quot;demos/keyline-shell.html&quot;, &quot;هيكل الخطوط الدقيقة&quot;, &quot;Keyline Shell&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
-        <iframe src="demos/keyline-shell.html?embed=1" loading="lazy" tabindex="-1" title="Keyline Shell"></iframe>
+        <iframe src="demos/keyline-shell.html?embed=1" loading="eager" tabindex="-1" title="Keyline Shell"></iframe>
         <span class="frame-overlay-badge" data-ar="معاينة 5 صفحات" data-en="Inspect 5 Pages">Inspect 5 Pages</span>
       </div>
       <div class="sys-body">
@@ -586,9 +644,9 @@ footer.foot {
       </div>
     </article>
 
-    <article class="sys-card" data-sys-search="Obsidian Flare وهج السبج Dark Luxury ERP Fluid Sidebar Coral Flare Cinematic dark dashboards websites desktop" data-sys-mode="dark">
+    <article class="sys-card" data-sys-search="Obsidian Flare وهج السبج Dark Luxury ERP Fluid Sidebar Coral Flare Cinematic dark dashboards websites desktop" data-sys-mode="dark" data-sys-cats="dashboards websites desktop">
       <div class="live-frame-wrap" onclick="openFullDemo(&quot;demos/obsidian-flare.html&quot;, &quot;وهج السبج&quot;, &quot;Obsidian Flare&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
-        <iframe src="demos/obsidian-flare.html?embed=1" loading="lazy" tabindex="-1" title="Obsidian Flare"></iframe>
+        <iframe src="demos/obsidian-flare.html?embed=1" loading="eager" tabindex="-1" title="Obsidian Flare"></iframe>
         <span class="frame-overlay-badge" data-ar="معاينة 5 صفحات" data-en="Inspect 5 Pages">Inspect 5 Pages</span>
       </div>
       <div class="sys-body">
@@ -610,9 +668,9 @@ footer.foot {
       </div>
     </article>
 
-    <article class="sys-card" data-sys-search="Frost Glass الزجاج المصقع Glassmorphism OTP Floating Dock Dock Spring Rose Accent light components dashboards apps" data-sys-mode="light">
+    <article class="sys-card" data-sys-search="Frost Glass الزجاج المصقع Glassmorphism OTP Floating Dock Dock Spring Rose Accent light components dashboards apps" data-sys-mode="light" data-sys-cats="components dashboards apps">
       <div class="live-frame-wrap" onclick="openFullDemo(&quot;demos/frost-glass.html&quot;, &quot;الزجاج المصقع&quot;, &quot;Frost Glass&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
-        <iframe src="demos/frost-glass.html?embed=1" loading="lazy" tabindex="-1" title="Frost Glass"></iframe>
+        <iframe src="demos/frost-glass.html?embed=1" loading="eager" tabindex="-1" title="Frost Glass"></iframe>
         <span class="frame-overlay-badge" data-ar="معاينة 5 صفحات" data-en="Inspect 5 Pages">Inspect 5 Pages</span>
       </div>
       <div class="sys-body">
@@ -634,7 +692,7 @@ footer.foot {
       </div>
     </article>
 
-    <article class="sys-card" data-sys-search="Iris Console السوسن الليلي Desktop Software Issue Tracker Dense 13px Fast Hover Command Palette dark desktop dashboards components" data-sys-mode="dark">
+    <article class="sys-card" data-sys-search="Iris Console السوسن الليلي Desktop Software Issue Tracker Dense 13px Fast Hover Command Palette dark desktop dashboards components" data-sys-mode="dark" data-sys-cats="desktop dashboards components">
       <div class="live-frame-wrap" onclick="openFullDemo(&quot;demos/iris-console.html&quot;, &quot;السوسن الليلي&quot;, &quot;Iris Console&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
         <iframe src="demos/iris-console.html?embed=1" loading="lazy" tabindex="-1" title="Iris Console"></iframe>
         <span class="frame-overlay-badge" data-ar="معاينة 5 صفحات" data-en="Inspect 5 Pages">Inspect 5 Pages</span>
@@ -658,7 +716,7 @@ footer.foot {
       </div>
     </article>
 
-    <article class="sys-card" data-sys-search="Zero Chroma بلا ألوان Deep Tech Monochrome Dot Matrix Zero Color B2B light websites dashboards desktop" data-sys-mode="light">
+    <article class="sys-card" data-sys-search="Zero Chroma بلا ألوان Deep Tech Monochrome Dot Matrix Zero Color B2B light websites dashboards desktop" data-sys-mode="light" data-sys-cats="websites dashboards desktop">
       <div class="live-frame-wrap" onclick="openFullDemo(&quot;demos/zero-chroma.html&quot;, &quot;بلا ألوان&quot;, &quot;Zero Chroma&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
         <iframe src="demos/zero-chroma.html?embed=1" loading="lazy" tabindex="-1" title="Zero Chroma"></iframe>
         <span class="frame-overlay-badge" data-ar="معاينة 5 صفحات" data-en="Inspect 5 Pages">Inspect 5 Pages</span>
@@ -682,7 +740,7 @@ footer.foot {
       </div>
     </article>
 
-    <article class="sys-card" data-sys-search="Midnight Launch إطلاق منتصف الليل Dark Flagship Product Launch Bento Grid Hairline 8% Mono KPI dark websites dashboards motion-shaders" data-sys-mode="dark">
+    <article class="sys-card" data-sys-search="Midnight Launch إطلاق منتصف الليل Dark Flagship Product Launch Bento Grid Hairline 8% Mono KPI dark websites dashboards motion-shaders" data-sys-mode="dark" data-sys-cats="websites dashboards motion-shaders">
       <div class="live-frame-wrap" onclick="openFullDemo(&quot;demos/midnight-launch.html&quot;, &quot;إطلاق منتصف الليل&quot;, &quot;Midnight Launch&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
         <iframe src="demos/midnight-launch.html?embed=1" loading="lazy" tabindex="-1" title="Midnight Launch"></iframe>
         <span class="frame-overlay-badge" data-ar="معاينة 5 صفحات" data-en="Inspect 5 Pages">Inspect 5 Pages</span>
@@ -706,7 +764,7 @@ footer.foot {
       </div>
     </article>
 
-    <article class="sys-card" data-sys-search="Arabic RTL Sovereign Fintech النظام العربي RTL للبنوك الرقمية والمنصات المالية Arabic RTL Fintech Emerald Signal Logical CSS Tabular Numbers dark apps dashboards websites" data-sys-mode="dark">
+    <article class="sys-card" data-sys-search="Arabic RTL Sovereign Fintech النظام العربي RTL للبنوك الرقمية والمنصات المالية Arabic RTL Fintech Emerald Signal Logical CSS Tabular Numbers dark apps dashboards websites" data-sys-mode="dark" data-sys-cats="apps dashboards websites">
       <div class="live-frame-wrap" onclick="openFullDemo(&quot;demos/arabic-rtl-fintech.html&quot;, &quot;النظام العربي RTL للبنوك الرقمية والمنصات المالية&quot;, &quot;Arabic RTL Sovereign Fintech&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
         <iframe src="demos/arabic-rtl-fintech.html?embed=1" loading="lazy" tabindex="-1" title="Arabic RTL Sovereign Fintech"></iframe>
         <span class="frame-overlay-badge" data-ar="معاينة 5 صفحات" data-en="Inspect 5 Pages">Inspect 5 Pages</span>
@@ -730,7 +788,7 @@ footer.foot {
       </div>
     </article>
 
-    <article class="sys-card" data-sys-search="Meadow Grid شبكة المرج Energy SaaS Forest Ink Sunflower Data Viz Warm Paper light dashboards websites" data-sys-mode="light">
+    <article class="sys-card" data-sys-search="Meadow Grid شبكة المرج Energy SaaS Forest Ink Sunflower Data Viz Warm Paper light dashboards websites" data-sys-mode="light" data-sys-cats="dashboards websites">
       <div class="live-frame-wrap" onclick="openFullDemo(&quot;demos/meadow-grid.html&quot;, &quot;شبكة المرج&quot;, &quot;Meadow Grid&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
         <iframe src="demos/meadow-grid.html?embed=1" loading="lazy" tabindex="-1" title="Meadow Grid"></iframe>
         <span class="frame-overlay-badge" data-ar="معاينة 5 صفحات" data-en="Inspect 5 Pages">Inspect 5 Pages</span>
@@ -754,7 +812,7 @@ footer.foot {
       </div>
     </article>
 
-    <article class="sys-card" data-sys-search="Warm Obsidian السبج الدافئ Brand Flagship Case Wall Jade Accent Warm Obsidian Reel Motion dark apps dashboards branding-icons" data-sys-mode="dark">
+    <article class="sys-card" data-sys-search="Warm Obsidian السبج الدافئ Brand Flagship Case Wall Jade Accent Warm Obsidian Reel Motion dark apps dashboards branding-icons" data-sys-mode="dark" data-sys-cats="apps dashboards branding-icons">
       <div class="live-frame-wrap" onclick="openFullDemo(&quot;demos/warm-obsidian.html&quot;, &quot;السبج الدافئ&quot;, &quot;Warm Obsidian&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
         <iframe src="demos/warm-obsidian.html?embed=1" loading="lazy" tabindex="-1" title="Warm Obsidian"></iframe>
         <span class="frame-overlay-badge" data-ar="معاينة 5 صفحات" data-en="Inspect 5 Pages">Inspect 5 Pages</span>
@@ -778,7 +836,7 @@ footer.foot {
       </div>
     </article>
 
-    <article class="sys-card" data-sys-search="Clear Forms نماذج واضحة Usability 12px Spatial Base 60px Inputs WCAG 4.5:1+ Before/After Patterns light components dashboards apps" data-sys-mode="light">
+    <article class="sys-card" data-sys-search="Clear Forms نماذج واضحة Usability 12px Spatial Base 60px Inputs WCAG 4.5:1+ Before/After Patterns light components dashboards apps" data-sys-mode="light" data-sys-cats="components dashboards apps">
       <div class="live-frame-wrap" onclick="openFullDemo(&quot;demos/clear-forms.html&quot;, &quot;نماذج واضحة&quot;, &quot;Clear Forms&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
         <iframe src="demos/clear-forms.html?embed=1" loading="lazy" tabindex="-1" title="Clear Forms"></iframe>
         <span class="frame-overlay-badge" data-ar="معاينة 5 صفحات" data-en="Inspect 5 Pages">Inspect 5 Pages</span>
@@ -818,7 +876,7 @@ footer.foot {
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <footer class="wrap foot">
-    <span data-ar="design-craft — 35 نظام تصميم أصلي (175 صفحة تفاعلية) · رخصة MIT." data-en="design-craft — 35 original multi-page systems (175 interactive pages) · MIT License.">design-craft — 35 original multi-page systems (175 interactive pages) · MIT License.</span>
+    <span data-ar="design-craft — 35 نظام تصميم أصلي (175 صفحة تفاعلية) · 118 موقعاً مرجعياً · رخصة MIT." data-en="design-craft — 35 original multi-page systems (175 interactive pages) · 118 reference sites · MIT License.">design-craft — 35 original multi-page systems (175 interactive pages) · 118 reference sites · MIT License.</span>
     <span class="mono" data-ar="النسخة المفتوحة · MIT" data-en="design-craft · MIT">design-craft · MIT</span>
   </footer>
   <script>
@@ -919,16 +977,36 @@ function applyLang(lang) {
   if (titleEl) document.title = titleEl.getAttribute(isAr ? 'data-ar' : 'data-en');
   if (typeof window.onDcLangChange === 'function') window.onDcLangChange(code);
   document.dispatchEvent(new CustomEvent('dc-lang', { detail: code }));
+  syncPreviewIframes(code, document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
   requestAnimationFrame(() => {
     if (typeof window.refreshAllTabStrips === 'function') window.refreshAllTabStrips(true);
     if (typeof window.rescaleIframes === 'function') window.rescaleIframes();
+  });
+}
+function syncPreviewIframes(lang, theme) {
+  document.querySelectorAll('.live-frame-wrap iframe').forEach(frame => {
+    if (!frame.dataset.dcBound) {
+      frame.dataset.dcBound = '1';
+      frame.addEventListener('load', () => {
+        const curLang = document.documentElement.getAttribute('lang') === 'ar' ? 'ar' : 'en';
+        const curTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        try {
+          if (frame.contentWindow) frame.contentWindow.postMessage({ type: 'dc-sync', lang: curLang, theme: curTheme }, '*');
+        } catch (e) {}
+      });
+    }
+    try {
+      if (frame.contentWindow) frame.contentWindow.postMessage({ type: 'dc-sync', lang, theme }, '*');
+    } catch (e) {}
   });
 }
 function toggleTheme() {
   const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
   const lang = document.documentElement.getAttribute('lang') === 'ar' ? 'ar' : 'en';
   document.documentElement.setAttribute('data-theme', theme);
+  document.documentElement.style.colorScheme = theme;
   _savePrefs(lang, theme);
+  syncPreviewIframes(lang, theme);
 }
 function toggleLang() {
   const next = document.documentElement.getAttribute('lang') === 'ar' ? 'en' : 'ar';
@@ -979,8 +1057,10 @@ function toggleLang() {
         if (active) {
           const br = bar.getBoundingClientRect();
           const ar = active.getBoundingClientRect();
-          const delta = (ar.left + ar.width / 2) - (br.left + br.width / 2);
-          if (Math.abs(delta) > 8) bar.scrollLeft += delta;
+          if (ar.left < br.left + 8 || ar.right > br.right - 8) {
+            const delta = (ar.left + ar.width / 2) - (br.left + br.width / 2);
+            bar.scrollLeft += delta;
+          }
         }
       }
       const st = getEdges();
@@ -1097,6 +1177,7 @@ function toggleLang() {
   const lang = sp.get('lang') || wp.lang || lsLang || defLang;
   const theme = sp.get('theme') || wp.theme || lsTheme || defTheme;
   document.documentElement.setAttribute('data-theme', theme);
+  document.documentElement.style.colorScheme = theme;
   applyLang(lang);
   _savePrefs(lang, theme);
   document.querySelectorAll('[data-swatch-bg]').forEach(el => {

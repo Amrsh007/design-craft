@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-The design reference database: 100 real websites in 14 sectors, with measured tokens where a site
-publishes its design system, home page structure where the page could be read, and an honest
-"Unavailable" everywhere else. JSON shards in data/ are the source; SQLite is a build product.
+The design reference database: 118 real websites in 14 sectors, with measured tokens from published
+npm design-system packages and live browser stylesheets, verified home page structure, and an
+honest "Unavailable" wherever a site blocks access. JSON shards in data/ are the source; SQLite is a build product.
 
 Usage:
   python3 sitedb.py validate                      # schemas, file names, links, duplicates
@@ -273,7 +273,7 @@ def main() -> int:
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8")
-    p = argparse.ArgumentParser(description="Design reference database of 100 real websites")
+    p = argparse.ArgumentParser(description="Design reference database of 118 real websites")
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("validate")
     sub.add_parser("build")

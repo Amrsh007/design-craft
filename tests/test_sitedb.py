@@ -64,7 +64,11 @@ class Data(unittest.TestCase):
             if depth == "measured":
                 self.assertIsNotNone(m, s["id"])
                 for src in m["sources"]:
-                    self.assertTrue(src["integrity"].startswith("sha512-"))
+                    kind = src.get("kind", "npm")
+                    if kind == "npm":
+                        self.assertTrue(src["integrity"].startswith("sha512-"))
+                    else:
+                        self.assertTrue(src["integrity"].startswith("sha256-"))
                     self.assertTrue(src["files"], f"{s['id']}: no files read from {src['package']}")
             else:
                 self.assertIsNone(m)
@@ -82,7 +86,11 @@ class Data(unittest.TestCase):
             for role in m["color"]["roles"].values():
                 self.assertEqual(role["confidence"], "Inferred")
             for src in m["sources"]:
-                self.assertEqual(lock[src["package"]]["integrity"], src["integrity"])
+                if src.get("kind", "npm") == "npm":
+                    self.assertEqual(lock[src["package"]]["integrity"], src["integrity"])
+                else:
+                    self.assertTrue(src["integrity"].startswith("sha256-"))
+                    self.assertTrue(src["tarball"].startswith("https://"))
             for p in m["color"]["palette"]:
                 self.assertEqual(C.to_hex(C.parse(p["hex"])[0]), p["hex"])
 
@@ -154,7 +162,7 @@ class Data(unittest.TestCase):
         out = run("export", "ibm", "--format", "css")
         self.assertIn("--ref-background", out.stdout)
         self.assertIn("study and comparison only", out.stdout)
-        self.assertEqual(run("export", "nytimes").returncode, 1)
+        self.assertEqual(run("export", "olympics").returncode, 1)
         out = run("compare", "nhs", "va-gov", "--json")
         self.assertEqual(len(json.loads(out.stdout)), 2)
         self.assertEqual(run("sector", "engineering").returncode, 0)

@@ -2,34 +2,35 @@
  "id": "mayo-clinic",
  "url": "https://www.mayoclinic.org/",
  "confidence": "Verified",
- "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
- "retrieved_at": "2026-12-14 11:41 UTC",
+ "method": "Live browser render inspection (1280x800): read visible navigation, headings, interactive features and language options from the rendered DOM without bypassing access controls.",
+ "retrieved_at": "2026-12-15 05:40 UTC",
  "status": "ok",
  "top_nav": [
   "Care at Mayo Clinic",
   "Health Library",
   "For Medical Professionals",
-  "Research & Education at Mayo Clinic",
-  "Giving to Mayo Clinic"
+  "Research & Education",
+  "Giving to Mayo Clinic",
+  "Register/Log in"
  ],
  "sections": [
-  "Transforming your care",
   "Find diseases & conditions by first letter",
   "Healing starts here",
   "World-class care for global patients",
   "Locations",
   "Featured care areas",
-  "Your gift powers breakthroughs",
-  "About Mayo Clinic",
-  "Medical Professionals",
-  "Businesses",
-  "Students",
-  "Researchers"
+  "Your gift powers breakthroughs"
  ],
  "features": [
+  "cookie notice",
+  "footer sitemap",
   "language selector",
+  "live",
+  "map",
+  "search",
+  "sign-in",
   "sign-in link",
-  "footer sitemap"
+  "video"
  ],
  "language_options": [
   "English",
@@ -37,5 +38,5 @@
   "العربية",
   "简体中文"
  ],
- "note": "stored copy; search label without input; appointment and newsletter are links only"
+ "note": "Verified from live browser DOM render (2026-12-15)."
 }

@@ -2,38 +2,40 @@
  "id": "british-museum",
  "url": "https://www.britishmuseum.org/",
  "confidence": "Verified",
- "method": "Read the home page as text through a web fetch tool (no HTML, CSS or scripts). Lists only labels the page shows. The tool may serve a stored copy, so the date is when it was read, not when the page was published.",
- "retrieved_at": "2026-12-14 06:49 UTC",
+ "method": "Live browser render inspection (1280x800): read visible navigation, headings, interactive features and language options from the rendered DOM without bypassing access controls.",
+ "retrieved_at": "2026-12-15 05:40 UTC",
  "status": "ok",
  "top_nav": [
+  "Home",
   "Visit",
-  "Exhibitions and events",
+  "Exhibitions & events",
   "Collection",
   "Learn",
   "Membership",
   "Support us",
-  "Shop",
-  "Search",
-  "Donate"
+  "Shop"
  ],
  "sections": [
-  "Welcome to the British Museum",
-  "Exhibitions and events",
-  "Visit the Museum",
+  "Discover two million years of human history and culture",
   "Become a Member",
-  "Explore the collection",
-  "Connect with us"
+  "Sign up to our newsletters",
+  "Search Collection online"
  ],
  "features": [
-  "search",
-  "newsletter signup",
+  "back-to-top link",
+  "cookie notice",
   "footer sitemap",
+  "map",
+  "newsletter",
+  "newsletter signup",
+  "search",
+  "sign-in",
   "skip link",
-  "video controls with audio description",
-  "back-to-top link"
+  "video",
+  "video controls with audio description"
  ],
  "language_options": [
-  "中文"
+  "Chinese site 中文"
  ],
- "note": "stored copy"
+ "note": "Verified from live browser DOM render (2026-12-15)."
 }

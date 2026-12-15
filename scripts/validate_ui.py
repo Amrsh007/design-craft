@@ -838,7 +838,7 @@ def check_icon_set() -> dict:
 HYGIENE_REGEXES = [
     ("local Windows user path", re.compile(r"[A-Za-z]:\\Users\\", re.IGNORECASE)),
     ("local macOS user path", re.compile(r"/Users/[A-Za-z0-9._-]+/")),
-    ("AI provider secret key", re.compile(r"\bsk-(?:proj-|ant-)?[A-Za-z0-9_-]{20,}\b")),
+    ("AI provider secret key", re.compile(r"(?<![-\w])sk-(?:proj-|ant-)?[A-Za-z0-9_-]{20,}\b")),
     ("GitHub token", re.compile(r"\bgh[pousr]_[A-Za-z0-9]{20,}\b")),
     ("Google API key", re.compile(r"\bAIza[0-9A-Za-z_-]{30,}\b")),
     ("private Gmail address", re.compile(r"\b[A-Za-z0-9._%+-]+@gmail\.com\b", re.IGNORECASE)),

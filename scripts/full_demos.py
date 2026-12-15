@@ -103,7 +103,8 @@ def _base_css(sys_obj: dict) -> str:
       border-bottom: 1px solid var(--line);
       backdrop-filter: blur(18px);
     }}
-    body.embed-mode .demo-bar {{ display: none; }}
+    html.embed-mode .demo-bar, body.embed-mode .demo-bar {{ display: none; }}
+    html.embed-mode, body.embed-mode {{ overflow: hidden; }}
     .demo-brand {{ display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 13px; }}
     .demo-dot {{ width: 10px; height: 10px; border-radius: 999px; background: var(--accent); flex-shrink: 0; }}
     .page-tabs {{ display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto; max-inline-size: 100%; scrollbar-width: thin; padding-block: 2px; }}
@@ -773,6 +774,7 @@ def render_demo_html(sys_obj: dict) -> str:
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title data-ar="{sys_name_ar} — تصميم تفاعلي متعدد الصفحات" data-en="{sys_name_en} — Multi-Page Interactive Design">{sys_name_en} — Multi-Page Interactive Design</title>
+  <script>(function(){{try{{var s=new URLSearchParams(location.search),r=document.documentElement;if(s.get('embed')==='1')r.classList.add('embed-mode');var l=s.get('lang');if(l==='ar'||l==='en'){{r.setAttribute('lang',l);r.setAttribute('dir',l==='ar'?'rtl':'ltr');}}}}catch(e){{}}}})();</script>
 {font_link_tags(sys_obj["tokens"]["--font-display"], sys_obj["tokens"]["--font-body"])}  <style>{_base_css(sys_obj)}</style>
 </head>
 <body>
@@ -843,13 +845,21 @@ def render_demo_html(sys_obj: dict) -> str:
     }}
     (function initDemoPrefs() {{
       const sp = new URLSearchParams(location.search);
-      if (sp.get("embed") === "1") document.body.classList.add("embed-mode");
+      if (sp.get("embed") === "1") {{
+        document.documentElement.classList.add("embed-mode");
+        document.body.classList.add("embed-mode");
+      }}
       let wpLang = null, lsLang = null;
       try {{ if (window.name && window.name.startsWith("DC_PREFS:")) wpLang = JSON.parse(window.name.slice(9)).lang; }} catch (e) {{}}
       try {{ lsLang = localStorage.getItem("dc-lang"); }} catch (e) {{}}
       const defLang = document.documentElement.getAttribute("lang") === "ar" ? "ar" : "en";
       const lang = sp.get("lang") || wpLang || lsLang || defLang;
       applyDemoLang(lang);
+      window.addEventListener("message", (ev) => {{
+        if (ev.data && ev.data.type === "dc-sync" && (ev.data.lang === "ar" || ev.data.lang === "en")) {{
+          applyDemoLang(ev.data.lang);
+        }}
+      }});
     }})();
     function goPage(idx) {{
       document.querySelectorAll(".page-view").forEach((el, i) => el.classList.toggle("active", i === idx));

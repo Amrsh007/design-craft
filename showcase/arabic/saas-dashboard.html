@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>لوحة تحكم الاشتراكات — design-craft</title>
+  <script>(function(){try{var s=new URLSearchParams(location.search),r=document.documentElement;if(s.get('embed')==='1')r.classList.add('embed-mode');var t=s.get('theme');if(t==='dark')r.setAttribute('data-theme','dark');}catch(e){}})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap">
@@ -70,8 +71,8 @@ a { color: var(--accent-text); text-underline-offset: 3px; }
 .dc-hud-tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: thin; flex: 1 1 auto; min-inline-size: 0; }
 .dc-hud-pill { flex: none; white-space: nowrap; display: inline-flex; align-items: center; min-height: 44px; padding-inline: 11px; border-radius: 8px; color: var(--muted); text-decoration: none; font-weight: 600; }
 .dc-hud-pill[aria-current="page"] { color: var(--accent-text); background: var(--accent-soft); }
-body.embed-mode { overflow: hidden; }
-body.embed-mode .dc-hud { display: none; }
+html.embed-mode, body.embed-mode { overflow: hidden; }
+html.embed-mode .dc-hud, body.embed-mode .dc-hud { display: none; }
 .topbar { position: sticky; inset-block-start: 0; z-index: 5; background: var(--surface);
   border-block-end: 1px solid var(--line); }
 .topbar-inner { display: flex; align-items: center; gap: 16px; min-height: 64px; }
@@ -279,6 +280,11 @@ td.num, th.num { text-align: end; }
     try { window.name = 'DC_PREFS:' + JSON.stringify({ lang: wp.lang || 'ar', theme: next }); } catch (e) {}
     syncLinks(next);
   };
+  window.addEventListener('message', function (ev) {
+    if (ev.data && ev.data.type === 'dc-sync' && (ev.data.theme === 'dark' || ev.data.theme === 'light')) {
+      if (ev.data.theme === 'dark') root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
+    }
+  });
   document.querySelectorAll('.dc-hud-tabs').forEach(function (bar) {
     var active = bar.querySelector('[aria-current="page"]');
     if (active && bar.scrollWidth > bar.clientWidth + 2) {
