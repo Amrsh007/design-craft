@@ -1,0 +1,1014 @@
+#!/usr/bin/env python3
+"""
+Unified Design Craft Showcase Shell (`showcase_shell.py`).
+
+Provides one consistent architectural theme, sticky frosted header, global primary navigation tabs,
+optional scrollable section sub-tabs, 2-column editorial hero + stat ledger, bilingual AR/EN
+switching (`dc-lang` / `?lang=`), light/dark theme switching (`dc-theme` / `?theme=`), and
+multi-input horizontal tab scrolling (mouse wheel, click-and-drag, chevron step buttons, keyboard,
+touch, and thin scrollbar) across:
+  - `showcase/*.html` (main Style Library & Generator)
+  - `showcase/arabic/index.html` (Arabic-first product demos hub)
+  - `showcase/library/*.html` (11 Pattern Library pages & Icon Gallery)
+  - `showcase/intelligence/*.html` (12 Design Intelligence pages)
+"""
+
+from __future__ import annotations
+
+import html
+import json
+from font_links import font_link_tags
+from icons import inline_svg
+
+CATEGORIES = [
+    {
+        "slug": "index",
+        "ar": "نظرة عامة",
+        "en": "Overview",
+        "desc_ar": "35 نظام تصميم أصلي متعدد الصفحات (175 صفحة حيّة) مع رموز وقياسات لكل نظام ومولّد تصاميم.",
+        "desc_en": "35 original multi-page design systems (175 live pages) with tokens, specs and a design generator.",
+    },
+    {
+        "slug": "apps",
+        "ar": "تطبيقات الجوال",
+        "en": "Mobile Apps",
+        "desc_ar": "تطبيقات جوال كاملة متعددة الصفحات (الرئيسية، الاستكشاف، التحليلات، الدفع، المواصفات) بأهداف لمس معايرة وجاهزة للاستيراد.",
+        "desc_en": "Multi-page interactive mobile app design systems (Home, Explore, Analytics, Checkout, Specs) with calibrated tap targets.",
+    },
+    {
+        "slug": "websites",
+        "ar": "المواقع وصفحات الهبوط",
+        "en": "Websites",
+        "desc_ar": "مواقع كاملة متعددة الصفحات بهياكل أصلية مع تصدير فوري لمتغيرات الأنماط ورموز التصميم وإعدادات تايلويند.",
+        "desc_en": "Full multi-page website architectures with original layouts and instant CSS, design-token JSON and Tailwind export.",
+    },
+    {
+        "slug": "dashboards",
+        "ar": "لوحات التحكم والأنظمة السحابية",
+        "en": "Dashboards & SaaS",
+        "desc_ar": "لوحات تحكم سحابية ومؤسسية كاملة متعددة الصفحات بأرقام مجدولة وتباين قراءة معتمد.",
+        "desc_en": "Multi-page SaaS/ERP dashboard systems with tabular numerals, semantic status palettes, and WCAG AA contrast.",
+    },
+    {
+        "slug": "desktop",
+        "ar": "برامج سطح المكتب",
+        "en": "Desktop Software",
+        "desc_ar": "واجهات برامج سطح مكتب كثيفة وهياكل تطبيقات متعددة الصفحات لأدوات المطورين والإنتاجية.",
+        "desc_en": "Dense multi-page desktop software shells, keyboard-first workflows, and monospace terminal workspaces.",
+    },
+    {
+        "slug": "components",
+        "ar": "مكوّنات الواجهة",
+        "en": "UI Components",
+        "desc_ar": "أنظمة مكوّنات تفاعلية كاملة بجميع حالاتها مع زوايا متداخلة ودعم كامل للوحة المفاتيح والاتجاهين.",
+        "desc_en": "Interactive component architectures with complete state matrices, concentric radii, and accessible keyboard navigation.",
+    },
+    {
+        "slug": "branding-icons",
+        "ar": "الهوية والأيقونات",
+        "en": "Icons & Brand",
+        "desc_ar": "أنظمة هوية وشبكات أيقونات عالية الدقة وأساليب طباعية وتحريرية متعددة الصفحات.",
+        "desc_en": "Brand identity books, 1024px app icon squircle grids, and pure editorial typography systems.",
+    },
+    {
+        "slug": "motion-shaders",
+        "ar": "الموشن والحركة",
+        "en": "Motion & Shaders",
+        "desc_ar": "أنظمة حركة مقاسة بمنحنيات تسارع وفيزياء نوابض مع حماية تفضيل تقليل الحركة.",
+        "desc_en": "Calibrated motion systems, WebGL/dark editorial palettes, spring physics, and prefers-reduced-motion guards.",
+    },
+]
+
+HUB_FONT_LINKS = font_link_tags("'Inter'", "'IBM Plex Sans Arabic'", "'JetBrains Mono'")
+
+SVG_SUN = '<svg class="ico ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>'
+SVG_MOON = '<svg class="ico ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>'
+
+SHELL_CSS = """
+:root {
+  --bg: #F6F6F4;
+  --surface: #FDFDFC;
+  --surface-2: #EFEFE9;
+  --ink: #18181A;
+  --muted: #5C5D62;
+  --faint: #696B72;
+  --line: #E4E4DE;
+  --line-strong: #CECEC6;
+  --accent: #1F7A6D;
+  --accent-text: #17675B;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #DFF0EC;
+  --success: #16653E;
+  --danger: #A6261B;
+  --warn: #7D5200;
+  --cta-bg: #1E1F22;
+  --cta-bg-hover: #2E3035;
+  --cta-ink: #FDFDFC;
+  --code-bg: #121316;
+  --code-ink: #ECEEE9;
+  --lb-ink: #F4F4F1;
+  --modal-bg: rgba(14, 14, 16, 0.86);
+  --focus-ring: var(--accent-text);
+  --radius-outer: 12px;
+  --radius-inner: 8px;
+  --radius-btn: 8px;
+  --r-lg: 12px;
+  --r-md: 8px;
+  --r-sm: 6px;
+  --shadow-float: 0 24px 64px -16px rgba(14, 14, 16, 0.34);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --font-ui: 'Inter', 'IBM Plex Sans Arabic', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Georgia', 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace;
+}
+[data-theme="dark"] {
+  --bg: #0E0E10;
+  --surface: #141417;
+  --surface-2: #1C1C20;
+  --ink: #EFEFEB;
+  --muted: #B9B9BF;
+  --faint: #8D8E96;
+  --line: #25252A;
+  --line-strong: #37373F;
+  --accent: #4FC3B0;
+  --accent-text: #6FD3C2;
+  --accent-ink: #0B0D10;
+  --accent-soft: #162B28;
+  --success: #6FD39C;
+  --danger: #FF8A7E;
+  --warn: #E6B85C;
+  --cta-bg: #EFEFEB;
+  --cta-bg-hover: #FFFFFF;
+  --cta-ink: #0E0E10;
+  --focus-ring: var(--accent);
+  --shadow-float: 0 28px 80px rgba(0, 0, 0, 0.72);
+}
+html[dir="ltr"] { --dir: 1; }
+html[dir="rtl"] { --dir: -1; }
+*, *::before, *::after { box-sizing: border-box; }
+html { color-scheme: light dark; }
+body {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { margin: 0; line-height: 1.28; font-weight: 600; }
+p { margin: 0; }
+bdi { unicode-bidi: isolate; }
+a { color: var(--accent-text); text-underline-offset: 3px; }
+code, .mono { font-family: var(--font-mono); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.num { font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.ico { width: 16px; height: 16px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.icon { flex: none; vertical-align: -0.2em; }
+[dir="rtl"] .icon--mirror { transform: scaleX(-1); }
+[data-theme="dark"] .ico-moon { display: none; }
+html:not([data-theme="dark"]) .ico-sun { display: none; }
+
+.wrap {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(18px, 3vw, 40px);
+}
+main.wrap {
+  border-inline: 1px dashed var(--line);
+  min-height: calc(100vh - 118px);
+  min-height: calc(100dvh - 118px);
+  padding-block-end: 56px;
+}
+@media (max-width: 720px) { main.wrap { border-inline: 0; } }
+
+header.topbar {
+  position: sticky; inset-block-start: 0; z-index: 40;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(14px);
+  border-block-end: 1px solid var(--line);
+}
+.topbar-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; min-height: 58px; flex-wrap: wrap; padding-block: 6px;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 10px;
+  text-decoration: none; color: var(--ink);
+  font-weight: 600; font-size: 14px;
+}
+:lang(en) .brand { letter-spacing: -0.015em; }
+.brand-mark {
+  inline-size: 26px; block-size: 26px; border-radius: 6px;
+  background: var(--cta-bg); color: var(--cta-ink);
+  display: grid; place-items: center;
+  font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;
+}
+.brand-sub {
+  font-family: var(--font-mono); font-size: 11px; color: var(--faint);
+  font-weight: 500; padding-inline-start: 8px; border-inline-start: 1px solid var(--line);
+}
+@media (max-width: 680px) { .brand-sub { display: none; } }
+.controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.spacer { flex: 1; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 44px; padding-inline: 14px; border-radius: var(--radius-btn);
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  font: 500 13.5px/1 var(--font-ui); cursor: pointer; text-decoration: none;
+  transition: transform 140ms var(--ease), background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease);
+}
+.btn:active { transform: scale(0.97); }
+.btn-primary {
+  background: var(--cta-bg); color: var(--cta-ink); border-color: var(--cta-bg);
+  font-weight: 500;
+}
+.btn-accent {
+  background: var(--accent); color: var(--accent-ink); border-color: var(--accent);
+  font-weight: 500;
+}
+.btn-ghost, .btn-quiet {
+  background: transparent; border-color: transparent; color: var(--muted);
+  padding-inline: 10px;
+}
+.btn-danger { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 30%, var(--line)); }
+.icon-btn { inline-size: 44px; min-inline-size: 44px; min-height: 44px; padding: 0; }
+
+/* Scrollable Tab Strip (wheel, drag, step buttons, keyboard, touch, thin scrollbar) */
+.tab-strip-shell {
+  display: flex; align-items: center; gap: 2px;
+  border-block-start: 1px solid var(--line);
+  margin-block-start: 2px;
+  position: relative;
+}
+.sub-strip-shell {
+  border-block-start: 0;
+  border-block-end: 1px solid var(--line);
+  margin-block: 0 22px;
+  padding-block: 2px;
+}
+.tab-step {
+  flex: none; inline-size: 44px; min-inline-size: 44px; min-height: 44px; padding: 0;
+  border: 0; border-radius: 6px; background: transparent; color: var(--muted);
+  display: inline-grid; place-items: center; cursor: pointer;
+  transition: background-color 150ms var(--ease), color 150ms var(--ease);
+}
+.tab-step[hidden] { display: none !important; }
+.tab-step[aria-disabled="true"] {
+  color: var(--line-strong);
+  cursor: default;
+  pointer-events: none;
+}
+nav.cat-bar, nav.sub-bar {
+  flex: 1 1 auto; min-inline-size: 0;
+  display: flex; align-items: center; gap: 2px;
+  padding-inline: 2px;
+  overflow-x: auto; overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+nav.cat-bar::-webkit-scrollbar, nav.sub-bar::-webkit-scrollbar { display: none; }
+nav.cat-bar.is-dragging, nav.sub-bar.is-dragging { cursor: grabbing; user-select: none; }
+nav.cat-bar.fade-left, nav.sub-bar.fade-left {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, black 16px, black 100%);
+  mask-image: linear-gradient(90deg, transparent 0, black 16px, black 100%);
+}
+nav.cat-bar.fade-right, nav.sub-bar.fade-right {
+  -webkit-mask-image: linear-gradient(90deg, black 0, black calc(100% - 16px), transparent 100%);
+  mask-image: linear-gradient(90deg, black 0, black calc(100% - 16px), transparent 100%);
+}
+nav.cat-bar.fade-left.fade-right, nav.sub-bar.fade-left.fade-right {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, black 16px, black calc(100% - 16px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, black 16px, black calc(100% - 16px), transparent 100%);
+}
+.cat-pill, .sub-pill {
+  position: relative; flex: none; display: inline-flex; align-items: center; gap: 6px;
+  min-height: 44px; padding-inline: 12px;
+  color: var(--muted); text-decoration: none; white-space: nowrap;
+  font-size: 13px; font-weight: 500;
+  border-block-end: 2px solid transparent;
+  transition: color 150ms var(--ease), border-color 150ms var(--ease), background-color 150ms var(--ease);
+}
+:lang(en) .cat-pill, :lang(en) .sub-pill { letter-spacing: -0.01em; }
+.cat-pill.active { color: var(--ink); border-block-end-color: var(--ink); font-weight: 600; }
+.sub-pill { font-size: 12.5px; border-radius: 6px 6px 0 0; }
+.sub-pill.active { color: var(--accent-text); border-block-end-color: var(--accent); font-weight: 600; }
+.nav-sep { inline-size: 1px; align-self: center; block-size: 16px; background: var(--line); margin-inline: 6px; flex: none; }
+
+/* Editorial Hero + Stat Strip */
+.hero {
+  padding-block: 34px 26px;
+  border-block-end: 1px solid var(--line);
+  display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(260px, 0.95fr);
+  gap: 28px; align-items: end;
+}
+@media (max-width: 900px) { .hero { grid-template-columns: 1fr; padding-block: 24px 20px; } }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-mono); font-size: 11px;
+  color: var(--muted); margin-block-end: 12px;
+}
+:lang(en) .eyebrow { letter-spacing: 0.04em; }
+.eyebrow-dot { inline-size: 6px; block-size: 6px; border-radius: 999px; background: var(--accent); flex: none; }
+.hero h1 {
+  margin-block-end: 12px;
+  font-size: clamp(26px, 3.6vw, 44px);
+  font-weight: 500; line-height: 1.12;
+}
+:lang(en) .hero h1 { letter-spacing: -0.036em; }
+:lang(ar) .hero h1 { line-height: 1.28; font-weight: 600; }
+.sel-frame {
+  position: relative; display: inline-block; padding-inline: 6px;
+  border: 1px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+}
+.sel-frame::before, .sel-frame::after {
+  content: ""; position: absolute; inline-size: 6px; block-size: 6px;
+  background: var(--surface); border: 1.5px solid var(--accent);
+}
+.sel-frame::before { inset-block-start: -4px; inset-inline-start: -4px; }
+.sel-frame::after { inset-block-end: -4px; inset-inline-end: -4px; }
+.hero p { color: var(--muted); max-inline-size: 62ch; font-size: 15px; line-height: 1.65; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-block-start: 20px; }
+
+.stat-strip {
+  display: flex; flex-direction: column;
+  border: 1px solid var(--line); border-radius: var(--radius-outer);
+  background: var(--surface); overflow: hidden;
+}
+.stat-chip {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  padding: 11px 16px; border-block-end: 1px solid var(--line);
+  font-size: 12.5px; color: var(--muted);
+}
+.stat-chip:last-child { border-block-end: 0; }
+.stat-chip strong {
+  font-family: var(--font-mono); font-size: 13.5px; font-weight: 600;
+  color: var(--ink); font-variant-numeric: tabular-nums;
+}
+
+/* Shared Content Primitives (Cards, Tiles, Inputs, Badges, Tables, Modals) */
+.content-body { padding-block-start: 24px; }
+.filter-row {
+  display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+  margin-block: 0 16px;
+}
+.search-input, .field {
+  min-height: 44px; padding-inline: 12px; border-radius: var(--radius-inner);
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  font-family: var(--font-ui); font-size: 16px; line-height: 1.4;
+}
+select.field { padding-block: 8px; }
+.search-input { flex: 1 1 280px; padding-inline: 14px; }
+.field { display: block; inline-size: 100%; }
+@media (min-width: 768px) {
+  .search-input, .field { font-size: 13.5px; }
+}
+.field[aria-invalid="true"] { border-color: var(--danger); }
+.label { font-size: 12.5px; font-weight: 500; color: var(--muted); }
+.hint { font-size: 12.5px; color: var(--muted); }
+.err { font-size: 12.5px; color: var(--danger); display: flex; gap: 6px; align-items: center; }
+
+.card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius-outer); padding: 20px;
+}
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.tiles { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+.tile {
+  display: flex; flex-direction: column; gap: 8px; padding: 18px;
+  border-radius: var(--radius-outer); border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink); text-decoration: none;
+  transition: border-color 150ms var(--ease), transform 150ms var(--ease);
+}
+.tile .icon { color: var(--accent-text); }
+.tile strong { font-size: 15px; font-weight: 600; color: var(--ink); }
+.tile .muted { font-size: 13.5px; line-height: 1.55; }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px;
+  border-radius: 999px; font-size: 12px; font-weight: 600;
+  background: var(--surface-2); color: var(--muted);
+}
+.badge-ok { background: var(--accent-soft); color: var(--accent-text); }
+
+.section-title {
+  margin-block: 32px 18px; padding-block-start: 20px; border-block-start: 1px solid var(--line);
+  font-size: 18px; font-weight: 500;
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+:lang(en) .section-title { letter-spacing: -0.02em; }
+.section-title span.count { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+
+.systems-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 20px; }
+@media (max-width: 520px) { .systems-grid { grid-template-columns: 1fr; } }
+.sys-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-outer);
+  overflow: hidden; display: flex; flex-direction: column;
+  transition: border-color 160ms var(--ease);
+}
+.live-frame-wrap {
+  position: relative; inline-size: 100%; aspect-ratio: 16 / 10;
+  overflow: hidden; background: var(--surface-2); border-block-end: 1px solid var(--line);
+  cursor: pointer;
+}
+.live-frame-wrap iframe {
+  position: absolute; inset-block-start: 0; inset-inline-start: 0;
+  inline-size: 1200px; block-size: 750px; border: 0;
+  transform: scale(0.36); pointer-events: none;
+}
+html[dir="ltr"] .live-frame-wrap iframe { transform-origin: top left; }
+html[dir="rtl"] .live-frame-wrap iframe { transform-origin: top right; }
+.frame-overlay-badge {
+  position: absolute; inset-block-end: 10px; inset-inline-end: 10px; z-index: 3;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong);
+  padding: 5px 10px; border-radius: 6px; font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+  opacity: 0; transition: opacity 160ms var(--ease);
+}
+.sys-body { padding: 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.sys-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.sys-meta h3 { margin-block-end: 4px; font-size: 15.5px; font-weight: 600; line-height: 1.3; }
+:lang(en) .sys-meta h3 { letter-spacing: -0.015em; }
+.sys-meta p { font-size: 13px; color: var(--muted); line-height: 1.55; }
+.sys-pages-tag { font-family: var(--font-mono); font-size: 11px; color: var(--faint); flex: none; }
+.eng-line {
+  font-family: var(--font-mono); font-size: 11px; color: var(--muted);
+  padding-block: 7px; border-block: 1px solid var(--line);
+}
+.swatches { display: flex; gap: 6px; flex-wrap: wrap; }
+.swatch {
+  display: inline-flex; align-items: center; gap: 5px; min-height: 44px; padding-inline: 9px; border-radius: 6px;
+  border: 1px solid var(--line); background: var(--bg); font-family: var(--font-mono);
+  font-size: 11px; color: var(--ink); cursor: pointer;
+}
+.swatch i { inline-size: 11px; block-size: 11px; border-radius: 3px; border: 1px solid rgba(128,128,128,0.3); display: inline-block; }
+.card-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-block-start: auto; padding-block-start: 4px; align-items: center; }
+.card-actions .btn-primary { flex: 1 1 130px; min-height: 44px; font-size: 12.5px; }
+.card-actions .btn:not(.btn-primary) { min-height: 44px; padding-inline: 10px; font-size: 12px; color: var(--muted); }
+
+.demo-modal {
+  inline-size: min(97vw, 1400px); block-size: min(94vh, 960px); block-size: min(94dvh, 960px);
+  max-inline-size: none; max-block-size: none;
+  padding: 0; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  overflow: hidden; box-shadow: var(--shadow-float);
+}
+.demo-modal[open] { display: flex; flex-direction: column; }
+.demo-modal::backdrop { background: var(--modal-bg); backdrop-filter: blur(8px); }
+.demo-modal-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 16px; border-block-end: 1px solid var(--line); background: var(--surface); flex-wrap: wrap;
+}
+.demo-modal-frame { flex: 1; inline-size: 100%; border: 0; background: var(--bg); }
+.toast {
+  position: fixed; inset-block-end: 20px; inset-inline-end: 20px; z-index: 110;
+  background: var(--cta-bg); color: var(--cta-ink); padding: 10px 16px; border-radius: 8px;
+  font-size: 13px; font-weight: 500; box-shadow: var(--shadow-float);
+  opacity: 0; transform: translateY(8px);
+  pointer-events: none; transition: opacity 160ms var(--ease), transform 160ms var(--ease);
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+
+footer.foot {
+  padding-block: 24px; border-block-start: 1px solid var(--line);
+  color: var(--muted); font-size: 12.5px;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { border-color: var(--line-strong); color: var(--ink); background: var(--surface-2); }
+  .btn-primary:hover { background: var(--cta-bg-hover); border-color: var(--cta-bg-hover); color: var(--cta-ink); }
+  .btn-accent:hover { background: var(--accent); filter: brightness(1.07); color: var(--accent-ink); }
+  .btn-ghost:hover, .btn-quiet:hover { background: var(--surface-2); color: var(--ink); }
+  .tab-step:hover { background: var(--surface-2); color: var(--ink); }
+  .cat-pill:hover { color: var(--ink); }
+  .sub-pill:hover { color: var(--ink); background: color-mix(in srgb, var(--surface-2) 65%, transparent); }
+  .tile:hover { border-color: var(--accent); }
+  .sys-card:hover { border-color: var(--line-strong); }
+  .sys-card:hover .frame-overlay-badge { opacity: 1; }
+  .swatch:hover { border-color: var(--line-strong); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+"""
+
+PREPAINT_JS = """(function(){try{var s=new URLSearchParams(location.search),w=window.name&&window.name.indexOf('DC_PREFS:')===0?JSON.parse(window.name.slice(9)):{},l=s.get('lang')||w.lang||localStorage.getItem('dc-lang'),t=s.get('theme')||w.theme||localStorage.getItem('dc-theme'),r=document.documentElement;if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark'||t==='light')r.setAttribute('data-theme',t);if(l==='ar'||l==='en'){r.setAttribute('lang',l);r.setAttribute('dir',l==='ar'?'rtl':'ltr');}}catch(e){}})();"""
+
+SHELL_JS = """
+const toastEl = document.getElementById('toast');
+let toastTimer;
+function isArLang() {
+  return document.documentElement.getAttribute('lang') === 'ar';
+}
+function tBi(ar, en) {
+  return isArLang() ? ar : en;
+}
+function showToast(msg) {
+  if (!toastEl) return;
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+}
+function copyText(txt, labelAr, labelEn) {
+  const msg = labelEn !== undefined ? tBi(labelAr, labelEn) : (labelAr || tBi('تم النسخ!', 'Copied!'));
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => showToast(msg), () => showToast(msg));
+  } else {
+    showToast(msg);
+  }
+}
+function downloadJsonObj(obj, filename) {
+  const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  showToast(tBi('تم تحميل ' + filename, 'Downloaded ' + filename));
+}
+function _readWinPrefs() {
+  try {
+    if (window.name && window.name.startsWith('DC_PREFS:')) return JSON.parse(window.name.slice(9));
+  } catch (e) {}
+  return {};
+}
+function syncNavLinks(lang, theme) {
+  document.querySelectorAll('a[href]').forEach(a => {
+    const raw = a.getAttribute('href');
+    if (!raw || raw.startsWith('#') || raw.startsWith('http://') || raw.startsWith('https://') || raw.startsWith('mailto:') || a.hasAttribute('download')) return;
+    if (!raw.split('?')[0].split('#')[0].endsWith('.html')) return;
+    const parts = raw.split('#');
+    const pq = parts[0].split('?');
+    const sp = new URLSearchParams(pq[1] || '');
+    if (sp.has('export')) return;
+    sp.set('lang', lang);
+    sp.set('theme', theme);
+    a.setAttribute('href', pq[0] + '?' + sp.toString() + (parts[1] ? '#' + parts[1] : ''));
+  });
+}
+function _savePrefs(lang, theme) {
+  try {
+    localStorage.setItem('dc-lang', lang);
+    localStorage.setItem('dc-theme', theme);
+    localStorage.setItem('dc-lib-lang', lang);
+    localStorage.setItem('dc-lib-theme', theme);
+    localStorage.setItem('dc-ar-theme', theme);
+  } catch (e) {}
+  try { window.name = 'DC_PREFS:' + JSON.stringify({ lang, theme }); } catch (e) {}
+  try {
+    const u = new URL(window.location.href);
+    if (!u.searchParams.has('export')) {
+      u.searchParams.set('lang', lang);
+      u.searchParams.set('theme', theme);
+      history.replaceState(null, '', u.toString());
+    }
+  } catch (e) {}
+  syncNavLinks(lang, theme);
+}
+function applyLang(lang) {
+  const isAr = lang === 'ar';
+  const code = isAr ? 'ar' : 'en';
+  window.DC_LANG = code;
+  document.documentElement.setAttribute('dir', isAr ? 'rtl' : 'ltr');
+  document.documentElement.setAttribute('lang', code);
+  document.querySelectorAll('[data-ar][data-en]').forEach(el => {
+    el.textContent = el.getAttribute(isAr ? 'data-ar' : 'data-en');
+  });
+  document.querySelectorAll('[data-ph-ar][data-ph-en]').forEach(el => {
+    const val = el.getAttribute(isAr ? 'data-ph-ar' : 'data-ph-en');
+    el.setAttribute('placeholder', val);
+    if (el.hasAttribute('aria-label') && !el.hasAttribute('data-ar-label')) el.setAttribute('aria-label', val);
+  });
+  document.querySelectorAll('[data-ar-ph][data-en-ph]').forEach(el => {
+    el.setAttribute('placeholder', el.getAttribute(isAr ? 'data-ar-ph' : 'data-en-ph'));
+  });
+  document.querySelectorAll('[data-ar-label][data-en-label]').forEach(el => {
+    el.setAttribute('aria-label', el.getAttribute(isAr ? 'data-ar-label' : 'data-en-label'));
+  });
+  document.querySelectorAll('[data-title-ar][data-title-en]').forEach(el => {
+    el.setAttribute('title', el.getAttribute(isAr ? 'data-title-ar' : 'data-title-en'));
+  });
+  const titleEl = document.querySelector('title[data-ar][data-en]');
+  if (titleEl) document.title = titleEl.getAttribute(isAr ? 'data-ar' : 'data-en');
+  if (typeof window.onDcLangChange === 'function') window.onDcLangChange(code);
+  document.dispatchEvent(new CustomEvent('dc-lang', { detail: code }));
+  requestAnimationFrame(() => {
+    if (typeof window.refreshAllTabStrips === 'function') window.refreshAllTabStrips(true);
+    if (typeof window.rescaleIframes === 'function') window.rescaleIframes();
+  });
+}
+function toggleTheme() {
+  const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  const lang = document.documentElement.getAttribute('lang') === 'ar' ? 'ar' : 'en';
+  document.documentElement.setAttribute('data-theme', theme);
+  _savePrefs(lang, theme);
+}
+function toggleLang() {
+  const next = document.documentElement.getAttribute('lang') === 'ar' ? 'en' : 'ar';
+  const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  applyLang(next);
+  _savePrefs(next, theme);
+}
+
+/* Horizontal Tab Strip Controller: wheel, pointer drag, chevron step buttons, keyboard & active centering */
+(function initTabStrips() {
+  const shells = document.querySelectorAll('[data-tab-shell]');
+  const updaters = [];
+
+  shells.forEach(shell => {
+    const bar = shell.querySelector('[data-tab-bar]');
+    const prevBtn = shell.querySelector('[data-tab-step="-1"]');
+    const nextBtn = shell.querySelector('[data-tab-step="1"]');
+    if (!bar) return;
+
+    function getEdges() {
+      const children = Array.from(bar.children).filter(el => el.offsetParent !== null);
+      if (!children.length) return { overflow: false, canPrev: false, canNext: false, canLeft: false, canRight: false };
+      const br = bar.getBoundingClientRect();
+      const first = children[0].getBoundingClientRect();
+      const last = children[children.length - 1].getBoundingClientRect();
+      const isRtl = getComputedStyle(bar).direction === 'rtl';
+      const overflow = bar.scrollWidth > bar.clientWidth + 4;
+      const leftEdge = Math.min(first.left, last.left);
+      const rightEdge = Math.max(first.right, last.right);
+      const canLeft = overflow && leftEdge < br.left - 4;
+      const canRight = overflow && rightEdge > br.right + 4;
+      return {
+        overflow,
+        isRtl,
+        canLeft,
+        canRight,
+        canPrev: isRtl ? canRight : canLeft,
+        canNext: isRtl ? canLeft : canRight
+      };
+    }
+
+    function updateState(centerActive) {
+      const hasOverflow = bar.scrollWidth > bar.clientWidth + 4;
+      if (prevBtn) prevBtn.hidden = !hasOverflow;
+      if (nextBtn) nextBtn.hidden = !hasOverflow;
+      if (centerActive && hasOverflow) {
+        const active = bar.querySelector('.active, [aria-current="page"]');
+        if (active) {
+          const br = bar.getBoundingClientRect();
+          const ar = active.getBoundingClientRect();
+          const delta = (ar.left + ar.width / 2) - (br.left + br.width / 2);
+          if (Math.abs(delta) > 8) bar.scrollLeft += delta;
+        }
+      }
+      const st = getEdges();
+      bar.classList.toggle('fade-left', st.canLeft);
+      bar.classList.toggle('fade-right', st.canRight);
+      if (prevBtn) {
+        prevBtn.hidden = !st.overflow;
+        prevBtn.setAttribute('aria-disabled', st.canPrev ? 'false' : 'true');
+      }
+      if (nextBtn) {
+        nextBtn.hidden = !st.overflow;
+        nextBtn.setAttribute('aria-disabled', st.canNext ? 'false' : 'true');
+      }
+    }
+
+    function stepBy(dir) {
+      const st = getEdges();
+      if (!st.overflow) return;
+      const screenDir = st.isRtl ? -dir : dir;
+      const amount = Math.max(180, Math.round(bar.clientWidth * 0.62)) * screenDir;
+      bar.scrollBy({ left: amount, behavior: 'smooth' });
+    }
+
+    if (prevBtn) prevBtn.addEventListener('click', () => stepBy(-1));
+    if (nextBtn) nextBtn.addEventListener('click', () => stepBy(1));
+
+    bar.addEventListener('wheel', (e) => {
+      const st = getEdges();
+      if (!st.overflow) return;
+      const dy = e.deltaY;
+      const dx = e.deltaX;
+      if (Math.abs(dy) <= Math.abs(dx) || dy === 0) return;
+      const wantNext = dy > 0;
+      if ((wantNext && st.canNext) || (!wantNext && st.canPrev)) {
+        e.preventDefault();
+        const screenDelta = (st.isRtl ? -1 : 1) * dy;
+        bar.scrollLeft += screenDelta;
+        updateState(false);
+      }
+    }, { passive: false });
+
+    let isDown = false, startX = 0, startScroll = 0, moved = false;
+    bar.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      if (bar.scrollWidth <= bar.clientWidth + 3) return;
+      isDown = true;
+      moved = false;
+      startX = e.clientX;
+      startScroll = bar.scrollLeft;
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!isDown) return;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 6) {
+        moved = true;
+        bar.classList.add('is-dragging');
+      }
+      if (moved) {
+        bar.scrollLeft = startScroll - dx;
+        updateState(false);
+      }
+    });
+    window.addEventListener('pointerup', () => {
+      if (!isDown) return;
+      isDown = false;
+      bar.classList.remove('is-dragging');
+      if (moved) setTimeout(() => { moved = false; }, 60);
+    });
+    bar.addEventListener('click', (e) => {
+      if (moved) {
+        e.preventDefault();
+        e.stopPropagation();
+        moved = false;
+      }
+    }, true);
+
+    bar.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const pills = Array.from(bar.querySelectorAll('a, button'));
+      const idx = pills.indexOf(document.activeElement);
+      if (idx < 0) return;
+      const isRtl = getComputedStyle(bar).direction === 'rtl';
+      const step = (e.key === 'ArrowRight') ? (isRtl ? -1 : 1) : (isRtl ? 1 : -1);
+      const next = pills[idx + step];
+      if (next) {
+        e.preventDefault();
+        next.focus();
+      }
+    });
+
+    bar.addEventListener('scroll', () => updateState(false), { passive: true });
+    updaters.push(updateState);
+  });
+
+  window.refreshAllTabStrips = function (centerActive) {
+    updaters.forEach(fn => fn(Boolean(centerActive)));
+  };
+  window.addEventListener('resize', () => window.refreshAllTabStrips(false));
+  window.addEventListener('load', () => window.refreshAllTabStrips(true));
+})();
+
+(function initPrefs() {
+  const sp = new URLSearchParams(window.location.search);
+  const wp = _readWinPrefs();
+  let lsLang = null, lsTheme = null;
+  try {
+    lsLang = localStorage.getItem('dc-lang') || localStorage.getItem('dc-lib-lang');
+    lsTheme = localStorage.getItem('dc-theme') || localStorage.getItem('dc-lib-theme') || localStorage.getItem('dc-ar-theme');
+  } catch (e) {}
+  const defLang = document.documentElement.getAttribute('lang') === 'ar' ? 'ar' : 'en';
+  const sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const attrTheme = document.documentElement.getAttribute('data-theme');
+  const defTheme = attrTheme ? (attrTheme === 'dark' ? 'dark' : 'light') : (sysDark ? 'dark' : 'light');
+  const lang = sp.get('lang') || wp.lang || lsLang || defLang;
+  const theme = sp.get('theme') || wp.theme || lsTheme || defTheme;
+  document.documentElement.setAttribute('data-theme', theme);
+  applyLang(lang);
+  _savePrefs(lang, theme);
+  document.querySelectorAll('[data-swatch-bg]').forEach(el => {
+    el.style.background = el.getAttribute('data-swatch-bg');
+  });
+  if (typeof window.refreshAllTabStrips === 'function') window.refreshAllTabStrips(true);
+})();
+
+function rescaleIframes() {
+  document.querySelectorAll('.live-frame-wrap').forEach(wrap => {
+    const iframe = wrap.querySelector('iframe');
+    if (iframe && wrap.clientWidth > 0) {
+      iframe.style.transform = `scale(${wrap.clientWidth / 1200})`;
+    }
+  });
+}
+window.rescaleIframes = rescaleIframes;
+window.addEventListener('resize', rescaleIframes);
+window.addEventListener('load', rescaleIframes);
+
+const demoModal = document.getElementById('demoModal');
+const demoFrame = document.getElementById('demoFrame');
+const demoTitle = document.getElementById('demoTitle');
+const demoOpenTab = document.getElementById('demoOpenTab');
+function openFullDemo(url, titleAr, titleEn) {
+  if (!demoModal) return;
+  const lang = isArLang() ? 'ar' : 'en';
+  const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  const sep = url.includes('?') ? '&' : '?';
+  const fullUrl = `${url}${sep}lang=${lang}&theme=${theme}`;
+  const tAr = titleAr || titleEn || '';
+  const tEn = titleEn || titleAr || '';
+  demoTitle.setAttribute('data-ar', tAr);
+  demoTitle.setAttribute('data-en', tEn);
+  demoTitle.textContent = isArLang() ? tAr : tEn;
+  demoFrame.src = fullUrl;
+  demoOpenTab.href = fullUrl;
+  if (demoModal.showModal) demoModal.showModal(); else demoModal.setAttribute('open', '');
+}
+function closeFullDemo() {
+  if (!demoModal) return;
+  if (demoModal.close) demoModal.close(); else demoModal.removeAttribute('open');
+}
+if (demoModal) {
+  demoModal.addEventListener('close', () => { demoFrame.src = 'about:blank'; });
+  demoModal.addEventListener('click', (e) => { if (e.target === demoModal) closeFullDemo(); });
+}
+"""
+
+
+def bi(ar: str, en: str, tag: str = "span", cls: str = "", extra: str = "", default_lang: str = "ar") -> str:
+    """Bilingual element with data-ar and data-en attributes."""
+    c = f' class="{cls}"' if cls else ""
+    x = f" {extra}" if extra else ""
+    initial = ar if default_lang == "ar" else en
+    return (f'<{tag}{c}{x} data-ar="{html.escape(ar)}" data-en="{html.escape(en)}">'
+            f"{html.escape(initial)}</{tag}>")
+
+
+def render_tab_strip(pills_html: str, nav_cls: str, aria_en: str, aria_ar: str, shell_cls: str = "", default_lang: str = "en") -> str:
+    prev_icon = inline_svg("chevron-left", 16)
+    next_icon = inline_svg("chevron-right", 16)
+    aria_cur = aria_ar if default_lang == "ar" else aria_en
+    prev_lbl = "تمرير التبويبات للخلف" if default_lang == "ar" else "Scroll tabs backward"
+    next_lbl = "تمرير التبويبات للأمام" if default_lang == "ar" else "Scroll tabs forward"
+    s_cls = f"tab-strip-shell {shell_cls}".strip()
+    return f"""<div class="{s_cls}" data-tab-shell>
+        <button type="button" class="tab-step" data-tab-step="-1" hidden aria-label="{prev_lbl}" data-ar-label="تمرير التبويبات للخلف" data-en-label="Scroll tabs backward">{prev_icon}</button>
+        <nav class="{nav_cls}" data-tab-bar aria-label="{html.escape(aria_cur)}" data-ar-label="{html.escape(aria_ar)}" data-en-label="{html.escape(aria_en)}">
+          {pills_html}
+        </nav>
+        <button type="button" class="tab-step" data-tab-step="1" hidden aria-label="{next_lbl}" data-ar-label="تمرير التبويبات للأمام" data-en-label="Scroll tabs forward">{next_icon}</button>
+      </div>"""
+
+
+def render_global_nav(active_slug: str, root_prefix: str = "", default_lang: str = "en") -> str:
+    links = []
+    for c in CATEGORIES:
+        cls = "cat-pill active" if c["slug"] == active_slug else "cat-pill"
+        txt = c["ar"] if default_lang == "ar" else c["en"]
+        href = f"{root_prefix}{c['slug']}.html"
+        links.append(
+            f'<a class="{cls}" href="{href}" data-ar="{html.escape(c["ar"])}" data-en="{html.escape(c["en"])}">{html.escape(txt)}</a>'
+        )
+    links.append('<span class="nav-sep" aria-hidden="true"></span>')
+    extra_sections = [
+        ("generator", f"{root_prefix}generator.html", "المولّد", "Generator"),
+        ("arabic", "index.html" if active_slug == "arabic" and root_prefix == "../" else f"{root_prefix}arabic/index.html", "نماذج عربية أولاً", "Arabic-first demos"),
+        ("library", "index.html" if active_slug == "library" and root_prefix == "../" else f"{root_prefix}library/index.html", "مكتبة الأنماط", "Pattern library"),
+        ("intelligence", "index.html" if active_slug == "intelligence" and root_prefix == "../" else f"{root_prefix}intelligence/index.html", "ذكاء التصميم", "Design intelligence"),
+    ]
+    for slug, href, ar, en in extra_sections:
+        cls = "cat-pill active" if active_slug == slug else "cat-pill"
+        txt = ar if default_lang == "ar" else en
+        aria = ' aria-current="page"' if active_slug == slug and href == "index.html" else ""
+        links.append(f'<a class="{cls}" href="{href}"{aria} data-ar="{html.escape(ar)}" data-en="{html.escape(en)}">{html.escape(txt)}</a>')
+    return render_tab_strip("\n          ".join(links), "cat-bar", "Design categories", "أقسام المعرض", default_lang=default_lang)
+
+
+def render_sub_nav(sub_tabs: list[tuple[str, str, str]], active_href: str, aria_en: str, aria_ar: str, default_lang: str = "ar") -> str:
+    """Render a scrollable secondary tab strip for multi-page sections (`library/`, `intelligence/`, `arabic/`)."""
+    pills = []
+    for href, ar, en in sub_tabs:
+        is_act = href == active_href
+        cls = "sub-pill active" if is_act else "sub-pill"
+        aria = ' aria-current="page"' if is_act else ""
+        txt = ar if default_lang == "ar" else en
+        pills.append(f'<a class="{cls}" href="{html.escape(href)}"{aria} data-ar="{html.escape(ar)}" data-en="{html.escape(en)}">{html.escape(txt)}</a>')
+    return render_tab_strip("\n          ".join(pills), "sub-bar", aria_en, aria_ar, shell_cls="sub-strip-shell", default_lang=default_lang)
+
+
+def render_stat_chips(chips: list[tuple[str, str, str, str | None]], default_lang: str = "ar") -> str:
+    """Render `.stat-chip` items: (label_ar, label_en, val_en, val_ar_optional)."""
+    out = []
+    for label_ar, label_en, val_en, val_ar in chips:
+        lbl = bi(label_ar, label_en, default_lang=default_lang)
+        if val_ar and val_ar != val_en:
+            v_init = val_ar if default_lang == "ar" else val_en
+            val = f'<strong data-ar="{html.escape(val_ar)}" data-en="{html.escape(val_en)}">{html.escape(v_init)}</strong>'
+        else:
+            val = f"<strong>{html.escape(val_en)}</strong>"
+        out.append(f'<div class="stat-chip">{lbl}{val}</div>')
+    return "\n        ".join(out)
+
+
+def render_shell(
+    *,
+    title_ar: str,
+    title_en: str,
+    desc_ar: str,
+    desc_en: str,
+    active_slug: str,
+    body_html: str,
+    root_prefix: str = "",
+    default_lang: str = "en",
+    eyebrow_ar: str = "مهارة هندسة التصميم · 35 نظاماً · 100 موقع مرجعي",
+    eyebrow_en: str = "DESIGN ENGINEERING SKILL · 35 SYSTEMS · 100 REFERENCE SITES",
+    hero_h1_html: str = "",
+    hero_cta_html: str = "",
+    stats_html: str = "",
+    sub_nav_html: str = "",
+    extra_fonts: str = "",
+    extra_css: str = "",
+    extra_js: str = "",
+    include_modal: bool = False,
+    foot_ar: str = "design-craft — مهارة هندسة التصميم الأصلي · رخصة MIT.",
+    foot_en: str = "design-craft — UI/UX design engineering skill · MIT License.",
+    sys_count: int = 35,
+) -> str:
+    is_ar = default_lang == "ar"
+    dir_attr = "rtl" if is_ar else "ltr"
+    lang_btn_txt = "English" if is_ar else "العربية"
+    title_init = f"{title_ar} — هندسة التصميم" if is_ar else f"{title_en} — Design Craft"
+    brand_init = "هندسة التصميم" if is_ar else "Design Craft"
+    sub_ar = f"{sys_count} نظاماً · 100 موقع · مفتوح المصدر"
+    sub_en = f"{sys_count} SYSTEMS · 100 SITES · OPEN SOURCE"
+    sub_init = sub_ar if is_ar else sub_en
+    gen_init = "المولّد" if is_ar else "Generator"
+    eyebrow_init = eyebrow_ar if is_ar else eyebrow_en
+    desc_init = desc_ar if is_ar else desc_en
+    foot_init = foot_ar if is_ar else foot_en
+    theme_lbl = "تبديل الثيم" if is_ar else "Toggle theme"
+
+    h1_inner = hero_h1_html or bi(title_ar, title_en, default_lang=default_lang)
+
+    modal_block = ""
+    if include_modal:
+        m_title = "معاينة التصميم متعدد الصفحات" if is_ar else "Live Multi-Page Design"
+        m_open = "فتح بملء الشاشة" if is_ar else "Open Full Tab"
+        m_close = "إغلاق" if is_ar else "Close"
+        modal_block = f"""
+  <dialog class="demo-modal" id="demoModal" aria-labelledby="demoTitle">
+    <div class="demo-modal-bar">
+      <strong id="demoTitle" style="font-size:14px;font-weight:600" data-ar="معاينة التصميم متعدد الصفحات" data-en="Live Multi-Page Design">{m_title}</strong>
+      <div style="display:flex;gap:8px">
+        <a class="btn btn-primary" id="demoOpenTab" href="#" target="_blank" rel="noopener" data-ar="فتح بملء الشاشة" data-en="Open Full Tab">{m_open}</a>
+        <button type="button" class="btn" autofocus onclick="closeFullDemo()" data-ar="إغلاق" data-en="Close">{m_close}</button>
+      </div>
+    </div>
+    <iframe class="demo-modal-frame" id="demoFrame" src="about:blank" title="Full screen live design"></iframe>
+  </dialog>"""
+
+    return f"""<!DOCTYPE html>
+<html lang="{default_lang}" dir="{dir_attr}" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-ar="{html.escape(title_ar)} — هندسة التصميم" data-en="{html.escape(title_en)} — Design Craft">{html.escape(title_init)}</title>
+  <script>{PREPAINT_JS}</script>
+{HUB_FONT_LINKS}{extra_fonts}  <style>{SHELL_CSS}{extra_css}</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="{root_prefix}index.html">
+        <span class="brand-mark">DC</span>
+        <span data-ar="هندسة التصميم" data-en="Design Craft">{brand_init}</span>
+        <span class="brand-sub" data-ar="{html.escape(sub_ar)}" data-en="{html.escape(sub_en)}">{html.escape(sub_init)}</span>
+      </a>
+      <div class="controls">
+        <button type="button" class="btn btn-ghost" onclick="toggleLang()" data-ar="English" data-en="العربية">{lang_btn_txt}</button>
+        <button type="button" class="btn icon-btn" onclick="toggleTheme()" aria-label="{theme_lbl}" data-ar-label="تبديل الثيم" data-en-label="Toggle theme">{SVG_SUN}{SVG_MOON}</button>
+        <a class="btn btn-primary" href="{root_prefix}generator.html" data-ar="المولّد" data-en="Generator">{gen_init}</a>
+      </div>
+    </div>
+    <div class="wrap">
+      {render_global_nav(active_slug, root_prefix=root_prefix, default_lang=default_lang)}
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <div class="eyebrow"><span class="eyebrow-dot"></span><span data-ar="{html.escape(eyebrow_ar)}" data-en="{html.escape(eyebrow_en)}">{html.escape(eyebrow_init)}</span></div>
+        <h1>{h1_inner}</h1>
+        <p data-ar="{html.escape(desc_ar)}" data-en="{html.escape(desc_en)}">{html.escape(desc_init)}</p>
+        {hero_cta_html}
+      </div>
+      <div class="stat-strip">
+        {stats_html}
+      </div>
+    </section>
+    {sub_nav_html}
+    <div class="content-body">
+{body_html}
+    </div>
+  </main>
+{modal_block}
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="wrap foot">
+    <span data-ar="{html.escape(foot_ar)}" data-en="{html.escape(foot_en)}">{html.escape(foot_init)}</span>
+    <span class="mono" data-ar="النسخة المفتوحة · MIT" data-en="design-craft · MIT">{"النسخة المفتوحة · MIT" if is_ar else "design-craft · MIT"}</span>
+  </footer>
+  <script>{SHELL_JS}{extra_js}</script>
+</body>
+</html>
+"""
