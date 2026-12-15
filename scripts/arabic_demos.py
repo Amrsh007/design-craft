@@ -24,6 +24,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPT_DIR))
 from font_links import font_link_tags  # noqa: E402
 from icons import inline_svg  # noqa: E402
+from showcase_shell import bi, render_shell, render_stat_chips, render_sub_nav  # noqa: E402
 
 OUT_DIR = SCRIPT_DIR.parent / "showcase" / "arabic"
 
@@ -118,6 +119,15 @@ bdi { unicode-bidi: isolate; }
 a { color: var(--accent-text); text-underline-offset: 3px; }
 :focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: var(--r-sm); }
 .wrap { max-width: 1180px; margin-inline: auto; padding-inline: 24px; }
+.dc-hud { background: var(--surface-2); border-block-end: 1px solid var(--line); font-size: 13px; }
+.dc-hud-inner { display: flex; align-items: center; gap: 10px; min-height: 46px; }
+.dc-hud-brand { display: inline-flex; align-items: center; gap: 7px; text-decoration: none; color: var(--ink); font-weight: 700; min-height: 44px; flex: none; }
+.dc-hud-mark { display: grid; place-items: center; inline-size: 24px; block-size: 24px; border-radius: 6px; background: var(--ink); color: var(--surface); font-size: 10.5px; font-weight: 700; }
+.dc-hud-tabs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: thin; flex: 1 1 auto; min-inline-size: 0; }
+.dc-hud-pill { flex: none; white-space: nowrap; display: inline-flex; align-items: center; min-height: 44px; padding-inline: 11px; border-radius: 8px; color: var(--muted); text-decoration: none; font-weight: 600; }
+.dc-hud-pill[aria-current="page"] { color: var(--accent-text); background: var(--accent-soft); }
+body.embed-mode { overflow: hidden; }
+body.embed-mode .dc-hud { display: none; }
 .topbar { position: sticky; inset-block-start: 0; z-index: 5; background: var(--surface);
   border-block-end: 1px solid var(--line); }
 .topbar-inner { display: flex; align-items: center; gap: 16px; min-height: 64px; }
@@ -155,18 +165,49 @@ a { color: var(--accent-text); text-underline-offset: 3px; }
 THEME_JS = """
 (function () {
   var root = document.documentElement;
+  var sp = new URLSearchParams(location.search);
+  if (sp.get('embed') === '1') document.body.classList.add('embed-mode');
+  var wp = {};
+  try { if (window.name && window.name.indexOf('DC_PREFS:') === 0) wp = JSON.parse(window.name.slice(9)); } catch (e) {}
   var saved = null;
-  try { saved = localStorage.getItem('dc-ar-theme'); } catch (e) {}
-  var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-  if (dark) root.setAttribute('data-theme', 'dark');
+  try { saved = sp.get('theme') || wp.theme || localStorage.getItem('dc-theme') || localStorage.getItem('dc-ar-theme'); } catch (e) {}
+  var dark = saved ? saved === 'dark' : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  if (dark) root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
+  function syncLinks(theme) {
+    document.querySelectorAll('a[href$=".html"], a[href*=".html?"]').forEach(function (a) {
+      var raw = a.getAttribute('href');
+      if (!raw || raw.indexOf('http') === 0) return;
+      var pq = raw.split('?');
+      var q = new URLSearchParams(pq[1] || '');
+      q.set('theme', theme);
+      a.setAttribute('href', pq[0] + '?' + q.toString());
+    });
+  }
+  syncLinks(dark ? 'dark' : 'light');
   window.toggleTheme = function () {
     var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     if (next === 'dark') root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
-    try { localStorage.setItem('dc-ar-theme', next); } catch (e) {}
+    try { localStorage.setItem('dc-theme', next); localStorage.setItem('dc-ar-theme', next); } catch (e) {}
+    try { window.name = 'DC_PREFS:' + JSON.stringify({ lang: wp.lang || 'ar', theme: next }); } catch (e) {}
+    syncLinks(next);
   };
+  document.querySelectorAll('.dc-hud-tabs').forEach(function (bar) {
+    var active = bar.querySelector('[aria-current="page"]');
+    if (active && bar.scrollWidth > bar.clientWidth + 2) {
+      var br = bar.getBoundingClientRect(), ar = active.getBoundingClientRect();
+      bar.scrollLeft += (ar.left + ar.width / 2) - (br.left + br.width / 2);
+    }
+    bar.addEventListener('wheel', function (e) {
+      if (bar.scrollWidth > bar.clientWidth + 2 && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        e.preventDefault();
+        bar.scrollLeft += -e.deltaY;
+      }
+    }, { passive: false });
+  });
   document.querySelectorAll('[data-hijri]').forEach(function (el) {
     try {
-      el.textContent = new Intl.DateTimeFormat(el.getAttribute('data-hijri'), { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
+      var s = new Intl.DateTimeFormat(el.getAttribute('data-hijri'), { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
+      el.textContent = /هـ/.test(s) ? s : (s + ' هـ');
     } catch (e) {}
   });
   document.querySelectorAll('[data-greg]').forEach(function (el) {
@@ -178,9 +219,23 @@ THEME_JS = """
 """
 
 
-def page(key: str, title: str, brand: str, brand_icon: str, css: str, body: str, js: str = "") -> str:
+ARABIC_DEMO_LINKS = [
+    ("index.html", "كل النماذج العربية"),
+    ("saas-dashboard.html", "لوحة الاشتراكات"),
+    ("gov-service.html", "تجديد الهوية"),
+    ("store.html", "متجر الضيافة"),
+    ("prayer-adhkar.html", "مواقيت الصلاة"),
+]
+
+
+def page(key: str, title: str, brand: str, brand_icon: str, css: str, body: str, js: str = "", self_href: str = "") -> str:
     t = TOKENS[key]
     stacks = [t["font_ui"], t["font_display"]] + ([t["font_quote"]] if "font_quote" in t else [])
+    cur_attr = ' aria-current="page"'
+    hud_pills = "".join(
+        f'<a class="dc-hud-pill" href="{href}"{cur_attr if href == self_href else ""}>{label}</a>'
+        for href, label in ARABIC_DEMO_LINKS
+    )
     return f"""<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -192,6 +247,12 @@ def page(key: str, title: str, brand: str, brand_icon: str, css: str, body: str,
   </style>
 </head>
 <body>
+  <div class="dc-hud">
+    <div class="wrap dc-hud-inner">
+      <a class="dc-hud-brand" href="../index.html"><span class="dc-hud-mark" lang="en">DC</span><span>المعرض الرئيسي</span></a>
+      <nav class="dc-hud-tabs" aria-label="النماذج العربية">{hud_pills}</nav>
+    </div>
+  </div>
   <header class="topbar">
     <div class="wrap topbar-inner">
       <a class="brand" href="index.html"><span class="brand-mark">{ic(brand_icon, 20)}</span>{html.escape(brand)}</a>
@@ -357,7 +418,7 @@ td.num, th.num { text-align: end; }
     </main>
   </div>
 """
-    return page("saas", "لوحة تحكم الاشتراكات", "مِرصاد", "chart-column", css, body)
+    return page("saas", "لوحة تحكم الاشتراكات", "مِرصاد", "chart-column", css, body, self_href="saas-dashboard.html")
 
 
 # ---------------------------------------------------------------------------------------------
@@ -416,7 +477,7 @@ form .card + .card { margin-block-start: 16px; }
         <h1>تجديد الهوية الوطنية</h1>
         <p class="muted">تستغرق الخدمة نحو 5 دقائق، ويصلك إشعار عند جاهزية الهوية للاستلام.</p>
       </div>
-      <p class="date-box"><strong data-greg="ar-SA-u-ca-gregory-nu-latn">الأحد 14 ديسمبر 2026 م</strong><br><span data-hijri="ar-SA-u-ca-islamic-umalqura-nu-latn">التاريخ الهجري</span> هـ</p>
+      <p class="date-box"><strong data-greg="ar-SA-u-ca-gregory-nu-latn">الأحد 14 ديسمبر 2026 م</strong><br><span data-hijri="ar-SA-u-ca-islamic-umalqura-nu-latn">التاريخ الهجري هـ</span></p>
     </section>
 
     <ol class="steps" aria-label="مراحل الطلب">
@@ -487,7 +548,7 @@ form .card + .card { margin-block-start: 16px; }
     </div>
   </main>
 """
-    return page("gov", "تجديد الهوية الوطنية", "بوابة الخدمات", "landmark", css, body)
+    return page("gov", "تجديد الهوية الوطنية", "بوابة الخدمات", "landmark", css, body, self_href="gov-service.html")
 
 
 # ---------------------------------------------------------------------------------------------
@@ -584,7 +645,7 @@ def store() -> str:
     </aside>
   </div>
 """
-    return page("store", "متجر أدوات الضيافة", "دكّان", "store", css, body)
+    return page("store", "متجر أدوات الضيافة", "دكّان", "store", css, body, self_href="store.html")
 
 
 # ---------------------------------------------------------------------------------------------
@@ -641,7 +702,7 @@ def prayer_adhkar() -> str:
       <div class="app-head">
         <div>
           <h1 style="font-size:20px">الرياض</h1>
-          <p class="muted"><span data-hijri="ar-SA-u-ca-islamic-umalqura">التاريخ الهجري</span> هـ</p>
+          <p class="muted"><span data-hijri="ar-SA-u-ca-islamic-umalqura">التاريخ الهجري هـ</span></p>
         </div>
         <button type="button" class="btn icon-btn" style="margin-inline-start:auto" aria-label="اتجاه القبلة">{ic("compass", 20)}</button>
       </div>
@@ -683,68 +744,163 @@ def prayer_adhkar() -> str:
   });
 })();
 """
-    return page("prayer", "مواقيت الصلاة والأذكار", "سكينة", "moon", css, body, js)
+    return page("prayer", "مواقيت الصلاة والأذكار", "سكينة", "moon", css, body, js, self_href="prayer-adhkar.html")
 
 
 # ---------------------------------------------------------------------------------------------
 # Index
 # ---------------------------------------------------------------------------------------------
 DEMOS = [
-    ("saas-dashboard.html", "chart-column", "لوحة تحكم اشتراكات", "مؤشرات بالأرقام الجدولية، رسم بياني يسير مع اتجاه القراءة، جدول بأرقام فواتير معزولة بـ bdi، وحالة فارغة مفيدة.", "IBM Plex Sans Arabic"),
-    ("gov-service.html", "landmark", "خدمة حكومية: تجديد الهوية", "خطوات معكوسة الاتجاه، حقول جوال وبريد من اليسار لليمين داخل نموذج عربي، رسالة خطأ تشرح الحل، وتاريخ هجري وميلادي.", "Noto Kufi Arabic + Noto Sans Arabic"),
-    ("store.html", "store", "متجر أدوات الضيافة", "أسعار مع العملة والخصم، نجمة نصفية معكوسة، أيقونة سلة وشاحنة معكوستان، وأسماء منتجات طويلة تُقص بأمان.", "Readex Pro"),
-    ("prayer-adhkar.html", "moon", "مواقيت الصلاة والأذكار", "تطبيق جوال بالأرقام الهندية، ذكر مشكول بخط أميري، عدّاد تسبيح، وتاريخ هجري يُحسب من المتصفح.", "Almarai + Amiri"),
+    (
+        "saas",
+        "saas-dashboard.html",
+        "chart-column",
+        "لوحة تحكم اشتراكات (مِرصاد)",
+        "Subscriptions SaaS Dashboard (Mirsad)",
+        "مؤشرات بالأرقام الجدولية، رسم بياني يسير مع اتجاه القراءة، جدول بأرقام فواتير معزولة بـ bdi، وحالة فارغة مفيدة.",
+        "Tabular KPIs, RTL reading-order chart, invoice table with isolated <bdi> IDs, and an actionable empty state.",
+        "IBM Plex Sans Arabic · Western Digits",
+    ),
+    (
+        "gov",
+        "gov-service.html",
+        "landmark",
+        "خدمة حكومية: تجديد الهوية",
+        "E-Government: National ID Renewal",
+        "خطوات معكوسة الاتجاه، حقول جوال وبريد من اليسار لليمين داخل نموذج عربي، رسالة خطأ تشرح الحل، وتاريخ هجري وميلادي.",
+        "Mirrored stepper, LTR phone and email inputs inside an Arabic form, constructive validation error, and Hijri + Gregorian dates.",
+        "Noto Kufi Arabic + Noto Sans Arabic",
+    ),
+    (
+        "store",
+        "store.html",
+        "store",
+        "متجر أدوات الضيافة (دكّان)",
+        "Hospitality Store (Dukkan)",
+        "أسعار مع العملة والخصم، نجمة نصفية معكوسة، أيقونة سلة وشاحنة معكوستان، وأسماء منتجات طويلة تُقص بأمان.",
+        "Prices with currency and discount, RTL-mirrored half-star, cart and delivery truck icons, and safe long-name clamping.",
+        "Readex Pro · Western Digits",
+    ),
+    (
+        "prayer",
+        "prayer-adhkar.html",
+        "moon",
+        "مواقيت الصلاة والأذكار (سكينة)",
+        "Prayer Times & Adhkar App (Sakina)",
+        "تطبيق جوال بالأرقام الهندية، ذكر مشكول بخط أميري، عدّاد تسبيح، وتاريخ هجري يُحسب من المتصفح.",
+        "Mobile app using Arabic-Indic numerals, vocalised tashkeel adhkar in Amiri Naskh, live tasbih counter, and runtime Hijri date.",
+        "Almarai + Amiri · Arabic-Indic Digits",
+    ),
 ]
 
 
 def index_page() -> str:
+    import json as _json
+
     css = """
-.hero { padding-block: 36px 20px; max-inline-size: 720px; }
-.hero p { margin-block-start: 8px; color: var(--muted); }
-.demos { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; padding-block-end: 24px; }
-.demo { display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: var(--ink); }
-.demo .mark { display: grid; place-items: center; inline-size: 44px; block-size: 44px; border-radius: 12px; background: var(--accent-soft); color: var(--accent-text); }
-.demo p { color: var(--muted); font-size: 15px; }
-.demo .font { font-size: 13px; color: var(--muted); margin-block-start: auto; }
-.demo .go { display: inline-flex; align-items: center; gap: 6px; color: var(--accent-text); font-weight: 600; min-height: 44px; }
-.rules { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px 24px; list-style: none; padding: 0; margin: 0; }
+.rules-card { margin-block-start: 28px; display: grid; gap: 14px; }
+.rules-card h2 { font-size: 17px; }
+.rules { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px 24px; list-style: none; padding: 0; margin: 0; font-size: 14px; color: var(--muted); }
 .rules li { display: flex; gap: 8px; align-items: flex-start; }
-@media (hover: hover) and (pointer: fine) { a.demo:hover { border-color: var(--accent); } }
+.rules .icon { color: var(--accent-text); margin-block-start: 3px; }
 """
-    cards = "".join(
-        f"""
-      <a class="card demo" href="{href}">
-        <span class="mark">{ic(icon, 22)}</span>
-        <h2>{title}</h2>
-        <p>{desc}</p>
-        <span class="font" lang="en">{font}</span>
-        <span class="go">افتح النموذج{ic("arrow-right", 18)}</span>
-      </a>"""
-        for href, icon, title, desc, font in DEMOS
+    cards = []
+    for key, href, _icon, title_ar, title_en, desc_ar, desc_en, font_spec in DEMOS:
+        tk = TOKENS[key]["light"]
+        swatches = []
+        for col_key in ("bg", "surface", "ink", "accent"):
+            val = tk[col_key]
+            sw_call = html.escape(
+                f"copyText({_json.dumps(val)}, {_json.dumps('تم نسخ اللون ' + val, ensure_ascii=False)}, {_json.dumps('Copied ' + val)})",
+                quote=True,
+            )
+            swatches.append(
+                f'<button type="button" class="swatch" onclick="{sw_call}"><i data-swatch-bg="{html.escape(val)}"></i><bdi dir="ltr">{html.escape(val)}</bdi></button>'
+            )
+        open_call = html.escape(
+            f"openFullDemo({_json.dumps(href)}, {_json.dumps(title_ar, ensure_ascii=False)}, {_json.dumps(title_en, ensure_ascii=False)})",
+            quote=True,
+        )
+        cards.append(
+            f"""
+      <article class="sys-card">
+        <div class="live-frame-wrap" onclick="{open_call}" data-title-ar="معاينة النموذج العربي الحي" data-title-en="Preview live Arabic-first demo" title="معاينة النموذج العربي الحي">
+          <iframe src="{html.escape(href)}?embed=1" loading="lazy" tabindex="-1" title="{html.escape(title_en)}"></iframe>
+          <span class="frame-overlay-badge" data-ar="معاينة حيّة" data-en="Live Preview">معاينة حيّة</span>
+        </div>
+        <div class="sys-body">
+          <div class="sys-meta">
+            <div class="sys-head">
+              {bi(title_ar, title_en, "h3", default_lang="ar")}
+              <span class="sys-pages-tag" data-ar="فاتح + داكن" data-en="Light + Dark">فاتح + داكن</span>
+            </div>
+            {bi(desc_ar, desc_en, "p", default_lang="ar")}
+          </div>
+          <div class="eng-line" dir="ltr">{html.escape(font_spec)}</div>
+          <div class="swatches">{"".join(swatches)}</div>
+          <div class="card-actions">
+            <button type="button" class="btn btn-primary" onclick="{open_call}" data-ar="معاينة النموذج" data-en="Inspect Demo">معاينة النموذج</button>
+            <a class="btn btn-ghost" href="{html.escape(href)}" data-ar="فتح الصفحة" data-en="Open Page">فتح الصفحة</a>
+          </div>
+        </div>
+      </article>"""
+        )
+
+    rules_items = [
+        ("خصائص منطقية 100% بلا left أو right", "100% logical CSS properties, zero physical left or right"),
+        ("عزل الأرقام والرموز اللاتينية داخل النص العربي بـ <bdi>", "Bidi isolation (<bdi>) for Latin codes, IDs, phones and amounts"),
+        ("نظام أرقام واحد متسق لكل منتج (غربية أو هندية)", "One consistent numeral system per product (Western or Arabic-Indic)"),
+        ("عكس أيقونات الاتجاه فقط، دون الساعة أو علامة الصح", "Mirror directional icons only — never clocks, media or checkmarks"),
+        ("بلا تباعد أحرف ولا أحرف كبيرة على الحروف العربية المتصلة", "Zero letter-spacing or uppercase transforms on connected Arabic script"),
+        ("ارتفاع سطر مريح للعربية وحقول بريد/جوال من اليسار لليمين", "Generous Arabic line-height and explicit LTR phone/email fields"),
+    ]
+    rules_html = "".join(
+        f'<li>{ic("check", 18)}{bi(ar, en, default_lang="ar")}</li>' for ar, en in rules_items
     )
+
     body = f"""
-  <main class="wrap">
-    <section class="hero">
-      <h1>نماذج عربية أولاً</h1>
-      <p>أربعة منتجات صُممت بالعربية من البداية، لا مترجمة عن الإنجليزية. كل نموذج يطبّق قواعد <bdi>references/07-arabic-rtl.md</bdi> ويمر على فاحص <bdi>validate_ui.py</bdi> بفاتح وداكن.</p>
+    <h2 class="section-title" style="margin-block-start:0;padding-block-start:0;border-block-start:0">
+      {bi("المنتجات العربية الأربعة (مصممة بالعربية من الجذور · فاتح وداكن)", "Four Arabic-First Products (Designed Natively in RTL · Light & Dark)", default_lang="ar")}
+      <span class="count" data-ar="4 منتجات تفاعلية" data-en="4 live products">4 منتجات تفاعلية</span>
+    </h2>
+    <section class="systems-grid" aria-label="النماذج">{"".join(cards)}
     </section>
-    <section class="demos" aria-label="النماذج">{cards}
+    <section class="card rules-card">
+      {bi("ما الذي تختبره هذه النماذج آلياً في validate_ui.py", "What These Demos Verify in validate_ui.py", "h2", default_lang="ar")}
+      <ul class="rules">{rules_html}</ul>
     </section>
-    <section class="card" style="margin-block-end:24px">
-      <div class="section-head"><h2>ما الذي تختبره هذه النماذج</h2></div>
-      <ul class="rules">
-        <li>{ic("check", 18)}<span>خصائص منطقية فقط، بلا <bdi>left</bdi> و<bdi>right</bdi></span></li>
-        <li>{ic("check", 18)}<span>عزل الأرقام والرموز اللاتينية داخل النص العربي</span></li>
-        <li>{ic("check", 18)}<span>نظام أرقام واحد لكل منتج</span></li>
-        <li>{ic("check", 18)}<span>عكس أيقونات الاتجاه فقط، لا الساعة ولا علامة الصح</span></li>
-        <li>{ic("check", 18)}<span>لا تباعد أحرف ولا أحرف كبيرة على العربية</span></li>
-        <li>{ic("check", 18)}<span>ارتفاع سطر مريح للعربية وحقول لاتينية من اليسار لليمين</span></li>
-      </ul>
-    </section>
-    <p><a class="btn" href="../index.html">{ic("arrow-left", 18)}العودة إلى مكتبة الأنماط</a></p>
-  </main>
 """
-    return page("saas", "نماذج عربية أولاً", "design-craft", "languages", css, body)
+    sub_tabs = [
+        ("index.html", "نظرة عامة", "Overview"),
+        ("saas-dashboard.html", "لوحة الاشتراكات", "Subscriptions SaaS"),
+        ("gov-service.html", "تجديد الهوية", "E-Gov ID Renewal"),
+        ("store.html", "متجر الضيافة", "Hospitality Store"),
+        ("prayer-adhkar.html", "مواقيت الصلاة", "Prayer & Adhkar"),
+    ]
+    stats = render_stat_chips(
+        [
+            ("منتجات عربية أصيلة", "Native RTL Products", "4 Live Apps", "4 منتجات حيّة"),
+            ("عائلات خطوط مفتوحة", "Open Arabic Fonts", "6 OFL Families", "6 خطوط مفتوحة"),
+            ("فحص RTL الآلي", "Automated RTL Audit", "DC-013 → DC-017", None),
+        ],
+        default_lang="ar",
+    )
+    return render_shell(
+        title_ar="نماذج عربية أولاً",
+        title_en="Arabic-First Product Demos",
+        desc_ar="أربعة منتجات صُممت بالعربية من البداية، لا مترجمة عن الإنجليزية. كل نموذج يطبّق قواعد references/07-arabic-rtl.md ويمر على فاحص validate_ui.py بجميع قواعد RTL والتباين الفاتح والداكن.",
+        desc_en="Four products designed natively in Arabic from the start — never translated over an English layout. Each applies references/07-arabic-rtl.md and passes every RTL and light/dark contrast check in validate_ui.py.",
+        active_slug="arabic",
+        body_html=body,
+        root_prefix="../",
+        default_lang="ar",
+        eyebrow_ar="هندسة الواجهات العربية · RTL من الجذور · 4 منتجات",
+        eyebrow_en="ARABIC RTL ENGINEERING · NATIVE ARABIC-FIRST PRODUCTS",
+        stats_html=stats,
+        sub_nav_html=render_sub_nav(sub_tabs, "index.html", "Arabic-first demos", "النماذج العربية", default_lang="ar"),
+        extra_css=css,
+        include_modal=True,
+    )
 
 
 def generate_all() -> int:
@@ -757,7 +913,7 @@ def generate_all() -> int:
         "prayer-adhkar.html": prayer_adhkar(),
     }
     for name, content in pages.items():
-        (OUT_DIR / name).write_text(content, encoding="utf-8")
+        (OUT_DIR / name).write_text(content, encoding="utf-8", newline="\n")
     return len(pages) - 1
 
 

@@ -106,8 +106,9 @@ def _base_css(sys_obj: dict) -> str:
     body.embed-mode .demo-bar {{ display: none; }}
     .demo-brand {{ display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 13px; }}
     .demo-dot {{ width: 10px; height: 10px; border-radius: 999px; background: var(--accent); flex-shrink: 0; }}
-    .page-tabs {{ display: flex; flex-wrap: wrap; gap: 6px; }}
+    .page-tabs {{ display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto; max-inline-size: 100%; scrollbar-width: thin; padding-block: 2px; }}
     .page-tab {{
+      flex: none; white-space: nowrap;
       min-height: 44px; padding: 0 13px; border-radius: 999px;
       border: 1px solid var(--line); background: transparent; color: var(--muted);
       font: 600 12px/1 var(--font-body); cursor: pointer;
@@ -179,8 +180,9 @@ def _base_css(sys_obj: dict) -> str:
     .field {{
       width: 100%; min-height: 44px; padding: 10px 14px;
       border-radius: var(--r-inner); border: 1px solid var(--line);
-      background: var(--bg); color: var(--ink); font: 500 14px/1.4 var(--font-body);
+      background: var(--bg); color: var(--ink); font: 500 16px/1.4 var(--font-body);
     }}
+    @media (min-width: 768px) {{ .field {{ font-size: 14px; }} }}
     table.dc-tbl {{ width: 100%; border-collapse: collapse; font-size: 13px; }}
     table.dc-tbl th, table.dc-tbl td {{ padding: 12px 10px; border-bottom: 1px solid var(--line); text-align: start; }}
     table.dc-tbl th {{ color: var(--muted); font-size: 11px; }}
@@ -851,12 +853,30 @@ def render_demo_html(sys_obj: dict) -> str:
     }})();
     function goPage(idx) {{
       document.querySelectorAll(".page-view").forEach((el, i) => el.classList.toggle("active", i === idx));
-      document.querySelectorAll(".demo-bar .page-tab").forEach((btn, i) => btn.classList.toggle("active", i === idx));
+      document.querySelectorAll(".demo-bar .page-tab").forEach((btn, i) => {{
+        const on = i === idx;
+        btn.classList.toggle("active", on);
+        if (on) {{
+          const bar = btn.parentElement;
+          if (bar && bar.scrollWidth > bar.clientWidth + 2) {{
+            const br = bar.getBoundingClientRect(), ar = btn.getBoundingClientRect();
+            bar.scrollLeft += (ar.left + ar.width / 2) - (br.left + br.width / 2);
+          }}
+        }}
+      }});
       document.querySelectorAll(".tab-bar .tab-item").forEach((btn, i) => {{
         if (i === idx) btn.setAttribute("aria-current", "page"); else btn.removeAttribute("aria-current");
       }});
       window.scrollTo({{ top: 0, behavior: "smooth" }});
     }}
+    document.querySelectorAll(".page-tabs").forEach(bar => {{
+      bar.addEventListener("wheel", (e) => {{
+        if (bar.scrollWidth > bar.clientWidth + 2 && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {{
+          e.preventDefault();
+          bar.scrollLeft += (getComputedStyle(bar).direction === "rtl" ? -1 : 1) * e.deltaY;
+        }}
+      }}, {{ passive: false }});
+    }});
     let drawerOpener = null;
     function toggleDrawer() {{
       const d = document.getElementById("specDrawer");
@@ -923,7 +943,7 @@ def generate_all_demos(systems: list, demos_dir: Path) -> int:
     count = 0
     for sys_obj in systems:
         out_file = demos_dir / f"{sys_obj['id']}.html"
-        out_file.write_text(render_demo_html(sys_obj), encoding="utf-8")
+        out_file.write_text(render_demo_html(sys_obj), encoding="utf-8", newline="\n")
         count += 1
     return count
 

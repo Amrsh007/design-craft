@@ -43,41 +43,73 @@ DEPTH = {"measured": ("مقيس", "Measured"), "page-structure": ("بنية ال
          "registry": ("سجل فقط", "Registry only")}
 GROUPS = {"design": ("التصميم", "Design"), "ux": ("تجربة الاستخدام", "UX"), "technical": ("التقنية", "Technical"),
           "accessibility": ("إمكانية الوصول", "Accessibility")}
+GEOM_LABELS = {"sharp": ("حادة", "sharp"), "soft": ("ناعمة", "soft"), "rounded": ("مستديرة", "rounded"), "very-rounded": ("مستديرة جداً", "very-rounded")}
+DENS_LABELS = {"compact": ("مضغوطة", "compact"), "regular": ("متوسطة", "regular"), "airy": ("واسعة", "airy")}
+
+INTEL_SUB_TABS = [
+    ("index.html", "نظرة عامة", "Overview"),
+    ("directory.html", "دليل المواقع", "Site directory"),
+    ("industries.html", "القطاعات", "Industries"),
+    ("systems.html", "أنظمة التصميم", "Design systems"),
+    ("colors.html", "الألوان", "Colours"),
+    ("type.html", "الخطوط", "Typography"),
+    ("geometry.html", "الهندسة والشبكة", "Geometry & grid"),
+    ("components.html", "المكونات", "Components"),
+    ("motion.html", "الحركة", "Motion"),
+    ("galleries.html", "معارض القطاعات", "Sector galleries"),
+    ("compare.html", "المقارنة", "Compare"),
+    ("reports.html", "التقارير", "Reports"),
+]
+
+def _intel_stats() -> list[tuple[str, str, str, str | None]]:
+    sites = db.load_sites()
+    total = len(sites)
+    sectors = len({s["sector"] for s in sites})
+    measured = sum(1 for s in sites if s["analysis"]["depth"] == "measured")
+    return [
+        ("المواقع المرجعية", "Reference Sites", f"{total} · {sectors} Sectors", f"{total} موقعاً · {sectors} قطاعاً"),
+        ("أنظمة مقيسة من حزمها", "Measured Packages", f"{measured} npm locked", f"{measured} حزمة مقفلة"),
+        ("درجات الثقة", "Confidence Labels", "Zero Guessed", "بلا تخمين"),
+    ]
 
 CSS = """
-.filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-block: 8px 16px; }
-.filters label { display: grid; gap: 4px; min-inline-size: 160px; }
-.filters .field { min-inline-size: 160px; }
-.count { color: var(--muted); font-size: 14px; }
-table { border-collapse: collapse; inline-size: 100%; font-size: 14px; }
-th, td { text-align: start; padding: 10px 8px; border-block-end: 1px solid var(--line); vertical-align: top; }
-thead th { position: sticky; inset-block-start: 64px; background: var(--bg); font-size: 13px; color: var(--muted); }
-.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+.filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-block: 0 16px; }
+.filters label { display: grid; gap: 5px; min-inline-size: 165px; flex: 1 1 165px; max-inline-size: 280px; }
+.filters .field { min-inline-size: 150px; }
+.filters input[type="color"].field { padding: 4px; cursor: pointer; block-size: 44px; }
+.count { color: var(--muted); font-family: var(--font-mono); font-size: 12.5px; margin-block-end: 12px; }
+table { border-collapse: collapse; inline-size: 100%; font-size: 13.5px; }
+th, td { text-align: start; padding: 11px 12px; border-block-end: 1px solid var(--line); vertical-align: top; }
+tbody tr:last-child th, tbody tr:last-child td { border-block-end: 0; }
+thead th { background: var(--surface-2); font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-outer); background: var(--surface); }
 .sw { display: inline-block; inline-size: 22px; block-size: 22px; border-radius: 6px; border: 1px solid var(--line);
   vertical-align: middle; }
 .sw-lg { inline-size: 36px; block-size: 36px; }
 .strip { display: flex; flex-wrap: wrap; gap: 4px; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0; list-style: none; }
-.chips li { padding: 2px 10px; border-radius: 999px; background: var(--surface-2); font-size: 13px; }
-.section { display: grid; gap: 14px; margin-block: 28px; }
-.kv { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; font-size: 14px; margin: 0; }
-.kv dt { color: var(--muted); }
+.chips li { padding: 2px 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); font-size: 12.5px; }
+.section { display: grid; gap: 14px; margin-block: 26px; }
+.section:first-child { margin-block-start: 0; }
+.kv { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; font-size: 13.5px; margin: 0; }
+.kv dt { color: var(--muted); font-weight: 500; }
 .kv dd { margin: 0; }
 .bar { block-size: 10px; border-radius: 5px; background: var(--accent); min-inline-size: 2px; }
-.bars { display: grid; gap: 6px; }
-.bars div { display: grid; grid-template-columns: 7rem 1fr 3rem; gap: 10px; align-items: center; font-size: 13px; }
-.report { display: grid; gap: 10px; scroll-margin-block-start: 80px; }
-.report h2 { font-size: 18px; }
-.legend { display: grid; gap: 6px; padding: 0; margin: 0; list-style: none; }
-.conf { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: var(--surface-2);
+.bars { display: grid; gap: 8px; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius-outer); background: var(--surface); }
+.bars div { display: grid; grid-template-columns: 7.5rem 1fr 3rem; gap: 10px; align-items: center; font-size: 13px; }
+.report { display: grid; gap: 10px; scroll-margin-block-start: 120px; }
+.report h2 { font-size: 17px; }
+.report details summary { cursor: pointer; font-weight: 500; color: var(--accent-text); min-height: 44px; display: inline-flex; align-items: center; }
+.legend { display: grid; gap: 8px; padding: 16px; margin: 0; list-style: none; border: 1px solid var(--line); border-radius: var(--radius-outer); background: var(--surface); }
+.conf { font-family: var(--font-mono); font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--surface-2);
   color: var(--muted); white-space: nowrap; }
-.conf-Measured { background: var(--accent-soft); color: var(--accent-text); }
-.sample { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 18px; background: var(--s-bg);
+.conf-Measured, .conf-Verified { background: var(--accent-soft); color: var(--accent-text); }
+.sample { border: 1px solid var(--line); border-radius: var(--radius-outer); padding: 18px; background: var(--s-bg);
   color: var(--s-ink); display: grid; gap: 12px; }
 .sample .s-surface { background: var(--s-surface); border: 1px solid var(--s-line); border-radius: var(--s-r); padding: 14px; }
 .sample .s-muted { color: var(--s-muted); }
 .sample .s-btn { display: inline-flex; align-items: center; gap: 8px; min-block-size: 44px; padding-inline: 16px;
-  border: 0; border-radius: var(--s-r); background: var(--s-accent); color: var(--s-accent-ink); font: inherit; font-weight: 600; }
+  border: 0; border-radius: var(--s-r); background: var(--s-accent); color: var(--s-accent-ink); font: inherit; font-weight: 600; cursor: pointer; }
 .sample .s-chip { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px;
   background: var(--s-soft); color: var(--s-accent-text); font-size: 13px; font-weight: 600; }
 .sample .s-ok { color: var(--s-success); } .sample .s-bad { color: var(--s-danger); } .sample .s-warn { color: var(--s-warn); }
@@ -89,6 +121,9 @@ thead th { position: sticky; inset-block-start: 64px; background: var(--bg); fon
 .note { font-size: 13px; color: var(--muted); }
 .curve { inline-size: 64px; block-size: 64px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); }
 .curve path { fill: none; stroke: var(--accent-text); stroke-width: 2; }
+@media (hover: hover) and (pointer: fine) {
+  tbody tr[data-item]:hover { background: color-mix(in srgb, var(--surface-2) 60%, transparent); }
+}
 """
 
 FILTER_JS = """
@@ -168,8 +203,30 @@ def report_link(s: dict) -> str:
 
 
 def build(name: str, title: tuple, lead: tuple, body: str, back: bool = True, js: str = "") -> str:
-    return page(title[0], title[1], lead[0], lead[1], body, CSS, FILTER_JS + js, back=back, brand=BRAND,
-                back_label=("ذكاء التصميم", "Design intelligence"), foot=FOOT, suffix="design-craft intelligence")
+    sites = db.load_sites()
+    total, sectors = len(sites), len({s["sector"] for s in sites})
+    return page(
+        title[0],
+        title[1],
+        lead[0],
+        lead[1],
+        body,
+        CSS,
+        FILTER_JS + js,
+        back=back,
+        brand=BRAND,
+        back_label=("ذكاء التصميم", "Design intelligence"),
+        foot=FOOT,
+        suffix="design-craft intelligence",
+        active_slug="intelligence",
+        sub_tabs=INTEL_SUB_TABS,
+        active_sub=f"{name}.html",
+        stats_chips=_intel_stats(),
+        eyebrow=(
+            f"ذكاء التصميم · {total} موقعاً مرجعياً في {sectors} قطاعاً",
+            f"DESIGN INTELLIGENCE · {total} MEASURED SITES IN {sectors} SECTORS",
+        ),
+    )
 
 
 # --- pages ------------------------------------------------------------------------------------
@@ -197,15 +254,15 @@ SECTIONS = [
 def index_page(records: list[dict]) -> str:
     depth = Counter(r["site"]["analysis"]["depth"] for r in records)
     icons = load_manifest()["count"]
-    n = {"sites": len(records), "sectors": len({r["site"]["sector"] for r in records}), "measured": depth["measured"]}
-    stats = [(str(n["sites"]), "موقع", "sites"), (str(len({r['site']['sector'] for r in records})), "قطاعاً", "sectors"),
+    counts = {"sites": len(records), "sectors": len({r["site"]["sector"] for r in records}), "measured": depth["measured"]}
+    stats = [(str(counts["sites"]), "موقع", "sites"), (str(counts["sectors"]), "قطاعاً", "sectors"),
              (str(depth["measured"]), "مقيس من حزمه", "measured from packages"),
              (str(depth["page-structure"]), "بنية صفحة فقط", "page structure only"),
              (str(depth["registry"]), "غير متاح", "unavailable"), (str(icons), "أيقونة", "icons")]
-    stat_html = "".join(f'<div class="tile"><strong class="num" style="font-size:24px">{n}</strong>{t(ar, en, "span", "muted")}</div>'
-                        for n, ar, en in stats)
+    stat_html = "".join(f'<div class="tile"><strong class="num" style="font-size:24px">{val}</strong>{t(ar, en, "span", "muted")}</div>'
+                        for val, ar, en in stats)
     tiles = "".join(
-        f'<a class="tile" href="{href}">{ic(icon, 22)}{t(ar, en, "strong")}{t(lar.format(**n), len_.format(**n), "span", "muted")}</a>'
+        f'<a class="tile" href="{href}">{ic(icon, 22)}{t(ar, en, "strong")}{t(lar.format(**counts), len_.format(**counts), "span", "muted")}</a>'
         for href, icon, ar, en, lar, len_ in SECTIONS)
     legend = "".join(f"<li>{conf(k)} {t(ar, en)}</li>" for k, (ar, en) in {
         "Verified": ("قرأناه من مصدر عام وذكرنا رابطه.", "Read from a public source, with its link."),
@@ -225,7 +282,7 @@ def index_page(records: list[dict]) -> str:
       {t("الجودة البصرية وتجربة التنقل والأداء تحتاج مراجعة حية للصفحة، لذلك تبقى غير متاحة في الدرجات بدلاً من تخمينها.",
          "Visual quality, UX and navigation, and performance need a live review of the page, so they stay Unavailable in the scores instead of being guessed.", "p", "note")}
     </div>"""
-    return build("index", (f"ذكاء التصميم من {n['sites']} موقعاً", f"Design intelligence from {n['sites']} websites"),
+    return build("index", (f"ذكاء التصميم من {counts['sites']} موقعاً", f"Design intelligence from {counts['sites']} websites"),
                  ("قاعدة بيانات مواقع حقيقية من 14 قطاعاً: ما قِسناه من أنظمة تصميمها، وما قرأناه من صفحاتها، وما لم نصل إليه.",
                   "A database of real websites from 14 sectors: what we measured from their design systems, what we read from their pages, and what we could not reach."),
                  body, back=False)
@@ -336,7 +393,7 @@ def systems_page(records: list[dict]) -> str:
       <div class="filters">
         {search_box()}
         {select("sector", ("القطاع", "Sector"), sector_options([r for r in records if r["measurement"]]))}
-        {select("geometry", ("الهندسة", "Geometry"), [(g, g, g) for g in sector_brief.GEOMETRY_ORDER])}
+        {select("geometry", ("الهندسة", "Geometry"), [(g, *GEOM_LABELS.get(g, (g, g))) for g in sector_brief.GEOMETRY_ORDER])}
         {select("dark", ("ثيم داكن", "Dark theme"), [("yes", "موجود", "Present"), ("no", "غير موجود", "Absent")])}
       </div>
       {count_line(len(rows))}
@@ -517,8 +574,8 @@ def geometry_page(records: list[dict]) -> str:
       <div class="filters">
         {search_box()}
         {select("sector", ("القطاع", "Sector"), sector_options([r for r in records if r["measurement"]]))}
-        {select("geometry", ("الهندسة", "Geometry"), [(g, g, g) for g in sector_brief.GEOMETRY_ORDER])}
-        {select("density", ("الكثافة", "Density"), [(g, g, g) for g in sector_brief.DENSITY_ORDER])}
+        {select("geometry", ("الهندسة", "Geometry"), [(g, *GEOM_LABELS.get(g, (g, g))) for g in sector_brief.GEOMETRY_ORDER])}
+        {select("density", ("الكثافة", "Density"), [(g, *DENS_LABELS.get(g, (g, g))) for g in sector_brief.DENSITY_ORDER])}
       </div>
       {count_line(len(rows))}
       <div class="table-wrap"><table>
@@ -752,6 +809,8 @@ COMPARE_JS = """
         if (row[0] === 'swatches') {
           (v || []).forEach(function (h) { var sp = document.createElement('span'); sp.className = 'sw'; sp.style.background = h; sp.title = h; td.appendChild(sp); });
           if (!v || !v.length) td.textContent = '—';
+        } else if (v && typeof v === 'object' && ('ar' in v)) {
+          td.textContent = cell(ar ? v.ar : v.en);
         } else td.textContent = cell(v);
         tr.appendChild(td);
       });
@@ -779,18 +838,22 @@ def compare_page(records: list[dict]) -> str:
     data = {"_rows": COMPARE_ROWS}
     for r in records:
         s, m, d, sc = r["site"], r["measurement"], r["descriptors"], r["score"]
+        depth_pair = DEPTH[s["analysis"]["depth"]]
         data[s["id"]] = {
-            "sector": names[s["sector"]]["en"], "depth": s["analysis"]["depth"],
+            "sector": {"ar": names[s["sector"]]["ar"], "en": names[s["sector"]]["en"]},
+            "depth": {"ar": depth_pair[0], "en": depth_pair[1]},
             "system": (s["design_system"] or {}).get("name"),
-            "score": f"{sc['percent_of_checked']}% of {sc['checked']}" if sc["checked"] else None,
+            "score": {"ar": f"{sc['percent_of_checked']}% من {sc['checked']}", "en": f"{sc['percent_of_checked']}% of {sc['checked']}"} if sc["checked"] else None,
             "swatches": [v["hex"] for v in m["color"]["roles"].values()] if m else [],
             "ui_family": d.get("ui_family"), "arabic_family": d.get("arabic_family"),
             "body_px": m["typography"]["body_px_nearest_16"] if m else None,
             "scale_ratio": m["typography"]["scale_ratio"] if m else None,
-            "geometry": d.get("geometry"), "radius": f"{d['median_radius_px']:g}px" if d else None,
-            "density": d.get("density"), "spacing_base": m["spacing"]["base_px"] if m else None,
-            "dark": ("yes" if d["has_dark_theme"] else "no") if d else None,
-            "motion": ("yes" if d["has_motion"] else "no") if d else None,
+            "geometry": {"ar": GEOM_LABELS[d["geometry"]][0], "en": d["geometry"]} if d and d.get("geometry") in GEOM_LABELS else d.get("geometry"),
+            "radius": f"{d['median_radius_px']:g}px" if d else None,
+            "density": {"ar": DENS_LABELS[d["density"]][0], "en": d["density"]} if d and d.get("density") in DENS_LABELS else d.get("density"),
+            "spacing_base": m["spacing"]["base_px"] if m else None,
+            "dark": ({"ar": "نعم", "en": "yes"} if d["has_dark_theme"] else {"ar": "لا", "en": "no"}) if d else None,
+            "motion": ({"ar": "نعم", "en": "yes"} if d["has_motion"] else {"ar": "لا", "en": "no"}) if d else None,
             "breakpoints": ", ".join(f"{b:g}" for b in m["breakpoints_px"][:6]) if m else None,
             "nav": len(r["page"]["top_nav"]) if r["page"] and r["page"]["status"] == "ok" else None,
         }
@@ -881,7 +944,7 @@ def generate_all(out_dir: Path = OUT_DIR) -> int:
     records = sorted(db.full_records(), key=lambda r: r["site"]["name"].lower())
     out_dir.mkdir(parents=True, exist_ok=True)
     for name, fn in PAGES.items():
-        (out_dir / name).write_text(fn(records), encoding="utf-8")
+        (out_dir / name).write_text(fn(records), encoding="utf-8", newline="\n")
     return len(PAGES)
 
 

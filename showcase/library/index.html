@@ -1,157 +1,828 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pattern library — design-craft library</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-ar="مكتبة الأنماط — هندسة التصميم" data-en="Pattern library — Design Craft">مكتبة الأنماط — هندسة التصميم</title>
+  <script>(function(){try{var s=new URLSearchParams(location.search),w=window.name&&window.name.indexOf('DC_PREFS:')===0?JSON.parse(window.name.slice(9)):{},l=s.get('lang')||w.lang||localStorage.getItem('dc-lang'),t=s.get('theme')||w.theme||localStorage.getItem('dc-theme'),r=document.documentElement;if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark'||t==='light')r.setAttribute('data-theme',t);if(l==='ar'||l==='en'){r.setAttribute('lang',l);r.setAttribute('dir',l==='ar'?'rtl':'ltr');}}catch(e){}})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700;800&amp;display=swap">
   <style>
 :root {
-  --bg: #F5F4F0;
-  --surface: #FDFCFA;
-  --surface-2: #ECEAE4;
-  --ink: #181713;
-  --muted: #5A574F;
-  --line: #E0DDD5;
-  --accent: #2F5B8F;
-  --accent-ink: #F6F9FD;
-  --accent-text: #2B5585;
-  --accent-soft: #E4ECF5;
-  --success: #1E6A43;
-  --danger: #A8281D;
-  --warn: #835700;
-  --font-ui: "IBM Plex Sans Arabic", "IBM Plex Sans", system-ui, "Segoe UI", Tahoma, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --bg: #F6F6F4;
+  --surface: #FDFDFC;
+  --surface-2: #EFEFE9;
+  --ink: #18181A;
+  --muted: #5C5D62;
+  --faint: #696B72;
+  --line: #E4E4DE;
+  --line-strong: #CECEC6;
+  --accent: #1F7A6D;
+  --accent-text: #17675B;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #DFF0EC;
+  --success: #16653E;
+  --danger: #A6261B;
+  --warn: #7D5200;
+  --cta-bg: #1E1F22;
+  --cta-bg-hover: #2E3035;
+  --cta-ink: #FDFDFC;
+  --code-bg: #121316;
+  --code-ink: #ECEEE9;
+  --lb-ink: #F4F4F1;
+  --modal-bg: rgba(14, 14, 16, 0.86);
   --focus-ring: var(--accent-text);
-  --r-sm: 8px; --r-md: 12px; --r-lg: 16px;
-  --ease: cubic-bezier(.16,1,.3,1);
+  --radius-outer: 12px;
+  --radius-inner: 8px;
+  --radius-btn: 8px;
+  --r-lg: 12px;
+  --r-md: 8px;
+  --r-sm: 6px;
+  --shadow-float: 0 24px 64px -16px rgba(14, 14, 16, 0.34);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --font-ui: 'Inter', 'IBM Plex Sans Arabic', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Georgia', 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace;
 }
 [data-theme="dark"] {
-  --bg: #101112;
-  --surface: #17181A;
-  --surface-2: #202225;
-  --ink: #ECEBE7;
-  --muted: #BCBBB5;
-  --line: #2C2E32;
-  --accent: #8DB6E8;
-  --accent-ink: #0C1A2B;
-  --accent-text: #9CC0EC;
-  --accent-soft: #1B2735;
-  --success: #74CF9C;
-  --danger: #FF8D80;
-  --warn: #E5B964;
+  --bg: #0E0E10;
+  --surface: #141417;
+  --surface-2: #1C1C20;
+  --ink: #EFEFEB;
+  --muted: #B9B9BF;
+  --faint: #8D8E96;
+  --line: #25252A;
+  --line-strong: #37373F;
+  --accent: #4FC3B0;
+  --accent-text: #6FD3C2;
+  --accent-ink: #0B0D10;
+  --accent-soft: #162B28;
+  --success: #6FD39C;
+  --danger: #FF8A7E;
+  --warn: #E6B85C;
+  --cta-bg: #EFEFEB;
+  --cta-bg-hover: #FFFFFF;
+  --cta-ink: #0E0E10;
   --focus-ring: var(--accent);
+  --shadow-float: 0 28px 80px rgba(0, 0, 0, 0.72);
 }
-
+html[dir="ltr"] { --dir: 1; }
+html[dir="rtl"] { --dir: -1; }
 *, *::before, *::after { box-sizing: border-box; }
 html { color-scheme: light dark; }
-body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-ui); font-size: 16px;
-  line-height: 1.65; -webkit-font-smoothing: antialiased; }
-h1, h2, h3 { line-height: 1.3; margin: 0; font-weight: 700; }
-h1 { font-size: clamp(24px, 3vw, 32px); } h2 { font-size: 20px; } h3 { font-size: 16px; }
+body {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { margin: 0; line-height: 1.28; font-weight: 600; }
 p { margin: 0; }
 bdi { unicode-bidi: isolate; }
-code, .mono { font-family: var(--font-mono); font-size: 13px; }
+a { color: var(--accent-text); text-underline-offset: 3px; }
+code, .mono { font-family: var(--font-mono); font-size: 12.5px; font-variant-numeric: tabular-nums; }
 .num { font-variant-numeric: tabular-nums; }
 .muted { color: var(--muted); }
+:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.ico { width: 16px; height: 16px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .icon { flex: none; vertical-align: -0.2em; }
 [dir="rtl"] .icon--mirror { transform: scaleX(-1); }
-a { color: var(--accent-text); text-underline-offset: 3px; }
-:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: var(--r-sm); }
-.wrap { max-width: 1180px; margin-inline: auto; padding-inline: 24px; }
-.topbar { position: sticky; inset-block-start: 0; z-index: 5; background: var(--surface);
-  border-block-end: 1px solid var(--line); }
-.topbar-inner { display: flex; align-items: center; gap: 10px; min-height: 64px; flex-wrap: wrap; }
-.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--ink); text-decoration: none; }
-.brand-mark { display: grid; place-items: center; inline-size: 34px; block-size: 34px; border-radius: 9px;
-  background: var(--accent); color: var(--accent-ink); }
-.spacer { flex: 1; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px;
-  padding-inline: 16px; border-radius: var(--r-md); border: 1px solid var(--line); background: var(--surface);
-  color: var(--ink); font: inherit; font-weight: 600; font-size: 15px; cursor: pointer; text-decoration: none;
-  transition: transform .15s var(--ease), background-color .2s var(--ease); }
-.btn:active { transform: scale(.97); }
-.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-.btn-quiet { background: transparent; border-color: transparent; }
-.btn-danger { color: var(--danger); }
-.icon-btn { inline-size: 44px; min-height: 44px; padding: 0; }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px; }
-.page-head { padding-block: 36px 20px; display: grid; gap: 8px; }
-.page-head p { color: var(--muted); max-width: 68ch; }
-.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
-.label { font-size: 13px; font-weight: 600; color: var(--muted); }
-.field { display: block; inline-size: 100%; min-height: 44px; padding-inline: 12px; border-radius: var(--r-sm);
-  border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; }
-.field[aria-invalid="true"] { border-color: var(--danger); }
-.hint { font-size: 13px; color: var(--muted); }
-.err { font-size: 13px; color: var(--danger); display: flex; gap: 6px; align-items: center; }
-.badge { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px;
-  font-size: 13px; font-weight: 600; background: var(--surface-2); color: var(--muted); }
-.badge-ok { background: var(--accent-soft); color: var(--accent-text); }
-.foot { padding-block: 32px; color: var(--muted); font-size: 14px; }
-.tiles { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
-.tile { display: grid; gap: 6px; padding: 18px; border-radius: var(--r-lg); border: 1px solid var(--line);
-  background: var(--surface); color: var(--ink); text-decoration: none; }
-.tile .icon { color: var(--accent-text); }
-@media (hover: hover) and (pointer: fine) {
-  .btn:hover { background: var(--surface-2); }
-  .btn-primary:hover { background: var(--accent); filter: brightness(1.08); }
-  .tile:hover { border-color: var(--accent); }
+[data-theme="dark"] .ico-moon { display: none; }
+html:not([data-theme="dark"]) .ico-sun { display: none; }
+
+.wrap {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(18px, 3vw, 40px);
 }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition: none !important; animation: none !important; }
+main.wrap {
+  border-inline: 1px dashed var(--line);
+  min-height: calc(100vh - 118px);
+  min-height: calc(100dvh - 118px);
+  padding-block-end: 56px;
+}
+@media (max-width: 720px) { main.wrap { border-inline: 0; } }
+
+header.topbar {
+  position: sticky; inset-block-start: 0; z-index: 40;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(14px);
+  border-block-end: 1px solid var(--line);
+}
+.topbar-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; min-height: 58px; flex-wrap: wrap; padding-block: 6px;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 10px;
+  text-decoration: none; color: var(--ink);
+  font-weight: 600; font-size: 14px;
+}
+:lang(en) .brand { letter-spacing: -0.015em; }
+.brand-mark {
+  inline-size: 26px; block-size: 26px; border-radius: 6px;
+  background: var(--cta-bg); color: var(--cta-ink);
+  display: grid; place-items: center;
+  font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;
+}
+.brand-sub {
+  font-family: var(--font-mono); font-size: 11px; color: var(--faint);
+  font-weight: 500; padding-inline-start: 8px; border-inline-start: 1px solid var(--line);
+}
+@media (max-width: 680px) { .brand-sub { display: none; } }
+.controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.spacer { flex: 1; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 44px; padding-inline: 14px; border-radius: var(--radius-btn);
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  font: 500 13.5px/1 var(--font-ui); cursor: pointer; text-decoration: none;
+  transition: transform 140ms var(--ease), background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease);
+}
+.btn:active { transform: scale(0.97); }
+.btn-primary {
+  background: var(--cta-bg); color: var(--cta-ink); border-color: var(--cta-bg);
+  font-weight: 500;
+}
+.btn-accent {
+  background: var(--accent); color: var(--accent-ink); border-color: var(--accent);
+  font-weight: 500;
+}
+.btn-ghost, .btn-quiet {
+  background: transparent; border-color: transparent; color: var(--muted);
+  padding-inline: 10px;
+}
+.btn-danger { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 30%, var(--line)); }
+.icon-btn { inline-size: 44px; min-inline-size: 44px; min-height: 44px; padding: 0; }
+
+/* Scrollable Tab Strip (wheel, drag, step buttons, keyboard, touch, thin scrollbar) */
+.tab-strip-shell {
+  display: flex; align-items: center; gap: 2px;
+  border-block-start: 1px solid var(--line);
+  margin-block-start: 2px;
+  position: relative;
+}
+.sub-strip-shell {
+  border-block-start: 0;
+  border-block-end: 1px solid var(--line);
+  margin-block: 0 22px;
+  padding-block: 2px;
+}
+.tab-step {
+  flex: none; inline-size: 44px; min-inline-size: 44px; min-height: 44px; padding: 0;
+  border: 0; border-radius: 6px; background: transparent; color: var(--muted);
+  display: inline-grid; place-items: center; cursor: pointer;
+  transition: background-color 150ms var(--ease), color 150ms var(--ease);
+}
+.tab-step[hidden] { display: none !important; }
+.tab-step[aria-disabled="true"] {
+  color: var(--line-strong);
+  cursor: default;
+  pointer-events: none;
+}
+nav.cat-bar, nav.sub-bar {
+  flex: 1 1 auto; min-inline-size: 0;
+  display: flex; align-items: center; gap: 2px;
+  padding-inline: 2px;
+  overflow-x: auto; overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+nav.cat-bar::-webkit-scrollbar, nav.sub-bar::-webkit-scrollbar { display: none; }
+nav.cat-bar.is-dragging, nav.sub-bar.is-dragging { cursor: grabbing; user-select: none; }
+nav.cat-bar.fade-left, nav.sub-bar.fade-left {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, black 16px, black 100%);
+  mask-image: linear-gradient(90deg, transparent 0, black 16px, black 100%);
+}
+nav.cat-bar.fade-right, nav.sub-bar.fade-right {
+  -webkit-mask-image: linear-gradient(90deg, black 0, black calc(100% - 16px), transparent 100%);
+  mask-image: linear-gradient(90deg, black 0, black calc(100% - 16px), transparent 100%);
+}
+nav.cat-bar.fade-left.fade-right, nav.sub-bar.fade-left.fade-right {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, black 16px, black calc(100% - 16px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, black 16px, black calc(100% - 16px), transparent 100%);
+}
+.cat-pill, .sub-pill {
+  position: relative; flex: none; display: inline-flex; align-items: center; gap: 6px;
+  min-height: 44px; padding-inline: 12px;
+  color: var(--muted); text-decoration: none; white-space: nowrap;
+  font-size: 13px; font-weight: 500;
+  border-block-end: 2px solid transparent;
+  transition: color 150ms var(--ease), border-color 150ms var(--ease), background-color 150ms var(--ease);
+}
+:lang(en) .cat-pill, :lang(en) .sub-pill { letter-spacing: -0.01em; }
+.cat-pill.active { color: var(--ink); border-block-end-color: var(--ink); font-weight: 600; }
+.sub-pill { font-size: 12.5px; border-radius: 6px 6px 0 0; }
+.sub-pill.active { color: var(--accent-text); border-block-end-color: var(--accent); font-weight: 600; }
+.nav-sep { inline-size: 1px; align-self: center; block-size: 16px; background: var(--line); margin-inline: 6px; flex: none; }
+
+/* Editorial Hero + Stat Strip */
+.hero {
+  padding-block: 34px 26px;
+  border-block-end: 1px solid var(--line);
+  display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(260px, 0.95fr);
+  gap: 28px; align-items: end;
+}
+@media (max-width: 900px) { .hero { grid-template-columns: 1fr; padding-block: 24px 20px; } }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-mono); font-size: 11px;
+  color: var(--muted); margin-block-end: 12px;
+}
+:lang(en) .eyebrow { letter-spacing: 0.04em; }
+.eyebrow-dot { inline-size: 6px; block-size: 6px; border-radius: 999px; background: var(--accent); flex: none; }
+.hero h1 {
+  margin-block-end: 12px;
+  font-size: clamp(26px, 3.6vw, 44px);
+  font-weight: 500; line-height: 1.12;
+}
+:lang(en) .hero h1 { letter-spacing: -0.036em; }
+:lang(ar) .hero h1 { line-height: 1.28; font-weight: 600; }
+.sel-frame {
+  position: relative; display: inline-block; padding-inline: 6px;
+  border: 1px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+}
+.sel-frame::before, .sel-frame::after {
+  content: ""; position: absolute; inline-size: 6px; block-size: 6px;
+  background: var(--surface); border: 1.5px solid var(--accent);
+}
+.sel-frame::before { inset-block-start: -4px; inset-inline-start: -4px; }
+.sel-frame::after { inset-block-end: -4px; inset-inline-end: -4px; }
+.hero p { color: var(--muted); max-inline-size: 62ch; font-size: 15px; line-height: 1.65; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-block-start: 20px; }
+
+.stat-strip {
+  display: flex; flex-direction: column;
+  border: 1px solid var(--line); border-radius: var(--radius-outer);
+  background: var(--surface); overflow: hidden;
+}
+.stat-chip {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  padding: 11px 16px; border-block-end: 1px solid var(--line);
+  font-size: 12.5px; color: var(--muted);
+}
+.stat-chip:last-child { border-block-end: 0; }
+.stat-chip strong {
+  font-family: var(--font-mono); font-size: 13.5px; font-weight: 600;
+  color: var(--ink); font-variant-numeric: tabular-nums;
 }
 
-  </style>
+/* Shared Content Primitives (Cards, Tiles, Inputs, Badges, Tables, Modals) */
+.content-body { padding-block-start: 24px; }
+.filter-row {
+  display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+  margin-block: 0 16px;
+}
+.search-input, .field {
+  min-height: 44px; padding-inline: 12px; border-radius: var(--radius-inner);
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  font-family: var(--font-ui); font-size: 16px; line-height: 1.4;
+}
+select.field { padding-block: 8px; }
+.search-input { flex: 1 1 280px; padding-inline: 14px; }
+.field { display: block; inline-size: 100%; }
+@media (min-width: 768px) {
+  .search-input, .field { font-size: 13.5px; }
+}
+.field[aria-invalid="true"] { border-color: var(--danger); }
+.label { font-size: 12.5px; font-weight: 500; color: var(--muted); }
+.hint { font-size: 12.5px; color: var(--muted); }
+.err { font-size: 12.5px; color: var(--danger); display: flex; gap: 6px; align-items: center; }
+
+.card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius-outer); padding: 20px;
+}
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.tiles { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+.tile {
+  display: flex; flex-direction: column; gap: 8px; padding: 18px;
+  border-radius: var(--radius-outer); border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink); text-decoration: none;
+  transition: border-color 150ms var(--ease), transform 150ms var(--ease);
+}
+.tile .icon { color: var(--accent-text); }
+.tile strong { font-size: 15px; font-weight: 600; color: var(--ink); }
+.tile .muted { font-size: 13.5px; line-height: 1.55; }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px;
+  border-radius: 999px; font-size: 12px; font-weight: 600;
+  background: var(--surface-2); color: var(--muted);
+}
+.badge-ok { background: var(--accent-soft); color: var(--accent-text); }
+
+.section-title {
+  margin-block: 32px 18px; padding-block-start: 20px; border-block-start: 1px solid var(--line);
+  font-size: 18px; font-weight: 500;
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+:lang(en) .section-title { letter-spacing: -0.02em; }
+.section-title span.count { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+
+.systems-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 20px; }
+@media (max-width: 520px) { .systems-grid { grid-template-columns: 1fr; } }
+.sys-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-outer);
+  overflow: hidden; display: flex; flex-direction: column;
+  transition: border-color 160ms var(--ease);
+}
+.live-frame-wrap {
+  position: relative; inline-size: 100%; aspect-ratio: 16 / 10;
+  overflow: hidden; background: var(--surface-2); border-block-end: 1px solid var(--line);
+  cursor: pointer;
+}
+.live-frame-wrap iframe {
+  position: absolute; inset-block-start: 0; inset-inline-start: 0;
+  inline-size: 1200px; block-size: 750px; border: 0;
+  transform: scale(0.36); pointer-events: none;
+}
+html[dir="ltr"] .live-frame-wrap iframe { transform-origin: top left; }
+html[dir="rtl"] .live-frame-wrap iframe { transform-origin: top right; }
+.frame-overlay-badge {
+  position: absolute; inset-block-end: 10px; inset-inline-end: 10px; z-index: 3;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong);
+  padding: 5px 10px; border-radius: 6px; font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+  opacity: 0; transition: opacity 160ms var(--ease);
+}
+.sys-body { padding: 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.sys-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.sys-meta h3 { margin-block-end: 4px; font-size: 15.5px; font-weight: 600; line-height: 1.3; }
+:lang(en) .sys-meta h3 { letter-spacing: -0.015em; }
+.sys-meta p { font-size: 13px; color: var(--muted); line-height: 1.55; }
+.sys-pages-tag { font-family: var(--font-mono); font-size: 11px; color: var(--faint); flex: none; }
+.eng-line {
+  font-family: var(--font-mono); font-size: 11px; color: var(--muted);
+  padding-block: 7px; border-block: 1px solid var(--line);
+}
+.swatches { display: flex; gap: 6px; flex-wrap: wrap; }
+.swatch {
+  display: inline-flex; align-items: center; gap: 5px; min-height: 44px; padding-inline: 9px; border-radius: 6px;
+  border: 1px solid var(--line); background: var(--bg); font-family: var(--font-mono);
+  font-size: 11px; color: var(--ink); cursor: pointer;
+}
+.swatch i { inline-size: 11px; block-size: 11px; border-radius: 3px; border: 1px solid rgba(128,128,128,0.3); display: inline-block; }
+.card-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-block-start: auto; padding-block-start: 4px; align-items: center; }
+.card-actions .btn-primary { flex: 1 1 130px; min-height: 44px; font-size: 12.5px; }
+.card-actions .btn:not(.btn-primary) { min-height: 44px; padding-inline: 10px; font-size: 12px; color: var(--muted); }
+
+.demo-modal {
+  inline-size: min(97vw, 1400px); block-size: min(94vh, 960px); block-size: min(94dvh, 960px);
+  max-inline-size: none; max-block-size: none;
+  padding: 0; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  overflow: hidden; box-shadow: var(--shadow-float);
+}
+.demo-modal[open] { display: flex; flex-direction: column; }
+.demo-modal::backdrop { background: var(--modal-bg); backdrop-filter: blur(8px); }
+.demo-modal-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 16px; border-block-end: 1px solid var(--line); background: var(--surface); flex-wrap: wrap;
+}
+.demo-modal-frame { flex: 1; inline-size: 100%; border: 0; background: var(--bg); }
+.toast {
+  position: fixed; inset-block-end: 20px; inset-inline-end: 20px; z-index: 110;
+  background: var(--cta-bg); color: var(--cta-ink); padding: 10px 16px; border-radius: 8px;
+  font-size: 13px; font-weight: 500; box-shadow: var(--shadow-float);
+  opacity: 0; transform: translateY(8px);
+  pointer-events: none; transition: opacity 160ms var(--ease), transform 160ms var(--ease);
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+
+footer.foot {
+  padding-block: 24px; border-block-start: 1px solid var(--line);
+  color: var(--muted); font-size: 12.5px;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { border-color: var(--line-strong); color: var(--ink); background: var(--surface-2); }
+  .btn-primary:hover { background: var(--cta-bg-hover); border-color: var(--cta-bg-hover); color: var(--cta-ink); }
+  .btn-accent:hover { background: var(--accent); filter: brightness(1.07); color: var(--accent-ink); }
+  .btn-ghost:hover, .btn-quiet:hover { background: var(--surface-2); color: var(--ink); }
+  .tab-step:hover { background: var(--surface-2); color: var(--ink); }
+  .cat-pill:hover { color: var(--ink); }
+  .sub-pill:hover { color: var(--ink); background: color-mix(in srgb, var(--surface-2) 65%, transparent); }
+  .tile:hover { border-color: var(--accent); }
+  .sys-card:hover { border-color: var(--line-strong); }
+  .sys-card:hover .frame-overlay-badge { opacity: 1; }
+  .swatch:hover { border-color: var(--line-strong); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+</style>
 </head>
 <body>
   <header class="topbar">
     <div class="wrap topbar-inner">
-      <a class="brand" href="index.html"><span class="brand-mark"><svg class="icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></span><span data-ar="مكتبة design-craft" data-en="design-craft library">مكتبة design-craft</span></a>
-      <span class="spacer"></span>
-      <a class="btn btn-quiet" href="../index.html"><svg class="icon icon--mirror" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg><span data-ar="المعرض" data-en="Showcase">المعرض</span></a>
-      <button type="button" class="btn" onclick="toggleLang()"><svg class="icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg><span data-ar="English" data-en="العربية">English</span></button>
-      <button type="button" class="btn icon-btn" onclick="toggleTheme()" aria-label="Toggle dark mode"><svg class="icon" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></button>
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">DC</span>
+        <span data-ar="هندسة التصميم" data-en="Design Craft">هندسة التصميم</span>
+        <span class="brand-sub" data-ar="35 نظاماً · 118 موقعاً · مفتوح المصدر" data-en="35 SYSTEMS · 118 SITES · OPEN SOURCE">35 نظاماً · 118 موقعاً · مفتوح المصدر</span>
+      </a>
+      <div class="controls">
+        <button type="button" class="btn btn-ghost" onclick="toggleLang()" data-ar="English" data-en="العربية">English</button>
+        <button type="button" class="btn icon-btn" onclick="toggleTheme()" aria-label="تبديل الثيم" data-ar-label="تبديل الثيم" data-en-label="Toggle theme"><svg class="ico ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg><svg class="ico ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+        <a class="btn btn-primary" href="../generator.html" data-ar="المولّد" data-en="Generator">المولّد</a>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="tab-strip-shell" data-tab-shell>
+        <button type="button" class="tab-step" data-tab-step="-1" hidden aria-label="تمرير التبويبات للخلف" data-ar-label="تمرير التبويبات للخلف" data-en-label="Scroll tabs backward"><svg class="icon icon--mirror" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+        <nav class="cat-bar" data-tab-bar aria-label="أقسام المعرض" data-ar-label="أقسام المعرض" data-en-label="Design categories">
+          <a class="cat-pill" href="../index.html" data-ar="نظرة عامة" data-en="Overview">نظرة عامة</a>
+          <a class="cat-pill" href="../apps.html" data-ar="تطبيقات الجوال" data-en="Mobile Apps">تطبيقات الجوال</a>
+          <a class="cat-pill" href="../websites.html" data-ar="المواقع وصفحات الهبوط" data-en="Websites">المواقع وصفحات الهبوط</a>
+          <a class="cat-pill" href="../dashboards.html" data-ar="لوحات التحكم والأنظمة السحابية" data-en="Dashboards &amp; SaaS">لوحات التحكم والأنظمة السحابية</a>
+          <a class="cat-pill" href="../desktop.html" data-ar="برامج سطح المكتب" data-en="Desktop Software">برامج سطح المكتب</a>
+          <a class="cat-pill" href="../components.html" data-ar="مكوّنات الواجهة" data-en="UI Components">مكوّنات الواجهة</a>
+          <a class="cat-pill" href="../branding-icons.html" data-ar="الهوية والأيقونات" data-en="Icons &amp; Brand">الهوية والأيقونات</a>
+          <a class="cat-pill" href="../motion-shaders.html" data-ar="الموشن والحركة" data-en="Motion &amp; Shaders">الموشن والحركة</a>
+          <span class="nav-sep" aria-hidden="true"></span>
+          <a class="cat-pill" href="../generator.html" data-ar="المولّد" data-en="Generator">المولّد</a>
+          <a class="cat-pill" href="../arabic/index.html" data-ar="نماذج عربية أولاً" data-en="Arabic-first demos">نماذج عربية أولاً</a>
+          <a class="cat-pill active" href="index.html" aria-current="page" data-ar="مكتبة الأنماط" data-en="Pattern library">مكتبة الأنماط</a>
+          <a class="cat-pill" href="../intelligence/index.html" data-ar="ذكاء التصميم" data-en="Design intelligence">ذكاء التصميم</a>
+        </nav>
+        <button type="button" class="tab-step" data-tab-step="1" hidden aria-label="تمرير التبويبات للأمام" data-ar-label="تمرير التبويبات للأمام" data-en-label="Scroll tabs forward"><svg class="icon icon--mirror" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+      </div>
     </div>
   </header>
-  <main class="wrap">
-    <div class="page-head">
-      <h1 data-ar="مكتبة الأنماط" data-en="Pattern library">مكتبة الأنماط</h1>
-      <p data-ar="حالات الشاشات والشاشات الشائعة والأيقونات والإطارات، جاهزة للنسخ وتمر على المدقق." data-en="Screen states, common screens, icons and frames, ready to copy and passing the validator.">حالات الشاشات والشاشات الشائعة والأيقونات والإطارات، جاهزة للنسخ وتمر على المدقق.</p>
-    </div>
-    <div class="tiles"><a class="tile" href="states.html"><svg class="icon" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg><strong data-ar="حالات الشاشة" data-en="Screen states">حالات الشاشة</strong><span class="muted" data-ar="فارغ، خطأ، بلا اتصال، تحميل، نجاح، إذن." data-en="Empty, error, offline, loading, success, permission.">فارغ، خطأ، بلا اتصال، تحميل، نجاح، إذن.</span></a><a class="tile" href="screens.html"><svg class="icon" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2" ry="2"/><path d="M12 18h.01"/></svg><strong data-ar="شاشات شائعة" data-en="Common screens">شاشات شائعة</strong><span class="muted" data-ar="دخول، تعريف، اشتراك، إعدادات، جدول، نموذج، أوامر، إشعارات، دفع." data-en="Sign-in, onboarding, paywall, settings, table, form, palette, notifications, checkout.">دخول، تعريف، اشتراك، إعدادات، جدول، نموذج، أوامر، إشعارات، دفع.</span></a><a class="tile" href="landing.html"><svg class="icon" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg><strong data-ar="أشكال صفحات الهبوط" data-en="Landing-page shapes">أشكال صفحات الهبوط</strong><span class="muted" data-ar="12 شكلاً أصلياً ومتى تستخدم كلاً منها." data-en="12 original shapes and when to use each.">12 شكلاً أصلياً ومتى تستخدم كلاً منها.</span></a><a class="tile" href="frames.html"><svg class="icon" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z"/><path d="M20.054 15.987H3.946"/></svg><strong data-ar="إطارات الأجهزة" data-en="Device frames">إطارات الأجهزة</strong><span class="muted" data-ar="هواتف ونوافذ ومتصفح بـ CSS فقط." data-en="Phones, windows and a browser in CSS only.">هواتف ونوافذ ومتصفح بـ CSS فقط.</span></a><a class="tile" href="store-shot.html"><svg class="icon" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg><strong data-ar="لقطات المتجر" data-en="Store screenshots">لقطات المتجر</strong><span class="muted" data-ar="قالب 1320×2868 عربي وإنجليزي." data-en="A 1320×2868 template in Arabic and English.">قالب 1320×2868 عربي وإنجليزي.</span></a><a class="tile" href="charts.html"><svg class="icon" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg><strong data-ar="الرسوم البيانية" data-en="Charts">الرسوم البيانية</strong><span class="muted" data-ar="ألوان آمنة لعمى الألوان وتسميات مباشرة." data-en="Colour-blind-safe palette and direct labels.">ألوان آمنة لعمى الألوان وتسميات مباشرة.</span></a><a class="tile" href="tv.html"><svg class="icon" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg><strong data-ar="أنماط التلفاز" data-en="TV patterns">أنماط التلفاز</strong><span class="muted" data-ar="تركيز بالأسهم وصفوف وهامش آمن." data-en="Arrow-key focus, rows and a safe margin.">تركيز بالأسهم وصفوف وهامش آمن.</span></a><a class="tile" href="desktop.html"><svg class="icon icon--mirror" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg><strong data-ar="أنماط سطح المكتب" data-en="Desktop patterns">أنماط سطح المكتب</strong><span class="muted" data-ar="شريط جانبي وقائمة سياقية وشريط حالة." data-en="Sidebar, context menu and status bar.">شريط جانبي وقائمة سياقية وشريط حالة.</span></a><a class="tile" href="overlays.html"><svg class="icon" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg><strong data-ar="النوافذ الأصلية" data-en="Native overlays">النوافذ الأصلية</strong><span class="muted" data-ar="dialog وpopover وdetails دون مكتبة." data-en="dialog, popover and details with no library.">dialog وpopover وdetails دون مكتبة.</span></a><a class="tile" href="icons.html"><svg class="icon" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"/></svg><strong data-ar="معرض الأيقونات" data-en="Icon gallery">معرض الأيقونات</strong><span class="muted" data-ar="بحث، نسخ SVG، ومعاينة الانعكاس." data-en="Search, copy SVG and preview RTL flips.">بحث، نسخ SVG، ومعاينة الانعكاس.</span></a></div>
 
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <div class="eyebrow"><span class="eyebrow-dot"></span><span data-ar="مكتبة الأنماط · حالات الشاشات والمكوّنات الأصلية" data-en="PATTERN LIBRARY · NATIVE STATES, SCREENS &amp; FRAMES">مكتبة الأنماط · حالات الشاشات والمكوّنات الأصلية</span></div>
+        <h1><span data-ar="مكتبة الأنماط" data-en="Pattern library">مكتبة الأنماط</span></h1>
+        <p data-ar="حالات الشاشات الست، 9 شاشات شائعة، 12 شكلاً لصفحات الهبوط، إطارات الأجهزة، لقطات المتجر، المخططات، سطح المكتب، النوافذ الأصلية، التلفاز، ومعرض الأيقونات." data-en="The 6 screen states, 9 common screens, 12 landing-page shapes, CSS device frames, store screenshots, accessible charts, desktop density, native overlays, TV D-pad focus and the icon gallery.">حالات الشاشات الست، 9 شاشات شائعة، 12 شكلاً لصفحات الهبوط، إطارات الأجهزة، لقطات المتجر، المخططات، سطح المكتب، النوافذ الأصلية، التلفاز، ومعرض الأيقونات.</p>
+        
+      </div>
+      <div class="stat-strip">
+        <div class="stat-chip"><span data-ar="صفحات الأنماط" data-en="Pattern Pages">صفحات الأنماط</span><strong data-ar="11 صفحة" data-en="11">11 صفحة</strong></div>
+        <div class="stat-chip"><span data-ar="الأيقونات المضمّنة" data-en="Bundled Icons">الأيقونات المضمّنة</span><strong data-ar="277 أيقونة" data-en="277 Lucide">277 أيقونة</strong></div>
+        <div class="stat-chip"><span data-ar="فحص الواجهة" data-en="UI Audit">فحص الواجهة</span><strong>100 / 100</strong></div>
+      </div>
+    </section>
+    <div class="tab-strip-shell sub-strip-shell" data-tab-shell>
+        <button type="button" class="tab-step" data-tab-step="-1" hidden aria-label="تمرير التبويبات للخلف" data-ar-label="تمرير التبويبات للخلف" data-en-label="Scroll tabs backward"><svg class="icon icon--mirror" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+        <nav class="sub-bar" data-tab-bar aria-label="أقسام مكتبة الأنماط" data-ar-label="أقسام مكتبة الأنماط" data-en-label="Pattern Library sections">
+          <a class="sub-pill active" href="index.html" aria-current="page" data-ar="نظرة عامة" data-en="Overview">نظرة عامة</a>
+          <a class="sub-pill" href="states.html" data-ar="حالات الشاشة" data-en="Screen states">حالات الشاشة</a>
+          <a class="sub-pill" href="screens.html" data-ar="شاشات شائعة" data-en="Common screens">شاشات شائعة</a>
+          <a class="sub-pill" href="landing.html" data-ar="أشكال صفحات الهبوط" data-en="Landing-page shapes">أشكال صفحات الهبوط</a>
+          <a class="sub-pill" href="frames.html" data-ar="إطارات الأجهزة" data-en="Device frames">إطارات الأجهزة</a>
+          <a class="sub-pill" href="store-shot.html" data-ar="لقطات المتجر" data-en="Store screenshots">لقطات المتجر</a>
+          <a class="sub-pill" href="charts.html" data-ar="الرسوم البيانية" data-en="Charts">الرسوم البيانية</a>
+          <a class="sub-pill" href="tv.html" data-ar="أنماط التلفاز" data-en="TV patterns">أنماط التلفاز</a>
+          <a class="sub-pill" href="desktop.html" data-ar="أنماط سطح المكتب" data-en="Desktop patterns">أنماط سطح المكتب</a>
+          <a class="sub-pill" href="overlays.html" data-ar="النوافذ الأصلية" data-en="Native overlays">النوافذ الأصلية</a>
+          <a class="sub-pill" href="icons.html" data-ar="معرض الأيقونات" data-en="Icon gallery">معرض الأيقونات</a>
+        </nav>
+        <button type="button" class="tab-step" data-tab-step="1" hidden aria-label="تمرير التبويبات للأمام" data-ar-label="تمرير التبويبات للأمام" data-en-label="Scroll tabs forward"><svg class="icon icon--mirror" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+      </div>
+    <div class="content-body">
+    <div class="tiles"><a class="tile" href="states.html"><svg class="icon" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg><strong data-ar="حالات الشاشة" data-en="Screen states">حالات الشاشة</strong><span class="muted" data-ar="فارغ، خطأ، بلا اتصال، تحميل، نجاح، إذن." data-en="Empty, error, offline, loading, success, permission.">فارغ، خطأ، بلا اتصال، تحميل، نجاح، إذن.</span></a><a class="tile" href="screens.html"><svg class="icon" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2" ry="2"/><path d="M12 18h.01"/></svg><strong data-ar="شاشات شائعة" data-en="Common screens">شاشات شائعة</strong><span class="muted" data-ar="دخول، تعريف، اشتراك، إعدادات، جدول، نموذج، أوامر، إشعارات، دفع." data-en="Sign-in, onboarding, paywall, settings, table, form, palette, notifications, checkout.">دخول، تعريف، اشتراك، إعدادات، جدول، نموذج، أوامر، إشعارات، دفع.</span></a><a class="tile" href="landing.html"><svg class="icon" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg><strong data-ar="أشكال صفحات الهبوط" data-en="Landing-page shapes">أشكال صفحات الهبوط</strong><span class="muted" data-ar="12 شكلاً أصلياً ومتى تستخدم كلاً منها." data-en="12 original shapes and when to use each.">12 شكلاً أصلياً ومتى تستخدم كلاً منها.</span></a><a class="tile" href="frames.html"><svg class="icon" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z"/><path d="M20.054 15.987H3.946"/></svg><strong data-ar="إطارات الأجهزة" data-en="Device frames">إطارات الأجهزة</strong><span class="muted" data-ar="هواتف ونوافذ ومتصفح بـ CSS فقط." data-en="Phones, windows and a browser in CSS only.">هواتف ونوافذ ومتصفح بـ CSS فقط.</span></a><a class="tile" href="store-shot.html"><svg class="icon" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg><strong data-ar="لقطات المتجر" data-en="Store screenshots">لقطات المتجر</strong><span class="muted" data-ar="قالب 1320×2868 عربي وإنجليزي." data-en="A 1320×2868 template in Arabic and English.">قالب 1320×2868 عربي وإنجليزي.</span></a><a class="tile" href="charts.html"><svg class="icon" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg><strong data-ar="الرسوم البيانية" data-en="Charts">الرسوم البيانية</strong><span class="muted" data-ar="ألوان آمنة لعمى الألوان وتسميات مباشرة." data-en="Colour-blind-safe palette and direct labels.">ألوان آمنة لعمى الألوان وتسميات مباشرة.</span></a><a class="tile" href="tv.html"><svg class="icon" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg><strong data-ar="أنماط التلفاز" data-en="TV patterns">أنماط التلفاز</strong><span class="muted" data-ar="تركيز بالأسهم وصفوف وهامش آمن." data-en="Arrow-key focus, rows and a safe margin.">تركيز بالأسهم وصفوف وهامش آمن.</span></a><a class="tile" href="desktop.html"><svg class="icon icon--mirror" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg><strong data-ar="أنماط سطح المكتب" data-en="Desktop patterns">أنماط سطح المكتب</strong><span class="muted" data-ar="شريط جانبي وقائمة سياقية وشريط حالة." data-en="Sidebar, context menu and status bar.">شريط جانبي وقائمة سياقية وشريط حالة.</span></a><a class="tile" href="overlays.html"><svg class="icon" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg><strong data-ar="النوافذ الأصلية" data-en="Native overlays">النوافذ الأصلية</strong><span class="muted" data-ar="dialog وpopover وdetails دون مكتبة." data-en="dialog, popover and details with no library.">dialog وpopover وdetails دون مكتبة.</span></a><a class="tile" href="icons.html"><svg class="icon" aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"/></svg><strong data-ar="معرض الأيقونات" data-en="Icon gallery">معرض الأيقونات</strong><span class="muted" data-ar="بحث، نسخ SVG، ومعاينة الانعكاس." data-en="Search, copy SVG and preview RTL flips.">بحث، نسخ SVG، ومعاينة الانعكاس.</span></a></div>
+
+    </div>
   </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <footer class="wrap foot">
-    <p data-ar="جزء من design-craft. نصوص وبيانات تجريبية للعرض فقط. الأيقونات من Lucide (ISC)." data-en="Part of design-craft. Sample copy and data only. Icons from Lucide (ISC).">جزء من design-craft. نصوص وبيانات تجريبية للعرض فقط. الأيقونات من Lucide (ISC).</p>
+    <span data-ar="design-craft — مكتبة الأنماط والمكوّنات الأصلية · الأيقونات من Lucide (ISC) · رخصة MIT." data-en="design-craft — Original Pattern &amp; Component Library · Icons from Lucide (ISC) · MIT License.">design-craft — مكتبة الأنماط والمكوّنات الأصلية · الأيقونات من Lucide (ISC) · رخصة MIT.</span>
+    <span class="mono" data-ar="النسخة المفتوحة · MIT" data-en="design-craft · MIT">النسخة المفتوحة · MIT</span>
   </footer>
   <script>
-(function () {
-  var root = document.documentElement;
-  var theme = null, lang = null;
-  try { theme = localStorage.getItem('dc-lib-theme'); lang = localStorage.getItem('dc-lib-lang'); } catch (e) {}
-  if (theme ? theme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches) root.setAttribute('data-theme', 'dark');
-  function applyLang(l) {
-    root.lang = l; root.dir = l === 'ar' ? 'rtl' : 'ltr';
-    document.querySelectorAll('[data-ar][data-en]').forEach(function (el) { el.textContent = el.getAttribute('data-' + l); });
-    document.querySelectorAll('[data-ar-label]').forEach(function (el) { el.setAttribute('aria-label', el.getAttribute('data-' + l + '-label')); });
-    document.querySelectorAll('[data-ar-ph]').forEach(function (el) { el.setAttribute('placeholder', el.getAttribute('data-' + l + '-ph')); });
-    document.dispatchEvent(new CustomEvent('dc-lang', { detail: l }));
+const toastEl = document.getElementById('toast');
+let toastTimer;
+function isArLang() {
+  return document.documentElement.getAttribute('lang') === 'ar';
+}
+function tBi(ar, en) {
+  return isArLang() ? ar : en;
+}
+function showToast(msg) {
+  if (!toastEl) return;
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+}
+function copyText(txt, labelAr, labelEn) {
+  const msg = labelEn !== undefined ? tBi(labelAr, labelEn) : (labelAr || tBi('تم النسخ!', 'Copied!'));
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => showToast(msg), () => showToast(msg));
+  } else {
+    showToast(msg);
   }
-  if (lang === 'en') applyLang('en');
-  window.toggleTheme = function () {
-    var dark = root.getAttribute('data-theme') !== 'dark';
-    if (dark) root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
-    try { localStorage.setItem('dc-lib-theme', dark ? 'dark' : 'light'); } catch (e) {}
+}
+function downloadJsonObj(obj, filename) {
+  const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  showToast(tBi('تم تحميل ' + filename, 'Downloaded ' + filename));
+}
+function _readWinPrefs() {
+  try {
+    if (window.name && window.name.startsWith('DC_PREFS:')) return JSON.parse(window.name.slice(9));
+  } catch (e) {}
+  return {};
+}
+function syncNavLinks(lang, theme) {
+  document.querySelectorAll('a[href]').forEach(a => {
+    const raw = a.getAttribute('href');
+    if (!raw || raw.startsWith('#') || raw.startsWith('http://') || raw.startsWith('https://') || raw.startsWith('mailto:') || a.hasAttribute('download')) return;
+    if (!raw.split('?')[0].split('#')[0].endsWith('.html')) return;
+    const parts = raw.split('#');
+    const pq = parts[0].split('?');
+    const sp = new URLSearchParams(pq[1] || '');
+    if (sp.has('export')) return;
+    sp.set('lang', lang);
+    sp.set('theme', theme);
+    a.setAttribute('href', pq[0] + '?' + sp.toString() + (parts[1] ? '#' + parts[1] : ''));
+  });
+}
+function _savePrefs(lang, theme) {
+  try {
+    localStorage.setItem('dc-lang', lang);
+    localStorage.setItem('dc-theme', theme);
+    localStorage.setItem('dc-lib-lang', lang);
+    localStorage.setItem('dc-lib-theme', theme);
+    localStorage.setItem('dc-ar-theme', theme);
+  } catch (e) {}
+  try { window.name = 'DC_PREFS:' + JSON.stringify({ lang, theme }); } catch (e) {}
+  try {
+    const u = new URL(window.location.href);
+    if (!u.searchParams.has('export')) {
+      u.searchParams.set('lang', lang);
+      u.searchParams.set('theme', theme);
+      history.replaceState(null, '', u.toString());
+    }
+  } catch (e) {}
+  syncNavLinks(lang, theme);
+}
+function applyLang(lang) {
+  const isAr = lang === 'ar';
+  const code = isAr ? 'ar' : 'en';
+  window.DC_LANG = code;
+  document.documentElement.setAttribute('dir', isAr ? 'rtl' : 'ltr');
+  document.documentElement.setAttribute('lang', code);
+  document.querySelectorAll('[data-ar][data-en]').forEach(el => {
+    el.textContent = el.getAttribute(isAr ? 'data-ar' : 'data-en');
+  });
+  document.querySelectorAll('[data-ph-ar][data-ph-en]').forEach(el => {
+    const val = el.getAttribute(isAr ? 'data-ph-ar' : 'data-ph-en');
+    el.setAttribute('placeholder', val);
+    if (el.hasAttribute('aria-label') && !el.hasAttribute('data-ar-label')) el.setAttribute('aria-label', val);
+  });
+  document.querySelectorAll('[data-ar-ph][data-en-ph]').forEach(el => {
+    el.setAttribute('placeholder', el.getAttribute(isAr ? 'data-ar-ph' : 'data-en-ph'));
+  });
+  document.querySelectorAll('[data-ar-label][data-en-label]').forEach(el => {
+    el.setAttribute('aria-label', el.getAttribute(isAr ? 'data-ar-label' : 'data-en-label'));
+  });
+  document.querySelectorAll('[data-title-ar][data-title-en]').forEach(el => {
+    el.setAttribute('title', el.getAttribute(isAr ? 'data-title-ar' : 'data-title-en'));
+  });
+  const titleEl = document.querySelector('title[data-ar][data-en]');
+  if (titleEl) document.title = titleEl.getAttribute(isAr ? 'data-ar' : 'data-en');
+  if (typeof window.onDcLangChange === 'function') window.onDcLangChange(code);
+  document.dispatchEvent(new CustomEvent('dc-lang', { detail: code }));
+  requestAnimationFrame(() => {
+    if (typeof window.refreshAllTabStrips === 'function') window.refreshAllTabStrips(true);
+    if (typeof window.rescaleIframes === 'function') window.rescaleIframes();
+  });
+}
+function toggleTheme() {
+  const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  const lang = document.documentElement.getAttribute('lang') === 'ar' ? 'ar' : 'en';
+  document.documentElement.setAttribute('data-theme', theme);
+  _savePrefs(lang, theme);
+}
+function toggleLang() {
+  const next = document.documentElement.getAttribute('lang') === 'ar' ? 'en' : 'ar';
+  const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  applyLang(next);
+  _savePrefs(next, theme);
+}
+
+/* Horizontal Tab Strip Controller: wheel, pointer drag, chevron step buttons, keyboard & active centering */
+(function initTabStrips() {
+  const shells = document.querySelectorAll('[data-tab-shell]');
+  const updaters = [];
+
+  shells.forEach(shell => {
+    const bar = shell.querySelector('[data-tab-bar]');
+    const prevBtn = shell.querySelector('[data-tab-step="-1"]');
+    const nextBtn = shell.querySelector('[data-tab-step="1"]');
+    if (!bar) return;
+
+    function getEdges() {
+      const children = Array.from(bar.children).filter(el => el.offsetParent !== null);
+      if (!children.length) return { overflow: false, canPrev: false, canNext: false, canLeft: false, canRight: false };
+      const br = bar.getBoundingClientRect();
+      const first = children[0].getBoundingClientRect();
+      const last = children[children.length - 1].getBoundingClientRect();
+      const isRtl = getComputedStyle(bar).direction === 'rtl';
+      const overflow = bar.scrollWidth > bar.clientWidth + 4;
+      const leftEdge = Math.min(first.left, last.left);
+      const rightEdge = Math.max(first.right, last.right);
+      const canLeft = overflow && leftEdge < br.left - 4;
+      const canRight = overflow && rightEdge > br.right + 4;
+      return {
+        overflow,
+        isRtl,
+        canLeft,
+        canRight,
+        canPrev: isRtl ? canRight : canLeft,
+        canNext: isRtl ? canLeft : canRight
+      };
+    }
+
+    function updateState(centerActive) {
+      const hasOverflow = bar.scrollWidth > bar.clientWidth + 4;
+      if (prevBtn) prevBtn.hidden = !hasOverflow;
+      if (nextBtn) nextBtn.hidden = !hasOverflow;
+      if (centerActive && hasOverflow) {
+        const active = bar.querySelector('.active, [aria-current="page"]');
+        if (active) {
+          const br = bar.getBoundingClientRect();
+          const ar = active.getBoundingClientRect();
+          const delta = (ar.left + ar.width / 2) - (br.left + br.width / 2);
+          if (Math.abs(delta) > 8) bar.scrollLeft += delta;
+        }
+      }
+      const st = getEdges();
+      bar.classList.toggle('fade-left', st.canLeft);
+      bar.classList.toggle('fade-right', st.canRight);
+      if (prevBtn) {
+        prevBtn.hidden = !st.overflow;
+        prevBtn.setAttribute('aria-disabled', st.canPrev ? 'false' : 'true');
+      }
+      if (nextBtn) {
+        nextBtn.hidden = !st.overflow;
+        nextBtn.setAttribute('aria-disabled', st.canNext ? 'false' : 'true');
+      }
+    }
+
+    function stepBy(dir) {
+      const st = getEdges();
+      if (!st.overflow) return;
+      const screenDir = st.isRtl ? -dir : dir;
+      const amount = Math.max(180, Math.round(bar.clientWidth * 0.62)) * screenDir;
+      bar.scrollBy({ left: amount, behavior: 'smooth' });
+    }
+
+    if (prevBtn) prevBtn.addEventListener('click', () => stepBy(-1));
+    if (nextBtn) nextBtn.addEventListener('click', () => stepBy(1));
+
+    bar.addEventListener('wheel', (e) => {
+      const st = getEdges();
+      if (!st.overflow) return;
+      const dy = e.deltaY;
+      const dx = e.deltaX;
+      if (Math.abs(dy) <= Math.abs(dx) || dy === 0) return;
+      const wantNext = dy > 0;
+      if ((wantNext && st.canNext) || (!wantNext && st.canPrev)) {
+        e.preventDefault();
+        const screenDelta = (st.isRtl ? -1 : 1) * dy;
+        bar.scrollLeft += screenDelta;
+        updateState(false);
+      }
+    }, { passive: false });
+
+    let isDown = false, startX = 0, startScroll = 0, moved = false;
+    bar.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      if (bar.scrollWidth <= bar.clientWidth + 3) return;
+      isDown = true;
+      moved = false;
+      startX = e.clientX;
+      startScroll = bar.scrollLeft;
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!isDown) return;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 6) {
+        moved = true;
+        bar.classList.add('is-dragging');
+      }
+      if (moved) {
+        bar.scrollLeft = startScroll - dx;
+        updateState(false);
+      }
+    });
+    window.addEventListener('pointerup', () => {
+      if (!isDown) return;
+      isDown = false;
+      bar.classList.remove('is-dragging');
+      if (moved) setTimeout(() => { moved = false; }, 60);
+    });
+    bar.addEventListener('click', (e) => {
+      if (moved) {
+        e.preventDefault();
+        e.stopPropagation();
+        moved = false;
+      }
+    }, true);
+
+    bar.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const pills = Array.from(bar.querySelectorAll('a, button'));
+      const idx = pills.indexOf(document.activeElement);
+      if (idx < 0) return;
+      const isRtl = getComputedStyle(bar).direction === 'rtl';
+      const step = (e.key === 'ArrowRight') ? (isRtl ? -1 : 1) : (isRtl ? 1 : -1);
+      const next = pills[idx + step];
+      if (next) {
+        e.preventDefault();
+        next.focus();
+      }
+    });
+
+    bar.addEventListener('scroll', () => updateState(false), { passive: true });
+    updaters.push(updateState);
+  });
+
+  window.refreshAllTabStrips = function (centerActive) {
+    updaters.forEach(fn => fn(Boolean(centerActive)));
   };
-  window.toggleLang = function () {
-    var next = root.lang === 'ar' ? 'en' : 'ar';
-    applyLang(next);
-    try { localStorage.setItem('dc-lib-lang', next); } catch (e) {}
-  };
+  window.addEventListener('resize', () => window.refreshAllTabStrips(false));
+  window.addEventListener('load', () => window.refreshAllTabStrips(true));
 })();
+
+(function initPrefs() {
+  const sp = new URLSearchParams(window.location.search);
+  const wp = _readWinPrefs();
+  let lsLang = null, lsTheme = null;
+  try {
+    lsLang = localStorage.getItem('dc-lang') || localStorage.getItem('dc-lib-lang');
+    lsTheme = localStorage.getItem('dc-theme') || localStorage.getItem('dc-lib-theme') || localStorage.getItem('dc-ar-theme');
+  } catch (e) {}
+  const defLang = document.documentElement.getAttribute('lang') === 'ar' ? 'ar' : 'en';
+  const sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const attrTheme = document.documentElement.getAttribute('data-theme');
+  const defTheme = attrTheme ? (attrTheme === 'dark' ? 'dark' : 'light') : (sysDark ? 'dark' : 'light');
+  const lang = sp.get('lang') || wp.lang || lsLang || defLang;
+  const theme = sp.get('theme') || wp.theme || lsTheme || defTheme;
+  document.documentElement.setAttribute('data-theme', theme);
+  applyLang(lang);
+  _savePrefs(lang, theme);
+  document.querySelectorAll('[data-swatch-bg]').forEach(el => {
+    el.style.background = el.getAttribute('data-swatch-bg');
+  });
+  if (typeof window.refreshAllTabStrips === 'function') window.refreshAllTabStrips(true);
+})();
+
+function rescaleIframes() {
+  document.querySelectorAll('.live-frame-wrap').forEach(wrap => {
+    const iframe = wrap.querySelector('iframe');
+    if (iframe && wrap.clientWidth > 0) {
+      iframe.style.transform = `scale(${wrap.clientWidth / 1200})`;
+    }
+  });
+}
+window.rescaleIframes = rescaleIframes;
+window.addEventListener('resize', rescaleIframes);
+window.addEventListener('load', rescaleIframes);
+
+const demoModal = document.getElementById('demoModal');
+const demoFrame = document.getElementById('demoFrame');
+const demoTitle = document.getElementById('demoTitle');
+const demoOpenTab = document.getElementById('demoOpenTab');
+function openFullDemo(url, titleAr, titleEn) {
+  if (!demoModal) return;
+  const lang = isArLang() ? 'ar' : 'en';
+  const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  const sep = url.includes('?') ? '&' : '?';
+  const fullUrl = `${url}${sep}lang=${lang}&theme=${theme}`;
+  const tAr = titleAr || titleEn || '';
+  const tEn = titleEn || titleAr || '';
+  demoTitle.setAttribute('data-ar', tAr);
+  demoTitle.setAttribute('data-en', tEn);
+  demoTitle.textContent = isArLang() ? tAr : tEn;
+  demoFrame.src = fullUrl;
+  demoOpenTab.href = fullUrl;
+  if (demoModal.showModal) demoModal.showModal(); else demoModal.setAttribute('open', '');
+}
+function closeFullDemo() {
+  if (!demoModal) return;
+  if (demoModal.close) demoModal.close(); else demoModal.removeAttribute('open');
+}
+if (demoModal) {
+  demoModal.addEventListener('close', () => { demoFrame.src = 'about:blank'; });
+  demoModal.addEventListener('click', (e) => { if (e.target === demoModal) closeFullDemo(); });
+}
 </script>
 </body>
 </html>
