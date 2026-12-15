@@ -17,8 +17,12 @@ from __future__ import annotations
 
 import html
 import json
+from pathlib import Path
 from font_links import font_link_tags
 from icons import inline_svg
+
+_SITES_DIR = Path(__file__).resolve().parent.parent / "data" / "sites"
+SITE_COUNT = sum(1 for _ in _SITES_DIR.rglob("*.json")) if _SITES_DIR.exists() else 118
 
 CATEGORIES = [
     {
@@ -909,8 +913,8 @@ def render_shell(
     body_html: str,
     root_prefix: str = "",
     default_lang: str = "en",
-    eyebrow_ar: str = "مهارة هندسة التصميم · 35 نظاماً · 100 موقع مرجعي",
-    eyebrow_en: str = "DESIGN ENGINEERING SKILL · 35 SYSTEMS · 100 REFERENCE SITES",
+    eyebrow_ar: str = f"مهارة هندسة التصميم · 35 نظاماً · {SITE_COUNT} موقعاً مرجعياً",
+    eyebrow_en: str = f"DESIGN ENGINEERING SKILL · 35 SYSTEMS · {SITE_COUNT} REFERENCE SITES",
     hero_h1_html: str = "",
     hero_cta_html: str = "",
     stats_html: str = "",
@@ -928,8 +932,8 @@ def render_shell(
     lang_btn_txt = "English" if is_ar else "العربية"
     title_init = f"{title_ar} — هندسة التصميم" if is_ar else f"{title_en} — Design Craft"
     brand_init = "هندسة التصميم" if is_ar else "Design Craft"
-    sub_ar = f"{sys_count} نظاماً · 100 موقع · مفتوح المصدر"
-    sub_en = f"{sys_count} SYSTEMS · 100 SITES · OPEN SOURCE"
+    sub_ar = f"{sys_count} نظاماً · {SITE_COUNT} موقعاً · مفتوح المصدر"
+    sub_en = f"{sys_count} SYSTEMS · {SITE_COUNT} SITES · OPEN SOURCE"
     sub_init = sub_ar if is_ar else sub_en
     gen_init = "المولّد" if is_ar else "Generator"
     eyebrow_init = eyebrow_ar if is_ar else eyebrow_en
