@@ -1,0 +1,202 @@
+[
+  {
+    "id": "saas-landing",
+    "lang": "en",
+    "with": {
+      "files": 1,
+      "fail": 0,
+      "warn": 0,
+      "score": 100,
+      "rules": []
+    },
+    "without": {
+      "files": 1,
+      "fail": 0,
+      "warn": 3,
+      "score": 88,
+      "rules": [
+        "DC-007",
+        "DC-010",
+        "DC-012"
+      ]
+    }
+  },
+  {
+    "id": "clinic-booking",
+    "lang": "ar",
+    "with": {
+      "files": 1,
+      "fail": 0,
+      "warn": 0,
+      "score": 100,
+      "rules": []
+    },
+    "without": {
+      "files": 1,
+      "fail": 0,
+      "warn": 5,
+      "score": 80,
+      "rules": [
+        "DC-007",
+        "DC-008",
+        "DC-010",
+        "DC-014",
+        "DC-015"
+      ]
+    }
+  },
+  {
+    "id": "ops-dashboard",
+    "lang": "en",
+    "with": {
+      "files": 1,
+      "fail": 0,
+      "warn": 0,
+      "score": 100,
+      "rules": []
+    },
+    "without": {
+      "files": 1,
+      "fail": 1,
+      "warn": 4,
+      "score": 69,
+      "rules": [
+        "DC-001",
+        "DC-007",
+        "DC-008",
+        "DC-011",
+        "DC-023"
+      ]
+    }
+  },
+  {
+    "id": "grocery-checkout",
+    "lang": "ar",
+    "with": {
+      "files": 1,
+      "fail": 0,
+      "warn": 1,
+      "score": 96,
+      "rules": [
+        "DC-012"
+      ]
+    },
+    "without": {
+      "files": 1,
+      "fail": 2,
+      "warn": 5,
+      "score": 50,
+      "rules": [
+        "DC-001",
+        "DC-007",
+        "DC-008",
+        "DC-010",
+        "DC-011",
+        "DC-012",
+        "DC-028"
+      ]
+    }
+  },
+  {
+    "id": "settings-panel",
+    "lang": "en",
+    "with": {
+      "files": 1,
+      "fail": 0,
+      "warn": 0,
+      "score": 100,
+      "rules": []
+    },
+    "without": {
+      "files": 1,
+      "fail": 1,
+      "warn": 8,
+      "score": 53,
+      "rules": [
+        "DC-001",
+        "DC-007",
+        "DC-008",
+        "DC-010",
+        "DC-011",
+        "DC-012",
+        "DC-020",
+        "DC-024",
+        "DC-028"
+      ]
+    }
+  },
+  {
+    "id": "news-reader",
+    "lang": "ar",
+    "with": {
+      "files": 1,
+      "fail": 0,
+      "warn": 0,
+      "score": 100,
+      "rules": []
+    },
+    "without": {
+      "files": 1,
+      "fail": 0,
+      "warn": 6,
+      "score": 76,
+      "rules": [
+        "DC-007",
+        "DC-008",
+        "DC-010",
+        "DC-012",
+        "DC-014",
+        "DC-015"
+      ]
+    }
+  },
+  {
+    "id": "onboarding-fitness",
+    "lang": "en",
+    "with": {
+      "files": 1,
+      "fail": 0,
+      "warn": 0,
+      "score": 100,
+      "rules": []
+    },
+    "without": {
+      "files": 1,
+      "fail": 1,
+      "warn": 3,
+      "score": 73,
+      "rules": [
+        "DC-007",
+        "DC-008",
+        "DC-012",
+        "DC-023"
+      ]
+    }
+  },
+  {
+    "id": "desktop-files",
+    "lang": "en",
+    "with": {
+      "files": 1,
+      "fail": 0,
+      "warn": 0,
+      "score": 100,
+      "rules": []
+    },
+    "without": {
+      "files": 1,
+      "fail": 1,
+      "warn": 6,
+      "score": 61,
+      "rules": [
+        "DC-001",
+        "DC-007",
+        "DC-008",
+        "DC-010",
+        "DC-011",
+        "DC-012",
+        "DC-023"
+      ]
+    }
+  }
+]

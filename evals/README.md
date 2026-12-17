@@ -9,3 +9,5 @@ A fixed set of eight briefs (three in Arabic) for checking that design-craft act
    not measure taste, hierarchy or copy. Use `commands/critique.md` for that.
 
 Keep the briefs unchanged between runs so results stay comparable, and keep `runs/` out of the repository.
+
+Latest results (2026-12-16, v1.7.0): [RESULTS.md](RESULTS.md).
