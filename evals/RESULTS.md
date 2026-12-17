@@ -44,7 +44,7 @@ Most frequent rule breaks without the skill, out of 8 pages:
   `@media (hover: hover)`, so they stick on touch devices.
 - **DC-008 token discipline — 7/8.** Raw hex values scattered outside token blocks.
 - **DC-012 tap targets — 6/8.** Interactive elements under 44px.
-- **DC-010 emoji icons — 5/8.** Emoji used as interface icons.
+- **DC-010 emoji icons — 6/8.** Emoji used as interface icons.
 - **DC-001 reduced motion, DC-011 WCAG contrast — 4/8 each.** The FAILs came from
   these two: missing `prefers-reduced-motion` fallbacks and token pairs below AA.
 - **DC-014 / DC-015 (RTL logical properties, Arabic letter-spacing) — 2 of 3 Arabic
