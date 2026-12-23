@@ -15,6 +15,7 @@ from . import rank
 from .paths import DATA, DB_FILE, MEASUREMENTS, ROOT, SITES
 
 PAGES = DATA / "pages"
+ICON_COLORS = DATA / "icon-colors.json"
 SCHEMA_DIR = DATA / "schema"
 
 
@@ -34,6 +35,11 @@ def load_measurement(site_id: str) -> dict | None:
 def load_page(site_id: str) -> dict | None:
     p = PAGES / f"{site_id}.json"
     return _read(p) if p.exists() else None
+
+
+def icon_colors() -> dict:
+    """Colours measured on app icons and TV banners (references/16-icon-banner-color.md)."""
+    return _read(ICON_COLORS)
 
 
 def taxonomy() -> dict:
@@ -88,7 +94,34 @@ def validate() -> list[str]:
                 if (page["status"] == "ok") != (a["depth"] == "page-structure"):
                     errors.append(f"{f}: depth {a['depth']} does not match page status {page['status']}")
     errors += [f"duplicate: {d}" for d in duplicates(sites)["errors"]]
+    errors += [f"icon-colors.json: {e}" for e in icon_color_errors(icon_colors())]
     return errors
+
+
+def icon_color_errors(data: dict) -> list[str]:
+    """The icon table matches its schema, and every OKLCH and contrast value follows from its hex pair."""
+    from .schema import check
+
+    out = check(data, _read(SCHEMA_DIR / "icon-colors.schema.json"))
+    if out:
+        return out
+    names = [p["name"] for p in data["pairs"]] + data["black_white_only"]
+    out += [f"duplicate name {n}" for n in sorted({n for n in names if names.count(n) > 1})]
+    for p in data["pairs"]:
+        rgb = {part: C.parse(p[part]["hex"])[0] for part in ("ground", "logo")}
+        for part, colour in rgb.items():
+            l, c, h = C.to_oklch(colour)
+            stored = p[part]
+            if abs(l - stored["l"]) > 0.0015 or abs(c - stored["c"]) > 0.0015:
+                out.append(f"{p['name']} {part}: l and c do not match {stored['hex']}")
+            if (stored["h"] is None) != (c < 0.005) or (stored["h"] is not None and C.hue_distance(h, stored["h"]) > 1):
+                out.append(f"{p['name']} {part}: hue does not match {stored['hex']}")
+        if abs(C.contrast(rgb["ground"], rgb["logo"]) - p["contrast"]) > 0.06:
+            out.append(f"{p['name']}: contrast does not match its colours")
+    for g in data["groups"] + [data["banners"]]:
+        if not g["flat_at_4_5"] <= g["flat"] <= g["icons"]:
+            out.append(f"{g.get('id', 'banners')}: counts do not add up")
+    return out
 
 
 def consistency(m: dict) -> list[str]:

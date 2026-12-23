@@ -1,9 +1,11 @@
 # 15. Research notes: what the papers and the less famous sources say
 
-Read when a decision rests on colour for data, Arabic reading, line length or tap targets, and a
-rule of thumb is not enough. Every source below was opened and read for this file (dates are when
-it was read, December 2026). Each line says what the source shows, how strong that is, and what
-design-craft does with it. Where sources disagree, both sides are given.
+Read when a decision rests on colour for data, colour pairs for icons and logos, Arabic reading, line
+length or tap targets, and a rule of thumb is not enough. Every source in the first table was opened
+and read for this file (dates are when it was read, December 2026); the table on icons, logos and TV
+banners says for each source how it was read, because some were reached only as a summary or an
+abstract. Each line says what the source shows, how strong that is, and what design-craft does with
+it. Where sources disagree, both sides are given.
 
 | Source | Kind | What it shows | Strength |
 |---|---|---|---|
@@ -33,6 +35,39 @@ design-craft does with it. Where sources disagree, both sides are given.
 - **Targets:** 24 px is the AA floor the auditor can check; design-craft aims for 44 px on primary
   actions and anything used on the move.
 
+## Colour for icons, logos and TV banners
+
+The rules built on these sources are in `references/16-icon-banner-color.md`. "Whole" means the text was
+read from start to end. "Summary" means a page reader's summary, so details may be missing. "Abstract"
+means only the published abstract: its claim is reported, its method was not checked.
+
+| Source | How it was read | What it shows | Strength |
+|---|---|---|---|
+| Schloss and Palmer, *Aesthetic response to color combinations*, Attention, Perception, & Psychophysics 73:551–571, 2011 ([doi](https://doi.org/10.3758/s13414-010-0027-0)) | Whole, except the online supplement | Liking of a pair rises with similar hue, cool colours and a difference in lightness; harmony explains 62.3% of liking; complementary pairs are not liked more; a logo-like figure looks best with lightness contrast on a cool ground; saturated red grounds were the most disliked. A pair that looks *similar* is not the same as one that is *liked*: lightness contrast lowers similarity but not harmony | Verified, four experiments, 48 people, 992 pairs |
+| Palmer and Schloss, *Color Preference*, Encyclopedia of Color Science and Technology, 2015 ([pdf](https://sites.socsci.uci.edu/~kjameson/ECST/Palmer_Schloss_ColorPreference.pdf)) | Whole | Blue is liked most, olive and brown least; people like colours of things they like; saturated colours win as swatches and lose on objects; black, grey and white were chosen for a luxury sedan | Verified, review by the same authors |
+| Zhou, Xiao, Yoon and Zhu, *The Color of Status*, Journal of Consumer Research 52(6):1232–1252, 2025 ([doi](https://doi.org/10.1093/jcr/ucaf029)) | Abstract | Less saturated product colours raise a luxury brand's perceived status, through a sense of heritage; weaker when the brand is recent, reversed when it presents itself as innovative | Seven studies by its abstract; method not checked |
+| Wang, Wang, Mu and Sun, *What is the glamor of black-and-white?*, Journal of Consumer Behaviour 21(5):973–986, 2022 ([doi](https://doi.org/10.1002/cb.2030)) | Abstract | Black-and-white luxury ads are judged more luxurious than coloured ones | Three studies by its abstract; ads, not icons |
+| Adam and Wen, *How visual complexity signals brand status*, Journal of the Academy of Marketing Science 54(5):1458–1484, 2026 ([doi](https://doi.org/10.1007/s11747-026-01178-w)) | Abstract | More hues, and hues less alike, lower perceived status; the effect of detailed edges is U-shaped | 400,000+ images and one experiment by its abstract |
+| Ottosson, *A perceptual color space for image processing* (OKLab) ([page](https://bottosson.github.io/posts/oklab/)) and Evil Martians, *OKLCH in CSS* ([page](https://evilmartians.com/chronicles/oklch-in-css-why-quit-rgb-hsl)) | Summary | Why equal L looks equally light across hues, and how to lower chroma when a colour leaves sRGB | Practice; the space is not a model of taste |
+| The Fashion Law, *A Primer on Color Trademarks*, 2026 ([page](https://www.thefashionlaw.com/indicators-of-source-a-primer-on-color-trademarks/)) | Whole | In US law one colour can be a trademark once buyers link it to the brand, through long, consistent and exclusive use | Trade press, not legal advice |
+| Katerina Perez on signature colours of jewellery houses ([page](https://katerinaperez.com/articles/power-of-signature-colour-for-jewellery-brands)); Bentley on satin paint ([page](https://www.bentleymedia.com/en/newsitem/1590-bentley-expands-range-of-satin-paint-finishes-for-even-greater-personalisation-options)); Wikipedia on colour theory, harmony, Itten, British racing green, oxblood and lapis lazuli | Summary | Terms, history, and why houses keep one colour | Background only; no rule rests on them |
+| Android, *TV app icon and banner guidelines* ([page](https://developer.android.com/design/ui/tv/guides/system/tv-app-icon-guidelines)) and Apple, *Human Interface Guidelines: App icons* ([page](https://developer.apple.com/design/human-interface-guidelines/app-icons)) | Whole | Banner and layer sizes, the name in the banner, safe zones, no black tile on watchOS | Verified, platform rules |
+| W3C, *WCAG 2.2*, 1.4.3 and 1.4.11 ([w3.org](https://www.w3.org/TR/WCAG22/#contrast-minimum)) | The two criteria | Text that is part of a logo has no contrast requirement; interface graphics need 3:1 | Verified, normative |
+
+**Not read, so not used:** the ESCP page on *The Color of Status* (403; the paper's abstract above was read
+instead), Business of Fashion on owning a colour (403), Kolenda on greyscale luxury (429), a Journal du Luxe
+article on house colours (404), and Yue and Xia on logo colour and brand status, 2026 (only its library
+record was reachable). A search summary also pointed to a master's thesis from Hasselt that found high
+saturation raising purchase intention in luxury ads. It could not be opened, and it points the other way.
+
+**What design-craft does with it:**
+- Pairs for icons and logos come from one hue family, or a neutral with one colour, and are separated by
+  lightness. "Complementary" is never given as a reason.
+- The advice on quiet, dark grounds is labelled as our conclusion. The experiments measure average liking of
+  plain squares and the icon table shows what known houses choose; neither proves that a colour causes a
+  feeling of luxury.
+- For a brand that wants to look innovative, the quiet palette is optional, because the 2025 study reverses there.
+
 ## How the sources were found
 
 Systematically first: the standards and the most cited papers on each question. Then sideways:
@@ -52,5 +87,12 @@ evidence.
 دكتوراه من جامعة لايدن عن مقروئية الحرف العربي بتتبع العين (تعقيد شكل الكلمة يقلل المقروئية،
 والتشكيل يبطئ القراءة لكنه يقلل الرجوع)، دراسة لـ73 موقعاً سعودياً (النص غالباً صغير، والدراسات
 المخبرية مختلفة على المقاس الأفضل)، معيار W3C لحجم الهدف (24 بكسل كحد أدنى و44 للمستوى الأعلى)،
-وطول السطر (45 إلى 90 حرفاً). لم ندخل إلى أي مصدر مغلق أو محجوب، والمنتديات استُخدمت لإيجاد
+وطول السطر (45 إلى 90 حرفاً).
+
+وعن ألوان الأيقونات والشعارات وبانر التلفاز جدول منفصل يذكر كيف قُرئ كل مصدر: كاملاً أو ملخصاً أو ملخص
+الورقة المنشور فقط. الخلاصة: الناس يفضلون لونين متقاربين في الصبغة ومختلفين في الإضاءة، والألوان المتقابلة
+ليست مفضّلة أكثر، والأرضية الحمراء المشبعة هي الأقل قبولاً. والمصادر التي لم نستطع فتحها مذكورة بالاسم ولم
+نستشهد بها. ولا شيء من هذا يثبت أن لوناً معيناً يسبب الإحساس بالفخامة.
+
+لم ندخل إلى أي مصدر مغلق أو محجوب، والمنتديات استُخدمت لإيجاد
 الخيوط فقط ولم نستشهد بها.

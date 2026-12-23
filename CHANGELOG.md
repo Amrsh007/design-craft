@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- **Colours for app icons, logos and TV banners:** `references/16-icon-banner-color.md` gives nine rules for a quiet, premium look, the measurements and experiments behind them, the platform rules for Android TV banners and tvOS icons, and when to leave the rules. The rules are marked as design-craft's own conclusions; nothing in the evidence proves that a colour causes a feeling of luxury.
+- **Measured icon data:** `data/icon-colors.json` holds the figures from 100 app-store icons in four groups, 14 coloured pairs and 48 TV banners. Numbers only, no pictures. `sitedb.py validate` checks its schema and recomputes every OKLCH and contrast value from the hex pair.
+- **Pair checker:** `scripts/icon_colors.py` checks a ground, a logo colour and the logo's further tones against the rules. Only contrast under 3:1 fails; the rest warns. `--list` prints the measured pairs, for study.
+- **Research notes:** `references/15-research-notes.md` gains a table on colour pairs and brand status that says for each source whether it was read whole, as a summary or as an abstract, and names the sources that could not be opened.
+- **Clearer colour advice:** `references/02-color-type-darkmode.md` now says why opposite hues are no reason to pick an accent and that its rule against pure black and white is about reading surfaces, not icon tiles. The app-icon examples use a ground that passes the new rules.
+
 ## 1.7.0
 
 - **Live browser & CSS site measurements (57 → 104 of 118 sites measured):** added `scripts/dbkit/measure_live.py` and opened previously unmeasured / script-rendered sites in the browser to measure real colour palettes, WCAG contrast, typography (including Arabic fonts such as `Al Jazeera New` and `DIN Next LT Arabic`), spacing, border radii, shadows, motion, breakpoints, and accessibility signals for 47 additional sites — including Al Jazeera Arabic (`aljazeera-net`), Apple, Stripe, Revolut, Tesla, SpaceX, Windy, The New York Times, ClinicalTrials.gov, Webb Space Telescope, Louvre, Museum of Islamic Art Qatar, British Museum, WHO, Pfizer, ESPN, Formula 1, NBA, Premier League, USAGov, MIT, Coursera, CERN, arXiv, NASA, and ESA. Unreached `registry` sites dropped from 8 to 2 (`Foster + Partners` Cloudflare 403 and `Olympics` Akamai 403, honestly recorded with zero bypass).

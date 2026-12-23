@@ -82,13 +82,13 @@ Most AI design skills are one long prompt of style opinions. `design-craft` keep
 
 | Capability | Typical prompt-only skill | `design-craft` |
 |---|---|---|
-| **Core context cost** | 1,500–4,000+ words every turn | **`350`-word** core + **`36`-word** activation gate + an explicit skip rule |
+| **Core context cost** | 1,500–4,000+ words every turn | **`350`-word** core + **`38`-word** activation gate + an explicit skip rule |
 | **Live interactive systems** | Text descriptions only | **35 multi-page HTML systems (`175` live pages)** |
 | **Concrete rules** | Adjectives ("clean", "modern") | Concentric radii, 4/8pt grids, 60/30/10 palettes, motion timings, tap targets, WCAG contrast |
 | **Pre-code exploration** | Jumps straight into one UI | **HTML redesign direction board** ranked against the product brief |
 | **Deterministic verification** | None | **`scripts/validate_ui.py`** catches raw hex leaks, emoji icons, missing focus/motion/hover guards, WCAG contrast failures in the colour tokens, checked per theme (`[data-theme]`, `.dark`, `prefers-color-scheme` and `light-dark()`, in hex, rgb, hsl or oklch), quiet text tokens like `--faint` included when they colour text (with an APCA `Lc` note for the weakest text pair), tap targets under 44px, and on Arabic pages physical left/right properties, tracking or caps on Arabic text and mirrored containers |
 | **Bilingual RTL/LTR** | English only or broken RTL | **English LTR and Arabic RTL** on every page and demo, plus an Arabic reference (bidi isolation, digits, Hijri dates, Arabic fonts, mirroring, forms) and 4 Arabic-first demos |
-| **Icons** | Emoji or "use any icon library" | **277 Lucide icons (ISC)** in 18 subject areas with Arabic keywords and an RTL mirror flag per icon, plus `scripts/icons.py` |
+| **Icons** | Emoji or "use any icon library" | **277 Lucide icons (ISC)** in 18 subject areas with Arabic keywords and an RTL mirror flag per icon, plus `scripts/icons.py`; colour rules for app icons, logos and TV banners drawn from 100 measured icons, with a checker (`scripts/icon_colors.py`) |
 | **Exports** | Copy-paste snippets | **CSS `:root`, W3C design tokens, Tailwind 4 `@theme`, Flutter `ThemeData`, Qt/PySide6 QSS, Jetpack Compose, SwiftUI, `DESIGN.md`, multi-page HTML** |
 | **Patterns** | Generic advice | **Pattern library:** six screen states, nine common screens, 12 landing shapes, device frames, a store-screenshot template, charts, desktop density and a TV screen with arrow-key focus, Arabic first, plus platform targets for iOS, Android, Windows, macOS, web and TV, and three style dials (density, motion, character) that map to tokens |
 | **Workflow** | One prompt | **Twelve commands** (brief, extract, adapt, clarify, heuristic, critique, audit, polish, harden, stress, quieter, bolder), a check after every HTML/CSS edit, a GitHub Action with SARIF output, and fixed eval briefs |
@@ -148,7 +148,7 @@ python3 scripts/query_styles.py "متجر هادئ"
 python3 scripts/query_styles.py --random 3 --seed 7
 
 # 9) Make favicons, a maskable icon and a web manifest from one SVG
-python3 scripts/app_icon_kit.py --svg logo.svg --bg "#1F5D3A" --out icons/ --name "My App"
+python3 scripts/app_icon_kit.py --svg logo.svg --bg "#043342" --out icons/ --name "My App"
 
 # 10) CI-friendly audit output, and rule-by-rule docs
 python3 scripts/validate_ui.py --ui src/ --format sarif --output design.sarif --strict
@@ -178,6 +178,11 @@ python3 scripts/sector_brief.py "تطبيق لنادي كرة قدم" --lang ar 
 # 15) Icons by subject area (18 areas, Arabic and English names)
 python3 scripts/icons.py domains
 python3 scripts/icons.py list --domain medical
+
+# 16) Check the ground and logo colours of an app icon, a logo or a TV banner
+python3 scripts/icon_colors.py "#043342" "#EAF4F8"
+python3 scripts/icon_colors.py "#0B0B0D" "#C9A866" --tone "#947943"   # a gold logo with a darker fold
+python3 scripts/icon_colors.py --list                                 # the measured pairs, for study
 ```
 
 A finding you mean to keep can be silenced in the file with a reason, for example
@@ -218,6 +223,7 @@ When the skill is installed elsewhere, run the scripts from its folder, e.g. `py
 - **`scripts/sitedb.py`** (standard library): `validate`, `build` (SQLite index), `search` with 14 filters and nearest-colour search, `show`, `compare`, `rank`, `sector`, `icons`, `export`, `report`, `measure` and `check-links`. Method and limits: [`references/13-site-database.md`](references/13-site-database.md).
 - **`scripts/sector_brief.py`**: reads a request in Arabic or English, picks the sector, lists the best references, sums up what their measured systems share, and builds three original directions whose brand hues stay at least 20° away from every reference accent, with light and dark tokens that pass the auditor. Add `--remix culture,sports` to borrow patterns that real sites in other sectors use and this one does not, or `--seed 7` to pick the donor sectors at random, repeatably. Workflow: [`references/14-sector-intelligence.md`](references/14-sector-intelligence.md).
 - **Redesigned 6-Pillar Showcase & Design Intelligence (`showcase/`):** `index.html` is a complete master catalog and directory linking every system, Arabic-first demo, pattern page, icon gallery, intelligence explorer, CLI tool and embedded Multi-Page Generator; `showcase/intelligence/` adds 12 static pages (directory, 14 industries, measured systems filterable by `npm` vs `Live browser CSS`, colour/type/geometry/component/motion explorers, 6 original sector galleries, side-by-side compare, and 118 site reports).
+- **Icon, logo and TV-banner colours** (`references/16-icon-banner-color.md`): nine rules for a quiet, premium look, drawn from 100 measured app-store icons, 48 TV banners (`data/icon-colors.json`, numbers only) and published experiments on colour pairs. The rules are marked as our conclusions, with the limits of the evidence and the cases where a product should leave them.
 - **Optional local captures:** `scripts/capture_site.py` uses Playwright when it is installed, reads robots.txt first and writes only to the ignored `local-captures/` folder.
 
 ---
@@ -233,7 +239,7 @@ When the skill is installed elsewhere, run the scripts from its folder, e.g. `py
 
 ```text
 design-craft/
-├── SKILL.md                             # 350-word core + 36-word activation description
+├── SKILL.md                             # 350-word core + 38-word activation description
 ├── CHANGELOG.md                         # Release history
 ├── action.yml                           # Reusable GitHub Action with SARIF 2.1.0 output
 ├── docs/screenshots/                    # Screenshots of the showcase and demos
@@ -252,7 +258,8 @@ design-craft/
 │   ├── 12-modern-css.md                 # Native browser UI & CSS features with Baseline support and fallbacks
 │   ├── 13-site-database.md              # The site database: method, confidence, scores, sitedb commands
 │   ├── 14-sector-intelligence.md        # From a request to sector references and original directions
-│   ├── 15-research-notes.md             # Papers and niche sources on data colour, Arabic reading, line length, targets
+│   ├── 15-research-notes.md             # Papers and niche sources on data colour, colour pairs, Arabic reading, line length, targets
+│   ├── 16-icon-banner-color.md          # Colours for app icons, logos and TV banners: rules, measurements, research, limits
 │   └── catalog-data.json                # Tokens and engineering specs of the 35 systems
 ├── showcase/                            # Static HTML showcase, 6-pillar navigation & unified theme
 │   ├── index.html                       # Master Overview & Complete Catalog Hub + embedded Generator
@@ -269,6 +276,7 @@ design-craft/
 │   ├── sources/                         # Measured packages and their lock file (version, sha512, licence)
 │   ├── schema/*.schema.json             # JSON Schemas for sites, measurements, pages and captures
 │   ├── taxonomy.json, sectors.json      # Sectors, confidence labels, 18 icon subject areas, sector guidance
+│   ├── icon-colors.json                 # Ground and logo colours measured on real app icons and TV banners
 │   └── reports/                         # Generated coverage and score tables
 ├── icons/
 │   ├── lucide/*.svg                     # 277 Lucide icons (ISC licence in LICENSE-lucide.txt)
@@ -283,6 +291,7 @@ design-craft/
 │   ├── library_pages.py + library_patterns.py # Writes showcase/library/
 │   ├── intelligence_pages.py            # Writes showcase/intelligence/
 │   ├── icons.py + app_icon_kit.py       # Icon search, inline SVG, favicons & maskable app icon kit
+│   ├── icon_colors.py                   # Checks an icon, logo or TV-banner colour pair against reference 16
 │   ├── palette.py + extract_tokens.py   # WCAG/APCA palette solver & CSS light/dark token extractor
 │   ├── export_tokens.py + export_design_md.py # Multi-platform token & DESIGN.md exporters
 │   ├── query_styles.py + generate_design_board.py # Style search & redesign direction boards
@@ -319,6 +328,7 @@ design-craft/
 - **قاعدة بيانات تصميم لـ118 موقعاً حقيقياً في 14 قطاعاً (`data/`):** **104 مواقع مقيسة بالكامل** (57 من حزم أنظمة تصميمها على npm بنسخ مقفلة + 47 من ملفات CSS الحية للمواقع بعد فتحها بالمتصفح بما فيها **الجزيرة نت** وApple وStripe وRevolut وTesla وSpaceX وWindy وNYTimes وClinicalTrials وWebb وLouvre وMIA Qatar وBritish Museum وWHO وESPN وFormula 1 وNBA وPremier League وUSAGov وMIT وCERN)، و12 موقعاً ببنية الصفحة الرئيسية فقط، وموقعان محجوبان بحماية خادم (`Foster + Partners` و`Olympics`) وموثّقان بصدق دون تجاوز. الأداة `scripts/sitedb.py` تبحث وتقارن وترتب (`references/13-site-database.md`).
 - **موجز القطاع (`scripts/sector_brief.py`):** تكتب طلبك بالعربية أو الإنجليزية فيحدد القطاع ويختار المراجع ويلخّص ما تشترك فيه، ثم يبني ثلاثة اتجاهات أصلية بألوان بعيدة عن ألوان المراجع وناجحة في الفحص (`references/14-sector-intelligence.md`). ومع `--remix` أو `--seed` يقترح أنماطاً من قطاعات أخرى لم يستخدمها قطاعك، مع المواقع التي تستخدمها. وملف `references/15-research-notes.md` يجمع أبحاثاً ومصادر أقل شهرة عن ألوان البيانات والقراءة العربية وطول السطر وحجم الأزرار. وصفحات `showcase/intelligence/` تعرض الدليل والمستكشفات والمعارض والتقارير.
 - **أيقونات:** `277` أيقونة من `Lucide` في 18 مجالاً (رخصة `ISC`) بكلمات بحث عربية وإنجليزية وعلامة لكل أيقونة تقول هل تُعكس في الواجهة العربية، مع `scripts/icons.py`.
+- **ألوان الأيقونة والشعار وبانر التلفاز (`references/16-icon-banner-color.md`):** تسع قواعد لمظهر هادئ وفاخر، مستنتجة من قياس 100 أيقونة حقيقية و48 بانر تلفاز ومن تجارب منشورة عن أزواج الألوان، مع حدود الدليل ومتى تخالف القواعد، وأداة فحص (`scripts/icon_colors.py`). القواعد استنتاجنا، ولا تثبت أن لوناً معيناً يسبب الإحساس بالفخامة.
 - **تصدير `DESIGN.md`:** يحوّل النمط المختار إلى ملف `DESIGN.md` بصيغة Google القابلة للفحص (`scripts/export_design_md.py`) ليبقى مرجع الرموز ثابتاً بين الجلسات، ومع `--brand` و`--mode` تُبنى ألوانه من لون علامتك للوضع الفاتح أو الداكن.
 - **مكتبة أنماط (`showcase/library/`):** حالات الشاشة الست، شاشات شائعة (دخول، تعريف، اشتراك، إعدادات، جدول، نموذج، لوحة أوامر، إشعارات، دفع)، 12 شكلاً لصفحات الهبوط، إطارات أجهزة، قالب لقطات متجر بمقاس 1320×2868، رسوم بيانية بألوان آمنة لعمى الألوان، أنماط سطح المكتب، نوافذ وقوائم أصلية بـ dialog وpopover وdetails دون مكتبة، وشاشة تلفاز تتنقل فيها بالأسهم مع مقاسات كل منصة في `references/10-platform-conventions.md`.
 - **مفاتيح الأسلوب:** الكثافة والحركة والشخصية من 0 إلى 100 في `PRODUCT.md`، وكل قيمة تقابلها رموز محددة (`references/11-style-dials.md`).

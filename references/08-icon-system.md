@@ -41,7 +41,8 @@ One icon language per product. Mixed sets, emoji and stretched glyphs are the fa
 
 ## 6. App icons and favicons
 - **Master:** one `1024×1024` SVG. Keep the mark inside the centre `~68%` so OS masks never clip it.
-- **Kit:** `python3 scripts/app_icon_kit.py --svg mark.svg --bg "#C8472A" --out icon-kit/` writes `favicon.svg`, `icon-maskable.svg`, `site.webmanifest` and the `<head>` tags. With `cairosvg` installed it also writes `favicon-32.png`, `apple-touch-icon.png` (180), `icon-192.png`, `icon-512.png` and `icon-maskable-512.png`; without it, it prints the sizes still needed.
+- **Colour:** choose the ground and the logo colour with `16-icon-banner-color.md`, then check the pair: `python3 scripts/icon_colors.py "#043342" "#EAF4F8"`.
+- **Kit:** `python3 scripts/app_icon_kit.py --svg mark.svg --bg "#043342" --out icon-kit/` writes `favicon.svg`, `icon-maskable.svg`, `site.webmanifest` and the `<head>` tags. With `cairosvg` installed it also writes `favicon-32.png`, `apple-touch-icon.png` (180), `icon-192.png`, `icon-512.png` and `icon-maskable-512.png`; without it, it prints the sizes still needed.
 - **Maskable:** Android crops to a circle or squircle inside an `80%` safe zone; the kit scales the mark to 60% on a full-bleed background.
 - **Test at 16px:** if the mark doesn't read at favicon size, simplify it or use a single letter; don't shrink a detailed logo.
 - **Never** ship a library icon (Lucide or any other) as the app icon or brand mark.

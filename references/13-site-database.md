@@ -14,6 +14,7 @@ comparison with existing sites, or the database tools.
 | `data/taxonomy.json`, `data/sectors.json` | Sectors, depths, confidence labels, page types, geometry and density rules, 18 icon subject areas; guidance per sector | design-craft's own rules (Inferred) |
 | `data/schema/` | JSON Schemas for sites, measurements, pages and local captures | |
 | `data/reports/` | Coverage and score tables per sector, generated | |
+| `data/icon-colors.json` | Not sites: ground and logo colours of real app icons and TV banners, used by `16-icon-banner-color.md` and `scripts/icon_colors.py`. `sitedb.py validate` recomputes every value from its hex pair | Measured |
 
 ### Depth, plainly
 - **Measured (104):** **57** sites publish their design system on npm (downloaded at a locked sha512 version; only text files are parsed; no code runs), and **47** more sites (including Al Jazeera Arabic, Apple, Stripe, Tesla, SpaceX, Windy, NYTimes, ClinicalTrials.gov, Webb Telescope, Louvre, MIA Qatar, British Museum, WHO, ESPN, Formula 1, NBA, Premier League, USAGov, MIT, CERN, NASA, and ESA) were inspected via live browser session and measured from their public CSS stylesheets (recorded with sha256 digests). Only numbers and our own descriptions are kept.

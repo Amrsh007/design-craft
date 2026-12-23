@@ -503,7 +503,7 @@ def build_overview_page(systems: list, meta: dict) -> None:
         ("مولّد التصاميم وتصدير الرموز", "Design Generator & Token Exporter", "4 live pages · 8 formats", "generator.html", "HTML, CSS :root, DTCG JSON, Tailwind 4, Flutter, Qt QSS, Compose, SwiftUI, DESIGN.md"),
         ("مكتبة الأنماط ومعرض الأيقونات", "Pattern Library & Lucide Icons", f"11 pages · {counts['icons']} icons", "library/index.html", "states, screens, landing, frames, store-shot, charts, desktop, overlays, tv, icons"),
         ("ذكاء التصميم وقاعدة المواقع", "Design Intelligence Database", f"{counts['sites']} sites · {counts['measured']} measured · {counts['sectors']} sectors", "intelligence/index.html", "directory, industries, systems, colors, type, geometry, components, motion, galleries, compare, reports"),
-        ("المراجع والأوامر والفاحص الحتمي", "References, Commands & Auditor", "15 refs · 12 commands · 28 rules", "intelligence/reports.html", "validate_ui.py, sitedb.py, sector_brief.py, palette.py, extract_tokens.py, export_tokens.py, export_design_md.py, generate_design_board.py"),
+        ("المراجع والأوامر والفاحص الحتمي", "References, Commands & Auditor", "16 refs · 12 commands · 28 rules", "intelligence/reports.html", "validate_ui.py, sitedb.py, sector_brief.py, palette.py, icon_colors.py, extract_tokens.py, export_tokens.py, export_design_md.py, generate_design_board.py"),
     ]
     rows_html = "".join(
         f'<tr><td><a href="{html.escape(href)}" data-ar="{html.escape(ar)}" data-en="{html.escape(en)}">{html.escape(en)}</a></td>'

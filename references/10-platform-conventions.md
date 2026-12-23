@@ -71,6 +71,8 @@ TV is read from about three metres and driven by a remote: there is no pointer a
 - **Layout:** horizontal rows of cards under a short header; a side navigation that expands on focus.
   Avoid long text, dense tables and anything that needs typing; offer voice or a phone for search.
 - **Type:** large and plain (tvOS body default `29 pt`); avoid thin weights.
+- **Launcher banner:** Android TV shows a 16:9 banner (`320×180px` at xhdpi) with the app's name in the image, one per
+  language; tvOS uses a layered icon (`800×480px`). Colours, sizes and safe zone: `16-icon-banner-color.md §4`.
 
 ## Arabic on every platform
 Mirroring, digits and bidi follow `07-arabic-rtl.md` on all platforms. On TV and Android, check that the
