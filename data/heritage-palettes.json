@@ -1,0 +1,347 @@
+{
+  "about": "Palettes traced to nature, an era or a region. Historical pigment colours are approximations (grinding, binder, age and light change them). scripts/heritage_palette.py completes each one into the design-craft token set and solves every text pair for WCAG 2 and APCA, darkening (or, in dark mode, lightening) a colour that fails while keeping its hue.",
+  "palettes": [
+    {
+      "id": "sand-sky",
+      "name_en": "Sand & Sky",
+      "name_ar": "رمل وسماء",
+      "kind": "nature",
+      "study": "s02",
+      "light": {
+        "bg": "#F6F1E7",
+        "surface": "#E4DCCB",
+        "ink": "#22252A",
+        "muted": "#4A4F57",
+        "primary": "#2D6A8E",
+        "accent-2": "#9A4F12",
+        "ornament": "#D9A441"
+      },
+      "dark_bg": "#2B3A55",
+      "rule": "Desert light: sand and limestone grounds, one sky-blue action, gold only behind dark text."
+    },
+    {
+      "id": "trust-calm",
+      "name_en": "Trust & Calm",
+      "name_ar": "ثقة وهدوء",
+      "kind": "psychology",
+      "study": "s03",
+      "light": {
+        "bg": "#FAFAF7",
+        "ink": "#1F2430",
+        "muted": "#5B6170",
+        "primary": "#1F5FA8",
+        "accent-2": "#0F766E"
+      },
+      "dark_bg": "#1A1D24",
+      "rule": "Cool, low-chroma fields for finance, health and support; red kept for real danger."
+    },
+    {
+      "id": "prehistoric-caves",
+      "name_en": "Prehistoric caves",
+      "name_ar": "رسوم الكهوف",
+      "kind": "era",
+      "study": "s04",
+      "light": {
+        "bg": "#EDE3D1",
+        "surface": "#F7F2E8",
+        "ink": "#1F1A17",
+        "muted": "#6B4A2E",
+        "primary": "#8E2B1E",
+        "accent-2": "#B5532F",
+        "ornament": "#C8962E"
+      },
+      "dark_bg": "#2B2522",
+      "rule": "Red, black and white earths only; hand-drawn line icons; 2-4% stone grain."
+    },
+    {
+      "id": "mesopotamia-levant",
+      "name_en": "Mesopotamia & Levant",
+      "name_ar": "بلاد الرافدين والشام",
+      "kind": "era",
+      "study": "s05",
+      "light": {
+        "bg": "#E9DCC3",
+        "surface": "#F6F1E7",
+        "ink": "#1E1B18",
+        "primary": "#26428B",
+        "accent-2": "#B3412A",
+        "ornament": "#D4A63A"
+      },
+      "dark_bg": "#14213D",
+      "rule": "Horizontal bands like the Standard of Ur; spacing in 12s; Tyrian purple only for premium.",
+      "extra": {
+        "tyrian-purple": "#66023C",
+        "ishtar-glaze": "#2F6DB5"
+      }
+    },
+    {
+      "id": "ancient-egypt",
+      "name_en": "Ancient Egypt",
+      "name_ar": "مصر القديمة",
+      "kind": "era",
+      "study": "s06",
+      "light": {
+        "bg": "#EFE4C8",
+        "surface": "#FAF6EC",
+        "ink": "#1C1A17",
+        "primary": "#1F4FA0",
+        "accent-2": "#A8322A",
+        "ornament": "#E3B23C"
+      },
+      "dark_bg": "#0F2A3F",
+      "rule": "One meaning per colour; 18-unit grid; flat silhouette icons with a dark outline.",
+      "extra": {
+        "wadj-green": "#2E7D5B"
+      }
+    },
+    {
+      "id": "greco-roman-byzantine",
+      "name_en": "Greece, Rome & Byzantium",
+      "name_ar": "اليونان وروما وبيزنطة",
+      "kind": "era",
+      "study": "s07",
+      "light": {
+        "bg": "#F2EEE6",
+        "surface": "#FBF8F2",
+        "ink": "#1A1714",
+        "primary": "#9E2B25",
+        "accent-2": "#1F3A93",
+        "ornament": "#C9A44C"
+      },
+      "dark_bg": "#141B33",
+      "rule": "Simple ratios 1:2, 2:3, 3:4; inscriptional capitals for display only; one gold touch.",
+      "extra": {
+        "imperial-purple": "#5E1A4A"
+      }
+    },
+    {
+      "id": "safavid-persia",
+      "name_en": "Safavid Persia",
+      "name_ar": "فارس الصفوية",
+      "kind": "era",
+      "study": "s08",
+      "light": {
+        "bg": "#F5EEDC",
+        "surface": "#EAE0C8",
+        "ink": "#1E1B18",
+        "primary": "#1B3F8B",
+        "accent-2": "#B23A24",
+        "ornament": "#E0C060"
+      },
+      "dark_bg": null,
+      "rule": "Four-part garden layout around a central medallion; turquoise only behind dark text.",
+      "extra": {
+        "firuzeh": "#2FA4A9"
+      }
+    },
+    {
+      "id": "ottoman-iznik",
+      "name_en": "Ottoman Iznik",
+      "name_ar": "إزنيق العثمانية",
+      "kind": "era",
+      "study": "s09",
+      "light": {
+        "bg": "#F7F5EF",
+        "surface": "#ECE8DC",
+        "ink": "#1A2230",
+        "primary": "#1F3C88",
+        "accent-2": "#B5332A",
+        "ornament": "#C9A227"
+      },
+      "dark_bg": "#121826",
+      "rule": "Cobalt and turquoise on white frit, bole red in small touches, sage as the quiet second colour.",
+      "extra": {
+        "turquoise": "#1E9AA0",
+        "sage": "#3E6B4A"
+      },
+      "breaks_60_30_10": "Iznik tile fields cover far more than 10% in cobalt and turquoise; keep that density to hero, onboarding and ornament areas, not dense screens."
+    },
+    {
+      "id": "najd-asir",
+      "name_en": "Najd & Asir",
+      "name_ar": "نجد وعسير",
+      "kind": "era",
+      "study": "s09",
+      "light": {
+        "bg": "#FAF7F0",
+        "ink": "#1B1A1A",
+        "primary": "#2A5DA8",
+        "accent-2": "#B23B2E",
+        "ornament": "#E8B931"
+      },
+      "dark_bg": null,
+      "rule": "Triangle borders and two-tone stripes as dividers; yellow only behind black text.",
+      "extra": {
+        "najd-tin": "#D9C2A0",
+        "takhdheer": "#2E6B3F",
+        "burtuqali": "#E07B2A"
+      },
+      "breaks_60_30_10": "Asir painted interiors are dense, many-coloured bands; use them for borders and moments, not for whole screens."
+    },
+    {
+      "id": "india",
+      "name_en": "India",
+      "name_ar": "الهند",
+      "kind": "era",
+      "study": "s10",
+      "light": {
+        "bg": "#FBF6EC",
+        "surface": "#EFE9DE",
+        "ink": "#1C1A17",
+        "primary": "#26306B",
+        "accent-2": "#C8321F",
+        "ornament": "#E3A72F"
+      },
+      "dark_bg": null,
+      "rule": "Mandala directions for categories; Indian yellow on indigo; pink for decoration, never for text.",
+      "extra": {
+        "jaipur-pink": "#D9897A",
+        "pan-green": "#3F7A3A"
+      }
+    },
+    {
+      "id": "china",
+      "name_en": "China",
+      "name_ar": "الصين",
+      "kind": "era",
+      "study": "s11",
+      "light": {
+        "bg": "#F3EBDD",
+        "ink": "#1F1B18",
+        "muted": "#6B6560",
+        "primary": "#B02E1C",
+        "accent-2": "#1E3F8A",
+        "ornament": "#E8B623"
+      },
+      "dark_bg": null,
+      "rule": "Five-step ink neutrals; in Chinese locales red means luck and 'up', so errors need icon and words.",
+      "extra": {
+        "ru-celadon": "#B7CFCB",
+        "han-purple": "#5A3E8E"
+      }
+    },
+    {
+      "id": "japan-korea",
+      "name_en": "Japan & Korea",
+      "name_ar": "اليابان وكوريا",
+      "kind": "era",
+      "study": "s12",
+      "light": {
+        "bg": "#F4EFE4",
+        "ink": "#22201E",
+        "muted": "#5E5B57",
+        "primary": "#1F3A5F",
+        "accent-2": "#B33A24",
+        "ornament": "#C9A24A"
+      },
+      "dark_bg": null,
+      "rule": "Generous empty space (ma); 1:2 tatami grid; layered edges in the kasane manner.",
+      "extra": {
+        "goryeo-celadon": "#9FB8A5",
+        "moegi": "#5F6E2E"
+      }
+    },
+    {
+      "id": "sub-saharan-africa",
+      "name_en": "Sub-Saharan Africa",
+      "name_ar": "أفريقيا جنوب الصحراء",
+      "kind": "era",
+      "study": "s13",
+      "light": {
+        "bg": "#EFE6D6",
+        "surface": "#E2CFAE",
+        "ink": "#231B15",
+        "muted": "#5C4A3B",
+        "primary": "#1E2F57",
+        "accent-2": "#A3291F",
+        "ornament": "#E0A526"
+      },
+      "dark_bg": null,
+      "rule": "Kente-strip grid, repeated at several scales; symbols only with their documented meanings.",
+      "extra": {
+        "kente-green": "#17673A"
+      },
+      "breaks_60_30_10": "Kente cloth runs saturated strips edge to edge; use the strip rhythm in narrow bands and keep reading areas calm."
+    },
+    {
+      "id": "mesoamerica-andes",
+      "name_en": "Mesoamerica & Andes",
+      "name_ar": "أمريكا الوسطى والأنديز",
+      "kind": "era",
+      "study": "s14",
+      "light": {
+        "bg": "#F1E7D6",
+        "ink": "#1D1A1A",
+        "muted": "#5B5048",
+        "primary": "#1F6F86",
+        "accent-2": "#A3153A",
+        "ornament": "#73B7C7"
+      },
+      "dark_bg": null,
+      "rule": "Square tocapu icon grid; centre plus four quadrants for dashboards; Maya blue as a fill behind dark text.",
+      "extra": {
+        "quetzal-green": "#1E6B4E"
+      }
+    },
+    {
+      "id": "europe-medieval-baroque",
+      "name_en": "Medieval to Baroque Europe",
+      "name_ar": "أوروبا الوسيطة والباروك",
+      "kind": "era",
+      "study": "s15",
+      "light": {
+        "bg": "#F4EDE0",
+        "ink": "#2B221B",
+        "primary": "#1E2F6B",
+        "accent-2": "#A8302A",
+        "ornament": "#B8892A"
+      },
+      "dark_bg": "#141210",
+      "rule": "One primary action per screen, like one vanishing point; spotlight focus; gold as decoration.",
+      "extra": {
+        "verdigris": "#276A5C",
+        "text-gold": "#8A6418"
+      }
+    },
+    {
+      "id": "bauhaus-modern",
+      "name_en": "Modern & Bauhaus",
+      "name_ar": "الحداثة والباوهاوس",
+      "kind": "era",
+      "study": "s16",
+      "light": {
+        "bg": "#F5F3EE",
+        "ink": "#111111",
+        "primary": "#1F4E9C",
+        "accent-2": "#B8231A",
+        "ornament": "#F7C600"
+      },
+      "dark_bg": "#12355B",
+      "rule": "12-column grid; primary blocks with black rules; judge each colour in its setting (Albers).",
+      "extra": {
+        "cerulean-link": "#1B6E9E",
+        "viridian": "#33705C"
+      },
+      "breaks_60_30_10": "Bauhaus and De Stijl compositions give red, blue and yellow whole blocks; use that for posters, covers and brand moments."
+    },
+    {
+      "id": "contemporary-digital",
+      "name_en": "Contemporary & digital",
+      "name_ar": "المعاصر والرقمي",
+      "kind": "era",
+      "study": "s17",
+      "light": {
+        "bg": "#F0EEE9",
+        "ink": "#1C1B1F",
+        "primary": "#002FA7",
+        "accent-2": "#B3261E",
+        "ornament": "#F6A21E"
+      },
+      "dark_bg": "#0B0B0F",
+      "rule": "OKLCH tokens, a seed colour with a fixed fallback; colour only the primary on glass.",
+      "extra": {
+        "horizon-violet": "#5F4590"
+      }
+    }
+  ]
+}

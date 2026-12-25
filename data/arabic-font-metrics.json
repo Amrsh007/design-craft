@@ -1,0 +1,160 @@
+{
+  "about": "Letter heights measured with fontTools from the default instance of each family as served by Google Fonts on 2026-12-25. latin_x_em: top of the lower-case x. arabic_body_em: median top of the isolated letters heh, meem, waw, sad and seen. Both in em (font units / unitsPerEm). scripts/arabic_size.py turns a pair into a scale kept inside 1.05-1.20.",
+  "measured": "2026-12-25",
+  "method": "scripts/arabic_size.py --measure",
+  "fonts": [
+    {
+      "family": "IBM Plex Sans Arabic",
+      "arabic_body_em": 0.409
+    },
+    {
+      "family": "Noto Sans Arabic",
+      "arabic_body_em": 0.382
+    },
+    {
+      "family": "Noto Naskh Arabic",
+      "arabic_body_em": 0.349
+    },
+    {
+      "family": "Cairo",
+      "arabic_body_em": 0.5,
+      "latin_x_em": 0.5
+    },
+    {
+      "family": "Tajawal",
+      "arabic_body_em": 0.44,
+      "latin_x_em": 0.454
+    },
+    {
+      "family": "Almarai",
+      "arabic_body_em": 0.472,
+      "latin_x_em": 0.514
+    },
+    {
+      "family": "Readex Pro",
+      "arabic_body_em": 0.438,
+      "latin_x_em": 0.525
+    },
+    {
+      "family": "Amiri",
+      "arabic_body_em": 0.3308
+    },
+    {
+      "family": "Vazirmatn",
+      "arabic_body_em": 0.3569,
+      "latin_x_em": 0.5283
+    },
+    {
+      "family": "Rubik",
+      "arabic_body_em": 0.365,
+      "latin_x_em": 0.52
+    },
+    {
+      "family": "Reem Kufi",
+      "arabic_body_em": 0.349
+    },
+    {
+      "family": "El Messiri",
+      "arabic_body_em": 0.48
+    },
+    {
+      "family": "Alexandria",
+      "arabic_body_em": 0.514,
+      "latin_x_em": 0.531
+    },
+    {
+      "family": "IBM Plex Sans",
+      "latin_x_em": 0.516
+    },
+    {
+      "family": "Inter",
+      "latin_x_em": 0.5459
+    },
+    {
+      "family": "Lexend",
+      "latin_x_em": 0.525
+    },
+    {
+      "family": "Noto Sans",
+      "latin_x_em": 0.536
+    },
+    {
+      "family": "Noto Serif",
+      "latin_x_em": 0.536
+    },
+    {
+      "family": "EB Garamond",
+      "latin_x_em": 0.405
+    },
+    {
+      "family": "Jost",
+      "latin_x_em": 0.46
+    }
+  ],
+  "pairs": [
+    {
+      "arabic": "IBM Plex Sans Arabic",
+      "latin": "IBM Plex Sans"
+    },
+    {
+      "arabic": "IBM Plex Sans Arabic",
+      "latin": "Inter"
+    },
+    {
+      "arabic": "Noto Sans Arabic",
+      "latin": "Noto Sans"
+    },
+    {
+      "arabic": "Noto Naskh Arabic",
+      "latin": "Noto Serif"
+    },
+    {
+      "arabic": "Amiri",
+      "latin": "EB Garamond"
+    },
+    {
+      "arabic": "Cairo",
+      "latin": "Inter"
+    },
+    {
+      "arabic": "Cairo",
+      "latin": "Cairo"
+    },
+    {
+      "arabic": "Tajawal",
+      "latin": "Tajawal"
+    },
+    {
+      "arabic": "Almarai",
+      "latin": "Almarai"
+    },
+    {
+      "arabic": "Readex Pro",
+      "latin": "Lexend"
+    },
+    {
+      "arabic": "Readex Pro",
+      "latin": "Readex Pro"
+    },
+    {
+      "arabic": "Vazirmatn",
+      "latin": "Vazirmatn"
+    },
+    {
+      "arabic": "Rubik",
+      "latin": "Rubik"
+    },
+    {
+      "arabic": "Alexandria",
+      "latin": "Alexandria"
+    },
+    {
+      "arabic": "Reem Kufi",
+      "latin": "Jost"
+    },
+    {
+      "arabic": "El Messiri",
+      "latin": "Jost"
+    }
+  ]
+}

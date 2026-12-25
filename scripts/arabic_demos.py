@@ -944,7 +944,7 @@ def index_page() -> str:
         [
             ("منتجات عربية أصيلة", "Native RTL Products", "4 Live Apps", "4 منتجات حيّة"),
             ("الوضع الفاتح · الداكن", "Light · Dark Modes", "4 · 4 (Both)", "4 · 4 (كلاهما)"),
-            ("فحص RTL والتباين", "RTL & Contrast Audit", "DC-001 → DC-028", None),
+            ("فحص RTL والتباين", "RTL & Contrast Audit", "DC-001 → DC-030", None),
         ],
         default_lang="ar",
     )

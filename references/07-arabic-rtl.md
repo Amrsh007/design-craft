@@ -69,8 +69,24 @@ names. Without isolation the Unicode bidi algorithm reorders the punctuation aro
 
 ## 4. Arabic Typography
 - **Visual size:** at the same `font-size`, Arabic letter bodies look smaller than Latin x-height.
-  Set Arabic text `1.05–1.15×` the Latin size of the same role (measure with your actual pair), or
-  `+1–2px` at body sizes.
+  Set Arabic `1.05–1.20×` the Latin size of the same role. Start at `1.10×`, then tune per font pair
+  by matching heights: `Latin x-height ÷ Arabic body height` (heh, meem, waw, sad, seen), kept inside
+  the range. `scripts/arabic_size.py --arabic Cairo --latin Inter` reads the measured table
+  (`data/arabic-font-metrics.json`); `--measure ar.ttf la.ttf` measures your own files. Declare it once
+  (`--ar-scale: 1.1; :lang(ar) { font-size: calc(1em * var(--ar-scale)); }`); `validate_ui.py` warns
+  when a declared scale leaves the range (`DC-030`).
+
+  | Arabic + Latin (Google Fonts, measured 2026-12-25) | Scale |
+  |---|---|
+  | Cairo + Inter | `1.09×` |
+  | Almarai + its own Latin | `1.09×` |
+  | Tajawal, Alexandria, Cairo with their own Latin | `1.05×` (measured `1.00–1.03`) |
+  | Readex Pro + Lexend | `1.20×` (measured `1.199`) |
+  | IBM Plex Sans Arabic + IBM Plex Sans, Noto Sans Arabic + Noto Sans, Noto Naskh Arabic + Noto Serif, Amiri + EB Garamond, Vazirmatn, Rubik | `1.20×` (measured `1.22–1.54`, capped) |
+
+  The cap is design-craft's choice, not a measured threshold: dots, harakat and tall ascenders already
+  fill the Arabic line, so matching body height in full overshoots on screen. Trust the eye on the real
+  pair when the cap and the page disagree.
 - **Line height:** body `1.65–1.8`; headings `1.3–1.45`. Arabic ascenders, descenders and diacritics
   clip at the `1.05–1.2` heading line height used for Latin.
 - **No tracking, no caps, no italic:** `letter-spacing` breaks the joins between connected letters;

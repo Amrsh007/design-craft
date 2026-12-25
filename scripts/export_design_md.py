@@ -13,7 +13,8 @@ Usage:
   python3 scripts/export_design_md.py --style ember-paper --out DESIGN.md
   python3 scripts/export_design_md.py --style ember-paper --brand "#1F7A6D" --mode dark --out DESIGN.md
 
---brand keeps the style's type, radii, spacing and motion and builds the colours from one brand
+--heritage ID does the same with a palette traced to nature, an era or a region
+(data/heritage-palettes.json). --brand keeps the style's type, radii, spacing and motion and builds the colours from one brand
 colour with scripts/palette.py (contrast-checked for light and dark).
 """
 
@@ -106,6 +107,22 @@ def with_brand(system: dict, brand: str, mode: str | None = None) -> dict:
             "summary_en": f"{system['summary_en']} Colours rebuilt from the brand colour {brand} for {mode} mode."}
 
 
+def with_heritage(system: dict, palette_id: str, mode: str | None = None) -> dict:
+    """The same style with its colour roles from a palette traced to nature, an era or a region."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from heritage_palette import build as build_heritage, find  # noqa: E402
+    from palette import hexa  # noqa: E402
+    mode = mode or system["mode"]
+    source = find(palette_id)
+    colours = build_heritage(palette_id)[0][mode]
+    tokens = dict(system["tokens"])
+    for var, _, _ in COLOR_ROLES:
+        tokens[var] = hexa(colours[var[2:]])
+    return {**system, "tokens": tokens, "mode": mode, "heritage": source,
+            "name_en": f"{system['name_en']} ({source['name_en']}, {mode})",
+            "summary_en": f"{system['summary_en']} Colours from the {source['name_en']} palette for {mode} mode."}
+
+
 def build(system: dict) -> str:
     t, eng = system["tokens"], system["engineering"]
     motion = eng["motion"]
@@ -183,6 +200,9 @@ def build(system: dict) -> str:
         f"- **Mode:** {system['mode']}. **Mood:** {', '.join(system['tags'])}.",
         *([f"- **Brand colour:** {system['brand']}. The colour roles below come from it (scripts/palette.py); "
            "type, radii, spacing and motion come from the style."] if system.get("brand") else []),
+        *([f"- **Palette source:** {system['heritage']['name_en']} ({system['heritage']['name_ar']}). "
+           f"{system['heritage']['rule']} The colour roles below come from it (scripts/heritage_palette.py, "
+           "contrast solved); type, radii, spacing and motion come from the style."] if system.get("heritage") else []),
         f"- **Built for:** {eng['architecture']}.",
         "",
         "## Colors",
@@ -257,7 +277,9 @@ def main() -> int:
     parser.add_argument("--out", help="Output path (default: print to stdout)")
     parser.add_argument("--list", action="store_true", help="List style ids and names")
     parser.add_argument("--brand", help="Build the colours from this brand colour, e.g. \"#1F7A6D\"")
-    parser.add_argument("--mode", choices=["light", "dark"], help="With --brand: which mode (default: the style's)")
+    parser.add_argument("--heritage", help="Take the colours from a heritage palette, e.g. ottoman-iznik "
+                        "(scripts/heritage_palette.py --list)")
+    parser.add_argument("--mode", choices=["light", "dark"], help="With --brand or --heritage: which mode (default: the style's)")
     args = parser.parse_args()
 
     systems = load_systems()
@@ -272,8 +294,16 @@ def main() -> int:
         print(f"Unknown style id: {args.style}. Run with --list.", file=sys.stderr)
         return 1
 
-    if args.mode and not args.brand:
-        parser.error("--mode needs --brand")
+    if args.brand and args.heritage:
+        parser.error("use --brand or --heritage, not both")
+    if args.mode and not (args.brand or args.heritage):
+        parser.error("--mode needs --brand or --heritage")
+    if args.heritage:
+        try:
+            match = with_heritage(match, args.heritage, args.mode)
+        except KeyError:
+            print(f"Unknown heritage palette {args.heritage!r}. Run scripts/heritage_palette.py --list.", file=sys.stderr)
+            return 2
     if args.brand:
         try:
             match = with_brand(match, args.brand, args.mode)

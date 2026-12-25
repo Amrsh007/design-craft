@@ -1,10 +1,11 @@
 # 02 — Color Systems, OKLCH, Dark Mode & Typography
 
 ## 1. Color Hierarchy (`60 / 30 / 10`) & Blur Test
+Where the colours come from (nature, an era, a region, an artwork, a mood) is step 1 of the workflow: `17-palette-sources.md`. The split below is a **starting point**, not a law.
 - **60% Dominant Neutral:** Canvas/page background (`0–25%` saturation).
 - **30% Secondary Surface:** Cards, sidebars, elevated containers (`25–60%` saturation or stepped neutral).
 - **10% Single Accent:** Primary CTA and active state ONLY (`60–100%` saturation).
-- **Hard Cap:** Maximum **3 accent-colored elements** per screen. If an element is colored but NOT clickable, strip its color.
+- **Starting cap:** about **3 accent-filled elements** per screen. If an element is coloured but NOT clickable, strip its colour. Heritage palettes such as Iznik, kente or Bauhaus break this on purpose; keep their density to hero, cover and ornament areas. `validate_ui.py` only warns here (`DC-029`); record a deliberate break with `dc-ignore DC-029: <reason>`.
 - **Blur Test:** Blur the entire screen heavily — you should see 3 calm flat zones, never scattered colored confetti.
 - **Tinted Neutrals:** Mix `~4%` of the brand hue into grays (`#18181B` → tinted slate/warm stone) instead of dead `#808080` or pure `#000000` / `#FFFFFF`. This is about surfaces people read on; an app-icon tile may be pure black or white (`16-icon-banner-color.md §6`).
 - **Two colours together:** people like a pair most when the hues are close and the **lightness** differs. Opposite hues make a figure stand out but are not liked more as a pair, so "complementary" is no reason to pick an accent. Evidence, and the rules for icons, logos and TV banners: `16-icon-banner-color.md`.
@@ -37,11 +38,12 @@
 - Keep hue shift `≤ 60°` for calm surfaces and add `2–3%` subtle film grain/noise to eliminate color banding.
 
 ## 5. Modular Typography System
-- **Scale Ratios (Base `16px`):**
+- **Scale Ratios (Base `16px`):** default `1.250` when nothing below points elsewhere.
   - `1.125` (Major Second): Dense dashboards / desktop tools (`13–14px` UI labels)
   - `1.200` (Minor Third): Mobile apps (`17pt` iOS body)
   - `1.250` (Major Third): Standard web (`16 / 20 / 25 / 31 / 39px`)
   - `1.333` (Perfect Fourth): Editorial / marketing / hero sites
+  - `1.618` (golden ratio): an option for large display headings and marks only (for example `16 / 26 / 42px`), never for the UI scale.
 - **Font Families & Roles:** Max **1–2 families** with strict roles (e.g., Display/Editorial Serif + Clean Sans, or Geometric Sans + Mono for metadata/numbers). Load with `display=swap`.
 - **Context Rule for System Fonts & Inter:**
   - *Native iOS/Android & Dense SaaS Tools:* The platform system font (`system-ui`) or `Inter` is ideal when paired with strict type scale and tracking.

@@ -46,7 +46,7 @@ Inner and outer corners should share the same center to avoid pinched or bloated
 ## 4. Responsive Grids & Real-Content Safety
 - **Responsive Columns:** Mobile `4 cols` (`16px` margin), Tablet `8 cols`, Desktop `12 cols` (`max-width: 1200–1280px`, fluid gutter `clamp(16px, 4vw, 56px)`).
 - **Mobile Viewport Range:** Design for `360–440pt`, NOT `375px` alone. Verify zero clipping at `360px` and `375px`.
-- **Golden Ratio (`1.618`):** `61.8% / 38.2%` split for main content vs sidebar.
+- **Golden Ratio (`1.618`) is an option, not the default:** split content and sidebar on the column grid (`8 / 4`, `9 / 3`); a `61.8% / 38.2%` split is one choice among the heritage ratios in `18-heritage-proportion-ornament.md §1`.
 - **Real-Content Guards:**
   - Always put `min-width: 0` on flex children that truncate text (`text-overflow: ellipsis`).
   - Use `overflow-wrap: anywhere` instead of `word-break: break-all` for URLs/tokens.
@@ -56,4 +56,4 @@ Inner and outer corners should share the same center to avoid pinched or bloated
 The basics below; `07-arabic-rtl.md` has bidi isolation, digits and dates, Arabic fonts, the full mirror table, forms and stress data.
 - **Logical Properties Everywhere:** Use `margin-inline`, `padding-inline`, `inset-inline-start`, `border-start-start-radius`, `text-align: start` instead of `left`/`right`.
 - **Directional Mirroring:** Flip navigation chevrons, back arrows, progress fills, and hold-to-confirm sweeps in RTL; **do NOT flip** clocks, media play/pause buttons, or checkmarks.
-- **Arabic Typography Adjustment:** Arabic scripts have taller ascenders/descenders and smaller apparent x-height than Latin. Increase Arabic body size by `+1–2px` relative to Latin and set `line-height: 1.65–1.8` (`letter-spacing: 0` — NEVER add positive tracking to connected Arabic glyphs!).
+- **Arabic Typography Adjustment:** Arabic scripts have taller ascenders/descenders and smaller apparent x-height than Latin. Set Arabic `1.05–1.20×` the Latin size of the same role, starting at `1.10×` and tuned per font pair (`07 §4`, `scripts/arabic_size.py`), and set `line-height: 1.65–1.8` (`letter-spacing: 0` — NEVER add positive tracking to connected Arabic glyphs!).
