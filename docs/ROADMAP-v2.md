@@ -23,16 +23,16 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done (PR open or merged)
 - [x] **B7** `heritage_palette.py --list | head` raises BrokenPipe.
 
 ## Phase 2 — Signature step and anti-sameness (P0, the core goal)
-- [ ] **S1** Reorder the workflow: frame the product → reuse project tokens → only if none, choose a palette source → signature → lock tokens. Update SKILL.md, platforms/ prompts, cursor rule.
-- [ ] **S2** Mandatory **Signature** step: new `references/19-signature.md` + a `## Signature` section in DESIGN.md exports with 3–5 measurable decisions tied to the source: proportion system (ref 18), one geometric motif (`geometry_svg.py`) and where it lives, a heritage layout pattern instead of a card grid, a font pairing with a reason (not Inter by default), one motion moment.
-- [ ] **S3** Validator rule DC-031 "Signature declared": a DESIGN.md (when present) must carry the Signature section with at least 3 filled decisions.
-- [ ] **S4** Anti-sameness rules (WARN in apps, FAIL on landing/brand pages via `<meta name="dc-page" content="landing">`):
+- [x] **S1** Reorder the workflow: frame the product → reuse project tokens → only if none, choose a palette source → signature → lock tokens. Update SKILL.md, platforms/ prompts, cursor rule.
+- [x] **S2** Mandatory **Signature** step: new `references/19-signature.md` + a `## Signature` section in DESIGN.md exports with 3–5 measurable decisions tied to the source: proportion system (ref 18), one geometric motif (`geometry_svg.py`) and where it lives, a heritage layout pattern instead of a card grid, a font pairing with a reason (not Inter by default), one motion moment.
+- [x] **S3** Validator rule DC-031 "Signature declared": a DESIGN.md (when present) must carry the Signature section with at least 3 filled decisions.
+- [x] **S4** Anti-sameness rules (WARN in apps, FAIL on landing/brand pages via `<meta name="dc-page" content="landing">`):
   - DC-032 three or more sibling cards with the same icon-box + title + paragraph structure;
   - DC-033 stat strip in the hero, or mono/uppercase eyebrows above more than half the headings;
   - DC-034 Inter or system-ui as the only typeface on a marketing page;
   - DC-035 one border-radius value on every element;
   - DC-036 the same demo figure repeated across pages (e.g. `$184,920`) — `--all` cross-file check.
-- [ ] **S5** `scripts/signature_check.py`: "swap the source" test (rebuild with another palette; if only colours change, the design is generic) + structural fingerprint compared with a small library of generic templates.
+- [x] **S5** `scripts/signature_check.py`: "swap the source" test (rebuild with another palette; if only colours change, the design is generic) + structural fingerprint compared with a small library of generic templates.
 - [ ] **S6** Diversify palette backgrounds: 30 of 36 are warm cream. Add cool, white and deep grounds; make `image_palette.py` the first source when an image exists.
 
 ## Phase 3 — The site practises what it preaches
@@ -44,7 +44,7 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done (PR open or merged)
 
 ## Phase 4 — Docs, packaging, evaluation (P2)
 - [ ] **D1** Fix stale numbers (7 export formats, 32 mirrored icons, Doherty 400ms / instant 100ms, version) and generate counts from one source.
-- [ ] **D2** SKILL.md word cap ~500 (or move explanation to a reference); description as trigger words, not counts.
+- [~] **D2** SKILL.md word cap ~500 (or move explanation to a reference); description as trigger words, not counts.
 - [ ] **D3** Light skill package (SKILL.md + references + scripts + needed data, a few MB); showcase and site data kept separately.
 - [ ] **D4** New evals: blind visual judgement of "character / not AI slop" from screenshots, activation test, run on current version.
 - [ ] **D5** Tests for `generate_design_board.py`; a dark mode for each of the 35 systems.
@@ -55,3 +55,4 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done (PR open or merged)
 |---|---|---|---|
 | B1,B2,B3,B5,B6,B7 | `fix/validator-bugs` | #37 | PR open, waits for merge |
 | B4 | `fix/plugin-hook` | #38 | PR open; template + absolute path (vendor names banned by hygiene rule, so no plugin manifest) |
+| S1,S2,S3,S4,S5 | `feat/signature-step` | #39 | PR open, built on #37 (merge #37 first); held on old site: DC-032 2 pages (W1), DC-036 demos (W5) |
