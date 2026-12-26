@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-ar="الفن الإسلامي والعربي: الهندسة والخط والعمارة — هندسة التصميم" data-en="الفن الإسلامي والعربي: الهندسة والخط والعمارة — Design Craft">الفن الإسلامي والعربي: الهندسة والخط والعمارة — هندسة التصميم</title>
+  <script>(function(){try{var s=new URLSearchParams(location.search),w=window.name&&window.name.indexOf('DC_PREFS:')===0?JSON.parse(window.name.slice(9)):{},l=s.get('lang')||w.lang||localStorage.getItem('dc-lang'),t=s.get('theme')||w.theme||localStorage.getItem('dc-theme'),r=document.documentElement;if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark'||t==='light'){r.setAttribute('data-theme',t);r.style.colorScheme=t;localStorage.setItem('dc-theme',t);localStorage.setItem('dc-ar-theme',t);}if(l==='ar'||l==='en'){r.setAttribute('lang',l);r.setAttribute('dir',l==='ar'?'rtl':'ltr');localStorage.setItem('dc-lang',l);}}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700;800&amp;display=swap">
+  <style>
+:root {
+  --bg: #F2F1EE;
+  --surface: #FAF9F7;
+  --surface-2: #E8E7E4;
+  --ink: #1E1C1A;
+  --muted: #4E4A44;
+  --faint: #5E5A54;
+  --line: #D9D8D5;
+  --line-strong: #C3C2BF;
+  --accent: #2F6B4F;
+  --accent-text: #2F6B4F;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #D8EDE1;
+  --accent-2: #23477A;
+  --ornament: #C9A23F;
+  --success: #157337;
+  --danger: #AA413A;
+  --warn: #875B0D;
+  --cta-bg: #1E1C1A;
+  --cta-bg-hover: #34312D;
+  --cta-ink: #FAF9F7;
+  --code-bg: #1C1B19;
+  --code-ink: #ECEBE8;
+  --lb-ink: #F4F4F1;
+  --modal-bg: rgba(28, 27, 25, 0.86);
+  --focus-ring: var(--accent-text);
+  /* 2:3 proportion: radius and rhythm steps 4 · 6 · 9 · 12 · 18 · 27 */
+  --radius-outer: 9px;
+  --radius-inner: 6px;
+  --radius-btn: 6px;
+  --r-lg: 9px;
+  --r-md: 6px;
+  --r-sm: 4px;
+  --ablaq-dark: 18px;
+  --ablaq-light: 12px;
+  --star-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%231E1C1A' stroke-width='1' stroke-linecap='round' stroke-linejoin='round' opacity='0.07'%3E%3Cpath d='M0 36 L-18 28.544 M0 36 L-18 43.456 M36 0 L43.456 -18 M36 0 L28.544 -18 M61.456 61.456 L43.456 54 M36 72 L43.456 54 M36 72 L28.544 54 M10.544 61.456 L28.544 54 M10.544 61.456 L18 43.456 M0 36 L18 43.456 M0 36 L18 28.544 M10.544 10.544 L18 28.544 M10.544 10.544 L28.544 18 M36 0 L28.544 18 M36 0 L43.456 18 M61.456 10.544 L43.456 18 M61.456 10.544 L54 28.544 M72 36 L54 28.544 M72 36 L54 43.456 M61.456 61.456 L54 43.456 M10.544 10.544 L0 6.177 M-10.544 10.544 L0 6.177 M10.544 -10.544 L6.177 0 M10.544 10.544 L6.177 0 M36 72 L28.544 90 M36 72 L43.456 90 M-10.544 61.456 L0 65.823 M10.544 61.456 L0 65.823 M10.544 61.456 L6.177 72 M10.544 82.544 L6.177 72 M72 36 L90 43.456 M72 36 L90 28.544 M82.544 10.544 L72 6.177 M61.456 10.544 L72 6.177 M61.456 10.544 L65.823 0 M61.456 -10.544 L65.823 0 M61.456 82.544 L65.823 72 M61.456 61.456 L65.823 72 M61.456 61.456 L72 65.823 M82.544 61.456 L72 65.823'/%3E%3C/g%3E%3C/svg%3E");
+  --shadow-float: 0 24px 64px -16px rgba(28, 27, 25, 0.34);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-draw: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --font-display: 'Amiri', 'IBM Plex Sans Arabic', Georgia, serif;
+  --font-ui: 'IBM Plex Sans Arabic', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Amiri', Georgia, serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace;
+}
+[data-theme="dark"] {
+  --bg: #1C1B19;
+  --surface: #252422;
+  --surface-2: #2F2E2C;
+  --ink: #ECEBE8;
+  --muted: #C0BFBB;
+  --faint: #A9A8A4;
+  --line: #3D3C3A;
+  --line-strong: #504F4D;
+  --accent: #89B99F;
+  --accent-text: #8EC1A6;
+  --accent-ink: #0C0E12;
+  --accent-soft: #293A31;
+  --accent-2: #95B8EA;
+  --success: #76C789;
+  --danger: #FE9C91;
+  --warn: #E5AC59;
+  --cta-bg: #ECEBE8;
+  --cta-bg-hover: #FFFFFF;
+  --cta-ink: #1C1B19;
+  --focus-ring: var(--accent);
+  --star-tile: none;
+  --shadow-float: 0 28px 80px rgba(0, 0, 0, 0.72);
+}
+html[dir="ltr"] { --dir: 1; }
+html[dir="rtl"] { --dir: -1; }
+*, *::before, *::after { box-sizing: border-box; }
+html { color-scheme: light dark; }
+body {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { margin: 0; line-height: 1.28; font-weight: 700; font-family: var(--font-display); }
+p { margin: 0; }
+bdi { unicode-bidi: isolate; }
+a { color: var(--accent-text); text-underline-offset: 3px; }
+code, .mono { font-family: var(--font-mono); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.num { font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.ico { width: 16px; height: 16px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.icon { flex: none; vertical-align: -0.2em; }
+[dir="rtl"] .icon--mirror { transform: scaleX(-1); }
+.ico-sun { display: none; }
+[data-theme="dark"] .ico-moon { display: none; }
+[data-theme="dark"] .ico-sun { display: inline-block; }
+
+.wrap {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(18px, 3vw, 40px);
+}
+main.wrap {
+  border-inline: 1px dashed var(--line);
+  min-height: calc(100vh - 118px);
+  min-height: calc(100dvh - 118px);
+  padding-block-end: 56px;
+}
+@media (max-width: 720px) { main.wrap { border-inline: 0; } }
+
+header.topbar {
+  position: sticky; inset-block-start: 0; z-index: 40;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(14px);
+  border-block-end: 1px solid var(--line);
+}
+.topbar-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; min-height: 58px; flex-wrap: wrap; padding-block: 6px;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 10px;
+  text-decoration: none; color: var(--ink);
+  font-weight: 600; font-size: 14px;
+}
+:lang(en) .brand { letter-spacing: -0.015em; }
+.brand-mark {
+  inline-size: 26px; block-size: 26px; border-radius: 6px;
+  background: var(--cta-bg); color: var(--cta-ink);
+  display: grid; place-items: center;
+  font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;
+}
+.brand-sub {
+  font-family: var(--font-mono); font-size: 11px; color: var(--faint);
+  font-weight: 500; padding-inline-start: 8px; border-inline-start: 1px solid var(--line);
+}
+@media (max-width: 680px) { .brand-sub { display: none; } }
+.controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.spacer { flex: 1; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 44px; padding-inline: 14px; border-radius: var(--radius-btn);
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  font: 500 13.5px/1 var(--font-ui); cursor: pointer; text-decoration: none;
+  transition: transform 140ms var(--ease), background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease);
+}
+.btn:active { transform: scale(0.97); }
+.btn-primary {
+  background: var(--cta-bg); color: var(--cta-ink); border-color: var(--cta-bg);
+  font-weight: 500;
+}
+.btn-accent {
+  background: var(--accent); color: var(--accent-ink); border-color: var(--accent);
+  font-weight: 500;
+}
+.btn-ghost, .btn-quiet {
+  background: transparent; border-color: transparent; color: var(--muted);
+  padding-inline: 10px;
+}
+.btn-danger { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 30%, var(--line)); }
+.icon-btn { inline-size: 44px; min-inline-size: 44px; min-height: 44px; padding: 0; }
+
+/* Scrollable Tab Strip (wheel, drag, step buttons, keyboard, touch, thin scrollbar) */
+.tab-strip-shell {
+  display: flex; align-items: center; gap: 2px;
+  border-block-start: 1px solid var(--line);
+  margin-block-start: 2px;
+  position: relative;
+}
+.sub-strip-shell {
+  border-block-start: 0;
+  border-block-end: 1px solid var(--line);
+  margin-block: 0 22px;
+  padding-block: 2px;
+}
+.tab-step {
+  flex: none; inline-size: 44px; min-inline-size: 44px; min-height: 44px; padding: 0;
+  border: 0; border-radius: 6px; background: transparent; color: var(--muted);
+  display: inline-grid; place-items: center; cursor: pointer;
+  transition: background-color 150ms var(--ease), color 150ms var(--ease);
+}
+.tab-step[hidden] { display: none !important; }
+.tab-step[aria-disabled="true"] {
+  color: var(--line-strong);
+  cursor: default;
+  pointer-events: none;
+}
+nav.cat-bar, nav.sub-bar {
+  flex: 1 1 auto; min-inline-size: 0;
+  display: flex; align-items: center; gap: 2px;
+  padding-inline: 2px;
+  overflow-x: auto; overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+nav.cat-bar::-webkit-scrollbar, nav.sub-bar::-webkit-scrollbar { display: none; }
+nav.cat-bar.is-dragging, nav.sub-bar.is-dragging { cursor: grabbing; user-select: none; }
+nav.cat-bar.fade-left, nav.sub-bar.fade-left {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, black 16px, black 100%);
+  mask-image: linear-gradient(90deg, transparent 0, black 16px, black 100%);
+}
+nav.cat-bar.fade-right, nav.sub-bar.fade-right {
+  -webkit-mask-image: linear-gradient(90deg, black 0, black calc(100% - 16px), transparent 100%);
+  mask-image: linear-gradient(90deg, black 0, black calc(100% - 16px), transparent 100%);
+}
+nav.cat-bar.fade-left.fade-right, nav.sub-bar.fade-left.fade-right {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, black 16px, black calc(100% - 16px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, black 16px, black calc(100% - 16px), transparent 100%);
+}
+.cat-pill, .sub-pill {
+  position: relative; flex: none; display: inline-flex; align-items: center; gap: 6px;
+  min-height: 44px; padding-inline: 12px;
+  color: var(--muted); text-decoration: none; white-space: nowrap;
+  font-size: 13px; font-weight: 500;
+  border-block-end: 2px solid transparent;
+  transition: color 150ms var(--ease), border-color 150ms var(--ease), background-color 150ms var(--ease);
+}
+:lang(en) .cat-pill, :lang(en) .sub-pill { letter-spacing: -0.01em; }
+.cat-pill.active { color: var(--ink); border-block-end-color: var(--ink); font-weight: 600; }
+.sub-pill { font-size: 12.5px; border-radius: 6px 6px 0 0; }
+.sub-pill.active { color: var(--accent-text); border-block-end-color: var(--accent); font-weight: 600; }
+.nav-sep { inline-size: 1px; align-self: center; block-size: 16px; background: var(--line); margin-inline: 6px; flex: none; }
+
+/* Editorial Hero + Stat Strip */
+.hero {
+  /* Ablaq band: alternating dark and light stone courses in a 3:2 rhythm, drawn once from the reading side */
+  position: relative; isolation: isolate;
+  padding-block: 36px 42px;
+  background: repeating-linear-gradient(calc(90deg * var(--dir, 1)), var(--ink) 0 var(--ablaq-dark),
+              transparent var(--ablaq-dark) calc(var(--ablaq-dark) + var(--ablaq-light)))
+              0 100% / 100% 6px no-repeat;
+}
+.hero::before {
+  /* One geometric motif per screen: the 8-point star tile behind the title, on a 2:3 field */
+  content: ""; position: absolute; z-index: -1; inset-block: 0 12px; inset-inline-end: 0;
+  inline-size: min(40%, 360px); aspect-ratio: 2 / 3; max-block-size: calc(100% - 12px);
+  background-image: var(--star-tile);
+  -webkit-mask-image: linear-gradient(calc(-90deg * var(--dir, 1)), #000 30%, transparent);
+  mask-image: linear-gradient(calc(-90deg * var(--dir, 1)), #000 30%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero { animation: ablaq-draw 640ms var(--ease-draw) both; }
+}
+@keyframes ablaq-draw { from { background-size: 0 6px; } }
+@media (max-width: 900px) { .hero { padding-block: 24px 30px; } .hero::before { inline-size: 46%; } }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-ui); font-size: 12px;
+  color: var(--muted); margin-block-end: 12px;
+}
+.eyebrow-dot { inline-size: 6px; block-size: 6px; border-radius: 999px; background: var(--accent); flex: none; }
+.hero h1 {
+  margin-block-end: 12px;
+  font-size: clamp(30px, 4.2vw, 54px);
+  font-weight: 700; line-height: 1.18;
+}
+:lang(ar) .hero h1 { line-height: 1.28; font-weight: 600; }
+.sel-frame {
+  position: relative; display: inline-block; padding-inline: 6px;
+  border: 1px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+}
+:lang(ar) .sel-frame { padding-block: 4px 6px; padding-inline: 10px; }
+.sel-frame::before, .sel-frame::after {
+  content: ""; position: absolute; inline-size: 6px; block-size: 6px;
+  background: var(--surface); border: 1.5px solid var(--accent);
+}
+.sel-frame::before { inset-block-start: -4px; inset-inline-start: -4px; }
+.sel-frame::after { inset-block-end: -4px; inset-inline-end: -4px; }
+.hero p { color: var(--muted); max-inline-size: 62ch; font-size: 15px; line-height: 1.65; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-block-start: 20px; }
+
+.stat-strip {
+  display: flex; flex-direction: column;
+  border: 1px solid var(--line); border-radius: var(--radius-outer);
+  background: var(--surface); overflow: hidden;
+}
+.stat-chip {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  padding: 11px 16px; border-block-end: 1px solid var(--line);
+  font-size: 12.5px; color: var(--muted);
+}
+.stat-chip:last-child { border-block-end: 0; }
+.stat-chip strong {
+  font-family: var(--font-mono); font-size: 13.5px; font-weight: 600;
+  color: var(--ink); font-variant-numeric: tabular-nums;
+}
+
+/* Shared Content Primitives (Cards, Tiles, Inputs, Badges, Tables, Modals) */
+.content-body { padding-block-start: 24px; }
+.filter-row {
+  display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+  margin-block: 0 16px;
+}
+.search-input, .field {
+  min-height: 44px; padding-inline: 12px; border-radius: var(--radius-inner);
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  font-family: var(--font-ui); font-size: 16px; line-height: 1.4;
+}
+select.field { padding-block: 8px; }
+.search-input { flex: 1 1 280px; padding-inline: 14px; }
+.field { inline-size: 100%; }
+input.field, textarea.field { display: block; }
+@media (min-width: 768px) {
+  .search-input, .field { font-size: 13.5px; }
+}
+.field[aria-invalid="true"] { border-color: var(--danger); }
+.label { font-size: 12.5px; font-weight: 500; color: var(--muted); }
+.hint { font-size: 12.5px; color: var(--muted); }
+.err { font-size: 12.5px; color: var(--danger); display: flex; gap: 6px; align-items: center; }
+
+.card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius-outer); padding: 20px;
+}
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.tiles { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+.tile {
+  display: flex; flex-direction: column; gap: 8px; padding: 18px;
+  border-radius: var(--radius-outer); border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink); text-decoration: none;
+  transition: border-color 150ms var(--ease), transform 150ms var(--ease);
+}
+.tile .icon { color: var(--accent-text); }
+.tile strong { font-size: 15px; font-weight: 600; color: var(--ink); }
+.tile .muted { font-size: 13.5px; line-height: 1.55; }
+
+/* Directory & Catalog Map (non-nested boxes, clean visual hierarchy) */
+/* Directory as horizontal registers (bands), numbered like a manuscript's table of contents, not a card grid */
+.dir-grid { display: grid; grid-template-columns: 1fr; counter-reset: dir; border-block-end: 1px solid var(--line); }
+.dir-box {
+  display: grid; grid-template-columns: 3.5rem minmax(0, 2fr) minmax(0, 3fr);
+  column-gap: 27px; row-gap: 6px; padding-block: 18px;
+  border-block-start: 1px solid var(--line);
+}
+.dir-box::before {
+  counter-increment: dir; content: counter(dir, decimal-leading-zero);
+  grid-row: 1 / span 2; font-family: var(--font-display); font-size: 36px; line-height: 1;
+  color: var(--ornament-text, var(--accent-text));
+}
+:lang(ar) .dir-box::before { content: counter(dir, arabic-indic); }
+.dir-head { grid-column: 2; display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
+.dir-title { display: flex; align-items: center; gap: 10px; }
+.dir-box h3 { font-size: 22px; font-weight: 700; color: var(--ink); }
+.dir-box p { grid-column: 2; font-size: 14px; color: var(--muted); line-height: 1.6; }
+.dir-box .dir-links { grid-column: 3; grid-row: 1 / span 2; align-content: center; margin: 0; padding: 0; }
+@media (max-width: 760px) {
+  .dir-box { grid-template-columns: 2.5rem minmax(0, 1fr); }
+  .dir-box .dir-links { grid-column: 2; grid-row: auto; }
+}
+.dir-links { display: flex; flex-wrap: wrap; gap: 6px; margin-block-start: auto; padding-block-start: 4px; }
+.dir-link {
+  display: inline-flex; align-items: center; gap: 5px;
+  min-height: 44px; padding-inline: 11px; border-radius: 7px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+  font-size: 12.5px; font-weight: 500; text-decoration: none;
+  transition: border-color 140ms var(--ease), background-color 140ms var(--ease), color 140ms var(--ease);
+}
+.dir-link-main {
+  border-color: var(--accent); background: var(--accent-soft); color: var(--accent-text); font-weight: 600;
+}
+.chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 0 16px; }
+.filter-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 44px; padding-inline: 14px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+  font: 500 13px/1 var(--font-ui); cursor: pointer;
+  transition: border-color 140ms var(--ease), background-color 140ms var(--ease), color 140ms var(--ease);
+}
+.filter-chip[aria-pressed="true"], .filter-chip.is-active {
+  background: var(--cta-bg); border-color: var(--cta-bg); color: var(--cta-ink); font-weight: 600;
+}
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-outer); background: var(--surface); }
+.index-table { inline-size: 100%; border-collapse: collapse; font-size: 13.5px; }
+.index-table th, .index-table td { text-align: start; padding: 11px 14px; border-block-end: 1px solid var(--line); vertical-align: top; }
+.index-table tbody tr:last-child td { border-block-end: 0; }
+.index-table thead th { background: var(--surface-2); font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+/* The mono face has no Arabic: Arabic headers fall back glyph by glyph and look spaced out. */
+:lang(ar) .index-table thead th { font-family: var(--font-ui); font-size: 12.5px; }
+select.mode-select { min-inline-size: 176px; flex: 0 0 auto; inline-size: auto; cursor: pointer; padding-inline: 12px; }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px;
+  border-radius: 999px; font-size: 12px; font-weight: 600;
+  background: var(--surface-2); color: var(--muted);
+}
+.badge-ok { background: var(--accent-soft); color: var(--accent-text); }
+
+.section-title {
+  margin-block: 32px 18px; padding-block-start: 20px; border-block-start: 1px solid var(--line);
+  font-size: 18px; font-weight: 500;
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+:lang(en) .section-title { letter-spacing: -0.02em; }
+.section-title span.count { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+
+.systems-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 20px; }
+@media (max-width: 520px) { .systems-grid { grid-template-columns: 1fr; } }
+.sys-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-outer);
+  overflow: hidden; display: flex; flex-direction: column;
+  transition: border-color 160ms var(--ease);
+}
+.live-frame-wrap {
+  position: relative; inline-size: 100%; aspect-ratio: 16 / 10;
+  overflow: hidden; background: var(--surface-2); border-block-end: 1px solid var(--line);
+  cursor: pointer;
+}
+.live-frame-wrap iframe {
+  position: absolute; inset-block-start: 0; inset-inline-start: 0;
+  inline-size: 1200px; block-size: 750px; border: 0;
+  transform: scale(0.36); pointer-events: none;
+}
+html[dir="ltr"] .live-frame-wrap iframe { transform-origin: top left; }
+html[dir="rtl"] .live-frame-wrap iframe { transform-origin: top right; }
+.frame-overlay-badge {
+  position: absolute; inset-block-end: 10px; inset-inline-end: 10px; z-index: 3;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong);
+  padding: 5px 10px; border-radius: 6px; font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+  opacity: 0; transition: opacity 160ms var(--ease);
+}
+.sys-body { padding: 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.sys-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.sys-meta h3 { margin-block-end: 4px; font-size: 15.5px; font-weight: 600; line-height: 1.3; }
+:lang(en) .sys-meta h3 { letter-spacing: -0.015em; }
+.sys-meta p { font-size: 13px; color: var(--muted); line-height: 1.55; }
+.sys-pages-tag { font-family: var(--font-mono); font-size: 11px; color: var(--faint); flex: none; }
+.eng-line {
+  font-family: var(--font-mono); font-size: 11px; color: var(--muted);
+  padding-block: 7px; border-block: 1px solid var(--line);
+}
+.swatches { display: flex; gap: 6px; flex-wrap: wrap; }
+.swatch {
+  display: inline-flex; align-items: center; gap: 5px; min-height: 44px; padding-inline: 9px; border-radius: 6px;
+  border: 1px solid var(--line); background: var(--bg); font-family: var(--font-mono);
+  font-size: 11px; color: var(--ink); cursor: pointer;
+}
+.swatch i { inline-size: 11px; block-size: 11px; border-radius: 3px; border: 1px solid rgba(128,128,128,0.3); display: inline-block; }
+.card-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-block-start: auto; padding-block-start: 4px; align-items: center; }
+.card-actions .btn-primary { flex: 1 1 130px; min-height: 44px; font-size: 12.5px; }
+.card-actions .btn:not(.btn-primary) { min-height: 44px; padding-inline: 10px; font-size: 12px; color: var(--muted); }
+
+.demo-modal {
+  inline-size: min(97vw, 1400px); block-size: min(94vh, 960px); block-size: min(94dvh, 960px);
+  max-inline-size: none; max-block-size: none;
+  padding: 0; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  overflow: hidden; box-shadow: var(--shadow-float);
+}
+.demo-modal[open] { display: flex; flex-direction: column; }
+.demo-modal::backdrop { background: var(--modal-bg); backdrop-filter: blur(8px); }
+.demo-modal-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 16px; border-block-end: 1px solid var(--line); background: var(--surface); flex-wrap: wrap;
+}
+.demo-modal-frame { flex: 1; inline-size: 100%; border: 0; background: var(--bg); }
+.toast {
+  position: fixed; inset-block-end: 20px; inset-inline-end: 20px; z-index: 110;
+  background: var(--cta-bg); color: var(--cta-ink); padding: 10px 16px; border-radius: 8px;
+  font-size: 13px; font-weight: 500; box-shadow: var(--shadow-float);
+  opacity: 0; transform: translateY(8px);
+  pointer-events: none; transition: opacity 160ms var(--ease), transform 160ms var(--ease);
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+
+footer.foot {
+  padding-block: 24px; border-block-start: 1px solid var(--line);
+  color: var(--muted); font-size: 12.5px;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { border-color: var(--line-strong); color: var(--ink); background: var(--surface-2); }
+  .btn-primary:hover { background: var(--cta-bg-hover); border-color: var(--cta-bg-hover); color: var(--cta-ink); }
+  .btn-accent:hover { background: var(--accent); filter: brightness(1.07); color: var(--accent-ink); }
+  .btn-ghost:hover, .btn-quiet:hover { background: var(--surface-2); color: var(--ink); }
+  .tab-step:hover { background: var(--surface-2); color: var(--ink); }
+  .cat-pill:hover { color: var(--ink); }
+  .sub-pill:hover { color: var(--ink); background: color-mix(in srgb, var(--surface-2) 65%, transparent); }
+  .tile:hover { border-color: var(--accent); }
+  .dir-box:hover { border-color: var(--line-strong); }
+  .dir-link:hover { border-color: var(--accent); color: var(--accent-text); background: var(--surface); }
+  .filter-chip:hover { border-color: var(--line-strong); color: var(--ink); }
+  .filter-chip[aria-pressed="true"]:hover, .filter-chip.is-active:hover { background: var(--cta-bg-hover); border-color: var(--cta-bg-hover); color: var(--cta-ink); }
+  .sys-card:hover { border-color: var(--line-strong); }
+  .sys-card:hover .frame-overlay-badge { opacity: 1; }
+  .swatch:hover { border-color: var(--line-strong); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+.study { max-inline-size: 72ch; margin-block: 24px 48px; font-size: 17px; line-height: 1.85; }
+.study h2 { margin-block: 36px 10px; font-size: 26px; }
+.study h3 { margin-block: 24px 8px; font-size: 20px; }
+.study p, .study ul, .study ol { margin-block: 0 14px; }
+.study li { margin-block-end: 6px; }
+.study .table-wrap { margin-block: 12px 22px; font-size: 14.5px; line-height: 1.6; }
+.study a { color: var(--accent-text); text-underline-offset: 3px; }
+.study-nav { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  border-block-start: 1px solid var(--line); padding-block: 18px; }
+.study-nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent-text); font-weight: 600; }
+.study-toc { counter-reset: ch; list-style: none; padding: 0; margin-block: 24px 48px; border-block-end: 1px solid var(--line); }
+.study-toc li { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); align-items: baseline;
+  border-block-start: 1px solid var(--line); padding-block: 14px; }
+.study-toc li::before { counter-increment: ch; content: counter(ch, arabic-indic);
+  font-family: var(--font-display); font-size: 30px; color: var(--accent-text); }
+.study-toc a { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--font-display);
+  font-size: 22px; color: var(--ink); text-decoration: none; }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">DC</span>
+        <span data-ar="هندسة التصميم" data-en="Design Craft">هندسة التصميم</span>
+        <span class="brand-sub" data-ar="35 نظاماً · 118 موقعاً · 277 أيقونة" data-en="35 SYSTEMS · 118 SITES · 277 ICONS">35 نظاماً · 118 موقعاً · 277 أيقونة</span>
+      </a>
+      <div class="controls">
+        <button type="button" class="btn btn-ghost" onclick="toggleLang()" data-ar="English" data-en="العربية">English</button>
+        <button type="button" class="btn icon-btn" onclick="toggleTheme()" aria-label="تبديل الثيم" data-ar-label="تبديل الثيم" data-en-label="Toggle theme"><svg class="ico ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg><svg class="ico ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+        <a class="btn btn-primary" href="../generator.html" data-ar="المولّد" data-en="Generator">المولّد</a>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="tab-strip-shell" data-tab-shell>
+        <button type="button" class="tab-step" data-tab-step="-1" hidden aria-label="تمرير التبويبات للخلف" data-ar-label="تمرير التبويبات للخلف" data-en-label="Scroll tabs backward"><svg class="icon icon--mirror" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+        <nav class="cat-bar" data-tab-bar aria-label="أقسام المعرض الرئيسية" data-ar-label="أقسام المعرض الرئيسية" data-en-label="Primary showcase sections">
+          <a class="cat-pill" href="../index.html" data-ar="نظرة عامة والفهرس" data-en="Overview &amp; Catalog">نظرة عامة والفهرس</a>
+          <a class="cat-pill" href="../systems.html" data-ar="أنظمة التصميم (35)" data-en="Style Systems (35)">أنظمة التصميم (35)</a>
+          <a class="cat-pill" href="../arabic/index.html" data-ar="نماذج عربية (4)" data-en="Arabic-First (4)">نماذج عربية (4)</a>
+          <a class="cat-pill" href="../library/index.html" data-ar="مكتبة الأنماط (11)" data-en="Pattern Library (11)">مكتبة الأنماط (11)</a>
+          <a class="cat-pill active" href="../palettes.html" aria-current="page" data-ar="باليتات التراث (36)" data-en="Heritage Palettes (36)">باليتات التراث (36)</a>
+          <a class="cat-pill" href="../intelligence/index.html" data-ar="ذكاء التصميم (118)" data-en="Design Intelligence (118)">ذكاء التصميم (118)</a>
+          <a class="cat-pill" href="../generator.html" data-ar="المولّد والتصدير" data-en="Generator">المولّد والتصدير</a>
+        </nav>
+        <button type="button" class="tab-step" data-tab-step="1" hidden aria-label="تمرير التبويبات للأمام" data-ar-label="تمرير التبويبات للأمام" data-en-label="Scroll tabs forward"><svg class="icon icon--mirror" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero band band--ablaq" data-motif="star-8">
+      <div>
+        <h1><span data-ar="الفن الإسلامي والعربي: الهندسة والخط والعمارة" data-en="الفن الإسلامي والعربي: الهندسة والخط والعمارة">الفن الإسلامي والعربي: الهندسة والخط والعمارة</span></h1>
+        <p data-ar="فصل من دراسة اللون التي بُنيت عليها اللوحات (s09-islamic-arab)." data-en="A chapter of the colour study behind the palettes (s09-islamic-arab). The study is written in Arabic.">فصل من دراسة اللون التي بُنيت عليها اللوحات (s09-islamic-arab).</p>
+        
+      </div>
+    </section>
+    
+    <div class="content-body">
+<article class="study" lang="ar" dir="rtl"><p>جوهر عالم اللون في الفن الإسلامي والعربي هو تحويل الطبيعة إلى نظام: النبات يصير توريقًا لا ينتهي، والسماء تصير لازوردًا وذهبًا، والضوء يصير هندسة. لم يكن اللون هنا محاكاة للمشهد، بل لغة للجنة الموعودة وللنظام الكوني. ومن دمشق إلى غرناطة، ومن صنعاء إلى إزنيق، تشكّلت لوحة لونية واحدة الروح متعددة اللهجات.</p>
+<h2>الإطار الزمني والجغرافي</h2>
+<div class="table-wrap"><table class="index-table"><thead><tr><th scope="col">الحقبة</th><th scope="col">التاريخ</th><th scope="col">المركز</th><th scope="col">السمة اللونية</th></tr></thead><tbody><tr><td>الأمويون</td><td>41–132 هـ / 661–750 م</td><td>دمشق، القدس، بادية الشام</td><td>فسيفساء زجاجية بالذهب والأخضر والصدف، وفريسكو تصويري في قصير عمرة</td></tr><tr><td>العباسيون</td><td>132–656 هـ / 750–1258 م</td><td>بغداد (762 م)، سامراء (836–892 م)</td><td>البريق المعدني فوق المزجج الأبيض، والنحت المشطوف في الجص</td></tr><tr><td>الأندلس الأموية والنصرية</td><td>138–897 هـ / 756–1492 م</td><td>قرطبة، غرناطة</td><td>أقواس مزدوجة من الحجر والآجر، وجص مطلي بالزنجفر واللازورد والذهب</td></tr><tr><td>الفاطميون والمماليك</td><td>358–923 هـ / 969–1517 م</td><td>القاهرة، دمشق، حلب</td><td>الحجر الأبلق، والزجاج المموّه بالمينا والذهب، والمصاحف المذهبة</td></tr><tr><td>المغرب</td><td>من 789 م؛ ذروة مرينية في القرنين 13–14 م</td><td>فاس، مراكش (1070–1072 م)</td><td>الزليج الهندسي، والمدينة الحمراء الترابية</td></tr><tr><td>العثمانيون</td><td>1453–1600 م ذروة الكلاسيكية</td><td>إسطنبول، إزنيق</td><td>الكوبالت والفيروزي، ثم الأحمر البارز منذ منتصف القرن 16</td></tr><tr><td>الجزيرة العربية واليمن</td><td>من القرن 1 هـ حتى القرن 19 م</td><td>صنعاء، الدرعية، جدة، عسير</td><td>الجص الأبيض، والطين النجدي، والقط العسيري، والرواشين الخشبية</td></tr><tr><td>بلاد الشام العثمانية</td><td>1119 هـ / 1707 م (قاعة دمشق)</td><td>دمشق، حلب</td><td>الخشب العجمي: جص بارز وقصدير وذهب وطلاءات ملوّنة شفافة</td></tr></tbody></table></div>
+<h2>اللوحة اللونية والأصباغ</h2>
+<p>قيم Hex في هذا الفصل تقريبية، وهي مرجع رقمي لا قياس مخبري.</p>
+<div class="table-wrap"><table class="index-table"><thead><tr><th scope="col">اللون</th><th scope="col">الصبغة/المادة</th><th scope="col">المصدر الطبيعي</th><th scope="col">Hex تقريبي</th><th scope="col">الدلالة</th></tr></thead><tbody><tr><td>الذهبي</td><td>رقائق الذهب ومسحوقه (gold leaf / shell gold)</td><td>الذهب المعدني</td><td>#C9A227</td><td>النور والقداسة، وكتابة المصحف (مصحف بيبرس)</td></tr><tr><td>الأخضر الفسيفسائي</td><td>فصوص زجاجية ملوّنة (glass tesserae)</td><td>الرمل وأكاسيد النحاس</td><td>#2F7D4F</td><td>الجنة والبساتين في الجامع الأموي</td></tr><tr><td>اللازوردي</td><td>اللازورد (lapis lazuli / lazurite)</td><td>بدخشان في أفغانستان</td><td>#1F4E9B</td><td>السماء، وأغلى ألوان الجص النصري</td></tr><tr><td>الأزرق الكوبالتي</td><td>أكسيد الكوبالت (cobalt oxide)</td><td>خامات الكوبالت</td><td>#1F3C88</td><td>عمق خزف إزنيق وبلاطه</td></tr><tr><td>الفيروزي</td><td>تزجيج نحاسي قلوي (copper turquoise glaze)</td><td>أكاسيد النحاس</td><td>#1E9AA0</td><td>الماء والصفاء</td></tr><tr><td>أحمر إزنيق</td><td>بطانة من طين خاص غني بالحديد (bole slip)</td><td>طين معدني</td><td>#B5332A</td><td>الحيوية؛ لون الزهور العثمانية</td></tr><tr><td>الزنجفر</td><td>كبريتيد الزئبق (vermilion)</td><td>معدن السنابار</td><td>#C8402E</td><td>زخارف الحمراء والعناوين في المصاحف</td></tr><tr><td>الزنجاري</td><td>الزنجار والملاخيت (verdigris / malachite)</td><td>النحاس وأملاحه</td><td>#3E8E5E</td><td>خضرة المخطوطات</td></tr><tr><td>الأصفر الزرنيخي</td><td>الزرنيخ الأصفر (orpiment)</td><td>معدن كبريتيد الزرنيخ</td><td>#E3B23C</td><td>الضوء في المنمنمات</td></tr><tr><td>الأبيض</td><td>أبيض الرصاص والتزجيج القصديري والجص (lead white, tin glaze, gypsum)</td><td>الرصاص والقصدير والجبس</td><td>#F7F5EF</td><td>النقاء، وأرضية الخزف والجدران</td></tr><tr><td>البريق المعدني</td><td>طلاء البريق (lustre)</td><td>أملاح الفضة والنحاس</td><td>#B08D57</td><td>ذهب بلا ذهب، ابتكار عباسي</td></tr><tr><td>أحمر عسير</td><td>حجارة غنية بأكسيد الحديد وطين «الحمرة» (iron oxide earth)</td><td>جبال عسير</td><td>#B23B2E</td><td>الأسقف والدفء</td></tr><tr><td>أخضر البرسيم</td><td>عصارة البرسيم (alfalfa)</td><td>نبات علفي</td><td>#3C8D4F</td><td>«التخضير»، حزام الخضرة في القط</td></tr><tr><td>الأسود</td><td>قطران شجر العتم والفحم (tar, charcoal)</td><td>الزيتون البري والخشب المحروق</td><td>#1B1A1A</td><td>الحماية والتحديد والخط</td></tr><tr><td>بني الطين النجدي</td><td>لِبن الطين (mud brick)</td><td>تربة وادي حنيفة</td><td>#B98A5E</td><td>الأرض والصلابة</td></tr></tbody></table></div>
+<h2>المصادر الطبيعية للون</h2>
+<p>القرآن نفسه يقدّم اللون آيةً في الطبيعة. ففي سورة فاطر (27): ﴿وَمِنَ الْجِبَالِ جُدَدٌ بِيضٌ وَحُمْرٌ مُّخْتَلِفٌ أَلْوَانُهَا وَغَرَابِيبُ سُودٌ﴾. وفي النحل (13): ﴿وَمَا ذَرَأَ لَكُمْ فِي الْأَرْضِ مُخْتَلِفًا أَلْوَانُهُ﴾.</p>
+<p>هذه الآيات تصف ما سيصنعه الحرفي فعلًا. فالأبيض من الجص والقصدير، والأحمر من طين الحديد والزنجفر، والأسود من الفحم والقطران. والأزرق جاء من أبعد المناجم، من لازورد بدخشان.</p>
+<p>في الحمراء بغرناطة، كشفت التحاليل عن الزنجفر الأحمر واللازوريت الأزرق على الجص. وكان اللازوريت شديد الغلاء لأنه يأتي من أفغانستان. وربما رُبطت الألوان بالصمغ العربي أو البيض.</p>
+<p>وفي إزنيق، أضاف الخزّافون منتصف القرن السادس عشر أحمر زاهيًا تحت التزجيج. صُنع هذا الأحمر من بطانة طين خاص، فصار بارزًا قليلًا عن سطح البلاطة. ويسمّيه مؤرخو الخزف عادة «الطين الأرمني» (Armenian bole).</p>
+<p>أما عسير فتقدم أوضح نموذج لاقتصاد اللون المحلي. الأحمر من حجارة الحديد أو طين «الحمرة»، والأصفر من الكبريت أو قشر الرمان. والأخضر من البرسيم المدقوق، والأبيض من الجص المخلوط بصمغ السَّلَم، والأسود من قطران شجر العتم.</p>
+<h2>التكوين والهندسة والنسب</h2>
+<p>الهندسة في الفن الإسلامي تنطلق من الدائرة. تقوم الأنماط المعقدة على وحدات بسيطة: الدوائر المتشابكة، والمربعات، والنجوم، والمضلعات. والنجوم مشتقة في النهاية من مربعات ومثلثات مرسومة داخل دائرة.</p>
+<p>طريقة البناء بالفرجار والمسطرة واضحة ويمكن تعليمها:</p>
+<ol><li>ارسم دائرة، ثم انقل نصف قطرها على محيطها ست مرات لتحصل على ست نقاط متساوية.</li><li>صل النقاط المتناوبة لتحصل على مثلثين متداخلين، أي نجمة سداسية.</li><li>للنجمة الثمانية ارسم قطرين متعامدين ثم نصّف الزوايا، فتحصل على ثماني نقاط ومربعين متداخلين.</li><li>كرّر الدائرة على شبكة مربعة أو سداسية، وصل الخطوط بين النجوم المتجاورة.</li><li>احذف خطوط البناء، واحتفظ بالشرائط المتشابكة، ثم لوّن المساحات.</li></ol>
+<p>رياضيًا، كل نمط متكرر على سطح مستوٍ ينتمي إلى إحدى سبع عشرة مجموعة تناظر جدارية. والفنان المسلم استكشف هذا الفضاء بعمق، قبل أن يُصاغ رياضيًا بقرون.</p>
+<p>ثم جاءت مرحلة «الگره» (العُقدة). تُبيّن دراسة منشورة في مجلة Science عام 2007 أن المصممين منذ نحو 1200م عاملوا هذه الأنماط كتبليط بمضلعات خاصة متساوية الأضلاع. وفي القرن الخامس عشر بلغوا أنماطًا شبه بلورية قريبة من أنماط بنروز، قبل اكتشافها غربيًا بنحو خمسة قرون.</p>
+<p>التوريق (الأرابيسك) هو الوجه النباتي لهذه الهندسة. بدأ الفن الإسلامي بزخارف نباتية شبه طبيعية موروثة من بيزنطة وفارس الساسانية. ثم ظهر الأسلوب المجرد تمامًا بين القرنين العاشر والثاني عشر.</p>
+<p>مصطلح «أرابيسك» نفسه صيغ في القرن التاسع عشر بعد الحملة الفرنسية على مصر. ويُفضّل كثير من الباحثين اليوم مصطلحات أدق. وتقول دراسة متحف المتروبوليتان إن هذه الزخارف تكاد تخلو من الرمزية، باستثناء ارتباط الحديقة بالجنة.</p>
+<p>وفي سامراء ظهر «الطراز المشطوف» في نحت السطوح. واستُخدم في الجدران أساسًا، ثم في الخشب والمعادن والخزف. وهو خطوة حاسمة نحو تجريد النبات.</p>
+<p>المقرنصات هي الهندسة حين تصير فضاءً ثلاثي الأبعاد. في الحمراء تُقطع منشورات الجص إلى أشكال، وتُجمع في وحدات، ثم تُثبت بالطين. ويرى بعض الباحثين أنها قد تستحضر الغار الذي نزل فيه الوحي.</p>
+<h2>العمارة والزخرفة</h2>
+<p><strong>الأمويون: الذهب والأخضر</strong></p>
+<p>قبة الصخرة اكتملت عام 691–692م بأمر عبد الملك بن مروان. مخططها مثمن، وقبتها تتجاوز عشرين مترًا قطرًا. وتغطي الفسيفساء الذهبية ذات الزخارف الشبيهة بالجواهر أعلى الأروقة.</p>
+<p>لا بشر ولا حيوان في هذه الفسيفساء. بل تفريعات نباتية وأوانٍ وتيجان مجنحة مستمدة من رموز الملك الساساني. ويمتد نقشها الكتابي نحو 240 مترًا، ويضم من أقدم الآيات القرآنية الباقية في سياق معماري.</p>
+<p>وفي الجامع الأموي بدمشق، تصوّر الفسيفساء مناظر خضراء بأشجار مثمرة وعمائر خيالية ومدن وأنهار. وأكبر سلسلة تحت الرواق الغربي تُعرف بـ«لوحة بردى». ووصفها الدمشقي في القرن الرابع عشر بأنها «زجاج ملوّن مع ذهب وفضة وصدف».</p>
+<p>يقرأ كثير من الباحثين هذه المناظر استعارة للجنة، وهي قراءة واسعة القبول لكنها غير قاطعة. أما المقدسي في القرن العاشر فرأى فيها صور البلاد التي فتحها العرب.</p>
+<p>وفي بادية الأردن، بُني قصير عمرة مطلع القرن الثامن. وجدرانه تحمل رسومًا تصويرية للصيد والحيوانات والطيور، مع نقوش يونانية وعربية. وفي قبة حمّامه الساخن منطقة البروج، من أقدم خرائط السماء الباقية على قبة.</p>
+<p><strong>العباسيون: البريق والجص</strong></p>
+<p>نقل العباسيون مركز الحكم إلى العراق، وأسسوا بغداد عام 762م. وكانت سامراء عاصمة بين 836 و892م. وفيها ربما ظهر الرسم بالبريق المعدني فوق التزجيج الأبيض.</p>
+<p>يُعدّ البريق أبرز إنجاز تقني لتلك الحقبة. وقد انتشر إلى مصر والشام وإيران والأندلس ثم الغرب. وهو يمنح الخزف لمعة ذهبية دون ذهب حقيقي.</p>
+<p><strong>الفاطميون والمماليك: الحجر المخطط والزجاج المضيء</strong></p>
+<p>حكم المماليك من 1250 إلى 1517م، وكانت القاهرة مركز العالم العربي الإسلامي اقتصاديًا وفنيًا. وقد ذاع زجاجهم المموّه بالمينا والمذهّب في المتوسط وأوروبا، وأثّر في زجاج البندقية.</p>
+<p>الأبلق هو تناوب مداميك فاتحة وداكنة في البناء. وتظهر أمثلته في حمّام بحلب، وقصر وجامع بدمشق، ومساجد طرابلس الشام، ومسجد قرطبة. والنتيجة إيقاع بصري يشبه نبض الأسطر في المصحف.</p>
+<p>وفي المخطوطات، أُنجز مصحف بيبرس الجاشنكير في القاهرة بين 1304 و1306م، وهو أقدم مصحف مملوكي مؤرخ. كُتب بخط الثلث بالذهب المحدد بالأسود. ووُضعت الحركات بالأحمر وعلامات الضبط بالأزرق.</p>
+<p><strong>الأندلس: الأبيض والأحمر والذهب</strong></p>
+<p>أُسّس مسجد قرطبة نحو 785م، وتوالت توسعاته نحو ثلاثة قرون. استخدم أقواسًا مزدوجة لحمل السقف، وجمع الحجر والآجر معًا. ومن هذا الجمع تولّد تناوب الأبيض والأحمر في صنج الأقواس.</p>
+<p>وفي غرناطة، حكم بنو نصر من 1238 إلى 1492م. وتصف اليونسكو الحمراء بأنها «عمارة ناطقة» بفضل نقوشها العربية. وقد أُدرجت عام 1984، ثم أضيف حي البيازين عام 1994.</p>
+<p>بعض ألواح الجص النصري كان مبيّضًا فقط. وبعضها طُلي بالأحمر والأزرق والأخضر والبنفسجي والأسود، مع رقائق الذهب والفضة. وتتكرر فيها عبارة «ولا غالب إلا الله» بخط نسخي ثلثي.</p>
+<p><strong>المغرب: الزليج والمدينة الحمراء</strong></p>
+<p>أسس الأدارسة فاس بين 789 و808م. وبلغت ذروتها تحت المرينيين في القرنين الثالث عشر والرابع عشر. ومن تلك الحقبة مدارسها وفنادقها وقصورها ونوافيرها.</p>
+<p>الزليج فن قطع البلاط إلى قطع دقيقة وتركيبها في أنماط هندسية. وتعود أصوله المعروفة وتركيبه إلى العصر المريني. وهو يحقق أعلى درجات الدقة الهندسية في العمارة المغربية.</p>
+<p>أما مراكش فأسسها المرابطون بين 1070 و1072م، ثم صارت عاصمة الموحدين. ويبلغ ارتفاع مئذنة الكتبية نحو 77 مترًا. ولون أسوارها الترابي الدافئ هو أصل لقبها الشعبي «المدينة الحمراء».</p>
+<p><strong>العثمانيون: حديقة على البلاط</strong></p>
+<p>فتح العثمانيون القسطنطينية عام 1453م، وصارت عاصمتهم. وفي عهد سليمان القانوني (1520–1566م) صمّم المعمار سنان (نحو 1500–1588م) أشهر المساجد والمجمعات.</p>
+<p>تخصصت إزنيق بالخزف. في البداية سيطر الأزرق بدرجتيه والفيروزي، متأثرين بالخزف الصيني. ثم جدّد البلاط رعايته لإزنيق أثناء بناء جامع السليمانية (1550–1557م).</p>
+<p>في لوحة بلاط محفوظة في متحف فكتوريا وألبرت (1570–1580م)، يظهر الأحمر والأخضر ودرجات الأزرق على بطانة بيضاء تحت تزجيج شفاف. ويتداخل التوريق الأحمر الضخم مع الأزهار، لكن التصميم يبقى مسطحًا بلا عمق وهمي.</p>
+<p><strong>الجزيرة العربية واليمن: الأرض والجص والخشب</strong></p>
+<p>صنعاء مسجّلة في اليونسكو منذ 1986، وفيها نحو 6500 بيت متعدد الطوابق. تزيّنها أنماط هندسية وأفاريز وإطارات منحوتة ونوافذ زجاجية ملونة. وجامعها الكبير من القرن السابع الميلادي.</p>
+<p>الطراز النجدي يتجلى في حي الطريف بالدرعية، المسجّل عام 2010. بُني من لِبن الطين على الضفة الغربية لوادي حنيفة. وتصفه اليونسكو بأنه من أكبر الأحياء المبنية بالطين في العالم.</p>
+<p>وفي عسير، أدرجت اليونسكو «القط العسيري» عام 2017 تراثًا غير مادي. تمارسه النساء تقليديًا في المجالس الداخلية، على أرضية من الجص الأبيض.</p>
+<p>للقط ترتيب صارم من الأسفل إلى الأعلى. يبدأ بـ«التخضير» حزامًا أخضر عريضًا، ثم «العُمَري» خطوطًا رأسية رفيعة، ثم «الكفوف» خطوطًا أفقية مزدوجة. ثم «البنات» مثلثات صغيرة، و«الأمشاط» خطوطًا رأسية بينها.</p>
+<p>أما جدة التاريخية فمسجلة منذ 2014. بنت نخبها التجارية أواخر القرن التاسع عشر بيوتًا برجية من الحجر المرجاني. وتكسو واجهاتها الرواشين الخشبية الكبيرة.</p>
+<p><strong>بلاد الشام: الخشب العجمي</strong></p>
+<p>قاعة دمشق في متحف المتروبوليتان مؤرخة بنقش إلى 1119 هـ / 1707م. وهي قاعة استقبال من بيوت دمشق العثمانية، بعتبة منخفضة وطزار مرتفع.</p>
+<p>تقنية العجمي تجمع الجص البارز ورقائق القصدير تحت طلاءات ملونة شفافة، مع رقائق الذهب والتمبرا المطفأة. فيتوهج السطح كأنه زجاج معشق. لكن طبقات الورنيش اللاحقة أظلمت ألوانه الأصلية.</p>
+<h2>الكتابة والخط والأرقام</h2>
+<p>الخط أرفع فنون الحضارة الإسلامية وأكثرها جوهرية. فهو قبل كل شيء وسيلة لنقل النص، وإن جاء في صورة زخرفية. ويظهر عنصرًا مهيمنًا، أو عملًا مؤطرًا، أو برنامجًا مستقلًا، أو ممتزجًا بالتوريق.</p>
+<p><strong>الكوفي</strong> خط هندسي زاوي، كُتبت به المصاحف المبكرة على الرق، ونُقش على العمائر. وفي الحمراء يقتبس الكوفي آيات قرآنية ويذوب أحيانًا في الزخرفة.</p>
+<p>ثم جاء نظام <strong>الخط المنسوب</strong>. يُنسب إلى ابن مقلة (ت. 328 هـ / 940م)، وزير ثلاثة خلفاء عباسيين. وفيه تُشتق الحروف كلها من الألف ومن دائرة قطرها الألف.</p>
+<p>وحدة القياس هي النقطة المعيّنة، وتُصنع بضغطة قلم واحدة إلى الأسفل. ولم يتفق الخطاطون على طول الألف بالنقاط: تراوحت القيم بين 5 و10 نقاط. وجعل إخوان الصفا نسبة عرض الألف إلى طوله 1 إلى 8.</p>
+<p>ثم وحّد ابن البواب (ت. 1022م) الخط المدوّر. واستقرت «الأقلام الستة» بين القرنين العاشر والثالث عشر: النسخ والثلث والمحقق والريحاني والتوقيع والرقاع.</p>
+<ul><li><strong>النسخ</strong>: واضح متوازن، خط المصاحف المطبوعة والنص الطويل.</li><li><strong>الثلث</strong>: فخم مرن، للعناوين والنقوش المعمارية.</li><li><strong>المحقق</strong>: ممدود متسع، للمصاحف الكبيرة في العصر المملوكي.</li><li><strong>الريحاني</strong>: نسخة أدق من المحقق.</li><li><strong>الديواني</strong>: خط الدواوين العثمانية، متداخل الحروف ومائل.</li><li><strong>الرقعة</strong>: خط الكتابة اليومية السريعة في العصر العثماني.</li><li><strong>المغربي</strong>: مستدير الأقواس، تطور في المغرب والأندلس.</li></ul>
+<p>أما الأرقام فرحلتها هندية عربية أوروبية. أشاد الأسقف السرياني سويرس سبوخت عام 662م بحساب الهنود بتسعة رموز. ونحو 776م قدّم عالم هندي عملًا فلكيًا للمنصور فتُرجم إلى العربية.</p>
+<p>يُنسب إلى الخوارزمي أول نص عربي في الحساب الهندي، لكن أصله العربي مفقود. وأقدم كتاب باقٍ هو كتاب الأقليدسي في منتصف القرن العاشر. وقد كيّف الحساب للورق والقلم بدل لوح الغبار.</p>
+<p>في المشرق استقرت الأرقام العربية الهندية (٠١٢٣٤٥٦٧٨٩)، وفي فارس صيغة ممتدة تختلف في ۴ و۵ و۶. وفي المغرب والأندلس سُمّيت أرقام «الغبار». ومنها جاءت الأرقام الغربية 0–9، فأقدم ظهور أوروبي لها في مخطوط إسباني عام 976م، ثم نشرها فيبوناتشي عام 1202م.</p>
+<h2>المعنى وعلم النفس</h2>
+<p>الأخضر هو لون الجنة في الوجدان الإسلامي. فأهلها ﴿يَلْبَسُونَ ثِيَابًا خُضْرًا مِّن سُندُسٍ وَإِسْتَبْرَقٍ﴾ (الكهف 31). وتوصف جنتاها بكلمة واحدة: ﴿مُدْهَامَّتَانِ﴾ (الرحمن 64)، أي خضراوان تميلان إلى السواد من شدة الري.</p>
+<p>والأصفر في القرآن لون البهجة حين يصفو: ﴿صَفْرَاءُ فَاقِعٌ لَّوْنُهَا تَسُرُّ النَّاظِرِينَ﴾ (البقرة 69). وأعلى من كل لون مادي تأتي ﴿صِبْغَةَ اللَّهِ وَمَنْ أَحْسَنُ مِنَ اللَّهِ صِبْغَةً﴾ (البقرة 138). فاللون هنا استعارة للفطرة والإيمان.</p>
+<p>الذهب يعني النور غير المادي. لهذا كُتب به المصحف، وغطى قباب الأمويين وفسيفساءهم. واللازوردي يكمل الذهب كما تكمل السماء الشمس.</p>
+<p>والهندسة نفسها رسالة نفسية. فتكرارها وتعقيدها يوحيان بإمكان النمو اللانهائي ويؤكدان الوحدة والنظام. والعين المتأملة تنتقل من المركز إلى الأطراف ثم تعود، في إيقاع يشبه الذكر.</p>
+<p>وفي البيت العربي، يعمل اللون دفئًا اجتماعيًا. فالقط العسيري يزيّن مجالس الضيوف خاصة. وقاعة دمشق تكتب شعر الحديقة على جدرانها لتمدح البيت وصاحبه.</p>
+<h2>الدرس للتصميم الرقمي</h2>
+<ul><li>لوحة «إزنيق» (رموز):</li><li>iznik-frit: #F7F5EF — background (أبيض جسم الخزف)</li><li>iznik-slip: #ECE8DC — surface (البطاقات والقوائم)</li><li>iznik-cobalt: #1F3C88 — primary (الأزرار والروابط والعناوين)</li><li>iznik-turquoise: #1E9AA0 — accent (شارات ومؤشرات، مع نص داكن)</li><li>iznik-bole: #B5332A — accent (التنبيه والحالة النشطة والمفضلة)</li><li>iznik-sage: #3E6B4A — secondary (النجاح والتصنيفات)</li><li>iznik-gold: #C9A227 — accent (زخرفة وإطارات فقط، لا للنص الصغير)</li><li>iznik-ink: #1A2230 — text (النص الأساسي)</li><li>لوحة «نجد وعسير» (رموز):</li><li>asir-jiss: #FAF7F0 — background (الجص الأبيض)</li><li>najd-tin: #D9C2A0 — surface (لون الطين للبطاقات والرأس)</li><li>asir-azraq: #2A5DA8 — primary (الإجراءات الرئيسية)</li><li>asir-hamra: #B23B2E — accent (التنبيه والعناوين المميزة)</li><li>asir-safra: #E8B931 — accent (التمييز، مع نص أسود فوقه)</li><li>asir-takhdheer: #2E6B3F — secondary (النجاح، والشريط السفلي كحزام التخضير)</li><li>asir-burtuqali: #E07B2A — accent (رسوم بيانية وشارات)</li><li>asir-qatran: #1B1A1A — text (النص الأساسي)</li><li>الطباعة العربية:</li><li>للنص الطويل والقراءة: Amiri أو Noto Naskh Arabic، بارتفاع سطر 1.7–1.9.</li><li>للواجهات: IBM Plex Sans Arabic أو Readex Pro، فكلاهما يحمل لاتينيًا متناسقًا.</li><li>للعناوين ذات الطابع التراثي: Reem Kufi أو Noto Kufi Arabic.</li><li>للمسة يدوية في التهاني والبطاقات: Aref Ruqaa. وللنسخ الواسع المريح: Lateef.</li><li>اللاتيني المرافق: IBM Plex Sans مع Plex Arabic، وأي Serif كلاسيكي هادئ مع Amiri.</li><li>لا تضف تباعدًا بين الحروف العربية لأنه يكسر الاتصال، ولا تستخدم المائل الآلي.</li><li>الكشيدة للعناوين فقط، ولا تعتمد عليها للضبط في النص الطويل.</li><li>طبّق مبدأ الخط المنسوب: اجعل وحدة الشبكة الرأسية مضاعفًا لسماكة الخط، كما الألف مضاعف للنقطة.</li><li>الأرقام:</li><li>اختر نظامًا واحدًا لكل منتج. للجمهور المشرقي استخدم ٠١٢٣٤٥٦٧٨٩ عبر الإعداد ar-u-nu-arab في Intl.NumberFormat.</li><li>للمغاربي والتقني استخدم 0–9 عبر ar-u-nu-latn. وللفارسية ۰۱۲۳۴۵۶۷۸۹ عبر fa.</li><li>الأرقام تُقرأ من اليسار إلى اليمين حتى داخل نص RTL، فلا تعكسها.</li><li>أيقونة هندسية من شبكة الدائرة (24×24 بكسل):</li><li>ارسم دائرة بنصف قطر 10 في المركز (12،12).</li><li>ارسم مربعًا داخلها، ثم مربعًا ثانيًا مدارًا 45 درجة، فتتكون النجمة الثمانية.</li><li>احذف الخطوط الداخلية واحتفظ بالمحيط، بسماكة 1.5 بكسل ووصلات حادة.</li><li>للخلفية كرر النجمة على شبكة مربعة دورتها 24، واملأ الفراغات بأشكال الصليب الناتجة.</li><li>اجعل شفافية النقش 5–8% فوق الخلفية حتى لا ينافس النص.</li><li>زخارف مستعارة للواجهة:</li><li>الأبلق للفواصل وصفوف الجداول المتناوبة.</li><li>«البنات» العسيرية مثلثات صغيرة لحدود الأقسام وأشرطة التقدم.</li><li>المقرنص ظلال متدرجة خفيفة في رأس الصفحة.</li><li>الحركة والملمس: نمو التوريق من المركز نحو الأطراف عند التحميل، في 400–600 ملّي ثانية. ولمعة البريق انعكاسًا خفيفًا يمر على البطاقة المختارة.</li><li>ملاحظات RTL:</li><li>اضبط dir=rtl وlang=ar على الجذر، واستخدم الخصائص المنطقية مثل margin-inline-start.</li><li>اعكس الأيقونات الاتجاهية كالأسهم والرجوع والإرسال.</li><li>لا تعكس الشعارات والساعات وعلامة الصح ورموز الوسائط المرتبطة بالزمن.</li><li>في الأيقونات الهندسية المتناظرة لا حاجة للعكس أصلًا، وهذه ميزة للهوية.</li><li>إمكانية الوصول (نسب WCAG محسوبة بصيغة النصوع النسبي):</li><li>iznik-ink على iznik-frit: ‏14.64، وعلى iznik-slip: ‏13.03</li><li>iznik-cobalt على iznik-frit: ‏9.35، والأبيض على iznik-cobalt: ‏10.19</li><li>iznik-bole على iznik-frit: ‏5.55 (AA)</li><li>iznik-sage على iznik-frit: ‏5.65 (AA)</li><li>iznik-ink على iznik-turquoise: ‏4.70 (AA)، أما الأبيض عليه فـ3.40 للنص الكبير فقط</li><li>asir-qatran على asir-jiss: ‏16.23، وعلى najd-tin: ‏10.07</li><li>asir-azraq على asir-jiss: ‏6.08، والأبيض على asir-azraq: ‏6.50</li><li>asir-hamra على asir-jiss: ‏5.52</li><li>asir-qatran على asir-safra: ‏9.44، وعلى asir-burtuqali: ‏5.82</li><li>asir-takhdheer على asir-jiss: ‏5.96، والأبيض عليه: ‏6.38</li><li>أخضر البرسيم الفاتح #3C8D4F على الجص: ‏3.84، فهو للزخرفة والنص الكبير فقط</li></ul>
+<h2>مصادر هذا الفصل</h2>
+<ul><li><a href="https://www.metmuseum.org/essays/the-art-of-the-umayyad-period-661-750" rel="noopener">The Art of the Umayyad Period (661–750) — The Met</a></li><li><a href="https://pressbooks.pub/smarthistoryguidetobyzantineart/chapter/the-dome-of-the-rock-qubbat-al-sakhra/" rel="noopener">The Dome of the Rock (Qubbat al-Sakhra) — Smarthistory Guide</a></li><li><a href="https://archeologie.culture.gouv.fr/mosquee-omeyyades/en/trees-and-architecture" rel="noopener">Trees and architecture — Umayyad Mosque of Damascus (French Ministry of Culture)</a></li><li><a href="https://whc.unesco.org/en/list/327" rel="noopener">Quseir Amra — UNESCO</a></li><li><a href="https://www.metmuseum.org/en/essays/the-art-of-the-abbasid-period-750-1258" rel="noopener">The Art of the Abbasid Period (750–1258) — The Met</a></li><li><a href="https://www.metmuseum.org/essays/the-art-of-the-mamluk-period-1250-1517" rel="noopener">The Art of the Mamluk Period (1250–1517) — The Met</a></li><li><a href="https://libraries.mit.edu/akdc/2019/08/01/archnet-word-of-day-ablaq" rel="noopener">Archnet word of the day: Ablaq — MIT Libraries</a></li><li><a href="https://smarthistory.org/illumination-quran" rel="noopener">Illumination of the Qur&#x27;an — Smarthistory</a></li><li><a href="https://whc.unesco.org/en/list/00313/" rel="noopener">Historic Centre of Cordoba — UNESCO</a></li><li><a href="https://whc.unesco.org/en/list/314/" rel="noopener">Alhambra, Generalife and Albayzín — UNESCO</a></li><li><a href="https://www.vam.ac.uk/content/journals/conservation-journal/issue-48/nasrid-plasterwork-symbolism,-materials-and-techniques" rel="noopener">Nasrid plasterwork: symbolism, materials and techniques — V&amp;A Conservation Journal</a></li><li><a href="https://whc.unesco.org/en/list/0170/" rel="noopener">Medina of Fez — UNESCO</a></li><li><a href="https://whc.unesco.org/en/list/331" rel="noopener">Medina of Marrakesh — UNESCO</a></li><li><a href="https://humanitieshub.sdsu.edu/omeka/items/show/1254" rel="noopener">Zillij: The Art of Moroccan Ceramics — SDSU Humanities Hub</a></li><li><a href="https://www.metmuseum.org/en/essays/the-art-of-the-ottomans-before-1600" rel="noopener">The Art of the Ottomans before 1600 — The Met</a></li><li><a href="https://www.metmuseum.org/toah/works-of-art/14.40.727" rel="noopener">Iznik dish 14.40.727 — The Met</a></li><li><a href="https://collections.vam.ac.uk/item/O40403/tile-panel-unknown/" rel="noopener">Iznik tile panel 1570–80 — V&amp;A</a></li><li><a href="https://www.worldheritagesite.org/list/id/385" rel="noopener">Old City of Sana&#x27;a — World Heritage Site</a></li><li><a href="https://whc.unesco.org/ES/list/1329" rel="noopener">At-Turaif District in ad-Dir&#x27;iyah — UNESCO</a></li><li><a href="https://www.dgda.gov.sa/en/place/at-turaif" rel="noopener">At-Turaif — Diriyah Gate Development Authority</a></li><li><a href="https://whc.unesco.org/en/list/1361" rel="noopener">Historic Jeddah, the Gate to Makkah — UNESCO</a></li><li><a href="https://ich.unesco.org/en/RL/al-qatt-al-asiri-female-traditional-interior-wall-decoration-01261" rel="noopener">Al-Qatt Al-Asiri — UNESCO Intangible Heritage</a></li><li><a href="https://ich.unesco.org/doc/src/34853.pdf" rel="noopener">Al-Qatt national inventory letter — UNESCO ICH (PDF)</a></li><li><a href="https://www.arabnews.pk/node/2451716" rel="noopener">Natural landscape inspires vibrant tapestry of Asir&#x27;s historic homes — Arab News</a></li><li><a href="https://www.metmuseum.org/en/essays/the-damascus-room" rel="noopener">The Damascus Room — The Met</a></li><li><a href="https://www.metmuseum.org/en/essays/geometric-patterns-in-islamic-art" rel="noopener">Geometric Patterns in Islamic Art — The Met</a></li><li><a href="https://www.metmuseum.org/en/essays/vegetal-patterns-in-islamic-art" rel="noopener">Vegetal Patterns in Islamic Art — The Met</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/17322056/" rel="noopener">Decagonal and quasi-crystalline tilings in medieval Islamic architecture — Science (PubMed)</a></li><li><a href="https://www.metmuseum.org/en/essays/calligraphy-in-islamic-art" rel="noopener">Calligraphy in Islamic Art — The Met</a></li><li><a href="https://www.metmuseum.org/learn/educators/curriculum-resources/art-of-the-islamic-world/unit-two/proportional-scripts" rel="noopener">Proportional Scripts — The Met educator resources</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7255603/" rel="noopener">Mathematical concepts in Arabic calligraphy: the proportions of the alif — PLoS ONE</a></li><li><a href="https://mathshistory.st-andrews.ac.uk/HistTopics/Arabic_numerals/" rel="noopener">The Arabic numeral system — MacTutor, St Andrews</a></li><li><a href="https://colourlex.com/project/ultramarine/" rel="noopener">Ultramarine Natural — ColourLex</a></li><li><a href="https://cool.culturalheritage.org/jaic/articles/jaic30-02-002.html" rel="noopener">Pigments in Islamic miniature paintings — JAIC 1991</a></li></ul></article><nav class="study-nav" lang="ar" dir="rtl" aria-label="فصول الدراسة"><a href="s08-persia.html">السابق: فارس من الأخمينيين إلى الصفويين</a><a href="index.html">كل الفصول</a><a href="s10-india.html">التالي: الهند وجنوب آسيا</a></nav>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="wrap foot">
+    <span data-ar="design-craft — مهارة هندسة التصميم الأصلي · رخصة MIT." data-en="design-craft — UI/UX design engineering skill · MIT License.">design-craft — مهارة هندسة التصميم الأصلي · رخصة MIT.</span>
+    <span class="mono" data-ar="النسخة المفتوحة · MIT" data-en="design-craft · MIT">النسخة المفتوحة · MIT</span>
+  </footer>
+  <script>
+const toastEl = document.getElementById('toast');
+let toastTimer;
+function isArLang() {
+  return document.documentElement.getAttribute('lang') === 'ar';
+}
+function tBi(ar, en) {
+  return isArLang() ? ar : en;
+}
+function showToast(msg) {
+  if (!toastEl) return;
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+}
+function copyText(txt, labelAr, labelEn) {
+  const msg = labelEn !== undefined ? tBi(labelAr, labelEn) : (labelAr || tBi('تم النسخ!', 'Copied!'));
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => showToast(msg), () => showToast(msg));
+  } else {
+    showToast(msg);
+  }
+}
+function downloadJsonObj(obj, filename) {
+  const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  showToast(tBi('تم تحميل ' + filename, 'Downloaded ' + filename));
+}
+function _readWinPrefs() {
+  try {
+    if (window.name && window.name.startsWith('DC_PREFS:')) return JSON.parse(window.name.slice(9));
+  } catch (e) {}
+  return {};
+}
+function syncNavLinks(lang, theme) {
+  document.querySelectorAll('a[href]').forEach(a => {
+    const raw = a.getAttribute('href');
+    if (!raw || raw.startsWith('#') || raw.startsWith('http://') || raw.startsWith('https://') || raw.startsWith('mailto:') || a.hasAttribute('download')) return;
+    if (!raw.split('?')[0].split('#')[0].endsWith('.html')) return;
+    const parts = raw.split('#');
+    const pq = parts[0].split('?');
+    const sp = new URLSearchParams(pq[1] || '');
+    if (sp.has('export')) return;
+    sp.set('lang', lang);
+    sp.set('theme', theme);
+    a.setAttribute('href', pq[0] + '?' + sp.toString() + (parts[1] ? '#' + parts[1] : ''));
+  });
+}
+function _savePrefs(lang, theme) {
+  try {
+    localStorage.setItem('dc-lang', lang);
+    localStorage.setItem('dc-theme', theme);
+    localStorage.setItem('dc-lib-lang', lang);
+    localStorage.setItem('dc-lib-theme', theme);
+    localStorage.setItem('dc-ar-theme', theme);
+  } catch (e) {}
+  try { window.name = 'DC_PREFS:' + JSON.stringify({ lang, theme }); } catch (e) {}
+  try {
+    const u = new URL(window.location.href);
+    if (!u.searchParams.has('export')) {
+      u.searchParams.set('lang', lang);
+      u.searchParams.set('theme', theme);
+      history.replaceState(null, '', u.toString());
+    }
+  } catch (e) {}
+  syncNavLinks(lang, theme);
+}
+function applyLang(lang) {
+  const isAr = lang === 'ar';
+  const code = isAr ? 'ar' : 'en';
+  window.DC_LANG = code;
+  document.documentElement.setAttribute('dir', isAr ? 'rtl' : 'ltr');
+  document.documentElement.setAttribute('lang', code);
+  document.querySelectorAll('[data-ar][data-en]').forEach(el => {
+    el.textContent = el.getAttribute(isAr ? 'data-ar' : 'data-en');
+  });
+  document.querySelectorAll('[data-ph-ar][data-ph-en]').forEach(el => {
+    const val = el.getAttribute(isAr ? 'data-ph-ar' : 'data-ph-en');
+    el.setAttribute('placeholder', val);
+    if (el.hasAttribute('aria-label') && !el.hasAttribute('data-ar-label')) el.setAttribute('aria-label', val);
+  });
+  document.querySelectorAll('[data-ar-ph][data-en-ph]').forEach(el => {
+    el.setAttribute('placeholder', el.getAttribute(isAr ? 'data-ar-ph' : 'data-en-ph'));
+  });
+  document.querySelectorAll('[data-ar-label][data-en-label]').forEach(el => {
+    el.setAttribute('aria-label', el.getAttribute(isAr ? 'data-ar-label' : 'data-en-label'));
+  });
+  document.querySelectorAll('[data-title-ar][data-title-en]').forEach(el => {
+    el.setAttribute('title', el.getAttribute(isAr ? 'data-title-ar' : 'data-title-en'));
+  });
+  const titleEl = document.querySelector('title[data-ar][data-en]');
+  if (titleEl) document.title = titleEl.getAttribute(isAr ? 'data-ar' : 'data-en');
+  if (typeof window.onDcLangChange === 'function') window.onDcLangChange(code);
+  document.dispatchEvent(new CustomEvent('dc-lang', { detail: code }));
+  syncPreviewIframes(code, document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+  requestAnimationFrame(() => {
+    if (typeof window.refreshAllTabStrips === 'function') window.refreshAllTabStrips(true);
+    if (typeof window.rescaleIframes === 'function') window.rescaleIframes();
+  });
+}
+function syncPreviewIframes(lang, theme) {
+  document.querySelectorAll('.live-frame-wrap iframe').forEach(frame => {
+    if (!frame.dataset.dcBound) {
+      frame.dataset.dcBound = '1';
+      frame.addEventListener('load', () => {
+        const curLang = document.documentElement.getAttribute('lang') === 'ar' ? 'ar' : 'en';
+        const curTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        try {
+          if (frame.contentWindow) frame.contentWindow.postMessage({ type: 'dc-sync', lang: curLang, theme: curTheme }, '*');
+        } catch (e) {}
+      });
+    }
+    try {
+      if (frame.contentWindow) frame.contentWindow.postMessage({ type: 'dc-sync', lang, theme }, '*');
+    } catch (e) {}
+  });
+}
+function toggleTheme() {
+  const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  const lang = document.documentElement.getAttribute('lang') === 'ar' ? 'ar' : 'en';
+  document.documentElement.setAttribute('data-theme', theme);
+  document.documentElement.style.colorScheme = theme;
+  _savePrefs(lang, theme);
+  syncPreviewIframes(lang, theme);
+}
+function toggleLang() {
+  const next = document.documentElement.getAttribute('lang') === 'ar' ? 'en' : 'ar';
+  const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  applyLang(next);
+  _savePrefs(next, theme);
+}
+
+/* Horizontal Tab Strip Controller: wheel, pointer drag, chevron step buttons, keyboard & active centering */
+(function initTabStrips() {
+  const shells = document.querySelectorAll('[data-tab-shell]');
+  const updaters = [];
+
+  shells.forEach(shell => {
+    const bar = shell.querySelector('[data-tab-bar]');
+    const prevBtn = shell.querySelector('[data-tab-step="-1"]');
+    const nextBtn = shell.querySelector('[data-tab-step="1"]');
+    if (!bar) return;
+
+    function getEdges() {
+      const children = Array.from(bar.children).filter(el => el.offsetParent !== null);
+      if (!children.length) return { overflow: false, canPrev: false, canNext: false, canLeft: false, canRight: false };
+      const br = bar.getBoundingClientRect();
+      const first = children[0].getBoundingClientRect();
+      const last = children[children.length - 1].getBoundingClientRect();
+      const isRtl = getComputedStyle(bar).direction === 'rtl';
+      const overflow = bar.scrollWidth > bar.clientWidth + 4;
+      const leftEdge = Math.min(first.left, last.left);
+      const rightEdge = Math.max(first.right, last.right);
+      const canLeft = overflow && leftEdge < br.left - 4;
+      const canRight = overflow && rightEdge > br.right + 4;
+      return {
+        overflow,
+        isRtl,
+        canLeft,
+        canRight,
+        canPrev: isRtl ? canRight : canLeft,
+        canNext: isRtl ? canLeft : canRight
+      };
+    }
+
+    function updateState(centerActive) {
+      const hasOverflow = bar.scrollWidth > bar.clientWidth + 4;
+      if (prevBtn) prevBtn.hidden = !hasOverflow;
+      if (nextBtn) nextBtn.hidden = !hasOverflow;
+      if (centerActive && hasOverflow) {
+        const active = bar.querySelector('.active, [aria-current="page"]');
+        if (active) {
+          const br = bar.getBoundingClientRect();
+          const ar = active.getBoundingClientRect();
+          if (ar.left < br.left + 8 || ar.right > br.right - 8) {
+            const delta = (ar.left + ar.width / 2) - (br.left + br.width / 2);
+            bar.scrollLeft += delta;
+          }
+        }
+      }
+      const st = getEdges();
+      bar.classList.toggle('fade-left', st.canLeft);
+      bar.classList.toggle('fade-right', st.canRight);
+      if (prevBtn) {
+        prevBtn.hidden = !st.overflow;
+        prevBtn.setAttribute('aria-disabled', st.canPrev ? 'false' : 'true');
+      }
+      if (nextBtn) {
+        nextBtn.hidden = !st.overflow;
+        nextBtn.setAttribute('aria-disabled', st.canNext ? 'false' : 'true');
+      }
+    }
+
+    function stepBy(dir) {
+      const st = getEdges();
+      if (!st.overflow) return;
+      const screenDir = st.isRtl ? -dir : dir;
+      const amount = Math.max(180, Math.round(bar.clientWidth * 0.62)) * screenDir;
+      bar.scrollBy({ left: amount, behavior: 'smooth' });
+    }
+
+    if (prevBtn) prevBtn.addEventListener('click', () => stepBy(-1));
+    if (nextBtn) nextBtn.addEventListener('click', () => stepBy(1));
+
+    bar.addEventListener('wheel', (e) => {
+      const st = getEdges();
+      if (!st.overflow) return;
+      const dy = e.deltaY;
+      const dx = e.deltaX;
+      if (Math.abs(dy) <= Math.abs(dx) || dy === 0) return;
+      const wantNext = dy > 0;
+      if ((wantNext && st.canNext) || (!wantNext && st.canPrev)) {
+        e.preventDefault();
+        const screenDelta = (st.isRtl ? -1 : 1) * dy;
+        bar.scrollLeft += screenDelta;
+        updateState(false);
+      }
+    }, { passive: false });
+
+    let isDown = false, startX = 0, startScroll = 0, moved = false;
+    bar.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      if (bar.scrollWidth <= bar.clientWidth + 3) return;
+      isDown = true;
+      moved = false;
+      startX = e.clientX;
+      startScroll = bar.scrollLeft;
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!isDown) return;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 6) {
+        moved = true;
+        bar.classList.add('is-dragging');
+      }
+      if (moved) {
+        bar.scrollLeft = startScroll - dx;
+        updateState(false);
+      }
+    });
+    window.addEventListener('pointerup', () => {
+      if (!isDown) return;
+      isDown = false;
+      bar.classList.remove('is-dragging');
+      if (moved) setTimeout(() => { moved = false; }, 60);
+    });
+    bar.addEventListener('click', (e) => {
+      if (moved) {
+        e.preventDefault();
+        e.stopPropagation();
+        moved = false;
+      }
+    }, true);
+
+    bar.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const pills = Array.from(bar.querySelectorAll('a, button'));
+      const idx = pills.indexOf(document.activeElement);
+      if (idx < 0) return;
+      const isRtl = getComputedStyle(bar).direction === 'rtl';
+      const step = (e.key === 'ArrowRight') ? (isRtl ? -1 : 1) : (isRtl ? 1 : -1);
+      const next = pills[idx + step];
+      if (next) {
+        e.preventDefault();
+        next.focus();
+      }
+    });
+
+    bar.addEventListener('scroll', () => updateState(false), { passive: true });
+    updaters.push(updateState);
+  });
+
+  window.refreshAllTabStrips = function (centerActive) {
+    updaters.forEach(fn => fn(Boolean(centerActive)));
+  };
+  window.addEventListener('resize', () => window.refreshAllTabStrips(false));
+  window.addEventListener('load', () => window.refreshAllTabStrips(true));
+})();
+
+(function initPrefs() {
+  const sp = new URLSearchParams(window.location.search);
+  const wp = _readWinPrefs();
+  let lsLang = null, lsTheme = null;
+  try {
+    lsLang = localStorage.getItem('dc-lang') || localStorage.getItem('dc-lib-lang');
+    lsTheme = localStorage.getItem('dc-theme') || localStorage.getItem('dc-lib-theme') || localStorage.getItem('dc-ar-theme');
+  } catch (e) {}
+  const defLang = document.documentElement.getAttribute('lang') === 'ar' ? 'ar' : 'en';
+  const sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const attrTheme = document.documentElement.getAttribute('data-theme');
+  const defTheme = attrTheme ? (attrTheme === 'dark' ? 'dark' : 'light') : (sysDark ? 'dark' : 'light');
+  const lang = sp.get('lang') || wp.lang || lsLang || defLang;
+  const theme = sp.get('theme') || wp.theme || lsTheme || defTheme;
+  document.documentElement.setAttribute('data-theme', theme);
+  document.documentElement.style.colorScheme = theme;
+  applyLang(lang);
+  _savePrefs(lang, theme);
+  document.querySelectorAll('[data-swatch-bg]').forEach(el => {
+    el.style.background = el.getAttribute('data-swatch-bg');
+  });
+  if (typeof window.refreshAllTabStrips === 'function') window.refreshAllTabStrips(true);
+})();
+
+function rescaleIframes() {
+  document.querySelectorAll('.live-frame-wrap').forEach(wrap => {
+    const iframe = wrap.querySelector('iframe');
+    if (iframe && wrap.clientWidth > 0) {
+      iframe.style.transform = `scale(${wrap.clientWidth / 1200})`;
+    }
+  });
+}
+window.rescaleIframes = rescaleIframes;
+window.addEventListener('resize', rescaleIframes);
+window.addEventListener('load', rescaleIframes);
+
+const demoModal = document.getElementById('demoModal');
+const demoFrame = document.getElementById('demoFrame');
+const demoTitle = document.getElementById('demoTitle');
+const demoOpenTab = document.getElementById('demoOpenTab');
+function openFullDemo(url, titleAr, titleEn) {
+  if (!demoModal) return;
+  const lang = isArLang() ? 'ar' : 'en';
+  const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  const sep = url.includes('?') ? '&' : '?';
+  const fullUrl = `${url}${sep}lang=${lang}&theme=${theme}`;
+  const tAr = titleAr || titleEn || '';
+  const tEn = titleEn || titleAr || '';
+  demoTitle.setAttribute('data-ar', tAr);
+  demoTitle.setAttribute('data-en', tEn);
+  demoTitle.textContent = isArLang() ? tAr : tEn;
+  demoFrame.src = fullUrl;
+  demoOpenTab.href = fullUrl;
+  if (demoModal.showModal) demoModal.showModal(); else demoModal.setAttribute('open', '');
+}
+function closeFullDemo() {
+  if (!demoModal) return;
+  if (demoModal.close) demoModal.close(); else demoModal.removeAttribute('open');
+}
+if (demoModal) {
+  demoModal.addEventListener('close', () => { demoFrame.src = 'about:blank'; });
+  demoModal.addEventListener('click', (e) => { if (e.target === demoModal) closeFullDemo(); });
+}
+</script>
+</body>
+</html>

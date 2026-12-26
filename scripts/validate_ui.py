@@ -1670,7 +1670,8 @@ def main():
             pages = (sorted(showcase_dir.glob("*.html")) + sorted((showcase_dir / "demos").glob("*.html"))
                      + sorted((showcase_dir / "arabic").glob("*.html"))
                      + sorted((showcase_dir / "library").glob("*.html"))
-                     + sorted((showcase_dir / "intelligence").glob("*.html")))
+                     + sorted((showcase_dir / "intelligence").glob("*.html"))
+                     + sorted((showcase_dir / "study").glob("*.html")))
             print()
             for page in pages:
                 rel = page.relative_to(showcase_dir).as_posix()
