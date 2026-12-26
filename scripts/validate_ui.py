@@ -37,7 +37,11 @@ EMOJI_UI_RE = re.compile(
     "\u270A\u270B\u2728\u274C\u274E\u2753-\u2755\u2757\u2795-\u2797\u27B0\u27BF\u2B1B\u2B1C\u2B50\u2B55]"
     "|[\u2000-\u2BFF]\uFE0F"
 )
-AI_SLOP_STATS_RE = re.compile(r"\b(99\.9%|10K\+|100K\+|24/7 support)\b", re.I)
+# A rule for :focus, *, a or button that removes the outline (the classic "outline: none" reset).
+OUTLINE_REMOVED_RE = re.compile(
+    r"(?:^|[},\s])(?:(?:\*|a|button|input)(?=\s*[,{])|[\w.#\[\]=\"'-]*:focus(?![\w-]))[^{}]*\{[^{}]*outline\s*:\s*(?:none|0)\b",
+    re.I)
+AI_SLOP_STATS_RE = re.compile(r"(?<![\w.])(99\.9%|10K\+|100K\+|1M\+|24/7 support)(?![\w%+])", re.I)
 PURPLE_BLUE_GRAD_RE = re.compile(
     r"linear-gradient\([^)]*(#8b5cf6|#7c3aed|#a855f7|#6366f1|purple)[^)]*(#3b82f6|#2563eb|#06b6d4|blue)",
     re.I,
@@ -57,8 +61,8 @@ RULES = [
     ("DC-008", "CSS token discipline", "Few raw hex values outside the token blocks"),
     ("DC-009", "Local image assets", "Local <img> paths resolve"),
     ("DC-010", "De-AI emoji icons", "No emoji used as interface icons"),
-    ("DC-011", "Colour contrast", "Token pairs meet WCAG AA contrast"),
-    ("DC-012", "Tap targets", "Interactive elements are at least 44px (24px floor)"),
+    ("DC-011", "Colour contrast", "Token pairs and literal colours meet WCAG AA contrast"),
+    ("DC-012", "Tap targets", "Interactive elements are at least 44px (24px floor), sizes estimated from padding when undeclared"),
     ("DC-013", "RTL root attributes", "Arabic pages set lang and dir"),
     ("DC-014", "RTL logical properties", "RTL pages use logical properties"),
     ("DC-015", "Arabic letter-spacing", "No tracking on connected Arabic letters"),
@@ -351,6 +355,85 @@ def theme_tokens(css: str) -> list[tuple[str, dict]]:
     return themes
 
 
+
+# Text that is read on the page background directly, so a colour-only rule can be measured against it.
+TEXT_ELEMENT_SELECTOR_RE = re.compile(r"^(?:html|body|main|p|h[1-6]|li|dd|dt|small|label|figcaption|blockquote|footer|td|th)$", re.I)
+BG_DECL_RE = re.compile(r"(?:^|;)\s*background(?:-color)?\s*:\s*([^;]+)", re.I)
+FG_DECL_RE = re.compile(r"(?:^|;)\s*color\s*:\s*([^;]+)", re.I)
+INLINE_STYLE_RE = re.compile(r"\bstyle\s*=\s*\"([^\"]*)\"|\bstyle\s*=\s*'([^']*)'", re.I)
+
+
+def _decl_color(regex, body: str, tokens: dict):
+    m = regex.search(body)
+    if not m:
+        return None
+    value = m.group(1).strip()
+    value = re.sub(r"\s*!important$", "", value)
+    if regex is BG_DECL_RE:  # a shorthand may carry an image or position after the colour
+        first = re.split(r"\s+(?![^()]*\))", value)[0]
+        value = first if parse_color(first, tokens) else value
+    c = parse_color(value, tokens)
+    return c if c and c[3] >= 0.99 else None
+
+
+def _large_text(body: str) -> bool:
+    size = re.search(r"font-size\s*:\s*(\d+(?:\.\d+)?)(px|rem)", body, re.I)
+    if not size:
+        return False
+    px = float(size.group(1)) * (16 if size.group(2).lower() == "rem" else 1)
+    bold = re.search(r"font-weight\s*:\s*(?:bold|[7-9]00)", body, re.I)
+    return px >= 24 or (px >= 18.66 and bool(bold))
+
+
+def check_literal_contrast(css: str, markup: str) -> list[str]:
+    """Contrast of colours written in rules and inline styles, not only token pairs (DC-011).
+
+    Measured: a rule (or style attribute) that sets both color and background, and a
+    colour-only rule on a plain text element, read against the page background.
+    """
+    themes = theme_tokens(css)
+    tokens = themes[0][1] if themes else {}
+    page_bg = (255, 255, 255, 1.0)
+    for media, selector, body in _css_rules(css):
+        if media:
+            continue
+        if any(part.strip().lower() in ("html", "body") for part in selector.split(",")):
+            c = _decl_color(BG_DECL_RE, body, tokens)
+            if c:
+                page_bg = c
+    fails = []
+
+    def measure(label, fg, bg, body):
+        ratio = contrast_ratio(fg, bg)
+        minimum = 3.0 if _large_text(body) else 4.5
+        if ratio < minimum:
+            fails.append(f"{label[:40]} = {ratio:.2f}:1 (needs {minimum:g}:1)")
+
+    for media, selector, body in _css_rules(css):
+        if "prefers-color-scheme" in media or "forced-colors" in media or "print" in media:
+            continue
+        if re.search(r":(?:disabled|placeholder)|::placeholder|\[disabled\]|\[aria-disabled", selector, re.I):
+            continue  # WCAG exempts disabled controls; placeholders are judged elsewhere
+        fg = _decl_color(FG_DECL_RE, body, tokens)
+        if not fg:
+            continue
+        bg = _decl_color(BG_DECL_RE, body, tokens)
+        # Pairs made only of tokens are already measured per theme by check_contrast.
+        raw = (FG_DECL_RE.search(body).group(1) + " " + (BG_DECL_RE.search(body).group(1) if BG_DECL_RE.search(body) else ""))
+        if "var(" in raw and not re.search(r"#[0-9a-f]{3,8}\b|rgba?\(|\b(?:white|black)\b", raw, re.I):
+            continue
+        if bg:
+            measure(selector.strip(), fg, bg, body)
+        elif all(TEXT_ELEMENT_SELECTOR_RE.match(part.strip()) for part in selector.split(",")):
+            measure(f"{selector.strip()} on the page background", fg, page_bg, body)
+    for m in INLINE_STYLE_RE.finditer(markup or ""):
+        body = m.group(1) or m.group(2) or ""
+        fg, bg = _decl_color(FG_DECL_RE, body, tokens), _decl_color(BG_DECL_RE, body, tokens)
+        if fg and bg:
+            measure(f'style="{body.strip()}"', fg, bg, body)
+    return fails
+
+
 def check_contrast(css: str) -> list[dict]:
     """Contrast of the token pairs, once per theme (see theme_tokens)."""
     themes = theme_tokens(css)
@@ -442,6 +525,50 @@ def _is_interactive(selector: str, interactive_cls: set, seen_cls: set) -> bool:
     return False
 
 
+
+BUTTONISH_SELECTOR_RE = re.compile(r"button|\bbtn|\[role=[\"']?button|\bchip\b|\btab\b", re.I)
+
+
+def _used_as_control(selector: str, interactive_cls: set) -> bool:
+    last = re.split(r"[\s>+~]+", selector.strip())[-1]
+    bare = re.sub(r":[\w-]+(\([^)]*\))?", "", last)
+    return bool(re.match(r"button\b", bare, re.I) or re.search(r"role=[\"']?button", bare)
+                or any(c in interactive_cls for c in re.findall(r"\.([\w-]+)", bare)))
+
+
+def _padded_height(selector_text: str, body: str):
+    """Height of a button-like control from its vertical padding and line box, when it declares no size.
+
+    Only for button-like selectors with px padding; links inside text are exempt (WCAG 2.5.8 inline).
+    """
+    if not BUTTONISH_SELECTOR_RE.search(selector_text) or re.search(r"display\s*:\s*(?:none|contents)", body, re.I):
+        return None
+    pad = re.search(r"(?:^|;)\s*padding\s*:\s*([^;]+)", body, re.I)
+    top = bottom = None
+    if pad:
+        parts = pad.group(1).split()
+        px = [re.fullmatch(r"(\d+(?:\.\d+)?)px|0", v) for v in parts]
+        if not parts or not all(px):
+            return None
+        vals = [float(m.group(1) or 0) for m in px]
+        top = vals[0]
+        bottom = vals[2] if len(vals) > 2 else vals[0]
+    for side in ("top", "bottom"):
+        m = re.search(rf"padding-(?:{side}|block(?:-{'start' if side == 'top' else 'end'})?)\s*:\s*(\d+(?:\.\d+)?)px", body, re.I)
+        if m:
+            if side == "top":
+                top = float(m.group(1))
+            else:
+                bottom = float(m.group(1))
+    if top is None or bottom is None:
+        return None
+    size = re.search(r"font-size\s*:\s*(\d+(?:\.\d+)?)(px|rem)", body, re.I)
+    font = float(size.group(1)) * (16 if size.group(2).lower() == "rem" else 1) if size else 16.0
+    lh = re.search(r"line-height\s*:\s*(\d+(?:\.\d+)?)(px)?\s*(?:;|$)", body, re.I)
+    line = (float(lh.group(1)) if lh.group(2) else float(lh.group(1)) * font) if lh else font * 1.2
+    return top + bottom + line
+
+
 def check_tap_targets(css: str, markup: str) -> list[dict]:
     """Declared heights (and icon-button widths) of buttons, links, tabs and fields vs 44px."""
     css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
@@ -452,13 +579,20 @@ def check_tap_targets(css: str, markup: str) -> list[dict]:
             continue
         sizes = {prop.lower(): float(px) for prop, px in SIZE_DECL_RE.findall(body)}
         height = sizes.get("min-height", sizes.get("height"))
+        estimated = False
         if height is None:
-            continue
+            height = _padded_height(selector_text, body)
+            if height is None:
+                continue
+            estimated = True
         width = sizes.get("min-width", sizes.get("width"))
         smallest = min(height, width) if width is not None else height
         if smallest >= TAP_TARGET_MIN:
             continue
         for sel in selector_text.split(","):
+            # An estimate from padding counts only for controls the markup really uses as such.
+            if estimated and not _used_as_control(sel, interactive_cls):
+                continue
             if _is_interactive(sel, interactive_cls, seen_cls):
                 small[sel.strip()] = min(smallest, small.get(sel.strip(), smallest))
 
@@ -742,6 +876,11 @@ FONT_SIZE_RE = re.compile(
 NON_TEXT_INPUT_RE = re.compile(r"type\s*=\s*[\"']?(checkbox|radio|range|hidden|color|submit|button|reset|image|file)", re.I)
 
 
+VIEWPORT_ZOOM_BLOCK_RE = re.compile(
+    r"<meta\b[^>]*name\s*=\s*[\"']viewport[\"'][^>]*content\s*=\s*[\"'][^\"']*?"
+    r"((?:maximum-scale\s*=\s*1(?:\.0+)?(?![\d.]))|(?:user-scalable\s*=\s*(?:no|0)))", re.I)
+
+
 def check_field_text_size(css: str, markup: str) -> list[dict]:
     """iOS Safari zooms the page when a focused field's text is under 16px."""
     field_cls, other_cls = set(), set()
@@ -769,6 +908,11 @@ def check_field_text_size(css: str, markup: str) -> list[dict]:
                 px = float(m.group(1)) * (16 if m.group(2).lower() == "rem" else 1)
                 if px < 16:
                     small.add(f"{part.strip()[:40]} ({m.group(1)}{m.group(2)})")
+    zoom_block = VIEWPORT_ZOOM_BLOCK_RE.search(markup or css)
+    if zoom_block:
+        return [{"level": "FAIL", "check": "Field text size",
+                 "detail": f"The viewport meta blocks zoom ({zoom_block.group(1)}); people with low vision cannot "
+                           "enlarge text (WCAG 1.4.4). Remove it and set field text to 16px instead"}]
     return [{"level": "WARN", "check": "Field text size",
              "detail": f"{len(small)} field rule(s) under 16px: {', '.join(sorted(small)[:3])}; iPhone zooms the page "
                        "when such a field is focused. Use 16px, or keep the small size inside @media (min-width: 768px)"}
@@ -976,6 +1120,10 @@ def audit_ui_file(path: Path) -> list[dict]:
     # 2. Focus-visible accessibility
     if "focus-visible" in content:
         issues.append({"level": "PASS", "check": "focus-visible", "detail": "Keyboard focus ring styled"})
+    elif OUTLINE_REMOVED_RE.search(content):
+        issues.append({"level": "FAIL", "check": "focus-visible",
+                       "detail": "The focus outline is removed (outline: none/0) with no :focus-visible replacement; "
+                                 "keyboard users cannot see focus (WCAG 2.4.7)"})
     else:
         issues.append({"level": "WARN", "check": "focus-visible", "detail": "No :focus-visible rule detected"})
 
@@ -1051,7 +1199,15 @@ def audit_ui_file(path: Path) -> list[dict]:
     else:
         css_all = "\n".join(style_blocks)
         markup = re.sub(r"<style[^>]*>.*?</style>", "", content, flags=re.S | re.I)
-    issues.extend(check_contrast(css_all))
+    contrast = check_contrast(css_all)
+    literal_fails = check_literal_contrast(css_all, markup)
+    if literal_fails:
+        detail = "Literal colours: " + "; ".join(literal_fails[:4]) + (f" (+{len(literal_fails) - 4} more)" if len(literal_fails) > 4 else "")
+        token_fail = next((i for i in contrast if i["level"] == "FAIL"), None)
+        if token_fail:
+            detail = token_fail["detail"] + "; " + detail
+        contrast = [{"level": "FAIL", "check": "Colour contrast", "detail": detail}]
+    issues.extend(contrast)
     issues.extend(check_tap_targets(css_all, markup))
 
     # 13. Arabic / RTL rules (only for pages whose <html> is Arabic or RTL).
