@@ -33,7 +33,7 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done (PR open or merged)
   - DC-035 one border-radius value on every element;
   - DC-036 the same demo figure repeated across pages (e.g. `$184,920`) — `--all` cross-file check.
 - [x] **S5** `scripts/signature_check.py`: "swap the source" test (rebuild with another palette; if only colours change, the design is generic) + structural fingerprint compared with a small library of generic templates.
-- [ ] **S6** Diversify palette backgrounds: 30 of 36 are warm cream. Add cool, white and deep grounds; make `image_palette.py` the first source when an image exists.
+- [x] **S6** Diversify palette backgrounds: 30 of 36 are warm cream. Add cool, white and deep grounds; make `image_palette.py` the first source when an image exists.
 
 ## Phase 3 — The site practises what it preaches
 - [ ] **W1** Rebuild the showcase shell from a heritage palette (e.g. Umayyad Damascus or Alhambra) with a geometric motif and a characterful font pair; remove hero stat strips and eyebrows; replace the six-card directory with an editorial layout.
@@ -56,3 +56,4 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done (PR open or merged)
 | B1,B2,B3,B5,B6,B7 | `fix/validator-bugs` | #37 | PR open, waits for merge |
 | B4 | `fix/plugin-hook` | #38 | PR open; template + absolute path (vendor names banned by hygiene rule, so no plugin manifest) |
 | S1,S2,S3,S4,S5 | `feat/signature-step` | #39 | PR open, built on #37 (merge #37 first); held on old site: DC-032 2 pages (W1), DC-036 demos (W5) |
+| S6 | `feat/palette-grounds` | #40 | PR open, built on #39; cream grounds 30 -> 22 of 36 |
