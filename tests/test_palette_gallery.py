@@ -1,0 +1,94 @@
+"""Tests for the palette gallery (scripts/palette_gallery.py -> showcase/palettes.html).
+
+Run: python3 -m unittest discover -s tests
+"""
+
+import re
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import heritage_palette  # noqa: E402
+import palette_gallery  # noqa: E402
+import validate_ui  # noqa: E402
+from palette import hexa  # noqa: E402
+
+
+class PaletteGallery(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.path = Path(cls.tmp.name) / "palettes.html"
+        palette_gallery.generate(cls.path)
+        cls.page = cls.path.read_text(encoding="utf-8")
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def test_every_palette_is_on_the_page(self):
+        for p in heritage_palette.load():
+            with self.subTest(palette=p["id"]):
+                self.assertIn(f'id="pal-{p["id"]}"', self.page)
+                self.assertIn(f'data-kind="{p["kind"]}"', self.page)
+                self.assertIn(p["name_ar"], self.page)
+        self.assertEqual(self.page.count('<article class="pal-card"'), len(heritage_palette.load()))
+
+    def test_numbers_come_from_the_solver(self):
+        p = heritage_palette.load()[0]
+        sets, _ = heritage_palette.build(p["id"])
+        card = self.page[self.page.find(f'id="pal-{p["id"]}"'):]
+        card = card[:card.find("</article>")]
+        for theme, pre in (("light", "l"), ("dark", "d")):
+            for token in heritage_palette.ORDER:
+                self.assertIn(f"--{pre}-{token}:{hexa(sets[theme][token])}", card)
+
+    def test_language_and_direction(self):
+        self.assertRegex(self.page, r'<html lang="(en|ar)" dir="(ltr|rtl)"')
+        self.assertIn("function applyLang", self.page)  # the shell's toggle flips lang and dir together
+        self.assertIn("setAttribute('dir'", self.page)
+        self.assertIn('[data-theme="dark"] .pal-card', self.page)
+        # Every hex shown as text is isolated left-to-right, so it reads the same in Arabic.
+        shown = re.findall(r">(#[0-9A-F]{6})</", self.page)
+        wrapped = re.findall(r'<bdi dir="ltr" class="mono tok-hex">(#[0-9A-F]{6})</bdi>', self.page)
+        self.assertTrue(shown)
+        self.assertEqual(len(shown), len(wrapped))
+        # The Arabic version of the page passes the RTL rules too.
+        ar = self.page.replace('<html lang="en" dir="ltr"', '<html lang="ar" dir="rtl"', 1)
+        ar_path = Path(self.tmp.name) / "palettes-ar.html"
+        ar_path.write_text(ar, encoding="utf-8")
+        bad = [it for it in validate_ui.audit_ui_file(ar_path) if it["level"] in ("WARN", "FAIL")]
+        self.assertEqual(bad, [])
+
+    def test_generator_is_deterministic(self):
+        self.assertEqual(palette_gallery.render(), palette_gallery.render())
+        self.assertEqual(palette_gallery.render(), self.page)
+
+    def test_every_palette_passes_in_both_themes(self):
+        for p in heritage_palette.load():
+            with self.subTest(palette=p["id"]):
+                sets, _ = heritage_palette.build(p["id"])
+                verdict = validate_ui.check_contrast(heritage_palette.to_css(sets, p["id"]))[0]
+                self.assertEqual(verdict["level"], "PASS", verdict["detail"])
+                for theme in ("light", "dark"):
+                    self.assertNotIn(hexa(sets[theme]["ink"]), ("#000000", "#FFFFFF"))
+
+    def test_page_passes_the_ui_audit(self):
+        issues = validate_ui.audit_ui_file(self.path)
+        bad = [f'{it.get("id")} {it["check"]}: {it["detail"]}' for it in issues if it["level"] in ("WARN", "FAIL")]
+        self.assertEqual(bad, [])
+        self.assertEqual(validate_ui.quality_score(issues), 100)
+
+    def test_committed_page_is_current(self):
+        committed = ROOT / "showcase" / "palettes.html"
+        self.assertTrue(committed.exists())
+        self.assertEqual(committed.read_text(encoding="utf-8"), self.page,
+                         "showcase/palettes.html is stale: run python3 scripts/build_showcase.py")
+
+
+if __name__ == "__main__":
+    unittest.main()

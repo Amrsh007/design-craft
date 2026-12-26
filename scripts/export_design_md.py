@@ -14,7 +14,8 @@ Usage:
   python3 scripts/export_design_md.py --style ember-paper --brand "#1F7A6D" --mode dark --out DESIGN.md
 
 --heritage ID does the same with a palette traced to nature, an era or a region
-(data/heritage-palettes.json). --brand keeps the style's type, radii, spacing and motion and builds the colours from one brand
+(data/heritage-palettes.json), and --image PATH with a palette traced from a photo, painting or
+scene (scripts/image_palette.py). --brand keeps the style's type, radii, spacing and motion and builds the colours from one brand
 colour with scripts/palette.py (contrast-checked for light and dark).
 """
 
@@ -123,6 +124,21 @@ def with_heritage(system: dict, palette_id: str, mode: str | None = None) -> dic
             "summary_en": f"{system['summary_en']} Colours from the {source['name_en']} palette for {mode} mode."}
 
 
+def with_image(system: dict, path: str, mode: str | None = None, k: int = 6, seed: int = 1) -> dict:
+    """The same style with its colour roles traced from a photo, painting or scene."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from image_palette import build as build_image  # noqa: E402
+    from palette import hexa  # noqa: E402
+    mode = mode or system["mode"]
+    colours, _, source, _ = build_image(path, k, seed)
+    tokens = dict(system["tokens"])
+    for var, _, _ in COLOR_ROLES:
+        tokens[var] = hexa(colours[mode][var[2:]])
+    return {**system, "tokens": tokens, "mode": mode, "heritage": source,
+            "name_en": f"{system['name_en']} ({source['name_en']}, {mode})",
+            "summary_en": f"{system['summary_en']} Colours traced from the image {Path(path).name} for {mode} mode."}
+
+
 def build(system: dict) -> str:
     t, eng = system["tokens"], system["engineering"]
     motion = eng["motion"]
@@ -201,7 +217,8 @@ def build(system: dict) -> str:
         *([f"- **Brand colour:** {system['brand']}. The colour roles below come from it (scripts/palette.py); "
            "type, radii, spacing and motion come from the style."] if system.get("brand") else []),
         *([f"- **Palette source:** {system['heritage']['name_en']} ({system['heritage']['name_ar']}). "
-           f"{system['heritage']['rule']} The colour roles below come from it (scripts/heritage_palette.py, "
+           f"{system['heritage']['rule']} The colour roles below come from it (scripts/"
+           f"{'image' if system['heritage'].get('kind') == 'image' else 'heritage'}_palette.py, "
            "contrast solved); type, radii, spacing and motion come from the style."] if system.get("heritage") else []),
         f"- **Built for:** {eng['architecture']}.",
         "",
@@ -279,7 +296,12 @@ def main() -> int:
     parser.add_argument("--brand", help="Build the colours from this brand colour, e.g. \"#1F7A6D\"")
     parser.add_argument("--heritage", help="Take the colours from a heritage palette, e.g. ottoman-iznik "
                         "(scripts/heritage_palette.py --list)")
-    parser.add_argument("--mode", choices=["light", "dark"], help="With --brand or --heritage: which mode (default: the style's)")
+    parser.add_argument("--image", help="Trace the colours from a photo, painting or scene (PNG; other formats "
+                        "with Pillow), see scripts/image_palette.py")
+    parser.add_argument("--k", type=int, help="With --image: number of colour clusters, 5-8 (default 6)")
+    parser.add_argument("--seed", type=int, help="With --image: k-means seed (default 1)")
+    parser.add_argument("--mode", choices=["light", "dark"],
+                        help="With --brand, --heritage or --image: which mode (default: the style's)")
     args = parser.parse_args()
 
     systems = load_systems()
@@ -294,10 +316,19 @@ def main() -> int:
         print(f"Unknown style id: {args.style}. Run with --list.", file=sys.stderr)
         return 1
 
-    if args.brand and args.heritage:
-        parser.error("use --brand or --heritage, not both")
-    if args.mode and not (args.brand or args.heritage):
-        parser.error("--mode needs --brand or --heritage")
+    if sum(bool(v) for v in (args.brand, args.heritage, args.image)) > 1:
+        parser.error("use only one of --brand, --heritage and --image")
+    if args.mode and not (args.brand or args.heritage or args.image):
+        parser.error("--mode needs --brand, --heritage or --image")
+    if (args.k is not None or args.seed is not None) and not args.image:
+        parser.error("--k and --seed need --image")
+    if args.image:
+        try:
+            match = with_image(match, args.image, args.mode, 6 if args.k is None else args.k,
+                               1 if args.seed is None else args.seed)
+        except (ValueError, OSError) as exc:
+            print(f"Can't use {args.image}: {exc}", file=sys.stderr)
+            return 2
     if args.heritage:
         try:
             match = with_heritage(match, args.heritage, args.mode)

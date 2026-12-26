@@ -2,11 +2,11 @@
 
 # Design Craft (`design-craft`)
 
-**A complete UI/UX design engineering skill for AI agents — with 35 original multi-page design systems (175 live pages), 4 native Arabic-first product demos, an interactive 4-page design generator, an 11-page pattern library, 277 RTL-aware Lucide icons, 8-format token exports (CSS, W3C DTCG, Tailwind 4, Flutter, Qt QSS, Compose, SwiftUI, `DESIGN.md`), a design intelligence database of 118 real websites across 14 sectors (104 measured from locked npm packages and live browser stylesheets), 12 workflow commands, 17 palettes traced to nature, eras and regions, and a deterministic 30-rule UI auditor.**
+**A complete UI/UX design engineering skill for AI agents — with 35 original multi-page design systems (175 live pages), 4 native Arabic-first product demos, an interactive 4-page design generator, an 11-page pattern library, 277 RTL-aware Lucide icons, 8-format token exports (CSS, W3C DTCG, Tailwind 4, Flutter, Qt QSS, Compose, SwiftUI, `DESIGN.md`), a design intelligence database of 118 real websites across 14 sectors (104 measured from locked npm packages and live browser stylesheets), 12 workflow commands, 36 palettes traced to nature, seasons, eras and regions, a photo-to-palette tool, an Islamic geometry SVG generator, and a deterministic 30-rule UI auditor.**
 
 [**Live Showcase & Complete Catalog**](https://amrsh007.github.io/design-craft/) · [English](#why-design-craft) · [Screenshots](#visual-showcase) · [Installation](#installation) · [العربية](#arabic)
 
-`35 systems · 175 pages` · `4 Arabic-first apps` · `11 pattern pages` · `277 icons` · `118 sites (104 measured)` · `12 commands` · `17 heritage palettes` · `30 audit rules` · `8 export formats` · `English LTR + Arabic RTL` · `MIT License`
+`35 systems · 175 pages` · `4 Arabic-first apps` · `11 pattern pages` · `277 icons` · `118 sites (104 measured)` · `12 commands` · `36 heritage palettes` · `30 audit rules` · `8 export formats` · `English LTR + Arabic RTL` · `MIT License`
 
 <br />
 
@@ -171,6 +171,14 @@ python3 scripts/heritage_palette.py ottoman-iznik --format report
 python3 scripts/heritage_palette.py sand-sky --mix 50,30,20
 python3 scripts/export_tokens.py --style ember-paper --heritage ottoman-iznik --mode dark --format compose
 
+# 12b+) From a photo or painting (PNG with the standard library; other formats need Pillow)
+python3 scripts/image_palette.py photo.png --format report
+python3 scripts/export_tokens.py --style ember-paper --image photo.png --mode light --format flutter
+
+# 12b++) Islamic geometric stars (24 grid) and seamless background tiles (5-8% opacity)
+python3 scripts/geometry_svg.py star --points 8 --out star-8.svg
+python3 scripts/geometry_svg.py tile --points 12 --lattice hex --color "#1F3C88" --opacity 0.06 --format css
+
 # 12c) How much larger to set Arabic than its Latin partner (1.05-1.20, default 1.10)
 python3 scripts/arabic_size.py --list
 python3 scripts/arabic_size.py --arabic Cairo --latin Inter
@@ -235,7 +243,7 @@ When the skill is installed elsewhere, run the scripts from its folder, e.g. `py
 - **`scripts/sitedb.py`** (standard library): `validate`, `build` (SQLite index), `search` with 14 filters and nearest-colour search, `show`, `compare`, `rank`, `sector`, `icons`, `export`, `report`, `measure` and `check-links`. Method and limits: [`references/13-site-database.md`](references/13-site-database.md).
 - **`scripts/sector_brief.py`**: reads a request in Arabic or English, picks the sector, lists the best references, sums up what their measured systems share, and builds three original directions whose brand hues stay at least 20° away from every reference accent, with light and dark tokens that pass the auditor. Add `--remix culture,sports` to borrow patterns that real sites in other sectors use and this one does not, or `--seed 7` to pick the donor sectors at random, repeatably. Workflow: [`references/14-sector-intelligence.md`](references/14-sector-intelligence.md).
 - **Redesigned 6-Pillar Showcase & Design Intelligence (`showcase/`):** `index.html` is a complete master catalog and directory linking every system, Arabic-first demo, pattern page, icon gallery, intelligence explorer, CLI tool and embedded Multi-Page Generator; `showcase/intelligence/` adds 12 static pages (directory, 14 industries, measured systems filterable by `npm` vs `Live browser CSS`, colour/type/geometry/component/motion explorers, 6 original sector galleries, side-by-side compare, and 118 site reports).
-- **Palette sources** (`references/17-palette-sources.md`, `references/18-heritage-proportion-ornament.md`): step 1 of the workflow picks where the colours come from (a natural scene, an era or region, an artwork, a mood). 17 palettes from prehistoric caves to Iznik, Najd and Bauhaus live in `data/heritage-palettes.json`; `scripts/heritage_palette.py` completes each into the full token set with every pair solved for WCAG and APCA (hue kept) and exports it to all 8 formats through `export_tokens.py --heritage`. Also: local colour meanings, sacred imagery to leave alone, heritage proportions and layouts, Islamic geometric icon construction and texture. 60/30/10 is a starting point: `DC-029` and `--mix` only warn.
+- **Palette sources** (`references/17-palette-sources.md`, `references/18-heritage-proportion-ornament.md`): step 1 of the workflow picks where the colours come from (a natural scene, an era or region, an artwork, a mood). 36 palettes (prehistoric caves to Iznik, Umayyad Damascus, the Alhambra, Mamluk Cairo, zellige, Sana'a, Najd, the modern Gulf and Bauhaus, plus eight biomes and four seasons) live in `data/heritage-palettes.json` and side by side in `showcase/palettes.html`; `scripts/image_palette.py` builds one from a photo; `scripts/heritage_palette.py` completes each into the full token set with every pair solved for WCAG and APCA (hue kept) and exports it to all 8 formats through `export_tokens.py --heritage`. Also: local colour meanings, sacred imagery to leave alone, heritage proportions and layouts, Islamic geometric construction with a star and tile generator (`scripts/geometry_svg.py`, examples in `icons/geometry/`) and texture. 60/30/10 is a starting point: `DC-029` and `--mix` only warn.
 - **Arabic size from measured fonts** (`scripts/arabic_size.py`, `data/arabic-font-metrics.json`): Arabic is set 1.05–1.20× its Latin partner, starting at 1.10× and tuned per pair by matching Arabic body height to the Latin x-height, measured for 16 Google Fonts pairs; `DC-030` warns when a declared scale leaves the range.
 - **Icon, logo and TV-banner colours** (`references/16-icon-banner-color.md`): nine rules for a quiet, premium look, drawn from 100 measured app-store icons, 48 TV banners (`data/icon-colors.json`, numbers only) and published experiments on colour pairs. The rules are marked as our conclusions, with the limits of the evidence and the cases where a product should leave them.
 - **Optional local captures:** `scripts/capture_site.py` uses Playwright when it is installed, reads robots.txt first and writes only to the ignored `local-captures/` folder.
@@ -310,6 +318,9 @@ design-craft/
 │   ├── icon_colors.py                   # Checks an icon, logo or TV-banner colour pair against reference 16
 │   ├── palette.py + extract_tokens.py   # WCAG/APCA palette solver & CSS light/dark token extractor
 │   ├── heritage_palette.py              # Heritage palettes (data/heritage-palettes.json) to checked tokens, 60/30/10 mix check
+│   ├── image_palette.py                 # Photo or painting to a checked palette (OKLab k-means++, area-ranked roles)
+│   ├── geometry_svg.py                  # Islamic geometric stars (6/8/10/12) on the 24 grid and seamless tiles
+│   ├── palette_gallery.py               # Writes showcase/palettes.html: every palette, light and dark, Arabic and English
 │   ├── arabic_size.py                   # Arabic-to-Latin size from measured letter heights (data/arabic-font-metrics.json)
 │   ├── export_tokens.py + export_design_md.py # Multi-platform token & DESIGN.md exporters
 │   ├── query_styles.py + generate_design_board.py # Style search & redesign direction boards
@@ -351,7 +362,7 @@ design-craft/
 - **مكتبة أنماط (`showcase/library/`):** حالات الشاشة الست، شاشات شائعة (دخول، تعريف، اشتراك، إعدادات، جدول، نموذج، لوحة أوامر، إشعارات، دفع)، 12 شكلاً لصفحات الهبوط، إطارات أجهزة، قالب لقطات متجر بمقاس 1320×2868، رسوم بيانية بألوان آمنة لعمى الألوان، أنماط سطح المكتب، نوافذ وقوائم أصلية بـ dialog وpopover وdetails دون مكتبة، وشاشة تلفاز تتنقل فيها بالأسهم مع مقاسات كل منصة في `references/10-platform-conventions.md`.
 - **مفاتيح الأسلوب:** الكثافة والحركة والشخصية من 0 إلى 100 في `PRODUCT.md`، وكل قيمة تقابلها رموز محددة (`references/11-style-dials.md`).
 - **CSS الحديث أولاً:** مرجع لما يفعله المتصفح اليوم دون JavaScript (استعلامات الحاويات و`:has()` و`<dialog>` والنوافذ المنبثقة وتثبيت العناصر وانتقالات الصفحات والحركة المرتبطة بالتمرير)، مع حالة الدعم في ديسمبر 2026 وبديل لكل ميزة (`references/12-modern-css.md`).
-- **مصدر الباليت من الطبيعة والحقب والمناطق (`references/17-palette-sources.md`):** الخطوة الأولى في سير العمل: تختار مصدراً واحداً للألوان (مشهد طبيعي، حقبة أو منطقة، عمل فني، مزاج). 17 باليتاً من رسوم الكهوف إلى إزنيق ونجد والباوهاوس، يكملها `scripts/heritage_palette.py` إلى رموز كاملة ناجحة في WCAG و APCA وتُصدَّر لكل المنصات بـ `--heritage`، مع معاني الألوان المحلية والنسب والتخطيطات التراثية وبناء الأيقونات بالهندسة الإسلامية (`references/18-heritage-proportion-ornament.md`). قاعدة 60/30/10 نقطة بداية والفاحص يحذّر فقط.
+- **مصدر الباليت من الطبيعة والحقب والمناطق (`references/17-palette-sources.md`):** الخطوة الأولى في سير العمل: تختار مصدراً واحداً للألوان (مشهد طبيعي، حقبة أو منطقة، عمل فني، مزاج). 36 باليتاً من رسوم الكهوف إلى إزنيق ودمشق الأموية والحمراء والقاهرة المملوكية والزليج وصنعاء ونجد والخليج والباوهاوس، مع ثماني بيئات طبيعية وأربعة فصول، ومعرض يعرضها كلها (`showcase/palettes.html`) وأداة تستخرج الباليت من صورة (`scripts/image_palette.py`)، يكملها `scripts/heritage_palette.py` إلى رموز كاملة ناجحة في WCAG و APCA وتُصدَّر لكل المنصات بـ `--heritage`، مع معاني الألوان المحلية والنسب والتخطيطات التراثية وبناء الأيقونات بالهندسة الإسلامية مع مولّد نجوم وأنماط SVG (`scripts/geometry_svg.py`) (`references/18-heritage-proportion-ornament.md`). قاعدة 60/30/10 نقطة بداية والفاحص يحذّر فقط.
 - **حجم الخط العربي من قياس الخطوط (`scripts/arabic_size.py`):** العربي أكبر من اللاتيني بين `1.05×` و`1.20×`، يبدأ من `1.10×` ويُضبط لكل زوج خطوط بمطابقة ارتفاع جسم الحرف العربي مع x-height اللاتيني، مقيس لـ16 زوجاً من Google Fonts.
 - **لوحة ألوان من لون واحد (`scripts/palette.py`):** تعطيه لون العلامة فيبني tokens كاملة للوضعين الفاتح والداكن، وكل زوج نص فيها ناجح في WCAG و APCA مع الحفاظ على درجة اللون.
 - **تصدير الرموز لمنصات أخرى (`scripts/export_tokens.py`):** `Flutter` و`Qt/PySide6 QSS` و`Jetpack Compose` و`SwiftUI` و`Tailwind 4` ورموز W3C، ومع `--brand` يأخذ ألوانك من لون علامتك للوضعين، ومع `--heritage` من باليت تراثي. وحركة كل منصة من مرجعها: Material 3 لأندرويد والتلفاز ونوابض لـ iOS.

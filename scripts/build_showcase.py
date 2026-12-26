@@ -32,6 +32,7 @@ import arabic_demos  # noqa: E402
 import full_demos  # noqa: E402
 import intelligence_pages  # noqa: E402
 import library_pages  # noqa: E402
+import palette_gallery  # noqa: E402
 from font_links import font_href  # noqa: E402
 from icons import inline_svg  # noqa: E402
 from showcase_shell import (  # noqa: E402
@@ -803,13 +804,15 @@ def main() -> None:
     build_overview_page(systems, meta)
     build_category_pages(systems, meta)
     build_generator_page(systems, meta)
+    palette_count = palette_gallery.generate(SHOWCASE / "palettes.html")
     print(
         f"design-craft showcase built:\n"
         f"  - {demo_count} multi-page interactive demos ({demo_count * 5} live pages) in {SHOWCASE / 'demos'}\n"
         f"  - Overview + {len(CATEGORIES)} style-system pages + standalone generator in {SHOWCASE}\n"
         f"  - {arabic_count} Arabic-first demos (+ unified hub) in {SHOWCASE / 'arabic'}\n"
         f"  - {library_count} pattern-library pages in {SHOWCASE / 'library'}\n"
-        f"  - {intelligence_count} design-intelligence pages in {SHOWCASE / 'intelligence'}"
+        f"  - {intelligence_count} design-intelligence pages in {SHOWCASE / 'intelligence'}\n"
+        f"  - Palette gallery ({palette_count} palettes) in {SHOWCASE / 'palettes.html'}"
     )
 
 

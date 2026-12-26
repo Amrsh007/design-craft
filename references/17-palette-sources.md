@@ -17,8 +17,16 @@ in one line, and keep it for the whole product. Trace every token back to it.
 3. Keep nature's order: the largest, least saturated clusters become `--bg` / `--surface` (sky,
    ground, wall); the middle ones become text and neutrals; the smallest, most saturated cluster is the
    accent (the flower, the tile, the robe).
-4. Push the text colour to OKLCH `L ≤ .25` (light mode) and the page to `L ≥ .95`, then solve contrast
-   with `scripts/palette.py` (one colour) or by hand, never by eye.
+4. Push the text colour to OKLCH `L ≤ .25` (light mode) and the page to `L ≥ .95`, then solve contrast,
+   never by eye.
+
+`scripts/image_palette.py photo.png --format report` does all four steps (standard library for PNG,
+Pillow for other formats; `--k 5–8`, `--seed` for a repeatable result), lists each cluster with its area
+and role, completes the light and dark tokens the same way as §2.2, and `--format palette` prints an
+entry you can add to `data/heritage-palettes.json`. Export straight from a picture with
+`export_tokens.py --style <style> --image photo.png --mode light|dark --format compose` (or
+`export_design_md.py --image`). A very small gold area may merge into a larger cluster; raise `--k`
+to keep it.
 
 ### 2.2 From an era, region or mood
 `scripts/heritage_palette.py <id>` completes a palette from `data/heritage-palettes.json` into the
@@ -62,18 +70,34 @@ screens calm. Checks only warn: `heritage_palette.py <id> --mix 50,30,20` and va
   basalt, oxide red, sulphur yellow.
 - **Seasons:** swap accents by season, as Japanese practice does: spring pale greens and pinks, summer
   saturated, autumn ochres and reds, winter greys and blues.
+- Ready palettes for all eight biomes (`desert`, `mediterranean`, `rainforest`, `savanna`, `arctic`,
+  `reef`, `alpine`, `volcanic`) and four seasons (`spring`, `summer`, `autumn`, `winter`) are in §4.
 - **Structural colour** (butterfly, peacock, opal iridescence) is for brand moments only and never
   carries meaning.
 
-## 4. Era & Region Palettes (computed)
+## 4. The 36 Palettes (computed)
 Light theme ratios are WCAG 2 against `--bg`; accent-fill ratios are the label on the fill; dark ink is
 against the dark `--bg`. Every row passes `validate_ui.check_contrast` in both themes. Regenerate after
-any change: `python3 scripts/heritage_palette.py <id> --format report`.
+any change: `python3 scripts/heritage_palette.py <id> --format report`. See all of them side by side,
+with sample screens in light and dark, Arabic and English: `showcase/palettes.html` (built by
+`scripts/palette_gallery.py` through `build_showcase.py`).
 
 | id | Source | bg / ink | accent fill (label) | accent-2 text | ornament (text on it) | dark bg / ink | 60/30/10 |
 |---|---|---|---|---|---|---|---|
 | `sand-sky` | Sand & Sky · رمل وسماء | `#F6F1E7` / `#22252A` 13.66 | `#2D6A8E` (5.89) | `#974D0E` 5.51 | `#D9A441` (8.59) | `#2B3A55` / `#F4EFE5` 9.96 | fits |
+| `desert` | Desert · الصحراء | `#F6EEDF` / `#261E17` 14.22 | `#9A4A17` (6.24) | `#256593` 5.42 | `#D8B26A` (9.65) | `#1E1A16` / `#F2EADB` 14.46 | fits |
+| `mediterranean` | Mediterranean · المتوسط | `#FAF8F3` / `#1A212C` 15.25 | `#1D5D9B` (6.79) | `#A8482B` 5.46 | `#8A8F3C` (5.59) | `#0F1C2B` / `#EDEBE6` 14.43 | fits |
+| `rainforest` | Rainforest · الغابة المطيرة | `#EEF3EC` / `#14231B` 14.52 | `#1E6B3F` (6.50) | `#A8324A` 5.80 | `#E8B923` (10.48) | `#0C1A12` / `#E8EDE6` 15.09 | fits |
+| `savanna` | Savanna · السافانا | `#F5EEDB` / `#262014` 13.96 | `#4D6B2A` (6.08) | `#7A4A26` 6.40 | `#D2A84A` (8.68) | `#1E1912` / `#F2EBD8` 14.67 | fits |
+| `arctic` | Arctic · القطب الشمالي | `#F3F7FA` / `#16212B` 15.15 | `#1F5F8B` (6.84) | `#3E5468` 7.29 | `#A9D3E8` (12.11) | `#0E1621` / `#E8ECEF` 15.30 | fits |
+| `reef` | Coral reef · الشعاب المرجانية | `#F1F8F7` / `#0E2326` 15.16 | `#0B6E73` (6.01) | `#B4473A` 5.00 | `#F08A73` (7.90) | `#0A1E26` / `#E6EDEC` 14.42 | fits |
+| `alpine` | Alpine · جبال الألب | `#F5F7F6` / `#1B2023` 15.28 | `#2B5E45` (7.53) | `#2C5F86` 6.32 | `#C79A3E` (7.47) | `#121A17` / `#EAECEB` 14.92 | fits |
+| `volcanic` | Volcanic · البركاني | `#F2F0EE` / `#1B1A1C` 15.25 | `#9C2F1C` (7.40) | `#3F4B57` 7.84 | `#E2C632` (11.37) | `#161517` / `#EDEBE9` 15.31 | fits |
 | `trust-calm` | Trust & Calm · ثقة وهدوء | `#FAFAF7` / `#1F2430` 14.84 | `#1F5FA8` (6.44) | `#0F766E` 5.23 | `#1F5FA8` (6.44) | `#1A1D24` / `#EBEBE8` 14.12 | fits |
+| `spring` | Spring · الربيع | `#F6F9F1` / `#1A261D` 14.74 | `#2F6E3A` (6.15) | `#A8436A` 5.37 | `#F3C6D3` (12.72) | `#141C16` / `#E9ECE5` 14.57 | fits |
+| `summer` | Summer · الصيف | `#FFF8EC` / `#1F1A14` 16.36 | `#0B5FB0` (6.41) | `#B8321E` 5.66 | `#FFC22E` (11.97) | `#0E1A2A` / `#F1EADE` 14.64 | fits |
+| `autumn` | Autumn · الخريف | `#F8F1E6` / `#2A1E16` 14.44 | `#A0341E` (6.99) | `#8A5A12` 5.27 | `#D99A2B` (7.92) | `#1E1612` / `#F1EADF` 14.91 | fits |
+| `winter` | Winter · الشتاء | `#F2F4F7` / `#1A2029` 14.86 | `#2A5285` (7.94) | `#2F5E4E` 6.73 | `#B7C7D9` (11.21) | `#10151D` / `#E9EBEE` 15.33 | fits |
 | `prehistoric-caves` | Prehistoric caves · رسوم الكهوف | `#EDE3D1` / `#1F1A17` 13.55 | `#8E2B1E` (8.35) | `#A94823` 4.54 | `#C8962E` (7.23) | `#2B2522` / `#F4EAD8` 12.66 | fits |
 | `mesopotamia-levant` | Mesopotamia & Levant · بلاد الرافدين والشام | `#E9DCC3` / `#1E1B18` 12.64 | `#26428B` (9.40) | `#AB3922` 4.64 | `#D4A63A` (8.57) | `#14213D` / `#F7EAD0` 13.41 | fits |
 | `ancient-egypt` | Ancient Egypt · مصر القديمة | `#EFE4C8` / `#1C1A17` 13.73 | `#1F4FA0` (7.82) | `#A8322A` 5.26 | `#E3B23C` (9.84) | `#0F2A3F` / `#F6EBCE` 12.43 | fits |
@@ -89,11 +113,19 @@ any change: `python3 scripts/heritage_palette.py <id> --format report`.
 | `europe-medieval-baroque` | Medieval to Baroque Europe · أوروبا الوسيطة والباروك | `#F4EDE0` / `#2B221B` 13.39 | `#1E2F6B` (12.54) | `#A8302A` 5.78 | `#B8892A` (6.12) | `#141210` / `#F1EADD` 15.62 | fits |
 | `bauhaus-modern` | Modern & Bauhaus · الحداثة والباوهاوس | `#F5F3EE` / `#111111` 17.03 | `#1F4E9C` (7.99) | `#B8231A` 5.75 | `#F7C600` (11.99) | `#12355B` / `#EDEBE6` 10.45 | breaks on purpose |
 | `contemporary-digital` | Contemporary & digital · المعاصر والرقمي | `#F0EEE9` / `#1C1B1F` 14.77 | `#002FA7` (10.69) | `#B3261E` 5.64 | `#F6A21E` (9.30) | `#0B0B0F` / `#EDEBE6` 16.49 | fits |
+| `damascus-umayyad` | Umayyad Damascus · دمشق الأموية | `#F4EFE4` / `#1E1C1A` 14.81 | `#2F6B4F` (6.29) | `#23477A` 8.13 | `#C9A23F` (8.02) | `#1C1B19` / `#F0EBE0` 14.48 | fits |
+| `andalusia-alhambra` | Al-Andalus: Alhambra · الأندلس: قصر الحمراء | `#F5EEDD` / `#2A1F17` 13.89 | `#23508F` (8.03) | `#3D6B3A` 5.40 | `#C9922E` (7.02) | `#21180F` / `#F2EBDA` 14.70 | fits |
+| `mamluk-cairo` | Mamluk Cairo · القاهرة المملوكية | `#F2EADB` / `#1F1B17` 14.31 | `#1E3F7A` (10.26) | `#A3302A` 5.83 | `#C79A3A` (7.46) | `#141A2B` / `#F2EADB` 14.49 | fits |
+| `ottoman-istanbul` | Ottoman Istanbul (court) · إسطنبول العثمانية (البلاط) | `#F7F5F0` / `#1E1D22` 15.37 | `#9B1B30` (8.10) | `#1F5A7A` 6.88 | `#C8A045` (7.88) | `#1A1417` / `#EDEBE6` 15.24 | fits |
+| `maghreb-zellige` | Maghreb zellige · الزليج المغربي | `#F8F6F0` / `#1C2321` 14.81 | `#1F6B4E` (6.42) | `#24489A` 7.87 | `#D59B32` (7.88) | `#10201B` / `#EDEBE5` 14.16 | breaks on purpose |
+| `sanaa-yemen` | Sana'a tower houses · بيوت صنعاء البرجية | `#F7F3EC` / `#2A1D17` 14.76 | `#8F3B24` (7.45) | `#2A5C9A` 6.13 | `#E0A526` (8.81) | `#22160F` / `#EFEBE4` 14.86 | breaks on purpose |
+| `gulf-modern` | Modern Gulf · الخليج المعاصر | `#F5F0E6` / `#192123` 14.41 | `#0F5E63` (7.50) | `#3F6B35` 5.49 | `#BF9B4E` (7.37) | `#0F1E21` / `#F0EBE1` 14.39 | fits |
 
 Source changes made by the solver (hue kept): Sand & Sky accent text `#2D6A8E → #29678A` on the
 limestone surface and `--accent-2` `#9A4F12 → #974D0E`; cave ochre `#B5532F → #A94823`; carnelian
 `#B3412A → #AB3922`; sindoor `#C8321F → #C52F1C`; Chinese ink wash `#6B6560 → #66605C`; bogolan brown
-`#5C4A3B → #5A4839` and Africa ochre red `#A3291F → #991E16`. The rest pass as found.
+`#5C4A3B → #5A4839` and Africa ochre red `#A3291F → #991E16`. The rest, including all 19 places,
+biomes and seasons added later, pass as found.
 
 Key rule per source (`--format report` prints it with the numbers):
 - **Caves:** red, black and white earths only; hand-drawn line icons; 2–4% stone grain.
@@ -111,6 +143,14 @@ Key rule per source (`--format report` prints it with the numbers):
 - **Medieval–Baroque Europe:** one primary action per screen, like a single vanishing point; spotlight focus.
 - **Bauhaus:** 12-column grid; primary blocks; judge each colour in its setting (Albers).
 - **Contemporary:** seed colour with a fixed fallback; colour only the primary on glass.
+- **Umayyad Damascus:** ablaq black-and-white stripes as dividers; mosaic green for action, deep blue second, gold tesserae only behind dark text.
+- **Al-Andalus (Alhambra):** carved-stucco ivory grounds, cedar-brown text, tile cobalt for action; garden green and ochre in dado-like borders.
+- **Mamluk Cairo:** ablaq stone bands, enamelled-glass blue for action, red for one emphasis, gilt as thin ornament lines.
+- **Ottoman Istanbul (court):** marble grounds, kaftan crimson for the one action, Bosphorus blue for links, gold for seals; errors need an icon and words.
+- **Maghreb zellige:** white plaster, glazed green for action, cobalt second; honey and terracotta in star-pattern bands (breaks 60/30/10 in those bands).
+- **Sana'a:** gypsum-white trim on burnt brick; brick red for action; qamariya glass colours only inside small arched panels (dense on purpose).
+- **Modern Gulf:** sand and pearl grounds, deep sea teal for action, date-palm green second, gold in hairlines only.
+- **Biomes and seasons:** each keeps its landscape's order: the calmest hue as ground, the strongest as the one action (`--format report` gives the line for each).
 
 ## 5. Meaning, Culture & Mood
 - **Meaning is local.** White is mourning in China and Japan; green carries Islam and paradise in the

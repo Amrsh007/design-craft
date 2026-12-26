@@ -342,6 +342,357 @@
       "extra": {
         "horizon-violet": "#5F4590"
       }
+    },
+    {
+      "id": "damascus-umayyad",
+      "name_en": "Umayyad Damascus",
+      "name_ar": "دمشق الأموية",
+      "kind": "era",
+      "study": null,
+      "light": {
+        "bg": "#F4EFE4",
+        "surface": "#E8E0D0",
+        "ink": "#1E1C1A",
+        "muted": "#4E4A44",
+        "primary": "#2F6B4F",
+        "accent-2": "#23477A",
+        "ornament": "#C9A23F"
+      },
+      "dark_bg": "#1C1B19",
+      "rule": "Ablaq black-and-white stripes as dividers; mosaic green for action, deep blue second, gold tesserae only behind dark text."
+    },
+    {
+      "id": "andalusia-alhambra",
+      "name_en": "Al-Andalus: Alhambra",
+      "name_ar": "الأندلس: قصر الحمراء",
+      "kind": "era",
+      "study": null,
+      "light": {
+        "bg": "#F5EEDD",
+        "surface": "#EBE1CB",
+        "ink": "#2A1F17",
+        "muted": "#5E4B3C",
+        "primary": "#23508F",
+        "accent-2": "#3D6B3A",
+        "ornament": "#C9922E"
+      },
+      "dark_bg": "#21180F",
+      "rule": "Carved-stucco ivory grounds, cedar-brown text, tile cobalt for action; garden green and ochre in dado-like borders."
+    },
+    {
+      "id": "mamluk-cairo",
+      "name_en": "Mamluk Cairo",
+      "name_ar": "القاهرة المملوكية",
+      "kind": "era",
+      "study": null,
+      "light": {
+        "bg": "#F2EADB",
+        "surface": "#E6DAC4",
+        "ink": "#1F1B17",
+        "muted": "#534A40",
+        "primary": "#1E3F7A",
+        "accent-2": "#A3302A",
+        "ornament": "#C79A3A"
+      },
+      "dark_bg": "#141A2B",
+      "rule": "Ablaq stone bands, enamelled-glass blue for action, red for one emphasis, gilt as thin ornament lines."
+    },
+    {
+      "id": "ottoman-istanbul",
+      "name_en": "Ottoman Istanbul (court)",
+      "name_ar": "إسطنبول العثمانية (البلاط)",
+      "kind": "era",
+      "study": null,
+      "light": {
+        "bg": "#F7F5F0",
+        "surface": "#ECE8DF",
+        "ink": "#1E1D22",
+        "muted": "#55535C",
+        "primary": "#9B1B30",
+        "accent-2": "#1F5A7A",
+        "ornament": "#C8A045"
+      },
+      "dark_bg": "#1A1417",
+      "rule": "Marble-white grounds, kaftan crimson for the one action, Bosphorus blue for links, gold for seals and rules; give errors an icon and words."
+    },
+    {
+      "id": "maghreb-zellige",
+      "name_en": "Maghreb zellige",
+      "name_ar": "الزليج المغربي",
+      "kind": "era",
+      "study": null,
+      "light": {
+        "bg": "#F8F6F0",
+        "surface": "#EEE9DD",
+        "ink": "#1C2321",
+        "muted": "#4C5552",
+        "primary": "#1F6B4E",
+        "accent-2": "#24489A",
+        "ornament": "#D59B32"
+      },
+      "dark_bg": "#10201B",
+      "rule": "White plaster grounds, glazed green for action, cobalt second; honey and terracotta tiles in star-pattern bands.",
+      "extra": {
+        "terracotta": "#B5552F"
+      },
+      "breaks_60_30_10": "Zellige covers whole walls in tightly set glazed colours; keep that density to borders, hero bands and pattern panels, not reading areas."
+    },
+    {
+      "id": "sanaa-yemen",
+      "name_en": "Sana'a tower houses",
+      "name_ar": "بيوت صنعاء البرجية",
+      "kind": "era",
+      "study": null,
+      "light": {
+        "bg": "#F7F3EC",
+        "surface": "#EDE3D6",
+        "ink": "#2A1D17",
+        "muted": "#5E4A3E",
+        "primary": "#8F3B24",
+        "accent-2": "#2A5C9A",
+        "ornament": "#E0A526"
+      },
+      "dark_bg": "#22160F",
+      "rule": "Gypsum-white trim on burnt brick; brick red for action, qamariya glass colours only inside small arched panels.",
+      "extra": {
+        "qamariya-green": "#3C8A4E",
+        "qamariya-red": "#C23B32"
+      },
+      "breaks_60_30_10": "Qamariya windows set many saturated glass colours side by side; use them in small arched panels or illustration, with brick and gypsum calm around them."
+    },
+    {
+      "id": "gulf-modern",
+      "name_en": "Modern Gulf",
+      "name_ar": "الخليج المعاصر",
+      "kind": "era",
+      "study": null,
+      "light": {
+        "bg": "#F5F0E6",
+        "surface": "#FBF9F4",
+        "ink": "#192123",
+        "muted": "#4F5A5C",
+        "primary": "#0F5E63",
+        "accent-2": "#3F6B35",
+        "ornament": "#BF9B4E"
+      },
+      "dark_bg": "#0F1E21",
+      "rule": "Sand and pearl grounds, deep sea teal for action, date-palm green second, gold in hairlines only."
+    },
+    {
+      "id": "desert",
+      "name_en": "Desert",
+      "name_ar": "الصحراء",
+      "kind": "nature",
+      "study": null,
+      "light": {
+        "bg": "#F6EEDF",
+        "surface": "#EADCC3",
+        "ink": "#261E17",
+        "muted": "#5E4F3E",
+        "primary": "#9A4A17",
+        "accent-2": "#256593",
+        "ornament": "#D8B26A"
+      },
+      "dark_bg": "#1E1A16",
+      "rule": "Dune-sand grounds, burnt ochre for action, sky blue for links, sun gold only as a fill."
+    },
+    {
+      "id": "mediterranean",
+      "name_en": "Mediterranean",
+      "name_ar": "المتوسط",
+      "kind": "nature",
+      "study": null,
+      "light": {
+        "bg": "#FAF8F3",
+        "surface": "#F0ECE3",
+        "ink": "#1A212C",
+        "muted": "#4F5865",
+        "primary": "#1D5D9B",
+        "accent-2": "#A8482B",
+        "ornament": "#8A8F3C"
+      },
+      "dark_bg": "#0F1C2B",
+      "rule": "Whitewash grounds, sea blue for action, terracotta for one emphasis, olive as a quiet fill."
+    },
+    {
+      "id": "rainforest",
+      "name_en": "Rainforest",
+      "name_ar": "الغابة المطيرة",
+      "kind": "nature",
+      "study": null,
+      "light": {
+        "bg": "#EEF3EC",
+        "surface": "#F8FAF6",
+        "ink": "#14231B",
+        "muted": "#415447",
+        "primary": "#1E6B3F",
+        "accent-2": "#A8324A",
+        "ornament": "#E8B923"
+      },
+      "dark_bg": "#0C1A12",
+      "rule": "Layered deep greens for grounds and action; saturated flower and bird colours only in small accents."
+    },
+    {
+      "id": "savanna",
+      "name_en": "Savanna",
+      "name_ar": "السافانا",
+      "kind": "nature",
+      "study": null,
+      "light": {
+        "bg": "#F5EEDB",
+        "surface": "#FBF7EC",
+        "ink": "#262014",
+        "muted": "#5C5039",
+        "primary": "#4D6B2A",
+        "accent-2": "#7A4A26",
+        "ornament": "#D2A84A"
+      },
+      "dark_bg": "#1E1912",
+      "rule": "Straw-gold grounds, acacia green for action, umber for text accents; long horizontal bands like the horizon."
+    },
+    {
+      "id": "arctic",
+      "name_en": "Arctic",
+      "name_ar": "القطب الشمالي",
+      "kind": "nature",
+      "study": null,
+      "light": {
+        "bg": "#F3F7FA",
+        "surface": "#FBFDFE",
+        "ink": "#16212B",
+        "muted": "#4A5866",
+        "primary": "#1F5F8B",
+        "accent-2": "#3E5468",
+        "ornament": "#A9D3E8"
+      },
+      "dark_bg": "#0E1621",
+      "rule": "Blue-white and grey grounds at low chroma; one glacier blue for action; ice blue only as a fill."
+    },
+    {
+      "id": "reef",
+      "name_en": "Coral reef",
+      "name_ar": "الشعاب المرجانية",
+      "kind": "nature",
+      "study": null,
+      "light": {
+        "bg": "#F1F8F7",
+        "surface": "#FAFDFC",
+        "ink": "#0E2326",
+        "muted": "#3F5A5E",
+        "primary": "#0B6E73",
+        "accent-2": "#B4473A",
+        "ornament": "#F08A73"
+      },
+      "dark_bg": "#0A1E26",
+      "rule": "Clear-water teal for grounds and action, coral for one emphasis; bright fish colours stay in illustration."
+    },
+    {
+      "id": "alpine",
+      "name_en": "Alpine",
+      "name_ar": "جبال الألب",
+      "kind": "nature",
+      "study": null,
+      "light": {
+        "bg": "#F5F7F6",
+        "surface": "#FCFDFC",
+        "ink": "#1B2023",
+        "muted": "#50585C",
+        "primary": "#2B5E45",
+        "accent-2": "#2C5F86",
+        "ornament": "#C79A3E"
+      },
+      "dark_bg": "#121A17",
+      "rule": "Snow and granite neutrals, pine green for action, lake blue for links; large calm fields."
+    },
+    {
+      "id": "volcanic",
+      "name_en": "Volcanic",
+      "name_ar": "البركاني",
+      "kind": "nature",
+      "study": null,
+      "light": {
+        "bg": "#F2F0EE",
+        "surface": "#E7E3DF",
+        "ink": "#1B1A1C",
+        "muted": "#4E4A4A",
+        "primary": "#9C2F1C",
+        "accent-2": "#3F4B57",
+        "ornament": "#E2C632"
+      },
+      "dark_bg": "#161517",
+      "rule": "Ash and basalt neutrals, oxide red for the one action, sulphur yellow only as a fill behind dark text."
+    },
+    {
+      "id": "spring",
+      "name_en": "Spring",
+      "name_ar": "الربيع",
+      "kind": "season",
+      "study": null,
+      "light": {
+        "bg": "#F6F9F1",
+        "surface": "#FDFEFB",
+        "ink": "#1A261D",
+        "muted": "#4D5E50",
+        "primary": "#2F6E3A",
+        "accent-2": "#A8436A",
+        "ornament": "#F3C6D3"
+      },
+      "dark_bg": "#141C16",
+      "rule": "Pale green grounds, young-leaf green for action, blossom pink for one emphasis and soft fills."
+    },
+    {
+      "id": "summer",
+      "name_en": "Summer",
+      "name_ar": "الصيف",
+      "kind": "season",
+      "study": null,
+      "light": {
+        "bg": "#FFF8EC",
+        "surface": "#FFFDF8",
+        "ink": "#1F1A14",
+        "muted": "#5B4E3E",
+        "primary": "#0B5FB0",
+        "accent-2": "#B8321E",
+        "ornament": "#FFC22E"
+      },
+      "dark_bg": "#0E1A2A",
+      "rule": "Warm bright grounds, saturated sea blue for action, a hot red for one emphasis, sun yellow as a fill."
+    },
+    {
+      "id": "autumn",
+      "name_en": "Autumn",
+      "name_ar": "الخريف",
+      "kind": "season",
+      "study": null,
+      "light": {
+        "bg": "#F8F1E6",
+        "surface": "#FDF9F2",
+        "ink": "#2A1E16",
+        "muted": "#5E4C3D",
+        "primary": "#A0341E",
+        "accent-2": "#8A5A12",
+        "ornament": "#D99A2B"
+      },
+      "dark_bg": "#1E1612",
+      "rule": "Warm parchment grounds, maple red for action, ochre for links, leaf gold only as a fill."
+    },
+    {
+      "id": "winter",
+      "name_en": "Winter",
+      "name_ar": "الشتاء",
+      "kind": "season",
+      "study": null,
+      "light": {
+        "bg": "#F2F4F7",
+        "surface": "#FAFBFC",
+        "ink": "#1A2029",
+        "muted": "#4C5563",
+        "primary": "#2A5285",
+        "accent-2": "#2F5E4E",
+        "ornament": "#B7C7D9"
+      },
+      "dark_bg": "#10151D",
+      "rule": "Cool grey grounds, deep winter blue for action, evergreen as the second colour, frost blue only as a fill."
     }
   ]
 }

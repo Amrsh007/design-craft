@@ -102,6 +102,9 @@ class HeritageExports(unittest.TestCase):
         swift = export_tokens.to_swiftui(d)
         self.assertIn("Animation.smooth(duration:", swift)
         self.assertIn("static let brand = Animation.timingCurve(", swift)
+        self.assertIn("needs iOS 17", swift)
+        flutter = export_tokens.to_flutter(d)
+        self.assertIn("static const double radiusCard", flutter)  # an int const fails BorderRadius.circular()
 
 
 class ArabicSize(unittest.TestCase):

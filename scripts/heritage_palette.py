@@ -165,8 +165,9 @@ def to_css(sets: dict, pid: str) -> str:
         # palette._block writes its own ORDER; append the heritage extras it does not know.
         extra = "".join(f"  --{k}: {hexa(t[k])};\n" for k in ("accent-2", "ornament", "ornament-ink"))
         return text[:-1] + extra + "}"
+    dark_sel = '[data-theme="dark"]'  # kept out of the f-string: Python 3.10 refuses a backslash there
     return (f"/* design-craft heritage palette: {pid} (data/heritage-palettes.json) */\n"
-            f"{block(':root', sets['light'])}\n{block('[data-theme=\"dark\"]', sets['dark'])}\n")
+            f"{block(':root', sets['light'])}\n{block(dark_sel, sets['dark'])}\n")
 
 
 def check_mix(mix: list[int]) -> dict:

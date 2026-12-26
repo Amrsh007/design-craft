@@ -15,7 +15,7 @@ description: UI/UX design engineering for apps, websites, desktop, dashboards, i
 - **With `vibe-kit`:** this skill owns visual design; vibe-kit owns engineering and store review.
 
 ## 6-Step Design Workflow
-1. **Palette Source:** One origin (nature, era, region, artwork, mood) for every colour (`scripts/heritage_palette.py`).
+1. **Palette Source:** One origin (nature, era, region, artwork, mood) for every colour (`scripts/heritage_palette.py`, `scripts/image_palette.py`).
 2. **Frame:** Read `PRODUCT.md` (with dials); state user, primary action, worst-case state. Ask once. Named sector: `scripts/sector_brief.py`.
 3. **Explore Visually:** For redesigns or style choice only, build a 4-direction board with `scripts/generate_design_board.py` (search: `scripts/query_styles.py`).
 4. **Lock Tokens:** Reuse `DESIGN.md` or theme tokens (`scripts/extract_tokens.py`); else define semantic tokens (`scripts/palette.py`, modular type, `4/8pt` spacing, concentric radii, motion) and export via `scripts/export_design_md.py` or `scripts/export_tokens.py` (8 formats). Never scatter raw hex.

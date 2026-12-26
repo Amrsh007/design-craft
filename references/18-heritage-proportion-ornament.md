@@ -52,6 +52,15 @@ Build icons and patterns with compass and straightedge logic on the 24-unit icon
   squares and take their intersections rather than typing the numbers.
 - **6-point star and hexagonal grids:** six circles of the same radius centred on the base circle;
   their intersections give the hexagon and the star.
+- **Inner radius of an {n/k} star** (join every k-th of n points on the circle `R`):
+  `r = R · cos(πk/n) / cos(π(k−1)/n)`. With `R = 10`: {6/2} 5.774, {8/2} 7.654, {8/3} 5.412,
+  {10/3} 7.265, {12/4} 7.071, {12/5} 5.176.
+- **Generator:** `scripts/geometry_svg.py star --points 6|8|10|12 [--family k] [--style outline|solid]`
+  writes a 24-grid icon in `currentColor` (stroke 2, round caps, like the Lucide set);
+  `scripts/geometry_svg.py tile --points 8 --lattice square --color "#1F3C88" --opacity 0.06 --format css`
+  writes a seamless background tile (Hankin polygons-in-contact on 4.8.8, 3.12.12 or 6.6.6 tilings) as a
+  data-URI rule. Opacity outside `0.05–0.08` prints a warning. Examples: `icons/geometry/`. A periodic
+  pattern can't have 10-fold symmetry, so the 10-point tile is one star per square cell.
 - **Tiling:** repeat the cell on a square (8-fold) or triangular (6-fold) lattice. As a background, use
   `5–8%` opacity so text contrast is unchanged; check contrast with the pattern present.
 - Patterns are ornament. Religious calligraphy, and Quranic text above all, is not a pattern (`17 §5`).
