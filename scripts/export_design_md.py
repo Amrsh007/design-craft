@@ -270,6 +270,18 @@ def build(system: dict) -> str:
         "- Animate `transform` and `opacity` only, never `transition: all`.",
         "- Honour `prefers-reduced-motion` (and Low Power Mode on iOS) with an instant crossfade.",
         "",
+        "## Signature",
+        "",
+        f"Source: {system.get('signature_source') or 'TODO: the one palette origin (nature, era, region, artwork or image)'}",
+        "- Proportion: TODO: one ratio from references/18 §1 and what it sizes (page split, card, crop, spacing)",
+        "- Layout: TODO: one heritage pattern (bands, field + border, four quadrants, strips, ma, medallion) and the screen it replaces a card grid on",
+        (f"- Type: TODO: why {display_font} and {body_font} belong to this source, or a better pair" if display_font != body_font
+         else f"- Type: TODO: why {display_font} alone fits this source, or a second face with a reason"),
+        "- Motif: TODO: one geometric star or tile (scripts/geometry_svg.py) and its one place per screen",
+        "- Motion: TODO: the one animated moment and its curve; everything else stays calm",
+        "",
+        "Replace every TODO before building (references/19-signature.md). validate_ui.py DC-031 checks that at least 3 are filled.",
+        "",
         "## Components",
         "",
         "- **button-primary:** primary (accent) fill, on-primary text, button radius, full tap-target height.",
@@ -335,6 +347,10 @@ def main() -> int:
         except KeyError:
             print(f"Unknown heritage palette {args.heritage!r}. Run scripts/heritage_palette.py --list.", file=sys.stderr)
             return 2
+    if (args.heritage or args.image) and match.get("heritage"):
+        meta = match["heritage"]
+        rule = f" - {meta['rule']}" if meta.get("rule") else ""
+        match["signature_source"] = f"{meta.get('name_en')}{rule}"
     if args.brand:
         try:
             match = with_brand(match, args.brand, args.mode)

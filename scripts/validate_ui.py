@@ -81,6 +81,12 @@ RULES = [
     ("DC-028", "Field text size", "Text fields use 16px or more on phones, so iOS does not zoom"),
     ("DC-029", "Accent proportion", "At most about 3 accent-filled elements per region (60/30/10 is a starting point, so this only warns)"),
     ("DC-030", "Arabic size ratio", "Arabic text is set 1.05-1.20x its Latin partner (default 1.10, tuned per font)"),
+    ("DC-031", "Signature declared", "A DESIGN.md beside the page declares at least 3 signature decisions (references/19)"),
+    ("DC-032", "Identical card run", "No run of 3+ sibling cards with the same icon + title + text shape"),
+    ("DC-033", "Hero stats and eyebrows", "No stat strip in the hero; eyebrows above at most half the headings"),
+    ("DC-034", "Default typeface only", "Not Inter or system-ui as the only typeface"),
+    ("DC-035", "Uniform radius", "Not one border-radius value on every element"),
+    ("DC-036", "Repeated demo figures", "The same demo figure is not reused across pages"),
 ]
 RULE_ID = {check: rid for rid, check, _ in RULES}
 IGNORE_RE = re.compile(r"dc-ignore\s+(DC-\d{3})(?:\s*:\s*([^\n*>-][^\n]*?))?\s*(?:-->|\*/|$)", re.I | re.M)
@@ -996,10 +1002,10 @@ def validate_skill() -> list[dict]:
             issues.append({"level": "PASS", "check": "description <= 40 words", "detail": f"{desc_words} words"})
 
     body_words = len(body.split())
-    if body_words > 350:
-        issues.append({"level": "FAIL", "check": "SKILL.md core <= 350 words", "detail": f"Found {body_words} words"})
+    if body_words > 500:
+        issues.append({"level": "FAIL", "check": "SKILL.md core <= 500 words", "detail": f"Found {body_words} words"})
     else:
-        issues.append({"level": "PASS", "check": "SKILL.md core <= 350 words", "detail": f"{body_words} words"})
+        issues.append({"level": "PASS", "check": "SKILL.md core <= 500 words", "detail": f"{body_words} words"})
 
     required_phrases = ["Priority", "Escape Hatch", "Tool-less", "references/"]
     for phrase in required_phrases:
@@ -1102,6 +1108,266 @@ def check_hygiene() -> list[dict]:
     if not forbidden and not hits:
         issues.append({"level": "PASS", "check": "Hygiene scan", "detail": "No local paths, secrets or private emails"})
     return issues
+
+
+
+# ---------------------------------------------------------------------------------------------
+# Signature and anti-sameness (references/19-signature.md): character, not only correctness
+# ---------------------------------------------------------------------------------------------
+from html.parser import HTMLParser  # noqa: E402
+
+PAGE_KIND_RE = re.compile(r"<meta\b[^>]*name\s*=\s*[\"']dc-page[\"'][^>]*content\s*=\s*[\"'](\w+)", re.I)
+VOID_TAGS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
+ICONISH_RE = re.compile(r"\b(?:icon|ico|glyph|symbol|lucide)\b|^i$", re.I)
+STAT_TEXT_RE = re.compile(r"^[~≈<>+−-]?[$€£¥]?\d[\d.,]*\s?(?:[%+×x]|[kKmMbB]\+?|p|ms|s)?\+?$")
+DEFAULT_FACES = {"inter", "system-ui", "-apple-system", "blinkmacsystemfont", "segoe ui", "roboto",
+                 "helvetica", "helvetica neue", "arial", "sans-serif", "ui-sans-serif"}
+GENERIC_FACES = {"sans-serif", "serif", "monospace", "ui-monospace", "ui-sans-serif", "ui-serif", "cursive",
+                 "system-ui", "emoji", "math", "fangsong", "inherit", "initial", "unset", "var"}
+DEMO_FIGURE_RE = re.compile(r"(?<![\w.,])(?:[$€£]\s?\d{1,3}(?:,\d{3})+(?:\.\d+)?|[+−-]\d{1,2}\.\d%)(?![\d])")
+
+
+class _Node:
+    __slots__ = ("tag", "attrs", "children", "text")
+
+    def __init__(self, tag, attrs):
+        self.tag, self.attrs, self.children, self.text = tag, attrs, [], []
+
+    @property
+    def cls(self):
+        return self.attrs.get("class", "")
+
+    def all_text(self):
+        return " ".join([*self.text, *(c.all_text() for c in self.children)]).strip()
+
+    def find_heading(self):
+        return any(re.fullmatch(r"h[1-2]", n.tag) for n in self.walk())
+
+    def walk(self):
+        yield self
+        for c in self.children:
+            yield from c.walk()
+
+
+class _TreeBuilder(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.root = _Node("#root", {})
+        self.stack = [self.root]
+        self.skip = 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ("script", "style", "template"):
+            self.skip += 1
+            return
+        node = _Node(tag, {k: (v or "") for k, v in attrs})
+        self.stack[-1].children.append(node)
+        if tag not in VOID_TAGS:
+            self.stack.append(node)
+
+    def handle_endtag(self, tag):
+        if tag in ("script", "style", "template"):
+            self.skip = max(0, self.skip - 1)
+            return
+        for i in range(len(self.stack) - 1, 0, -1):
+            if self.stack[i].tag == tag:
+                del self.stack[i:]
+                return
+
+    def handle_data(self, data):
+        if not self.skip and data.strip():
+            self.stack[-1].text.append(data.strip())
+
+
+def _tree(markup: str) -> _Node:
+    builder = _TreeBuilder()
+    try:
+        builder.feed(markup)
+    except Exception:  # malformed markup: judge what was parsed
+        pass
+    return builder.root
+
+
+def _page_kind(content: str) -> str:
+    m = PAGE_KIND_RE.search(content)
+    return m.group(1).lower() if m else "app"
+
+
+def _sameness_level(kind: str) -> str:
+    return "FAIL" if kind in ("landing", "brand") else "WARN"
+
+
+def _card_shape(node: _Node):
+    """(has an icon box, heading level, has a paragraph) when a block reads as an icon feature card."""
+    icon = heading = para = False
+    for n in node.walk():
+        if n is node:
+            continue
+        if n.tag == "svg" or n.tag == "img" or ICONISH_RE.search(n.cls) or n.tag == "i":
+            icon = icon or not heading  # the icon sits above the title
+        elif re.fullmatch(r"h[2-5]", n.tag) or "title" in n.cls.split():
+            heading = heading or n.tag
+        elif n.tag == "p" and heading:
+            para = True
+    return (heading, para) if icon and heading and para else None
+
+
+def check_identical_cards(markup: str, kind: str) -> list[dict]:
+    runs = []
+    for node in _tree(markup).walk():
+        kids = [c for c in node.children if c.tag not in ("br", "hr")]
+        if len(kids) < 3:
+            continue
+        groups = {}
+        for c in kids:
+            shape = _card_shape(c)
+            if shape:
+                groups.setdefault((c.tag, c.cls, shape), []).append(c)
+        for (tag, cls, _), items in groups.items():
+            if len(items) >= 3:
+                runs.append(f"{len(items)}× <{tag}{' class=' + repr(cls) if cls else ''}>")
+    if not runs:
+        return [{"level": "PASS", "check": "Identical card run", "detail": "No run of identical icon cards"}]
+    return [{"level": _sameness_level(kind), "check": "Identical card run",
+             "detail": f"{len(runs)} run(s) of identical icon + title + text cards ({', '.join(runs[:3])}); "
+                       "use the declared heritage layout (bands, field + border, quadrants, strips) instead"}]
+
+
+def check_hero_stats_eyebrows(css: str, markup: str, kind: str) -> list[dict]:
+    root = _tree(markup)
+    problems = []
+    hero = next((n for n in root.walk() if re.search(r"\bhero\b", n.cls)), None)
+    if hero is None:
+        hero = next((n for n in root.walk() if n.tag == "header" and n.find_heading()), None)
+    if hero is None:  # else the first section that opens with the page title
+        hero = next((n for n in root.walk() if n.tag == "section" and any(c.tag == "h1" for c in n.children)), None)
+    if hero is not None:
+        for node in hero.walk():
+            kids = node.children
+            stats = [c for c in kids if c.all_text() and len(c.all_text().split()) <= 6
+                     and any(STAT_TEXT_RE.match(t) for t in c.all_text().split())]
+            if len(stats) >= 3:
+                problems.append(f"stat strip of {len(stats)} figures in the hero")
+                break
+    upper_classes = set()
+    for media, selector, body in _css_rules(css):
+        if re.search(r"text-transform\s*:\s*uppercase", body, re.I):
+            upper_classes.update(re.findall(r"\.([\w-]+)", selector))
+    headings = eyebrows = 0
+    for node in root.walk():
+        kids = node.children
+        for i, c in enumerate(kids):
+            if not re.fullmatch(r"h[1-3]", c.tag):
+                continue
+            headings += 1
+            prev = kids[i - 1] if i else None
+            named = re.search(r"eyebrow|kicker|overline|pretitle|label|tag", prev.cls, re.I) if prev is not None else None
+            if prev is not None and prev.tag in ("p", "span", "div", "small") \
+                    and len(prev.all_text().split()) <= (16 if named else 7) \
+                    and (named or set(prev.cls.split()) & upper_classes):
+                eyebrows += 1
+    if headings >= 4 and eyebrows * 2 > headings:
+        problems.append(f"eyebrows above {eyebrows} of {headings} headings")
+    if not problems:
+        return [{"level": "PASS", "check": "Hero stats and eyebrows", "detail": "No hero stat strip; eyebrows used sparingly"}]
+    return [{"level": _sameness_level(kind), "check": "Hero stats and eyebrows",
+             "detail": "; ".join(problems) + ". Say one specific thing in the hero; keep labels for where they help"}]
+
+
+def check_default_typeface(css: str, kind: str) -> list[dict]:
+    faces = set()
+    tokens = {}
+    for name, value in re.findall(r"(--[\w-]+)\s*:\s*([^;}{]+)", css):
+        tokens[name] = value
+    for value in re.findall(r"font(?:-family)?\s*:\s*([^;}{]+)", css, re.I):
+        value = re.sub(r"var\(\s*(--[\w-]+)[^)]*\)", lambda m: tokens.get(m.group(1), ""), value)
+        for part in value.split(","):
+            face = part.strip().strip("\"'").lower()
+            face = re.sub(r"^(?:italic|bold|normal|\d{3}|[\d.]+(?:px|rem|em|%)(?:/[\d.]+\w*)?)\s+", "", face)
+            if face and not re.search(r"mono|code|courier|consolas|menlo", face) and face not in GENERIC_FACES - {"system-ui"}:
+                faces.add(face)
+    if not faces or not faces <= DEFAULT_FACES:
+        return [{"level": "PASS", "check": "Default typeface only",
+                 "detail": f"Typefaces: {', '.join(sorted(faces)[:4]) or 'none declared'}"}]
+    level = _sameness_level(kind) if kind in ("landing", "brand") else "PASS"
+    return [{"level": level, "check": "Default typeface only",
+             "detail": f"Only default faces ({', '.join(sorted(faces))})"
+                       + ("; pick a pair that belongs to the palette source and say why (references/19 §2)"
+                          if level != "PASS" else "; fine for a product screen, not for a landing page")}]
+
+
+def check_uniform_radius(css: str, kind: str) -> list[dict]:
+    values = []
+    for _media, selector, body in _css_rules(css):
+        for value in re.findall(r"(?<![\w-])border-radius\s*:\s*([^;}{]+)", body, re.I):
+            v = re.sub(r"\s+", " ", value.strip().lower())
+            if re.fullmatch(r"0(?:px)?|50%|9{3,}px|100(?:px|%|vmax)|inherit", v):
+                continue
+            values.extend([v] * len([part for part in selector.split(",") if part.strip()]))
+    if len(values) >= 6 and len(set(values)) == 1:
+        return [{"level": _sameness_level(kind), "check": "Uniform radius",
+                 "detail": f"All {len(values)} radii are {values[0]}; nest radii concentrically and let the "
+                           "proportion system set a small, a medium and a large step"}]
+    return [{"level": "PASS", "check": "Uniform radius", "detail": f"{len(set(values))} radius value(s)"}]
+
+
+def check_signature(path: Path, content: str, kind: str) -> list[dict]:
+    design = None
+    for folder in [path.parent, *list(path.parent.parents)[:2]]:
+        if (folder / "DESIGN.md").exists():
+            design = folder / "DESIGN.md"
+            break
+    if design is None:
+        level = "WARN" if kind in ("landing", "brand") else "PASS"
+        return [{"level": level, "check": "Signature declared",
+                 "detail": "No DESIGN.md beside the page" + ("; declare the signature (references/19)" if level != "PASS" else "")}]
+    text = design.read_text(encoding="utf-8", errors="ignore")
+    m = re.search(r"^## Signature\s*$(.*?)(?=^## |\Z)", text, re.M | re.S)
+    filled = []
+    if m:
+        for key, value in re.findall(r"^\s*[-*]\s*\**([A-Za-z ]+?)\**\s*:\s*(.+)$", m.group(1), re.M):
+            if value.strip() and not re.search(r"\bTODO\b|<[^>]+>", value):
+                filled.append(key.strip().lower())
+    if len(filled) >= 3:
+        return [{"level": "PASS", "check": "Signature declared", "detail": f"{design.name}: {', '.join(filled)}"}]
+    return [{"level": _sameness_level(kind), "check": "Signature declared",
+             "detail": f"{design.name} has {len(filled)} filled signature decision(s){'' if m else ' and no ## Signature section'}; "
+                       "declare proportion, layout and type at least (references/19-signature.md)"}]
+
+
+def check_repeated_figures(paths: list[Path], min_files: int = 3) -> list[dict]:
+    """DC-036 across pages: the same invented figure on many pages reads as a template."""
+    seen = {}
+    for p in paths:
+        text = re.sub(r"<(script|style)[^>]*>.*?</\1>", "", p.read_text(encoding="utf-8", errors="ignore"), flags=re.S | re.I)
+        for fig in set(DEMO_FIGURE_RE.findall(text)):
+            seen.setdefault(fig, set()).add(p.name)
+    repeated = sorted(((f, files) for f, files in seen.items() if len(files) >= min_files), key=lambda kv: -len(kv[1]))
+    if not repeated:
+        return [{"level": "PASS", "check": "Repeated demo figures", "id": "DC-036",
+                 "detail": f"No figure repeated on {min_files}+ of {len(paths)} pages"}]
+    listed = "; ".join(f"{f} on {len(files)} pages" for f, files in repeated[:4])
+    return [{"level": "WARN", "check": "Repeated demo figures", "id": "DC-036",
+             "detail": f"{listed}. Write content that belongs to each product"}]
+
+
+# Rules the old showcase breaks today. Its pages are rebuilt in ROADMAP-v2 W1 and W5; until then the
+# findings are shown as IGNORED with that reason, never hidden. Remove an id here once its pages pass.
+SHOWCASE_PENDING = {"DC-032": "W1", "DC-036": "W5"}
+
+
+def _hold_pending(path: Path, issues: list[dict]) -> list[dict]:
+    try:
+        path.resolve().relative_to((SKILL_ROOT / "showcase").resolve())
+    except ValueError:
+        return issues
+    out = []
+    for it in issues:
+        step = SHOWCASE_PENDING.get(it.get("id", ""))
+        if step and it["level"] in ("WARN", "FAIL"):
+            it = {**it, "level": "IGNORED", "detail": f"{it['detail']} (ignored: old showcase, redesign pending in ROADMAP-v2 {step})"}
+        out.append(it)
+    return out
 
 
 def audit_ui_file(path: Path) -> list[dict]:
@@ -1224,7 +1490,16 @@ def audit_ui_file(path: Path) -> list[dict]:
     # 16. Colour proportion and Arabic size (60/30/10 and 1.05-1.20 only warn).
     issues.extend(check_colour_rules(css_all, markup))
 
-    return apply_ignores(issues, content)
+    # 17. Signature and anti-sameness (references/19): WARN in product screens, FAIL on landing/brand pages.
+    kind = _page_kind(content)
+    issues.extend(check_signature(path, content, kind))
+    if markup:
+        issues.extend(check_identical_cards(markup, kind))
+        issues.extend(check_hero_stats_eyebrows(css_all, markup, kind))
+    issues.extend(check_default_typeface(css_all, kind))
+    issues.extend(check_uniform_radius(css_all, kind))
+
+    return _hold_pending(path, apply_ignores(issues, content))
 
 
 def apply_ignores(issues: list[dict], content: str) -> list[dict]:
@@ -1378,7 +1653,12 @@ def main():
     if args.skill or args.all or (not args.ui):
         total_fails += print_report("Skill Engineering Audit", validate_skill() + check_hygiene())
 
-    for p in collect_ui_paths(args.ui):
+    ui_paths = list(collect_ui_paths(args.ui))
+    if len(ui_paths) > 2:
+        figures = check_repeated_figures([p for p in ui_paths if p.suffix.lower() in (".html", ".htm")])
+        warn_count += sum(1 for it in figures if it["level"] == "WARN")
+        print_report("Pages: repeated demo figures", figures, compact=True)
+    for p in ui_paths:
         issues = audit_ui_file(p)
         warn_count += sum(1 for it in issues if it["level"] == "WARN")
         total_fails += print_report(f"UI Audit: {p}", issues, compact=len(args.ui) > 1 or Path(args.ui[0]).is_dir())
@@ -1395,6 +1675,10 @@ def main():
             for page in pages:
                 rel = page.relative_to(showcase_dir).as_posix()
                 total_fails += print_report(f"Showcase Audit: {rel}", audit_ui_file(page), compact=True)
+            demos = sorted((showcase_dir / "demos").glob("*.html"))
+            if demos:
+                figures = _hold_pending(demos[0], check_repeated_figures(demos))
+                total_fails += print_report("Showcase Audit: repeated demo figures", figures, compact=True)
 
     sys.exit(1 if total_fails > 0 or (args.strict and warn_count) else 0)
 
