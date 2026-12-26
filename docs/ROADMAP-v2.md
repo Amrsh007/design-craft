@@ -40,7 +40,7 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done (PR open or merged)
 - [ ] **W2** Palettes page: every palette shown in its own heritage layout and motif (bands for Mesopotamia, field-and-border + `tile-12-hex` for Iznik, ablaq for Damascus). Show APCA Lc next to WCAG; pairs under Lc 60 marked "large text only".
 - [ ] **W3** Colour card on the home page; heritage palettes and image source as options in the generator.
 - [ ] **W4** Study page: the 22-chapter colour study on the site.
-- [ ] **W5** Demos: unique content per system (no `$184,920` / "Sample X Co." reuse) and varied page shells, not the same top bar + pills + "5 Pages" badge.
+- [~] **W5** Demos: unique content per system (no `$184,920` / "Sample X Co." reuse) and varied page shells, not the same top bar + pills + "5 Pages" badge.
 
 ## Phase 4 — Docs, packaging, evaluation (P2)
 - [ ] **D1** Fix stale numbers (7 export formats, 32 mirrored icons, Doherty 400ms / instant 100ms, version) and generate counts from one source.
@@ -58,3 +58,4 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done (PR open or merged)
 | S1,S2,S3,S4,S5 | `feat/signature-step` | #39 | PR open, built on #37 (merge #37 first); held on old site: DC-032 2 pages (W1), DC-036 demos (W5) |
 | S6 | `feat/palette-grounds` | #40 | PR open, built on #39; cream grounds 30 -> 22 of 36 |
 | W1 | `feat/site-shell-damascus` | #41 | PR open, built on #40; shell + home done, not seen in a browser yet; arabic/store.html cards still held |
+| W5 | `feat/demo-content` | #42 | part 1: unique figures + clients (DC-036 passes); still open: varied demo shells, arabic/store.html cards |
