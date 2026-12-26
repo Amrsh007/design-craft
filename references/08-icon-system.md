@@ -34,7 +34,7 @@ One icon language per product. Mixed sets, emoji and stretched glyphs are the fa
 - **Tap target:** the icon can be 20px, the button around it is `44px` (`24px` is the hard floor).
 
 ## 5. RTL
-- `icons/manifest.json` marks 28 icons `"rtl": "mirror"`: arrows, chevrons, send, reply, undo/redo, log-in/out, list indents. `icons.py` adds `class="icon--mirror"` to them.
+- `icons/manifest.json` marks the icons that flip in RTL with `"rtl": "mirror"` (32 today; `validate_ui.py --skill` reports the count): arrows, chevrons, send, reply, undo/redo, log-in/out, list indents. `icons.py` adds `class="icon--mirror"` to them.
 - One rule flips them: `[dir="rtl"] .icon--mirror { transform: scaleX(-1); }`.
 - Pick the glyph for left-to-right ("next" = `arrow-right`); the rule flips it, so never pre-flip for Arabic.
 - **Never mirror:** clocks, checkmarks, play/pause/skip media controls, search, logos, charts' time axis icons. See `07-arabic-rtl.md §6`.

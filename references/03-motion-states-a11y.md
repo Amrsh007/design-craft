@@ -1,7 +1,7 @@
 # 03 — Motion Physics, Component States, Touch & Accessibility
 
-## 1. Motion Timing & Doherty Threshold
-- **Doherty Threshold:** `< 200ms` feels instant; `200–400ms` feels responsive; `> 400ms` breaks flow and requires explicit progress feedback.
+## 1. Motion Timing & Response Thresholds
+- **Response thresholds:** under `100ms` feels instant (Nielsen); keep system response under `400ms` to hold attention (the Doherty threshold); past about `1s` show progress, past `10s` show a percentage and a way to cancel.
 - **Duration by Interaction & Product Type:**
   - Micro feedback (press, ripple, icon swap): `< 100ms` (`80–120ms`)
   - Hover & dense productivity tools: `80–150ms`

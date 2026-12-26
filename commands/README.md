@@ -22,3 +22,7 @@ appear without the prefix.
 `<skill-dir>` in the commands means the folder that holds design-craft's `SKILL.md`.
 Every command follows the same question rule: ask at most once, only when the answer changes the result,
 and otherwise state the assumption and go on.
+
+## Where these commands run
+The files use the `$ARGUMENTS` placeholder of agent CLIs that load slash commands from a folder. In a chat
+app without slash commands, paste the body of a command file and replace `$ARGUMENTS` with your request.
