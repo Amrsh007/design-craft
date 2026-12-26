@@ -380,6 +380,19 @@ def build_overview_page(systems: list, meta: dict) -> None:
 
     dir_boxes = "".join([
         _dir_box(
+            "palette",
+            "الألوان من الطبيعة والتراث",
+            "Colour from nature and heritage",
+            "36 لوحة · 8 أنماط تخطيط",
+            "36 Palettes · 8 Layouts",
+            "كل لون من مصدر واحد: مشهد طبيعي أو حقبة أو مدينة أو صورة. كل لوحة معروضة بتخطيطها التراثي (أشرطة، حقل وإطار، أربعة أرباع، ما) وبالنقش الهندسي حيث يخصّها، مع التباين وAPCA بالوضعين.",
+            "Every colour from one source: a landscape, an era, a city or a photo. Each palette is shown in the layout its source teaches (bands, field and border, quadrants, ma) and with its geometric tile where it belongs, with WCAG and APCA in both themes.",
+            [
+                ("palettes.html", "كل اللوحات (36)", "All Palettes (36)", True),
+                ("intelligence/geometry.html", "الهندسة والنقش", "Geometry and Ornament", False),
+            ],
+        ),
+        _dir_box(
             "layers",
             "أنظمة التصميم الأصلية",
             "Original Style Systems",
