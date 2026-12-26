@@ -8,7 +8,7 @@ Rules for whoever continues this work:
   the owner merges each PR himself.
 - CI must be green before an item is ticked.
 - After each item: tick it here (push to branch `roadmap-v2`, PR "Roadmap v2"), note branch + PR,
-  and update `/mnt/project-files/design-craft-plan/PROGRESS.md` in the Claude Duet channel.
+  and update the progress copy kept outside the repo (`design-craft-plan/PROGRESS.md`).
 - Every new branch starts from the current `main`.
 
 Legend: `[ ]` todo · `[~]` in progress · `[x]` done (PR open or merged)
@@ -17,7 +17,7 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done (PR open or merged)
 - [x] **B1** DC-005: regex `\b(99\.9%|10K\+)\b` never matches "10K+ users" / "99.9% uptime". Use lookarounds; add tests.
 - [x] **B2** DC-028: also flag `maximum-scale=1` / `user-scalable=no` in the viewport meta (reference 03 already claims it).
 - [x] **B3** Removing the focus outline (`outline:none|0`) with no `:focus-visible` replacement is a FAIL (WCAG 2.4.7), not a WARN.
-- [x] **B4** Hook breaks as a plugin: `hooks.json` uses a relative path. Use `${CLAUDE_PLUGIN_ROOT}` and add `.claude-plugin/plugin.json`.
+- [x] **B4** The after-edit hook breaks outside this folder: `hooks.json` uses a relative path, and the docs claim a plugin install that does not exist.
 - [x] **B5** DC-011 contrast only checks token pairs: also check literal colour/background pairs in CSS rules and inline `style`.
 - [x] **B6** DC-012 tap targets: estimate size from padding + line-height/font-size when no explicit size is set.
 - [x] **B7** `heritage_palette.py --list | head` raises BrokenPipe.
@@ -48,7 +48,7 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done (PR open or merged)
 - [ ] **D3** Light skill package (SKILL.md + references + scripts + needed data, a few MB); showcase and site data kept separately.
 - [ ] **D4** New evals: blind visual judgement of "character / not AI slop" from screenshots, activation test, run on current version.
 - [ ] **D5** Tests for `generate_design_board.py`; a dark mode for each of the 35 systems.
-- [x] **D6** Note in commands/README that `$ARGUMENTS` commands are Claude Code only.
+- [x] **D6** Note in commands/README that `$ARGUMENTS` commands need an agent CLI with slash commands.
 
 ## Log
 | Item | Branch | PR | Status |
