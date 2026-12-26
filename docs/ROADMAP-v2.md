@@ -14,13 +14,13 @@ Rules for whoever continues this work:
 Legend: `[ ]` todo · `[~]` in progress · `[x]` done (PR open or merged)
 
 ## Phase 1 — Confirmed bugs (P1)
-- [ ] **B1** DC-005: regex `\b(99\.9%|10K\+)\b` never matches "10K+ users" / "99.9% uptime". Use lookarounds; add tests.
-- [ ] **B2** DC-028: also flag `maximum-scale=1` / `user-scalable=no` in the viewport meta (reference 03 already claims it).
-- [ ] **B3** Removing the focus outline (`outline:none|0`) with no `:focus-visible` replacement is a FAIL (WCAG 2.4.7), not a WARN.
-- [ ] **B4** Hook breaks as a plugin: `hooks.json` uses a relative path. Use `${CLAUDE_PLUGIN_ROOT}` and add `.claude-plugin/plugin.json`.
-- [ ] **B5** DC-011 contrast only checks token pairs: also check literal colour/background pairs in CSS rules and inline `style`.
-- [ ] **B6** DC-012 tap targets: estimate size from padding + line-height/font-size when no explicit size is set.
-- [ ] **B7** `heritage_palette.py --list | head` raises BrokenPipe.
+- [x] **B1** DC-005: regex `\b(99\.9%|10K\+)\b` never matches "10K+ users" / "99.9% uptime". Use lookarounds; add tests.
+- [x] **B2** DC-028: also flag `maximum-scale=1` / `user-scalable=no` in the viewport meta (reference 03 already claims it).
+- [x] **B3** Removing the focus outline (`outline:none|0`) with no `:focus-visible` replacement is a FAIL (WCAG 2.4.7), not a WARN.
+- [x] **B4** Hook breaks as a plugin: `hooks.json` uses a relative path. Use `${CLAUDE_PLUGIN_ROOT}` and add `.claude-plugin/plugin.json`.
+- [x] **B5** DC-011 contrast only checks token pairs: also check literal colour/background pairs in CSS rules and inline `style`.
+- [x] **B6** DC-012 tap targets: estimate size from padding + line-height/font-size when no explicit size is set.
+- [x] **B7** `heritage_palette.py --list | head` raises BrokenPipe.
 
 ## Phase 2 — Signature step and anti-sameness (P0, the core goal)
 - [ ] **S1** Reorder the workflow: frame the product → reuse project tokens → only if none, choose a palette source → signature → lock tokens. Update SKILL.md, platforms/ prompts, cursor rule.
@@ -53,3 +53,5 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done (PR open or merged)
 ## Log
 | Item | Branch | PR | Status |
 |---|---|---|---|
+| B1,B2,B3,B5,B6,B7 | `fix/validator-bugs` | #37 | PR open, waits for merge |
+| B4 | `fix/plugin-hook` | #38 | PR open; template + absolute path (vendor names banned by hygiene rule, so no plugin manifest) |
