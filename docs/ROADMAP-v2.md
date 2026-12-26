@@ -1,0 +1,55 @@
+# Design Craft v2 roadmap: character, not AI slop
+
+Source: the full review of Dec 26, 2026 (main `d6e5141`). Goal in the owner's words:
+designs built on standards and geometry so they come out alive and with personality, not AI slop.
+
+Rules for whoever continues this work:
+- Work top to bottom. One branch and one PR per item (or small group). Never merge into main;
+  the owner merges each PR himself.
+- CI must be green before an item is ticked.
+- After each item: tick it here (push to branch `roadmap-v2`, PR "Roadmap v2"), note branch + PR,
+  and update `/mnt/project-files/design-craft-plan/PROGRESS.md` in the Claude Duet channel.
+- Every new branch starts from the current `main`.
+
+Legend: `[ ]` todo · `[~]` in progress · `[x]` done (PR open or merged)
+
+## Phase 1 — Confirmed bugs (P1)
+- [ ] **B1** DC-005: regex `\b(99\.9%|10K\+)\b` never matches "10K+ users" / "99.9% uptime". Use lookarounds; add tests.
+- [ ] **B2** DC-028: also flag `maximum-scale=1` / `user-scalable=no` in the viewport meta (reference 03 already claims it).
+- [ ] **B3** Removing the focus outline (`outline:none|0`) with no `:focus-visible` replacement is a FAIL (WCAG 2.4.7), not a WARN.
+- [ ] **B4** Hook breaks as a plugin: `hooks.json` uses a relative path. Use `${CLAUDE_PLUGIN_ROOT}` and add `.claude-plugin/plugin.json`.
+- [ ] **B5** DC-011 contrast only checks token pairs: also check literal colour/background pairs in CSS rules and inline `style`.
+- [ ] **B6** DC-012 tap targets: estimate size from padding + line-height/font-size when no explicit size is set.
+- [ ] **B7** `heritage_palette.py --list | head` raises BrokenPipe.
+
+## Phase 2 — Signature step and anti-sameness (P0, the core goal)
+- [ ] **S1** Reorder the workflow: frame the product → reuse project tokens → only if none, choose a palette source → signature → lock tokens. Update SKILL.md, platforms/ prompts, cursor rule.
+- [ ] **S2** Mandatory **Signature** step: new `references/19-signature.md` + a `## Signature` section in DESIGN.md exports with 3–5 measurable decisions tied to the source: proportion system (ref 18), one geometric motif (`geometry_svg.py`) and where it lives, a heritage layout pattern instead of a card grid, a font pairing with a reason (not Inter by default), one motion moment.
+- [ ] **S3** Validator rule DC-031 "Signature declared": a DESIGN.md (when present) must carry the Signature section with at least 3 filled decisions.
+- [ ] **S4** Anti-sameness rules (WARN in apps, FAIL on landing/brand pages via `<meta name="dc-page" content="landing">`):
+  - DC-032 three or more sibling cards with the same icon-box + title + paragraph structure;
+  - DC-033 stat strip in the hero, or mono/uppercase eyebrows above more than half the headings;
+  - DC-034 Inter or system-ui as the only typeface on a marketing page;
+  - DC-035 one border-radius value on every element;
+  - DC-036 the same demo figure repeated across pages (e.g. `$184,920`) — `--all` cross-file check.
+- [ ] **S5** `scripts/signature_check.py`: "swap the source" test (rebuild with another palette; if only colours change, the design is generic) + structural fingerprint compared with a small library of generic templates.
+- [ ] **S6** Diversify palette backgrounds: 30 of 36 are warm cream. Add cool, white and deep grounds; make `image_palette.py` the first source when an image exists.
+
+## Phase 3 — The site practises what it preaches
+- [ ] **W1** Rebuild the showcase shell from a heritage palette (e.g. Umayyad Damascus or Alhambra) with a geometric motif and a characterful font pair; remove hero stat strips and eyebrows; replace the six-card directory with an editorial layout.
+- [ ] **W2** Palettes page: every palette shown in its own heritage layout and motif (bands for Mesopotamia, field-and-border + `tile-12-hex` for Iznik, ablaq for Damascus). Show APCA Lc next to WCAG; pairs under Lc 60 marked "large text only".
+- [ ] **W3** Colour card on the home page; heritage palettes and image source as options in the generator.
+- [ ] **W4** Study page: the 22-chapter colour study on the site.
+- [ ] **W5** Demos: unique content per system (no `$184,920` / "Sample X Co." reuse) and varied page shells, not the same top bar + pills + "5 Pages" badge.
+
+## Phase 4 — Docs, packaging, evaluation (P2)
+- [ ] **D1** Fix stale numbers (7 export formats, 32 mirrored icons, Doherty 400ms / instant 100ms, version) and generate counts from one source.
+- [ ] **D2** SKILL.md word cap ~500 (or move explanation to a reference); description as trigger words, not counts.
+- [ ] **D3** Light skill package (SKILL.md + references + scripts + needed data, a few MB); showcase and site data kept separately.
+- [ ] **D4** New evals: blind visual judgement of "character / not AI slop" from screenshots, activation test, run on current version.
+- [ ] **D5** Tests for `generate_design_board.py`; a dark mode for each of the 35 systems.
+- [ ] **D6** Note in commands/README that `$ARGUMENTS` commands are Claude Code only.
+
+## Log
+| Item | Branch | PR | Status |
+|---|---|---|---|
