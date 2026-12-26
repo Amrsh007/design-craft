@@ -50,6 +50,12 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done (PR open or merged)
 - [ ] **D5** Tests for `generate_design_board.py`; a dark mode for each of the 35 systems.
 - [x] **D6** Note in commands/README that `$ARGUMENTS` commands need an agent CLI with slash commands.
 
+## Merge order and where to resume
+Open PRs are stacked; merge in this order: #36 (this file, any time), #37, #38, #39, #40, #41, #42, #43, #44, #45.
+Next items, in order: W3 part 2 (heritage palettes + image in the generator),
+W5 part 2 (varied demo shells, arabic/store.html cards), D3, D4, D5.
+Start new branches from the last open branch (`feat/study-pages`) until the stack is merged, then from main.
+
 ## Log
 | Item | Branch | PR | Status |
 |---|---|---|---|
@@ -63,10 +69,5 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done (PR open or merged)
 | W3 | `feat/palettes-character` | #43 | part 1: colour band on home; still open: heritage palettes + image in the generator |
 | D1,D6 | `docs/stale-numbers` | #44 | PR open, built on #43 |
 
-## Merge order and where to resume
-Open PRs are stacked; merge in this order: #36 (this file, any time), #37, #38, #39, #40, #41, #42, #43, #44, #45.
-Next items, in order: W3 part 2 (heritage palettes + image in the generator),
-W5 part 2 (varied demo shells, arabic/store.html cards), D3, D4, D5.
-Start new branches from the last open branch (`feat/study-pages`) until the stack is merged, then from main.
 | D2 | `docs/stale-numbers` | #44 | word cap 500 in #39; trigger-word description added to #44 |
 | W4 | `feat/study-pages` | #45 | PR open, built on #44; 19 of 22 chapters (intro and last two not in the saved files) |
