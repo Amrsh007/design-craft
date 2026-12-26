@@ -36,7 +36,7 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done (PR open or merged)
 - [x] **S6** Diversify palette backgrounds: 30 of 36 are warm cream. Add cool, white and deep grounds; make `image_palette.py` the first source when an image exists.
 
 ## Phase 3 — The site practises what it preaches
-- [ ] **W1** Rebuild the showcase shell from a heritage palette (e.g. Umayyad Damascus or Alhambra) with a geometric motif and a characterful font pair; remove hero stat strips and eyebrows; replace the six-card directory with an editorial layout.
+- [x] **W1** Rebuild the showcase shell from a heritage palette (e.g. Umayyad Damascus or Alhambra) with a geometric motif and a characterful font pair; remove hero stat strips and eyebrows; replace the six-card directory with an editorial layout.
 - [ ] **W2** Palettes page: every palette shown in its own heritage layout and motif (bands for Mesopotamia, field-and-border + `tile-12-hex` for Iznik, ablaq for Damascus). Show APCA Lc next to WCAG; pairs under Lc 60 marked "large text only".
 - [ ] **W3** Colour card on the home page; heritage palettes and image source as options in the generator.
 - [ ] **W4** Study page: the 22-chapter colour study on the site.
@@ -57,3 +57,4 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done (PR open or merged)
 | B4 | `fix/plugin-hook` | #38 | PR open; template + absolute path (vendor names banned by hygiene rule, so no plugin manifest) |
 | S1,S2,S3,S4,S5 | `feat/signature-step` | #39 | PR open, built on #37 (merge #37 first); held on old site: DC-032 2 pages (W1), DC-036 demos (W5) |
 | S6 | `feat/palette-grounds` | #40 | PR open, built on #39; cream grounds 30 -> 22 of 36 |
+| W1 | `feat/site-shell-damascus` | #41 | PR open, built on #40; shell + home done, not seen in a browser yet; arabic/store.html cards still held |
