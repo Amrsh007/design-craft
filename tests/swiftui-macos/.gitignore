@@ -1,0 +1,7 @@
+# Written by scripts/swiftui_check.py on every run
+Sources/ThemeCheck/Generated/
+# SwiftPM and Xcode build output
+.build/
+.swiftpm/
+DerivedData/
+*.xcodeproj/
