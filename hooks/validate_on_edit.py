@@ -6,8 +6,9 @@ Reads the hook payload on stdin, runs scripts/validate_ui.py on `tool_input.file
 file has findings, exits with code 2 so the agent sees them and can fix them in the same turn.
 Any other file, or a clean file, exits 0 silently. Set DC_HOOK_LEVEL=fail to report failures only.
 
-Plugin installs wire it up through hooks/hooks.json. For a plain skill copy, add this to the agent's
-project settings file (adjust the path to where the skill lives):
+hooks/hooks.json is a template, not a live install: the agent runs the command from the user's project
+folder, so a relative path would not find this file. Copy the block into the agent's project settings and
+replace the path with the absolute path of this folder:
   {"hooks": {"PostToolUse": [{"matcher": "Write|Edit|MultiEdit",
     "hooks": [{"type": "command", "command": "python3 path/to/design-craft/hooks/validate_on_edit.py", "timeout": 20}]}]}}
 """
