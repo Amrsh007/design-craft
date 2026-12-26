@@ -37,8 +37,8 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done (PR open or merged)
 
 ## Phase 3 — The site practises what it preaches
 - [x] **W1** Rebuild the showcase shell from a heritage palette (e.g. Umayyad Damascus or Alhambra) with a geometric motif and a characterful font pair; remove hero stat strips and eyebrows; replace the six-card directory with an editorial layout.
-- [ ] **W2** Palettes page: every palette shown in its own heritage layout and motif (bands for Mesopotamia, field-and-border + `tile-12-hex` for Iznik, ablaq for Damascus). Show APCA Lc next to WCAG; pairs under Lc 60 marked "large text only".
-- [ ] **W3** Colour card on the home page; heritage palettes and image source as options in the generator.
+- [x] **W2** Palettes page: every palette shown in its own heritage layout and motif (bands for Mesopotamia, field-and-border + `tile-12-hex` for Iznik, ablaq for Damascus). Show APCA Lc next to WCAG; pairs under Lc 60 marked "large text only".
+- [~] **W3** Colour card on the home page; heritage palettes and image source as options in the generator.
 - [ ] **W4** Study page: the 22-chapter colour study on the site.
 - [~] **W5** Demos: unique content per system (no `$184,920` / "Sample X Co." reuse) and varied page shells, not the same top bar + pills + "5 Pages" badge.
 
@@ -59,3 +59,5 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done (PR open or merged)
 | S6 | `feat/palette-grounds` | #40 | PR open, built on #39; cream grounds 30 -> 22 of 36 |
 | W1 | `feat/site-shell-damascus` | #41 | PR open, built on #40; shell + home done, not seen in a browser yet; arabic/store.html cards still held |
 | W5 | `feat/demo-content` | #42 | part 1: unique figures + clients (DC-036 passes); still open: varied demo shells, arabic/store.html cards |
+| W2 | `feat/palettes-character` | #43 | PR open, built on #42; layouts + tiles + APCA |
+| W3 | `feat/palettes-character` | #43 | part 1: colour band on home; still open: heritage palettes + image in the generator |
