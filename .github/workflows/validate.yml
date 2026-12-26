@@ -89,3 +89,27 @@ jobs:
           name: design-craft-compose-check-apk
           path: tests/android-compose/app/build/outputs/apk/debug/*.apk
           retention-days: 14
+
+  swiftui-macos:
+    name: macOS and iOS build of the SwiftUI themes
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Show the Swift toolchain
+        run: |
+          xcodebuild -version
+          swift --version
+      - name: Write every exported SwiftUI theme into the check package
+        run: python scripts/swiftui_check.py
+      - name: Build for macOS (every theme must compile with no warnings)
+        run: swift build --package-path tests/swiftui-macos
+      - name: Draw a sample screen with each theme (XCTest, ImageRenderer)
+        run: swift test --package-path tests/swiftui-macos
+      - name: Build for iOS
+        working-directory: tests/swiftui-macos
+        run: xcodebuild -scheme ThemeCheck -destination 'generic/platform=iOS Simulator' -quiet build

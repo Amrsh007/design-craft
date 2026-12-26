@@ -41,8 +41,9 @@ def segment(text: str) -> str:
     return text.replace("-", "_").lower()
 
 
-def themes() -> list[dict]:
-    """Every theme the check app compiles: id, package, Kotlin names, mode and file text."""
+def theme_specs() -> list[dict]:
+    """Every theme to check, without file text: id, package, name, mode, label and export data.
+    scripts/swiftui_check.py uses the same list, so both platforms check the same 107 themes."""
     systems = load_systems()
     out = []
     for s in systems:
@@ -58,6 +59,12 @@ def themes() -> list[dict]:
             pkg = f"{BASE_PACKAGE}.h_{segment(p['id'])}_{mode}"
             out.append({"id": f"{p['id']}/{mode}", "package": pkg, "name": ident(d["name"]),
                         "dark": mode == "dark", "label": d["name"], "data": d})
+    return out
+
+
+def themes() -> list[dict]:
+    """Every theme the check app compiles: id, package, Kotlin names, mode and file text."""
+    out = theme_specs()
     for t in out:
         t["data"] = dict(t["data"], kotlin_package=t["package"])
         t["text"] = to_compose(t["data"])
