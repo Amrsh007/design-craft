@@ -360,6 +360,8 @@ input.field, textarea.field { display: block; }
 .index-table th, .index-table td { text-align: start; padding: 11px 14px; border-block-end: 1px solid var(--line); vertical-align: top; }
 .index-table tbody tr:last-child td { border-block-end: 0; }
 .index-table thead th { background: var(--surface-2); font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+/* The mono face has no Arabic: Arabic headers fall back glyph by glyph and look spaced out. */
+:lang(ar) .index-table thead th { font-family: var(--font-ui); font-size: 12.5px; }
 select.mode-select { min-inline-size: 176px; flex: 0 0 auto; inline-size: auto; cursor: pointer; padding-inline: 12px; }
 
 .badge {
@@ -521,6 +523,7 @@ footer.foot {
           <a class="cat-pill" href="../systems.html" data-ar="أنظمة التصميم (35)" data-en="Style Systems (35)">أنظمة التصميم (35)</a>
           <a class="cat-pill" href="../arabic/index.html" data-ar="نماذج عربية (4)" data-en="Arabic-First (4)">نماذج عربية (4)</a>
           <a class="cat-pill active" href="index.html" aria-current="page" data-ar="مكتبة الأنماط (11)" data-en="Pattern Library (11)">مكتبة الأنماط (11)</a>
+          <a class="cat-pill" href="../palettes.html" data-ar="باليتات التراث (36)" data-en="Heritage Palettes (36)">باليتات التراث (36)</a>
           <a class="cat-pill" href="../intelligence/index.html" data-ar="ذكاء التصميم (118)" data-en="Design Intelligence (118)">ذكاء التصميم (118)</a>
           <a class="cat-pill" href="../generator.html" data-ar="المولّد والتصدير" data-en="Generator">المولّد والتصدير</a>
         </nav>

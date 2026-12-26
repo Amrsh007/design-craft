@@ -360,6 +360,8 @@ input.field, textarea.field { display: block; }
 .index-table th, .index-table td { text-align: start; padding: 11px 14px; border-block-end: 1px solid var(--line); vertical-align: top; }
 .index-table tbody tr:last-child td { border-block-end: 0; }
 .index-table thead th { background: var(--surface-2); font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+/* The mono face has no Arabic: Arabic headers fall back glyph by glyph and look spaced out. */
+:lang(ar) .index-table thead th { font-family: var(--font-ui); font-size: 12.5px; }
 select.mode-select { min-inline-size: 176px; flex: 0 0 auto; inline-size: auto; cursor: pointer; padding-inline: 12px; }
 
 .badge {
@@ -488,7 +490,7 @@ footer.foot {
 .pal-id { color: var(--muted); }
 .pal-rule { color: var(--ink); text-align: start; }
 .pal-note { color: var(--muted); font-size: 13.5px; }
-.pal-split { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); align-items: start; }
+.pal-split { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); align-items: start; }
 .pal-demo {
   display: grid; gap: 8px; padding: 18px; border-radius: var(--radius-outer);
   background: var(--p-bg); color: var(--p-ink); border: 1px solid var(--p-line);
@@ -517,7 +519,13 @@ footer.foot {
   margin-block-start: 6px; padding: 6px 10px; border-radius: var(--radius-inner);
   background: var(--p-ornament); color: var(--p-ornament-ink); font-size: 12.5px; font-weight: 600;
 }
-.pal-table td, .pal-table th { white-space: nowrap; }
+.pal-table { inline-size: 100%; }
+.pal-table th { white-space: nowrap; }
+.pal-table .num { white-space: nowrap; }
+@media (max-width: 560px) {
+  .pal-table th, .pal-table td { padding: 9px 10px; }
+  .pal-table .grade { display: block; margin-inline-start: 0; }
+}
 .grade { display: inline-block; margin-inline-start: 4px; font-size: 11.5px; font-weight: 600; color: var(--muted); }
 .grade-aaa, .grade-aa { color: var(--success); }
 .grade-large { color: var(--warn); }
@@ -563,6 +571,7 @@ footer.foot {
           <a class="cat-pill" href="systems.html" data-ar="أنظمة التصميم (35)" data-en="Style Systems (35)">Style Systems (35)</a>
           <a class="cat-pill" href="arabic/index.html" data-ar="نماذج عربية (4)" data-en="Arabic-First (4)">Arabic-First (4)</a>
           <a class="cat-pill" href="library/index.html" data-ar="مكتبة الأنماط (11)" data-en="Pattern Library (11)">Pattern Library (11)</a>
+          <a class="cat-pill active" href="palettes.html" aria-current="page" data-ar="باليتات التراث (36)" data-en="Heritage Palettes (36)">Heritage Palettes (36)</a>
           <a class="cat-pill" href="intelligence/index.html" data-ar="ذكاء التصميم (118)" data-en="Design Intelligence (118)">Design Intelligence (118)</a>
           <a class="cat-pill" href="generator.html" data-ar="المولّد والتصدير" data-en="Generator">Generator</a>
         </nav>
@@ -603,7 +612,7 @@ footer.foot {
           <span class="badge"><span data-ar="طبيعة" data-en="Nature">Nature</span></span>
           <code dir="ltr" class="pal-id">sand-sky</code>
         </header>
-        <p class="pal-rule" lang="en" dir="ltr">Desert light: sand and limestone grounds, one sky-blue action, gold only behind dark text.</p>
+        <p class="pal-rule" data-ar="ضوء الصحراء: أرضيات رملية وحجرية، لون واحد أزرق سماوي للإجراء، والذهبي خلف نص غامق فقط." data-en="Desert light: sand and limestone grounds, one sky-blue action, gold only behind dark text.">Desert light: sand and limestone grounds, one sky-blue action, gold only behind dark text.</p>
         
         <div class="pal-split">
         <div class="pal-demo" role="group" aria-label="Sample screen in Sand &amp; Sky" data-ar-label="واجهة تجريبية بلوحة رمل وسماء" data-en-label="Sample screen in Sand &amp; Sky">
@@ -679,7 +688,7 @@ footer.foot {
           <span class="badge"><span data-ar="نفسية اللون" data-en="Psychology">Psychology</span></span>
           <code dir="ltr" class="pal-id">trust-calm</code>
         </header>
-        <p class="pal-rule" lang="en" dir="ltr">Cool, low-chroma fields for finance, health and support; red kept for real danger.</p>
+        <p class="pal-rule" data-ar="مساحات باردة قليلة التشبع للمال والصحة والدعم، والأحمر يبقى للخطر الحقيقي." data-en="Cool, low-chroma fields for finance, health and support; red kept for real danger.">Cool, low-chroma fields for finance, health and support; red kept for real danger.</p>
         
         <div class="pal-split">
         <div class="pal-demo" role="group" aria-label="Sample screen in Trust &amp; Calm" data-ar-label="واجهة تجريبية بلوحة ثقة وهدوء" data-en-label="Sample screen in Trust &amp; Calm">
@@ -691,7 +700,7 @@ footer.foot {
             <button type="button" class="demo-btn" data-ar="متابعة" data-en="Continue">Continue</button>
             <a class="demo-link" href="#pal-trust-calm" data-ar="التفاصيل" data-en="Details">Details</a>
           </div>
-          <p class="demo-orn"><span data-ar="زخرفة" data-en="Ornament">Ornament</span></p>
+          
         </div>
         <div class="table-wrap"><table class="index-table pal-table"><thead><tr><th scope="col"><span data-ar="الزوج" data-en="Pair">Pair</span></th><th scope="col"><span data-ar="فاتح" data-en="Light">Light</span></th><th scope="col"><span data-ar="داكن" data-en="Dark">Dark</span></th></tr></thead><tbody><tr><th scope="row"><code dir="ltr">ink / bg</code></th><td><bdi dir="ltr" class="num">14.84:1</bdi> <span class="grade grade-aaa" data-ar="AAA" data-en="AAA">AAA</span></td><td><bdi dir="ltr" class="num">14.12:1</bdi> <span class="grade grade-aaa" data-ar="AAA" data-en="AAA">AAA</span></td></tr><tr><th scope="row"><code dir="ltr">muted / surface</code></th><td><bdi dir="ltr" class="num">6.13:1</bdi> <span class="grade grade-aa" data-ar="AA" data-en="AA">AA</span></td><td><bdi dir="ltr" class="num">8.22:1</bdi> <span class="grade grade-aaa" data-ar="AAA" data-en="AAA">AAA</span></td></tr><tr><th scope="row"><code dir="ltr">accent-ink / accent</code></th><td><bdi dir="ltr" class="num">6.44:1</bdi> <span class="grade grade-aa" data-ar="AA" data-en="AA">AA</span></td><td><bdi dir="ltr" class="num">8.78:1</bdi> <span class="grade grade-aaa" data-ar="AAA" data-en="AAA">AAA</span></td></tr><tr><th scope="row"><code dir="ltr">accent-2 / bg</code></th><td><bdi dir="ltr" class="num">5.23:1</bdi> <span class="grade grade-aa" data-ar="AA" data-en="AA">AA</span></td><td><bdi dir="ltr" class="num">8.43:1</bdi> <span class="grade grade-aaa" data-ar="AAA" data-en="AAA">AAA</span></td></tr><tr><th scope="row"><code dir="ltr">ornament-ink / ornament</code></th><td><bdi dir="ltr" class="num">6.44:1</bdi> <span class="grade grade-aa" data-ar="AA" data-en="AA">AA</span></td><td><bdi dir="ltr" class="num">8.78:1</bdi> <span class="grade grade-aaa" data-ar="AAA" data-en="AAA">AAA</span></td></tr></tbody></table></div>
         </div>
@@ -755,7 +764,7 @@ footer.foot {
           <span class="badge"><span data-ar="عصر ومكان" data-en="Era &amp; place">Era &amp; place</span></span>
           <code dir="ltr" class="pal-id">prehistoric-caves</code>
         </header>
-        <p class="pal-rule" lang="en" dir="ltr">Red, black and white earths only; hand-drawn line icons; 2-4% stone grain.</p>
+        <p class="pal-rule" data-ar="تراب أحمر وأسود وأبيض فقط، أيقونات خطية مرسومة باليد، وحبيبات حجر بنسبة 2-4%." data-en="Red, black and white earths only; hand-drawn line icons; 2-4% stone grain.">Red, black and white earths only; hand-drawn line icons; 2-4% stone grain.</p>
         
         <div class="pal-split">
         <div class="pal-demo" role="group" aria-label="Sample screen in Prehistoric caves" data-ar-label="واجهة تجريبية بلوحة رسوم الكهوف" data-en-label="Sample screen in Prehistoric caves">
@@ -831,7 +840,7 @@ footer.foot {
           <span class="badge"><span data-ar="عصر ومكان" data-en="Era &amp; place">Era &amp; place</span></span>
           <code dir="ltr" class="pal-id">mesopotamia-levant</code>
         </header>
-        <p class="pal-rule" lang="en" dir="ltr">Horizontal bands like the Standard of Ur; spacing in 12s; Tyrian purple only for premium.</p>
+        <p class="pal-rule" data-ar="أشرطة أفقية مثل راية أور، مسافات من مضاعفات 12، والأرجواني الصوري للمميز فقط." data-en="Horizontal bands like the Standard of Ur; spacing in 12s; Tyrian purple only for premium.">Horizontal bands like the Standard of Ur; spacing in 12s; Tyrian purple only for premium.</p>
         
         <div class="pal-split">
         <div class="pal-demo" role="group" aria-label="Sample screen in Mesopotamia &amp; Levant" data-ar-label="واجهة تجريبية بلوحة بلاد الرافدين والشام" data-en-label="Sample screen in Mesopotamia &amp; Levant">
@@ -907,7 +916,7 @@ footer.foot {
           <span class="badge"><span data-ar="عصر ومكان" data-en="Era &amp; place">Era &amp; place</span></span>
           <code dir="ltr" class="pal-id">ancient-egypt</code>
         </header>
-        <p class="pal-rule" lang="en" dir="ltr">One meaning per colour; 18-unit grid; flat silhouette icons with a dark outline.</p>
+        <p class="pal-rule" data-ar="معنى واحد لكل لون، شبكة من 18 وحدة، وأيقونات صورة ظلية مسطحة بإطار غامق." data-en="One meaning per colour; 18-unit grid; flat silhouette icons with a dark outline.">One meaning per colour; 18-unit grid; flat silhouette icons with a dark outline.</p>
         
         <div class="pal-split">
         <div class="pal-demo" role="group" aria-label="Sample screen in Ancient Egypt" data-ar-label="واجهة تجريبية بلوحة مصر القديمة" data-en-label="Sample screen in Ancient Egypt">
@@ -983,7 +992,7 @@ footer.foot {
           <span class="badge"><span data-ar="عصر ومكان" data-en="Era &amp; place">Era &amp; place</span></span>
           <code dir="ltr" class="pal-id">greco-roman-byzantine</code>
         </header>
-        <p class="pal-rule" lang="en" dir="ltr">Simple ratios 1:2, 2:3, 3:4; inscriptional capitals for display only; one gold touch.</p>
+        <p class="pal-rule" data-ar="نسب بسيطة 1:2 و2:3 و3:4، والحروف الكبيرة المنقوشة للعناوين فقط، ولمسة ذهب واحدة." data-en="Simple ratios 1:2, 2:3, 3:4; inscriptional capitals for display only; one gold touch.">Simple ratios 1:2, 2:3, 3:4; inscriptional capitals for display only; one gold touch.</p>
         
         <div class="pal-split">
         <div class="pal-demo" role="group" aria-label="Sample screen in Greece, Rome &amp; Byzantium" data-ar-label="واجهة تجريبية بلوحة اليونان وروما وبيزنطة" data-en-label="Sample screen in Greece, Rome &amp; Byzantium">
@@ -1059,7 +1068,7 @@ footer.foot {
           <span class="badge"><span data-ar="عصر ومكان" data-en="Era &amp; place">Era &amp; place</span></span>
           <code dir="ltr" class="pal-id">safavid-persia</code>
         </header>
-        <p class="pal-rule" lang="en" dir="ltr">Four-part garden layout around a central medallion; turquoise only behind dark text.</p>
+        <p class="pal-rule" data-ar="تخطيط الحديقة الرباعية حول ميدالية في الوسط، والفيروزي خلف نص غامق فقط." data-en="Four-part garden layout around a central medallion; turquoise only behind dark text.">Four-part garden layout around a central medallion; turquoise only behind dark text.</p>
         
         <div class="pal-split">
         <div class="pal-demo" role="group" aria-label="Sample screen in Safavid Persia" data-ar-label="واجهة تجريبية بلوحة فارس الصفوية" data-en-label="Sample screen in Safavid Persia">
@@ -1135,8 +1144,8 @@ footer.foot {
           <span class="badge"><span data-ar="عصر ومكان" data-en="Era &amp; place">Era &amp; place</span></span>
           <code dir="ltr" class="pal-id">ottoman-iznik</code>
         </header>
-        <p class="pal-rule" lang="en" dir="ltr">Cobalt and turquoise on white frit, bole red in small touches, sage as the quiet second colour.</p>
-        <p class="pal-note"><strong data-ar="تكسر 60/30/10 عن قصد:" data-en="Breaks 60/30/10 on purpose:">Breaks 60/30/10 on purpose:</strong> <span lang="en" dir="ltr">Iznik tile fields cover far more than 10% in cobalt and turquoise; keep that density to hero, onboarding and ornament areas, not dense screens.</span></p>
+        <p class="pal-rule" data-ar="كوبالت وفيروزي على أرضية بيضاء، والأحمر الطيني بلمسات صغيرة، والأخضر الرمادي لونًا ثانيًا هادئًا." data-en="Cobalt and turquoise on white frit, bole red in small touches, sage as the quiet second colour.">Cobalt and turquoise on white frit, bole red in small touches, sage as the quiet second colour.</p>
+        <p class="pal-note"><strong data-ar="تكسر 60/30/10 عن قصد:" data-en="Breaks 60/30/10 on purpose:">Breaks 60/30/10 on purpose:</strong> <span data-ar="حقول بلاط إزنيق تغطي أكثر بكثير من 10% بالكوبالت والفيروزي؛ أبقِ هذه الكثافة للواجهة الأولى والتعريف والزخرفة، لا للشاشات المزدحمة." data-en="Iznik tile fields cover far more than 10% in cobalt and turquoise; keep that density to hero, onboarding and ornament areas, not dense screens.">Iznik tile fields cover far more than 10% in cobalt and turquoise; keep that density to hero, onboarding and ornament areas, not dense screens.</span></p>
         <div class="pal-split">
         <div class="pal-demo" role="group" aria-label="Sample screen in Ottoman Iznik" data-ar-label="واجهة تجريبية بلوحة إزنيق العثمانية" data-en-label="Sample screen in Ottoman Iznik">
           <p class="demo-status"><span class="demo-dot" aria-hidden="true"></span><span data-ar="متاح" data-en="Available">Available</span></p>
@@ -1211,8 +1220,8 @@ footer.foot {
           <span class="badge"><span data-ar="عصر ومكان" data-en="Era &amp; place">Era &amp; place</span></span>
           <code dir="ltr" class="pal-id">najd-asir</code>
         </header>
-        <p class="pal-rule" lang="en" dir="ltr">Triangle borders and two-tone stripes as dividers; yellow only behind black text.</p>
-        <p class="pal-note"><strong data-ar="تكسر 60/30/10 عن قصد:" data-en="Breaks 60/30/10 on purpose:">Breaks 60/30/10 on purpose:</strong> <span lang="en" dir="ltr">Asir painted interiors are dense, many-coloured bands; use them for borders and moments, not for whole screens.</span></p>
+        <p class="pal-rule" data-ar="حواف مثلثات وأشرطة بلونين كفواصل، والأصفر خلف نص أسود فقط." data-en="Triangle borders and two-tone stripes as dividers; yellow only behind black text.">Triangle borders and two-tone stripes as dividers; yellow only behind black text.</p>
+        <p class="pal-note"><strong data-ar="تكسر 60/30/10 عن قصد:" data-en="Breaks 60/30/10 on purpose:">Breaks 60/30/10 on purpose:</strong> <span data-ar="الجدران المرسومة في عسير أشرطة كثيفة متعددة الألوان؛ استخدمها للحواف واللحظات الخاصة، لا لشاشات كاملة." data-en="Asir painted interiors are dense, many-coloured bands; use them for borders and moments, not for whole screens.">Asir painted interiors are dense, many-coloured bands; use them for borders and moments, not for whole screens.</span></p>
         <div class="pal-split">
         <div class="pal-demo" role="group" aria-label="Sample screen in Najd &amp; Asir" data-ar-label="واجهة تجريبية بلوحة نجد وعسير" data-en-label="Sample screen in Najd &amp; Asir">
           <p class="demo-status"><span class="demo-dot" aria-hidden="true"></span><span data-ar="متاح" data-en="Available">Available</span></p>
@@ -1287,7 +1296,7 @@ footer.foot {
           <span class="badge"><span data-ar="عصر ومكان" data-en="Era &amp; place">Era &amp; place</span></span>
           <code dir="ltr" class="pal-id">india</code>
         </header>
-        <p class="pal-rule" lang="en" dir="ltr">Mandala directions for categories; Indian yellow on indigo; pink for decoration, never for text.</p>
+        <p class="pal-rule" data-ar="اتجاهات الماندالا للتصنيفات، والأصفر الهندي على النيلي، والوردي للزخرفة لا للنص." data-en="Mandala directions for categories; Indian yellow on indigo; pink for decoration, never for text.">Mandala directions for categories; Indian yellow on indigo; pink for decoration, never for text.</p>
         
         <div class="pal-split">
         <div class="pal-demo" role="group" aria-label="Sample screen in India" data-ar-label="واجهة تجريبية بلوحة الهند" data-en-label="Sample screen in India">
@@ -1363,7 +1372,7 @@ footer.foot {
           <span class="badge"><span data-ar="عصر ومكان" data-en="Era &amp; place">Era &amp; place</span></span>
           <code dir="ltr" class="pal-id">china</code>
         </header>
-        <p class="pal-rule" lang="en" dir="ltr">Five-step ink neutrals; in Chinese locales red means luck and &#x27;up&#x27;, so errors need icon and words.</p>
+        <p class="pal-rule" data-ar="رماديات الحبر بخمس درجات، وفي الأسواق الصينية الأحمر يعني الحظ والصعود، فالأخطاء تحتاج أيقونة وكلامًا." data-en="Five-step ink neutrals; in Chinese locales red means luck and &#x27;up&#x27;, so errors need icon and words.">Five-step ink neutrals; in Chinese locales red means luck and &#x27;up&#x27;, so errors need icon and words.</p>
         
         <div class="pal-split">
         <div class="pal-demo" role="group" aria-label="Sample screen in China" data-ar-label="واجهة تجريبية بلوحة الصين" data-en-label="Sample screen in China">
@@ -1439,7 +1448,7 @@ footer.foot {
           <span class="badge"><span data-ar="عصر ومكان" data-en="Era &amp; place">Era &amp; place</span></span>
           <code dir="ltr" class="pal-id">japan-korea</code>
         </header>
-        <p class="pal-rule" lang="en" dir="ltr">Generous empty space (ma); 1:2 tatami grid; layered edges in the kasane manner.</p>
+        <p class="pal-rule" data-ar="فراغ كريم (ما)، وشبكة الحصير 1:2، وحواف بطبقات على طريقة الكاساني." data-en="Generous empty space (ma); 1:2 tatami grid; layered edges in the kasane manner.">Generous empty space (ma); 1:2 tatami grid; layered edges in the kasane manner.</p>
         
         <div class="pal-split">
         <div class="pal-demo" role="group" aria-label="Sample screen in Japan &amp; Korea" data-ar-label="واجهة تجريبية بلوحة اليابان وكوريا" data-en-label="Sample screen in Japan &amp; Korea">
@@ -1515,8 +1524,8 @@ footer.foot {
           <span class="badge"><span data-ar="عصر ومكان" data-en="Era &amp; place">Era &amp; place</span></span>
           <code dir="ltr" class="pal-id">sub-saharan-africa</code>
         </header>
-        <p class="pal-rule" lang="en" dir="ltr">Kente-strip grid, repeated at several scales; symbols only with their documented meanings.</p>
-        <p class="pal-note"><strong data-ar="تكسر 60/30/10 عن قصد:" data-en="Breaks 60/30/10 on purpose:">Breaks 60/30/10 on purpose:</strong> <span lang="en" dir="ltr">Kente cloth runs saturated strips edge to edge; use the strip rhythm in narrow bands and keep reading areas calm.</span></p>
+        <p class="pal-rule" data-ar="شبكة أشرطة الكِنتي مكررة بعدة أحجام، والرموز بمعانيها الموثقة فقط." data-en="Kente-strip grid, repeated at several scales; symbols only with their documented meanings.">Kente-strip grid, repeated at several scales; symbols only with their documented meanings.</p>
+        <p class="pal-note"><strong data-ar="تكسر 60/30/10 عن قصد:" data-en="Breaks 60/30/10 on purpose:">Breaks 60/30/10 on purpose:</strong> <span data-ar="قماش الكِنتي يمد أشرطة مشبعة من الحافة للحافة؛ استخدم إيقاع الأشرطة في أحزمة ضيقة وأبقِ مناطق القراءة هادئة." data-en="Kente cloth runs saturated strips edge to edge; use the strip rhythm in narrow bands and keep reading areas calm.">Kente cloth runs saturated strips edge to edge; use the strip rhythm in narrow bands and keep reading areas calm.</span></p>
         <div class="pal-split">
         <div class="pal-demo" role="group" aria-label="Sample screen in Sub-Saharan Africa" data-ar-label="واجهة تجريبية بلوحة أفريقيا جنوب الصحراء" data-en-label="Sample screen in Sub-Saharan Africa">
           <p class="demo-status"><span class="demo-dot" aria-hidden="true"></span><span data-ar="متاح" data-en="Available">Available</span></p>
@@ -1591,7 +1600,7 @@ footer.foot {
           <span class="badge"><span data-ar="عصر ومكان" data-en="Era &amp; place">Era &amp; place</span></span>
           <code dir="ltr" class="pal-id">mesoamerica-andes</code>
         </header>
-        <p class="pal-rule" lang="en" dir="ltr">Square tocapu icon grid; centre plus four quadrants for dashboards; Maya blue as a fill behind dark text.</p>
+        <p class="pal-rule" data-ar="شبكة أيقونات مربعة على طريقة التوكابو، ومركز وأربعة أرباع للوحات المعلومات، وأزرق المايا تعبئة خلف نص غامق." data-en="Square tocapu icon grid; centre plus four quadrants for dashboards; Maya blue as a fill behind dark text.">Square tocapu icon grid; centre plus four quadrants for dashboards; Maya blue as a fill behind dark text.</p>
         
         <div class="pal-split">
         <div class="pal-demo" role="group" aria-label="Sample screen in Mesoamerica &amp; Andes" data-ar-label="واجهة تجريبية بلوحة أمريكا الوسطى والأنديز" data-en-label="Sample screen in Mesoamerica &amp; Andes">
@@ -1667,7 +1676,7 @@ footer.foot {
           <span class="badge"><span data-ar="عصر ومكان" data-en="Era &amp; place">Era &amp; place</span></span>
           <code dir="ltr" class="pal-id">europe-medieval-baroque</code>
         </header>
-        <p class="pal-rule" lang="en" dir="ltr">One primary action per screen, like one vanishing point; spotlight focus; gold as decoration.</p>
+        <p class="pal-rule" data-ar="إجراء أساسي واحد في الشاشة مثل نقطة تلاشٍ واحدة، وتركيز كالبقعة الضوئية، والذهب للزخرفة." data-en="One primary action per screen, like one vanishing point; spotlight focus; gold as decoration.">One primary action per screen, like one vanishing point; spotlight focus; gold as decoration.</p>
         
         <div class="pal-split">
         <div class="pal-demo" role="group" aria-label="Sample screen in Medieval to Baroque Europe" data-ar-label="واجهة تجريبية بلوحة أوروبا الوسيطة والباروك" data-en-label="Sample screen in Medieval to Baroque Europe">
@@ -1743,8 +1752,8 @@ footer.foot {
           <span class="badge"><span data-ar="عصر ومكان" data-en="Era &amp; place">Era &amp; place</span></span>
           <code dir="ltr" class="pal-id">bauhaus-modern</code>
         </header>
-        <p class="pal-rule" lang="en" dir="ltr">12-column grid; primary blocks with black rules; judge each colour in its setting (Albers).</p>
-        <p class="pal-note"><strong data-ar="تكسر 60/30/10 عن قصد:" data-en="Breaks 60/30/10 on purpose:">Breaks 60/30/10 on purpose:</strong> <span lang="en" dir="ltr">Bauhaus and De Stijl compositions give red, blue and yellow whole blocks; use that for posters, covers and brand moments.</span></p>
+        <p class="pal-rule" data-ar="شبكة من 12 عمودًا، وكتل الألوان الأساسية بخطوط سوداء، وكل لون يُحكم عليه في مكانه (ألبرز)." data-en="12-column grid; primary blocks with black rules; judge each colour in its setting (Albers).">12-column grid; primary blocks with black rules; judge each colour in its setting (Albers).</p>
+        <p class="pal-note"><strong data-ar="تكسر 60/30/10 عن قصد:" data-en="Breaks 60/30/10 on purpose:">Breaks 60/30/10 on purpose:</strong> <span data-ar="تكوينات الباوهاوس ودي ستيل تعطي الأحمر والأزرق والأصفر كتلًا كاملة؛ استخدم ذلك للملصقات والأغلفة ولحظات الهوية." data-en="Bauhaus and De Stijl compositions give red, blue and yellow whole blocks; use that for posters, covers and brand moments.">Bauhaus and De Stijl compositions give red, blue and yellow whole blocks; use that for posters, covers and brand moments.</span></p>
         <div class="pal-split">
         <div class="pal-demo" role="group" aria-label="Sample screen in Modern &amp; Bauhaus" data-ar-label="واجهة تجريبية بلوحة الحداثة والباوهاوس" data-en-label="Sample screen in Modern &amp; Bauhaus">
           <p class="demo-status"><span class="demo-dot" aria-hidden="true"></span><span data-ar="متاح" data-en="Available">Available</span></p>
@@ -1819,7 +1828,7 @@ footer.foot {
           <span class="badge"><span data-ar="عصر ومكان" data-en="Era &amp; place">Era &amp; place</span></span>
           <code dir="ltr" class="pal-id">contemporary-digital</code>
         </header>
-        <p class="pal-rule" lang="en" dir="ltr">OKLCH tokens, a seed colour with a fixed fallback; colour only the primary on glass.</p>
+        <p class="pal-rule" data-ar="رموز OKLCH ولون بذرة مع بديل ثابت، ولوّن الزر الأساسي فقط فوق الزجاج." data-en="OKLCH tokens, a seed colour with a fixed fallback; colour only the primary on glass.">OKLCH tokens, a seed colour with a fixed fallback; colour only the primary on glass.</p>
         
         <div class="pal-split">
         <div class="pal-demo" role="group" aria-label="Sample screen in Contemporary &amp; digital" data-ar-label="واجهة تجريبية بلوحة المعاصر والرقمي" data-en-label="Sample screen in Contemporary &amp; digital">
@@ -1895,7 +1904,7 @@ footer.foot {
           <span class="badge"><span data-ar="عصر ومكان" data-en="Era &amp; place">Era &amp; place</span></span>
           <code dir="ltr" class="pal-id">damascus-umayyad</code>
         </header>
-        <p class="pal-rule" lang="en" dir="ltr">Ablaq black-and-white stripes as dividers; mosaic green for action, deep blue second, gold tesserae only behind dark text.</p>
+        <p class="pal-rule" data-ar="أشرطة الأبلق بالأبيض والأسود كفواصل، والأخضر الفسيفسائي للإجراء، والأزرق العميق لونًا ثانيًا، والذهب خلف نص غامق فقط." data-en="Ablaq black-and-white stripes as dividers; mosaic green for action, deep blue second, gold tesserae only behind dark text.">Ablaq black-and-white stripes as dividers; mosaic green for action, deep blue second, gold tesserae only behind dark text.</p>
         
         <div class="pal-split">
         <div class="pal-demo" role="group" aria-label="Sample screen in Umayyad Damascus" data-ar-label="واجهة تجريبية بلوحة دمشق الأموية" data-en-label="Sample screen in Umayyad Damascus">
@@ -1971,7 +1980,7 @@ footer.foot {
           <span class="badge"><span data-ar="عصر ومكان" data-en="Era &amp; place">Era &amp; place</span></span>
           <code dir="ltr" class="pal-id">andalusia-alhambra</code>
         </header>
-        <p class="pal-rule" lang="en" dir="ltr">Carved-stucco ivory grounds, cedar-brown text, tile cobalt for action; garden green and ochre in dado-like borders.</p>
+        <p class="pal-rule" data-ar="أرضيات بلون الجص المنقوش، ونص بلون خشب الأرز، وكوبالت البلاط للإجراء، وأخضر الحديقة والمغرة في أشرطة سفلية." data-en="Carved-stucco ivory grounds, cedar-brown text, tile cobalt for action; garden green and ochre in dado-like borders.">Carved-stucco ivory grounds, cedar-brown text, tile cobalt for action; garden green and ochre in dado-like borders.</p>
         
         <div class="pal-split">
         <div class="pal-demo" role="group" aria-label="Sample screen in Al-Andalus: Alhambra" data-ar-label="واجهة تجريبية بلوحة الأندلس: قصر الحمراء" data-en-label="Sample screen in Al-Andalus: Alhambra">
@@ -2047,7 +2056,7 @@ footer.foot {
           <span class="badge"><span data-ar="عصر ومكان" data-en="Era &amp; place">Era &amp; place</span></span>
           <code dir="ltr" class="pal-id">mamluk-cairo</code>
         </header>
-        <p class="pal-rule" lang="en" dir="ltr">Ablaq stone bands, enamelled-glass blue for action, red for one emphasis, gilt as thin ornament lines.</p>
+        <p class="pal-rule" data-ar="أشرطة حجر الأبلق، وأزرق الزجاج المموّه للإجراء، والأحمر لتأكيد واحد، والتذهيب خطوطًا زخرفية رفيعة." data-en="Ablaq stone bands, enamelled-glass blue for action, red for one emphasis, gilt as thin ornament lines.">Ablaq stone bands, enamelled-glass blue for action, red for one emphasis, gilt as thin ornament lines.</p>
         
         <div class="pal-split">
         <div class="pal-demo" role="group" aria-label="Sample screen in Mamluk Cairo" data-ar-label="واجهة تجريبية بلوحة القاهرة المملوكية" data-en-label="Sample screen in Mamluk Cairo">
@@ -2123,7 +2132,7 @@ footer.foot {
           <span class="badge"><span data-ar="عصر ومكان" data-en="Era &amp; place">Era &amp; place</span></span>
           <code dir="ltr" class="pal-id">ottoman-istanbul</code>
         </header>
-        <p class="pal-rule" lang="en" dir="ltr">Marble-white grounds, kaftan crimson for the one action, Bosphorus blue for links, gold for seals and rules; give errors an icon and words.</p>
+        <p class="pal-rule" data-ar="أرضيات بيضاء كالرخام، وقرمزي القفطان للإجراء الوحيد، وأزرق البوسفور للروابط، والذهب للأختام والخطوط، والأخطاء بأيقونة وكلام." data-en="Marble-white grounds, kaftan crimson for the one action, Bosphorus blue for links, gold for seals and rules; give errors an icon and words.">Marble-white grounds, kaftan crimson for the one action, Bosphorus blue for links, gold for seals and rules; give errors an icon and words.</p>
         
         <div class="pal-split">
         <div class="pal-demo" role="group" aria-label="Sample screen in Ottoman Istanbul (court)" data-ar-label="واجهة تجريبية بلوحة إسطنبول العثمانية (البلاط)" data-en-label="Sample screen in Ottoman Istanbul (court)">
@@ -2199,8 +2208,8 @@ footer.foot {
           <span class="badge"><span data-ar="عصر ومكان" data-en="Era &amp; place">Era &amp; place</span></span>
           <code dir="ltr" class="pal-id">maghreb-zellige</code>
         </header>
-        <p class="pal-rule" lang="en" dir="ltr">White plaster grounds, glazed green for action, cobalt second; honey and terracotta tiles in star-pattern bands.</p>
-        <p class="pal-note"><strong data-ar="تكسر 60/30/10 عن قصد:" data-en="Breaks 60/30/10 on purpose:">Breaks 60/30/10 on purpose:</strong> <span lang="en" dir="ltr">Zellige covers whole walls in tightly set glazed colours; keep that density to borders, hero bands and pattern panels, not reading areas.</span></p>
+        <p class="pal-rule" data-ar="أرضيات جص أبيض، والأخضر المزجج للإجراء، والكوبالت لونًا ثانيًا، والعسلي والطيني في أشرطة النجوم." data-en="White plaster grounds, glazed green for action, cobalt second; honey and terracotta tiles in star-pattern bands.">White plaster grounds, glazed green for action, cobalt second; honey and terracotta tiles in star-pattern bands.</p>
+        <p class="pal-note"><strong data-ar="تكسر 60/30/10 عن قصد:" data-en="Breaks 60/30/10 on purpose:">Breaks 60/30/10 on purpose:</strong> <span data-ar="الزليج يغطي جدرانًا كاملة بألوان مزججة متراصة؛ أبقِ هذه الكثافة للحواف وأشرطة الواجهة ولوحات النقش، لا لمناطق القراءة." data-en="Zellige covers whole walls in tightly set glazed colours; keep that density to borders, hero bands and pattern panels, not reading areas.">Zellige covers whole walls in tightly set glazed colours; keep that density to borders, hero bands and pattern panels, not reading areas.</span></p>
         <div class="pal-split">
         <div class="pal-demo" role="group" aria-label="Sample screen in Maghreb zellige" data-ar-label="واجهة تجريبية بلوحة الزليج المغربي" data-en-label="Sample screen in Maghreb zellige">
           <p class="demo-status"><span class="demo-dot" aria-hidden="true"></span><span data-ar="متاح" data-en="Available">Available</span></p>
@@ -2275,8 +2284,8 @@ footer.foot {
           <span class="badge"><span data-ar="عصر ومكان" data-en="Era &amp; place">Era &amp; place</span></span>
           <code dir="ltr" class="pal-id">sanaa-yemen</code>
         </header>
-        <p class="pal-rule" lang="en" dir="ltr">Gypsum-white trim on burnt brick; brick red for action, qamariya glass colours only inside small arched panels.</p>
-        <p class="pal-note"><strong data-ar="تكسر 60/30/10 عن قصد:" data-en="Breaks 60/30/10 on purpose:">Breaks 60/30/10 on purpose:</strong> <span lang="en" dir="ltr">Qamariya windows set many saturated glass colours side by side; use them in small arched panels or illustration, with brick and gypsum calm around them.</span></p>
+        <p class="pal-rule" data-ar="حواف جص بيضاء على الطوب المحروق، والأحمر الطوبي للإجراء، وألوان زجاج القمريات داخل لوحات مقوسة صغيرة فقط." data-en="Gypsum-white trim on burnt brick; brick red for action, qamariya glass colours only inside small arched panels.">Gypsum-white trim on burnt brick; brick red for action, qamariya glass colours only inside small arched panels.</p>
+        <p class="pal-note"><strong data-ar="تكسر 60/30/10 عن قصد:" data-en="Breaks 60/30/10 on purpose:">Breaks 60/30/10 on purpose:</strong> <span data-ar="نوافذ القمريات تضع ألوان زجاج مشبعة كثيرة متجاورة؛ استخدمها في لوحات مقوسة صغيرة أو في الرسوم، مع هدوء الطوب والجص حولها." data-en="Qamariya windows set many saturated glass colours side by side; use them in small arched panels or illustration, with brick and gypsum calm around them.">Qamariya windows set many saturated glass colours side by side; use them in small arched panels or illustration, with brick and gypsum calm around them.</span></p>
         <div class="pal-split">
         <div class="pal-demo" role="group" aria-label="Sample screen in Sana&#x27;a tower houses" data-ar-label="واجهة تجريبية بلوحة بيوت صنعاء البرجية" data-en-label="Sample screen in Sana&#x27;a tower houses">
           <p class="demo-status"><span class="demo-dot" aria-hidden="true"></span><span data-ar="متاح" data-en="Available">Available</span></p>
@@ -2351,7 +2360,7 @@ footer.foot {
           <span class="badge"><span data-ar="عصر ومكان" data-en="Era &amp; place">Era &amp; place</span></span>
           <code dir="ltr" class="pal-id">gulf-modern</code>
         </header>
-        <p class="pal-rule" lang="en" dir="ltr">Sand and pearl grounds, deep sea teal for action, date-palm green second, gold in hairlines only.</p>
+        <p class="pal-rule" data-ar="أرضيات رملية ولؤلؤية، والأخضر المزرق البحري العميق للإجراء، وأخضر النخيل لونًا ثانيًا، والذهب خطوطًا رفيعة فقط." data-en="Sand and pearl grounds, deep sea teal for action, date-palm green second, gold in hairlines only.">Sand and pearl grounds, deep sea teal for action, date-palm green second, gold in hairlines only.</p>
         
         <div class="pal-split">
         <div class="pal-demo" role="group" aria-label="Sample screen in Modern Gulf" data-ar-label="واجهة تجريبية بلوحة الخليج المعاصر" data-en-label="Sample screen in Modern Gulf">
@@ -2427,7 +2436,7 @@ footer.foot {
           <span class="badge"><span data-ar="طبيعة" data-en="Nature">Nature</span></span>
           <code dir="ltr" class="pal-id">desert</code>
         </header>
-        <p class="pal-rule" lang="en" dir="ltr">Dune-sand grounds, burnt ochre for action, sky blue for links, sun gold only as a fill.</p>
+        <p class="pal-rule" data-ar="أرضيات رمل الكثبان، والمغرة المحروقة للإجراء، والأزرق السماوي للروابط، وذهب الشمس تعبئةً فقط." data-en="Dune-sand grounds, burnt ochre for action, sky blue for links, sun gold only as a fill.">Dune-sand grounds, burnt ochre for action, sky blue for links, sun gold only as a fill.</p>
         
         <div class="pal-split">
         <div class="pal-demo" role="group" aria-label="Sample screen in Desert" data-ar-label="واجهة تجريبية بلوحة الصحراء" data-en-label="Sample screen in Desert">
@@ -2503,7 +2512,7 @@ footer.foot {
           <span class="badge"><span data-ar="طبيعة" data-en="Nature">Nature</span></span>
           <code dir="ltr" class="pal-id">mediterranean</code>
         </header>
-        <p class="pal-rule" lang="en" dir="ltr">Whitewash grounds, sea blue for action, terracotta for one emphasis, olive as a quiet fill.</p>
+        <p class="pal-rule" data-ar="أرضيات مطلية بالجير، وأزرق البحر للإجراء، والطيني لتأكيد واحد، والزيتوني تعبئةً هادئة." data-en="Whitewash grounds, sea blue for action, terracotta for one emphasis, olive as a quiet fill.">Whitewash grounds, sea blue for action, terracotta for one emphasis, olive as a quiet fill.</p>
         
         <div class="pal-split">
         <div class="pal-demo" role="group" aria-label="Sample screen in Mediterranean" data-ar-label="واجهة تجريبية بلوحة المتوسط" data-en-label="Sample screen in Mediterranean">
@@ -2579,7 +2588,7 @@ footer.foot {
           <span class="badge"><span data-ar="طبيعة" data-en="Nature">Nature</span></span>
           <code dir="ltr" class="pal-id">rainforest</code>
         </header>
-        <p class="pal-rule" lang="en" dir="ltr">Layered deep greens for grounds and action; saturated flower and bird colours only in small accents.</p>
+        <p class="pal-rule" data-ar="طبقات خضراء عميقة للأرضيات والإجراء، وألوان الزهور والطيور المشبعة في لمسات صغيرة فقط." data-en="Layered deep greens for grounds and action; saturated flower and bird colours only in small accents.">Layered deep greens for grounds and action; saturated flower and bird colours only in small accents.</p>
         
         <div class="pal-split">
         <div class="pal-demo" role="group" aria-label="Sample screen in Rainforest" data-ar-label="واجهة تجريبية بلوحة الغابة المطيرة" data-en-label="Sample screen in Rainforest">
@@ -2655,7 +2664,7 @@ footer.foot {
           <span class="badge"><span data-ar="طبيعة" data-en="Nature">Nature</span></span>
           <code dir="ltr" class="pal-id">savanna</code>
         </header>
-        <p class="pal-rule" lang="en" dir="ltr">Straw-gold grounds, acacia green for action, umber for text accents; long horizontal bands like the horizon.</p>
+        <p class="pal-rule" data-ar="أرضيات بلون القش الذهبي، وأخضر الأكاسيا للإجراء، والأمبر للنصوص المميزة، وأشرطة أفقية طويلة كالأفق." data-en="Straw-gold grounds, acacia green for action, umber for text accents; long horizontal bands like the horizon.">Straw-gold grounds, acacia green for action, umber for text accents; long horizontal bands like the horizon.</p>
         
         <div class="pal-split">
         <div class="pal-demo" role="group" aria-label="Sample screen in Savanna" data-ar-label="واجهة تجريبية بلوحة السافانا" data-en-label="Sample screen in Savanna">
@@ -2731,7 +2740,7 @@ footer.foot {
           <span class="badge"><span data-ar="طبيعة" data-en="Nature">Nature</span></span>
           <code dir="ltr" class="pal-id">arctic</code>
         </header>
-        <p class="pal-rule" lang="en" dir="ltr">Blue-white and grey grounds at low chroma; one glacier blue for action; ice blue only as a fill.</p>
+        <p class="pal-rule" data-ar="أرضيات بيضاء مزرقة ورمادية قليلة التشبع، وأزرق جليدي واحد للإجراء، وأزرق الثلج تعبئةً فقط." data-en="Blue-white and grey grounds at low chroma; one glacier blue for action; ice blue only as a fill.">Blue-white and grey grounds at low chroma; one glacier blue for action; ice blue only as a fill.</p>
         
         <div class="pal-split">
         <div class="pal-demo" role="group" aria-label="Sample screen in Arctic" data-ar-label="واجهة تجريبية بلوحة القطب الشمالي" data-en-label="Sample screen in Arctic">
@@ -2807,7 +2816,7 @@ footer.foot {
           <span class="badge"><span data-ar="طبيعة" data-en="Nature">Nature</span></span>
           <code dir="ltr" class="pal-id">reef</code>
         </header>
-        <p class="pal-rule" lang="en" dir="ltr">Clear-water teal for grounds and action, coral for one emphasis; bright fish colours stay in illustration.</p>
+        <p class="pal-rule" data-ar="أخضر مزرق كالماء الصافي للأرضيات والإجراء، والمرجاني لتأكيد واحد، وألوان الأسماك الزاهية للرسوم فقط." data-en="Clear-water teal for grounds and action, coral for one emphasis; bright fish colours stay in illustration.">Clear-water teal for grounds and action, coral for one emphasis; bright fish colours stay in illustration.</p>
         
         <div class="pal-split">
         <div class="pal-demo" role="group" aria-label="Sample screen in Coral reef" data-ar-label="واجهة تجريبية بلوحة الشعاب المرجانية" data-en-label="Sample screen in Coral reef">
@@ -2883,7 +2892,7 @@ footer.foot {
           <span class="badge"><span data-ar="طبيعة" data-en="Nature">Nature</span></span>
           <code dir="ltr" class="pal-id">alpine</code>
         </header>
-        <p class="pal-rule" lang="en" dir="ltr">Snow and granite neutrals, pine green for action, lake blue for links; large calm fields.</p>
+        <p class="pal-rule" data-ar="رماديات الثلج والغرانيت، وأخضر الصنوبر للإجراء، وأزرق البحيرة للروابط، ومساحات هادئة كبيرة." data-en="Snow and granite neutrals, pine green for action, lake blue for links; large calm fields.">Snow and granite neutrals, pine green for action, lake blue for links; large calm fields.</p>
         
         <div class="pal-split">
         <div class="pal-demo" role="group" aria-label="Sample screen in Alpine" data-ar-label="واجهة تجريبية بلوحة جبال الألب" data-en-label="Sample screen in Alpine">
@@ -2959,7 +2968,7 @@ footer.foot {
           <span class="badge"><span data-ar="طبيعة" data-en="Nature">Nature</span></span>
           <code dir="ltr" class="pal-id">volcanic</code>
         </header>
-        <p class="pal-rule" lang="en" dir="ltr">Ash and basalt neutrals, oxide red for the one action, sulphur yellow only as a fill behind dark text.</p>
+        <p class="pal-rule" data-ar="رماديات الرماد والبازلت، والأحمر الأكسيدي للإجراء الوحيد، والأصفر الكبريتي تعبئةً خلف نص غامق فقط." data-en="Ash and basalt neutrals, oxide red for the one action, sulphur yellow only as a fill behind dark text.">Ash and basalt neutrals, oxide red for the one action, sulphur yellow only as a fill behind dark text.</p>
         
         <div class="pal-split">
         <div class="pal-demo" role="group" aria-label="Sample screen in Volcanic" data-ar-label="واجهة تجريبية بلوحة البركاني" data-en-label="Sample screen in Volcanic">
@@ -3035,7 +3044,7 @@ footer.foot {
           <span class="badge"><span data-ar="فصل" data-en="Season">Season</span></span>
           <code dir="ltr" class="pal-id">spring</code>
         </header>
-        <p class="pal-rule" lang="en" dir="ltr">Pale green grounds, young-leaf green for action, blossom pink for one emphasis and soft fills.</p>
+        <p class="pal-rule" data-ar="أرضيات خضراء فاتحة، وأخضر الورق الطري للإجراء، وزهري الأزهار لتأكيد واحد وللتعبئة الناعمة." data-en="Pale green grounds, young-leaf green for action, blossom pink for one emphasis and soft fills.">Pale green grounds, young-leaf green for action, blossom pink for one emphasis and soft fills.</p>
         
         <div class="pal-split">
         <div class="pal-demo" role="group" aria-label="Sample screen in Spring" data-ar-label="واجهة تجريبية بلوحة الربيع" data-en-label="Sample screen in Spring">
@@ -3111,7 +3120,7 @@ footer.foot {
           <span class="badge"><span data-ar="فصل" data-en="Season">Season</span></span>
           <code dir="ltr" class="pal-id">summer</code>
         </header>
-        <p class="pal-rule" lang="en" dir="ltr">Warm bright grounds, saturated sea blue for action, a hot red for one emphasis, sun yellow as a fill.</p>
+        <p class="pal-rule" data-ar="أرضيات دافئة ساطعة، وأزرق البحر المشبع للإجراء، والأحمر الحار لتأكيد واحد، وأصفر الشمس تعبئةً." data-en="Warm bright grounds, saturated sea blue for action, a hot red for one emphasis, sun yellow as a fill.">Warm bright grounds, saturated sea blue for action, a hot red for one emphasis, sun yellow as a fill.</p>
         
         <div class="pal-split">
         <div class="pal-demo" role="group" aria-label="Sample screen in Summer" data-ar-label="واجهة تجريبية بلوحة الصيف" data-en-label="Sample screen in Summer">
@@ -3187,7 +3196,7 @@ footer.foot {
           <span class="badge"><span data-ar="فصل" data-en="Season">Season</span></span>
           <code dir="ltr" class="pal-id">autumn</code>
         </header>
-        <p class="pal-rule" lang="en" dir="ltr">Warm parchment grounds, maple red for action, ochre for links, leaf gold only as a fill.</p>
+        <p class="pal-rule" data-ar="أرضيات دافئة كالرق، وأحمر القيقب للإجراء، والمغرة للروابط، وذهب الأوراق تعبئةً فقط." data-en="Warm parchment grounds, maple red for action, ochre for links, leaf gold only as a fill.">Warm parchment grounds, maple red for action, ochre for links, leaf gold only as a fill.</p>
         
         <div class="pal-split">
         <div class="pal-demo" role="group" aria-label="Sample screen in Autumn" data-ar-label="واجهة تجريبية بلوحة الخريف" data-en-label="Sample screen in Autumn">
@@ -3263,7 +3272,7 @@ footer.foot {
           <span class="badge"><span data-ar="فصل" data-en="Season">Season</span></span>
           <code dir="ltr" class="pal-id">winter</code>
         </header>
-        <p class="pal-rule" lang="en" dir="ltr">Cool grey grounds, deep winter blue for action, evergreen as the second colour, frost blue only as a fill.</p>
+        <p class="pal-rule" data-ar="أرضيات رمادية باردة، والأزرق الشتوي العميق للإجراء، والأخضر الدائم لونًا ثانيًا، وأزرق الصقيع تعبئةً فقط." data-en="Cool grey grounds, deep winter blue for action, evergreen as the second colour, frost blue only as a fill.">Cool grey grounds, deep winter blue for action, evergreen as the second colour, frost blue only as a fill.</p>
         
         <div class="pal-split">
         <div class="pal-demo" role="group" aria-label="Sample screen in Winter" data-ar-label="واجهة تجريبية بلوحة الشتاء" data-en-label="Sample screen in Winter">

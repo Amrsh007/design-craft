@@ -42,6 +42,8 @@ def live_counts() -> dict[str, int]:
             else:
                 live_n += 1
     icon_n = json.loads(_ICONS_MANIFEST.read_text(encoding="utf-8")).get("count", 277) if _ICONS_MANIFEST.exists() else 277
+    pal_path = _SITES_DIR.parent / "heritage-palettes.json"
+    pal_n = len(json.loads(pal_path.read_text(encoding="utf-8"))["palettes"]) if pal_path.exists() else 36
     return {
         "sites": len(sites) or 118,
         "sectors": len({s["sector"] for s in sites}) or 14,
@@ -51,6 +53,7 @@ def live_counts() -> dict[str, int]:
         "page_only": sum(1 for s in sites if s.get("analysis", {}).get("depth") == "page-structure"),
         "registry": sum(1 for s in sites if s.get("analysis", {}).get("depth") == "registry"),
         "icons": icon_n,
+        "palettes": pal_n,
     }
 
 
@@ -483,6 +486,8 @@ input.field, textarea.field { display: block; }
 .index-table th, .index-table td { text-align: start; padding: 11px 14px; border-block-end: 1px solid var(--line); vertical-align: top; }
 .index-table tbody tr:last-child td { border-block-end: 0; }
 .index-table thead th { background: var(--surface-2); font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+/* The mono face has no Arabic: Arabic headers fall back glyph by glyph and look spaced out. */
+:lang(ar) .index-table thead th { font-family: var(--font-ui); font-size: 12.5px; }
 select.mode-select { min-inline-size: 176px; flex: 0 0 auto; inline-size: auto; cursor: pointer; padding-inline: 12px; }
 
 .badge {
@@ -981,6 +986,7 @@ def render_global_nav(active_slug: str, root_prefix: str = "", default_lang: str
         ("systems", f"{root_prefix}systems.html", "أنظمة التصميم (35)", "Style Systems (35)"),
         ("arabic", "index.html" if active_slug == "arabic" and root_prefix == "../" else f"{root_prefix}arabic/index.html", "نماذج عربية (4)", "Arabic-First (4)"),
         ("library", "index.html" if active_slug == "library" and root_prefix == "../" else f"{root_prefix}library/index.html", "مكتبة الأنماط (11)", "Pattern Library (11)"),
+        ("palettes", f"{root_prefix}palettes.html", f"باليتات التراث ({counts['palettes']})", f"Heritage Palettes ({counts['palettes']})"),
         ("intelligence", "index.html" if active_slug == "intelligence" and root_prefix == "../" else f"{root_prefix}intelligence/index.html", f"ذكاء التصميم ({counts['sites']})", f"Design Intelligence ({counts['sites']})"),
         ("generator", f"{root_prefix}generator.html", "المولّد والتصدير", "Generator"),
     ]
