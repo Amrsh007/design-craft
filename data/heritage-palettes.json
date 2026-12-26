@@ -27,7 +27,7 @@
       "kind": "psychology",
       "study": "s03",
       "light": {
-        "bg": "#FAFAF7",
+        "bg": "#F5F7FA",
         "ink": "#1F2430",
         "muted": "#5B6170",
         "primary": "#1F5FA8",
@@ -106,7 +106,7 @@
       "kind": "era",
       "study": "s07",
       "light": {
-        "bg": "#F2EEE6",
+        "bg": "#F3F3F1",
         "surface": "#FBF8F2",
         "ink": "#1A1714",
         "primary": "#9E2B25",
@@ -148,7 +148,7 @@
       "kind": "era",
       "study": "s09",
       "light": {
-        "bg": "#F7F5EF",
+        "bg": "#F7F9FA",
         "surface": "#ECE8DC",
         "ink": "#1A2230",
         "primary": "#1F3C88",
@@ -328,7 +328,7 @@
       "kind": "era",
       "study": "s16",
       "light": {
-        "bg": "#F5F3EE",
+        "bg": "#F6F6F4",
         "ink": "#111111",
         "primary": "#1F4E9C",
         "accent-2": "#B8231A",
@@ -351,7 +351,7 @@
       "kind": "era",
       "study": "s17",
       "light": {
-        "bg": "#F0EEE9",
+        "bg": "#F4F5F7",
         "ink": "#1C1B1F",
         "primary": "#002FA7",
         "accent-2": "#B3261E",
@@ -371,7 +371,7 @@
       "kind": "era",
       "study": null,
       "light": {
-        "bg": "#F4EFE4",
+        "bg": "#F2F1EE",
         "surface": "#E8E0D0",
         "ink": "#1E1C1A",
         "muted": "#4E4A44",
@@ -428,7 +428,7 @@
       "kind": "era",
       "study": null,
       "light": {
-        "bg": "#F7F5F0",
+        "bg": "#F6F7F7",
         "surface": "#ECE8DF",
         "ink": "#1E1D22",
         "muted": "#55535C",
@@ -447,7 +447,7 @@
       "kind": "era",
       "study": null,
       "light": {
-        "bg": "#F8F6F0",
+        "bg": "#FAFAF8",
         "surface": "#EEE9DD",
         "ink": "#1C2321",
         "muted": "#4C5552",
@@ -534,7 +534,7 @@
       "kind": "nature",
       "study": null,
       "light": {
-        "bg": "#FAF8F3",
+        "bg": "#FAFCFC",
         "surface": "#F0ECE3",
         "ink": "#1A212C",
         "muted": "#4F5865",
@@ -648,7 +648,7 @@
       "kind": "nature",
       "study": null,
       "light": {
-        "bg": "#F2F0EE",
+        "bg": "#EFEFEE",
         "surface": "#E7E3DF",
         "ink": "#1B1A1C",
         "muted": "#4E4A4A",
