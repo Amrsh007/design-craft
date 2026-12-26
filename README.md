@@ -142,6 +142,9 @@ python3 scripts/export_tokens.py --style ember-paper --format flutter --out lib/
 python3 scripts/export_tokens.py --style ember-paper --format qss --out app.qss
 # ...or keep a style's type, radii and motion but use your own brand colour, one file per mode
 python3 scripts/export_tokens.py --style ember-paper --brand "#1F7A6D" --mode dark --format flutter --out lib/theme_dark.dart
+# ...Compose into your app's package; CI builds every Compose export in a real Android app
+python3 scripts/export_tokens.py --style ember-paper --format compose --package com.example.app.ui.theme --out app/src/main/java/com/example/app/ui/theme/Theme.kt
+python3 scripts/compose_check.py && gradle -p tests/android-compose assembleDebug   # JDK 17 + Android SDK 35
 
 # 8) Search the 35 styles in Arabic or English, or draw three at random
 python3 scripts/query_styles.py "متجر هادئ"
@@ -365,7 +368,7 @@ design-craft/
 - **مصدر الباليت من الطبيعة والحقب والمناطق (`references/17-palette-sources.md`):** الخطوة الأولى في سير العمل: تختار مصدراً واحداً للألوان (مشهد طبيعي، حقبة أو منطقة، عمل فني، مزاج). 36 باليتاً من رسوم الكهوف إلى إزنيق ودمشق الأموية والحمراء والقاهرة المملوكية والزليج وصنعاء ونجد والخليج والباوهاوس، مع ثماني بيئات طبيعية وأربعة فصول، ومعرض يعرضها كلها (`showcase/palettes.html`) وأداة تستخرج الباليت من صورة (`scripts/image_palette.py`)، يكملها `scripts/heritage_palette.py` إلى رموز كاملة ناجحة في WCAG و APCA وتُصدَّر لكل المنصات بـ `--heritage`، مع معاني الألوان المحلية والنسب والتخطيطات التراثية وبناء الأيقونات بالهندسة الإسلامية مع مولّد نجوم وأنماط SVG (`scripts/geometry_svg.py`) (`references/18-heritage-proportion-ornament.md`). قاعدة 60/30/10 نقطة بداية والفاحص يحذّر فقط.
 - **حجم الخط العربي من قياس الخطوط (`scripts/arabic_size.py`):** العربي أكبر من اللاتيني بين `1.05×` و`1.20×`، يبدأ من `1.10×` ويُضبط لكل زوج خطوط بمطابقة ارتفاع جسم الحرف العربي مع x-height اللاتيني، مقيس لـ16 زوجاً من Google Fonts.
 - **لوحة ألوان من لون واحد (`scripts/palette.py`):** تعطيه لون العلامة فيبني tokens كاملة للوضعين الفاتح والداكن، وكل زوج نص فيها ناجح في WCAG و APCA مع الحفاظ على درجة اللون.
-- **تصدير الرموز لمنصات أخرى (`scripts/export_tokens.py`):** `Flutter` و`Qt/PySide6 QSS` و`Jetpack Compose` و`SwiftUI` و`Tailwind 4` ورموز W3C، ومع `--brand` يأخذ ألوانك من لون علامتك للوضعين، ومع `--heritage` من باليت تراثي. وحركة كل منصة من مرجعها: Material 3 لأندرويد والتلفاز ونوابض لـ iOS.
+- **تصدير الرموز لمنصات أخرى (`scripts/export_tokens.py`):** `Flutter` و`Qt/PySide6 QSS` و`Jetpack Compose` و`SwiftUI` و`Tailwind 4` ورموز W3C، ومع `--brand` يأخذ ألوانك من لون علامتك للوضعين، ومع `--heritage` من باليت تراثي. وحركة كل منصة من مرجعها: Material 3 لأندرويد والتلفاز ونوابض لـ iOS. ومع `--package` يأخذ ملف Compose اسم حزمة تطبيقك، وفحص GitHub يبني كل ثيمات Compose (35 نمطاً و36 باليتاً بالفاتح والداكن) داخل تطبيق أندرويد حقيقي (`tests/android-compose`).
 - **أوامر مراجعة (`commands/`):** كتابة `PRODUCT.md`، استخراج الألوان والمسافات من CSS الموجود كمسودة رموز (مع ألوان الوضع الداكن على حدة)، نقل التصميم إلى منصة أخرى، تحسين نصوص الواجهة، مراجعة بمبادئ نيلسن العشرة، نقد بخمسة محاور، فحص، تلميع، تقوية الحالات، اختبار ببيانات عربية وإنجليزية صعبة، تهدئة، وجرأة أكثر.
 - **فحص بعد كل تعديل وفي CI:** في الوكلاء التي تدعم ذلك يُفحص كل ملف HTML أو CSS بعد كتابته، و`action.yml` يشغّل الفحص على GitHub مع مخرجات SARIF، ولكل قاعدة رقم يمكن تجاهله بسبب مكتوب.
 - **العمل مع [`vibe-kit`](https://github.com/Amrsh007/vibe-kit):** عند تثبيت المهارتين تتولى `design-craft` التصميم البصري، وتتولى `vibe-kit` الهندسة ومراجعة المتاجر والإطلاق.
