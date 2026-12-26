@@ -90,5 +90,21 @@ class PaletteGallery(unittest.TestCase):
                          "showcase/palettes.html is stale: run python3 scripts/build_showcase.py")
 
 
+class GalleryNavigation(unittest.TestCase):
+    def test_every_page_with_the_global_nav_links_the_gallery(self):
+        showcase = ROOT / "showcase"
+        pages = [p for p in showcase.rglob("*.html") if 'nav class="cat-bar"' in p.read_text(encoding="utf-8")]
+        self.assertGreater(len(pages), 10)
+        for page in pages:
+            text = page.read_text(encoding="utf-8")
+            depth = len(page.relative_to(showcase).parts) - 1
+            with self.subTest(page=str(page.relative_to(showcase))):
+                self.assertIn(f'href="{"../" * depth}palettes.html"', text)
+        gallery = (showcase / "palettes.html").read_text(encoding="utf-8")
+        self.assertIn('href="palettes.html" aria-current="page"', gallery)
+        self.assertIn('href="index.html"', gallery)  # back to the overview
+
+
 if __name__ == "__main__":
     unittest.main()
+
