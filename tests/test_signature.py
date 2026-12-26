@@ -59,9 +59,16 @@ class AntiSameness(unittest.TestCase):
         self.assertIn("$184,920", result["detail"])
 
     def test_old_showcase_findings_are_held_not_hidden(self):
-        issues = validate_ui.audit_ui_file(ROOT / "showcase" / "index.html")
+        issues = validate_ui.audit_ui_file(ROOT / "showcase" / "arabic" / "store.html")
         held = [i for i in issues if i["level"] == "IGNORED" and "ROADMAP-v2" in i["detail"]]
-        self.assertTrue(held, "the home page's identical cards should be listed as held")
+        self.assertTrue(held, "the store page's identical cards should be listed as held")
+
+    def test_showcase_declares_its_own_signature(self):
+        issues = by_id(validate_ui.audit_ui_file(ROOT / "showcase" / "index.html"))
+        self.assertEqual(issues["DC-031"]["level"], "PASS")
+        self.assertEqual(issues["DC-032"]["level"], "PASS")  # the directory is bands now, not icon cards
+        ok, message = signature_check.verdict(signature_check.fingerprint(ROOT / "showcase" / "index.html"))
+        self.assertTrue(ok, message)
 
 
 class SignatureCheck(unittest.TestCase):
