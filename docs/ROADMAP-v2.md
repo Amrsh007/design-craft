@@ -39,7 +39,7 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done (PR open or merged)
 - [x] **W1** Rebuild the showcase shell from a heritage palette (e.g. Umayyad Damascus or Alhambra) with a geometric motif and a characterful font pair; remove hero stat strips and eyebrows; replace the six-card directory with an editorial layout.
 - [x] **W2** Palettes page: every palette shown in its own heritage layout and motif (bands for Mesopotamia, field-and-border + `tile-12-hex` for Iznik, ablaq for Damascus). Show APCA Lc next to WCAG; pairs under Lc 60 marked "large text only".
 - [~] **W3** Colour card on the home page; heritage palettes and image source as options in the generator.
-- [ ] **W4** Study page: the 22-chapter colour study on the site.
+- [x] **W4** Study page: the 22-chapter colour study on the site.
 - [~] **W5** Demos: unique content per system (no `$184,920` / "Sample X Co." reuse) and varied page shells, not the same top bar + pills + "5 Pages" badge.
 
 ## Phase 4 — Docs, packaging, evaluation (P2)
@@ -64,8 +64,9 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done (PR open or merged)
 | D1,D6 | `docs/stale-numbers` | #44 | PR open, built on #43 |
 
 ## Merge order and where to resume
-Open PRs are stacked; merge in this order: #36 (this file, any time), #37, #38, #39, #40, #41, #42, #43, #44.
-Next items, in order: W3 part 2 (heritage palettes + image in the generator), W4 (study page),
+Open PRs are stacked; merge in this order: #36 (this file, any time), #37, #38, #39, #40, #41, #42, #43, #44, #45.
+Next items, in order: W3 part 2 (heritage palettes + image in the generator),
 W5 part 2 (varied demo shells, arabic/store.html cards), D3, D4, D5.
-Start new branches from the last open branch (`docs/stale-numbers`) until the stack is merged, then from main.
+Start new branches from the last open branch (`feat/study-pages`) until the stack is merged, then from main.
 | D2 | `docs/stale-numbers` | #44 | word cap 500 in #39; trigger-word description added to #44 |
+| W4 | `feat/study-pages` | #45 | PR open, built on #44; 19 of 22 chapters (intro and last two not in the saved files) |
