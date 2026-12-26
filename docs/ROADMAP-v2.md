@@ -43,21 +43,28 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done (PR open or merged)
 - [~] **W5** Demos: unique content per system (no `$184,920` / "Sample X Co." reuse) and varied page shells, not the same top bar + pills + "5 Pages" badge.
 
 ## Phase 4 — Docs, packaging, evaluation (P2)
-- [ ] **D1** Fix stale numbers (7 export formats, 32 mirrored icons, Doherty 400ms / instant 100ms, version) and generate counts from one source.
+- [x] **D1** Fix stale numbers (7 export formats, 32 mirrored icons, Doherty 400ms / instant 100ms, version) and generate counts from one source.
 - [~] **D2** SKILL.md word cap ~500 (or move explanation to a reference); description as trigger words, not counts.
 - [ ] **D3** Light skill package (SKILL.md + references + scripts + needed data, a few MB); showcase and site data kept separately.
 - [ ] **D4** New evals: blind visual judgement of "character / not AI slop" from screenshots, activation test, run on current version.
 - [ ] **D5** Tests for `generate_design_board.py`; a dark mode for each of the 35 systems.
-- [ ] **D6** Note in commands/README that `$ARGUMENTS` commands are Claude Code only.
+- [x] **D6** Note in commands/README that `$ARGUMENTS` commands are Claude Code only.
 
 ## Log
 | Item | Branch | PR | Status |
 |---|---|---|---|
 | B1,B2,B3,B5,B6,B7 | `fix/validator-bugs` | #37 | PR open, waits for merge |
 | B4 | `fix/plugin-hook` | #38 | PR open; template + absolute path (vendor names banned by hygiene rule, so no plugin manifest) |
-| S1,S2,S3,S4,S5 | `feat/signature-step` | #39 | PR open, built on #37 (merge #37 first); held on old site: DC-032 2 pages (W1), DC-036 demos (W5) |
+| S1,S2,S3,S4,S5,D2(cap) | `feat/signature-step` | #39 | PR open, built on #37 (merge #37 first); held on old site: DC-032 2 pages (W1), DC-036 demos (W5) |
 | S6 | `feat/palette-grounds` | #40 | PR open, built on #39; cream grounds 30 -> 22 of 36 |
 | W1 | `feat/site-shell-damascus` | #41 | PR open, built on #40; shell + home done, not seen in a browser yet; arabic/store.html cards still held |
 | W5 | `feat/demo-content` | #42 | part 1: unique figures + clients (DC-036 passes); still open: varied demo shells, arabic/store.html cards |
 | W2 | `feat/palettes-character` | #43 | PR open, built on #42; layouts + tiles + APCA |
 | W3 | `feat/palettes-character` | #43 | part 1: colour band on home; still open: heritage palettes + image in the generator |
+| D1,D6 | `docs/stale-numbers` | #44 | PR open, built on #43 |
+
+## Merge order and where to resume
+Open PRs are stacked; merge in this order: #36 (this file, any time), #37, #38, #39, #40, #41, #42, #43, #44.
+Next items, in order: W3 part 2 (heritage palettes + image in the generator), W4 (study page),
+W5 part 2 (varied demo shells, arabic/store.html cards), D2 (trigger-word description), D3, D4, D5.
+Start new branches from the last open branch (`docs/stale-numbers`) until the stack is merged, then from main.
