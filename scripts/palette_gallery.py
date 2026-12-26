@@ -104,6 +104,9 @@ def contrast_table(sets: dict) -> str:
 
 def sample(p: dict) -> str:
     name_en = p["name_en"]
+    # A palette with no precious colour borrows the accent for --ornament; showing that as
+    # "Ornament" would mislabel it, so the strip appears only when the source names one.
+    orn = (f'<p class="demo-orn">{t("زخرفة", "Ornament")}</p>' if p["light"].get("ornament") else "")
     return f"""<div class="pal-demo" role="group" aria-label="Sample screen in {E(name_en)}" data-ar-label="{E('واجهة تجريبية بلوحة ' + p['name_ar'])}" data-en-label="Sample screen in {E(name_en)}">
           <p class="demo-status"><span class="demo-dot" aria-hidden="true"></span>{t("متاح", "Available")}</p>
           <h4 class="demo-title">{t("مثال واجهة", "Sample screen")}</h4>
@@ -113,7 +116,7 @@ def sample(p: dict) -> str:
             <button type="button" class="demo-btn" data-ar="متابعة" data-en="Continue">Continue</button>
             <a class="demo-link" href="#pal-{E(p['id'])}" data-ar="التفاصيل" data-en="Details">Details</a>
           </div>
-          <p class="demo-orn">{t("زخرفة", "Ornament")}</p>
+          {orn}
         </div>"""
 
 
@@ -122,7 +125,7 @@ def palette_card(p: dict, sets: dict) -> str:
     breaks = ""
     if p.get("breaks_60_30_10"):
         breaks = (f'<p class="pal-note">{t("تكسر 60/30/10 عن قصد:", "Breaks 60/30/10 on purpose:", "strong")} '
-                  f'<span lang="en" dir="ltr">{E(p["breaks_60_30_10"])}</span></p>')
+                  f'{t(p.get("breaks_60_30_10_ar", p["breaks_60_30_10"]), p["breaks_60_30_10"])}</p>')
     css = heritage_palette.to_css(sets, p["id"])
     return f"""      <article class="pal-card" id="pal-{E(p['id'])}" data-kind="{E(p['kind'])}" style="{card_style(sets)}">
         <header class="pal-head">
@@ -130,7 +133,7 @@ def palette_card(p: dict, sets: dict) -> str:
           <span class="badge">{t(ar_kind, en_kind)}</span>
           <code dir="ltr" class="pal-id">{E(p['id'])}</code>
         </header>
-        <p class="pal-rule" lang="en" dir="ltr">{E(p['rule'])}</p>
+        {t(p.get('rule_ar', p['rule']), p['rule'], 'p', 'pal-rule')}
         {breaks}
         <div class="pal-split">
         {sample(p)}
@@ -171,7 +174,7 @@ CSS = """
 .pal-id { color: var(--muted); }
 .pal-rule { color: var(--ink); text-align: start; }
 .pal-note { color: var(--muted); font-size: 13.5px; }
-.pal-split { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); align-items: start; }
+.pal-split { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); align-items: start; }
 .pal-demo {
   display: grid; gap: 8px; padding: 18px; border-radius: var(--radius-outer);
   background: var(--p-bg); color: var(--p-ink); border: 1px solid var(--p-line);
@@ -200,7 +203,13 @@ CSS = """
   margin-block-start: 6px; padding: 6px 10px; border-radius: var(--radius-inner);
   background: var(--p-ornament); color: var(--p-ornament-ink); font-size: 12.5px; font-weight: 600;
 }
-.pal-table td, .pal-table th { white-space: nowrap; }
+.pal-table { inline-size: 100%; }
+.pal-table th { white-space: nowrap; }
+.pal-table .num { white-space: nowrap; }
+@media (max-width: 560px) {
+  .pal-table th, .pal-table td { padding: 9px 10px; }
+  .pal-table .grade { display: block; margin-inline-start: 0; }
+}
 .grade { display: inline-block; margin-inline-start: 4px; font-size: 11.5px; font-weight: 600; color: var(--muted); }
 .grade-aaa, .grade-aa { color: var(--success); }
 .grade-large { color: var(--warn); }

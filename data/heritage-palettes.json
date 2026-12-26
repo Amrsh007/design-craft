@@ -17,7 +17,8 @@
         "ornament": "#D9A441"
       },
       "dark_bg": "#2B3A55",
-      "rule": "Desert light: sand and limestone grounds, one sky-blue action, gold only behind dark text."
+      "rule": "Desert light: sand and limestone grounds, one sky-blue action, gold only behind dark text.",
+      "rule_ar": "ضوء الصحراء: أرضيات رملية وحجرية، لون واحد أزرق سماوي للإجراء، والذهبي خلف نص غامق فقط."
     },
     {
       "id": "trust-calm",
@@ -33,7 +34,8 @@
         "accent-2": "#0F766E"
       },
       "dark_bg": "#1A1D24",
-      "rule": "Cool, low-chroma fields for finance, health and support; red kept for real danger."
+      "rule": "Cool, low-chroma fields for finance, health and support; red kept for real danger.",
+      "rule_ar": "مساحات باردة قليلة التشبع للمال والصحة والدعم، والأحمر يبقى للخطر الحقيقي."
     },
     {
       "id": "prehistoric-caves",
@@ -51,7 +53,8 @@
         "ornament": "#C8962E"
       },
       "dark_bg": "#2B2522",
-      "rule": "Red, black and white earths only; hand-drawn line icons; 2-4% stone grain."
+      "rule": "Red, black and white earths only; hand-drawn line icons; 2-4% stone grain.",
+      "rule_ar": "تراب أحمر وأسود وأبيض فقط، أيقونات خطية مرسومة باليد، وحبيبات حجر بنسبة 2-4%."
     },
     {
       "id": "mesopotamia-levant",
@@ -72,7 +75,8 @@
       "extra": {
         "tyrian-purple": "#66023C",
         "ishtar-glaze": "#2F6DB5"
-      }
+      },
+      "rule_ar": "أشرطة أفقية مثل راية أور، مسافات من مضاعفات 12، والأرجواني الصوري للمميز فقط."
     },
     {
       "id": "ancient-egypt",
@@ -92,7 +96,8 @@
       "rule": "One meaning per colour; 18-unit grid; flat silhouette icons with a dark outline.",
       "extra": {
         "wadj-green": "#2E7D5B"
-      }
+      },
+      "rule_ar": "معنى واحد لكل لون، شبكة من 18 وحدة، وأيقونات صورة ظلية مسطحة بإطار غامق."
     },
     {
       "id": "greco-roman-byzantine",
@@ -112,7 +117,8 @@
       "rule": "Simple ratios 1:2, 2:3, 3:4; inscriptional capitals for display only; one gold touch.",
       "extra": {
         "imperial-purple": "#5E1A4A"
-      }
+      },
+      "rule_ar": "نسب بسيطة 1:2 و2:3 و3:4، والحروف الكبيرة المنقوشة للعناوين فقط، ولمسة ذهب واحدة."
     },
     {
       "id": "safavid-persia",
@@ -132,7 +138,8 @@
       "rule": "Four-part garden layout around a central medallion; turquoise only behind dark text.",
       "extra": {
         "firuzeh": "#2FA4A9"
-      }
+      },
+      "rule_ar": "تخطيط الحديقة الرباعية حول ميدالية في الوسط، والفيروزي خلف نص غامق فقط."
     },
     {
       "id": "ottoman-iznik",
@@ -154,7 +161,9 @@
         "turquoise": "#1E9AA0",
         "sage": "#3E6B4A"
       },
-      "breaks_60_30_10": "Iznik tile fields cover far more than 10% in cobalt and turquoise; keep that density to hero, onboarding and ornament areas, not dense screens."
+      "breaks_60_30_10": "Iznik tile fields cover far more than 10% in cobalt and turquoise; keep that density to hero, onboarding and ornament areas, not dense screens.",
+      "rule_ar": "كوبالت وفيروزي على أرضية بيضاء، والأحمر الطيني بلمسات صغيرة، والأخضر الرمادي لونًا ثانيًا هادئًا.",
+      "breaks_60_30_10_ar": "حقول بلاط إزنيق تغطي أكثر بكثير من 10% بالكوبالت والفيروزي؛ أبقِ هذه الكثافة للواجهة الأولى والتعريف والزخرفة، لا للشاشات المزدحمة."
     },
     {
       "id": "najd-asir",
@@ -176,7 +185,9 @@
         "takhdheer": "#2E6B3F",
         "burtuqali": "#E07B2A"
       },
-      "breaks_60_30_10": "Asir painted interiors are dense, many-coloured bands; use them for borders and moments, not for whole screens."
+      "breaks_60_30_10": "Asir painted interiors are dense, many-coloured bands; use them for borders and moments, not for whole screens.",
+      "rule_ar": "حواف مثلثات وأشرطة بلونين كفواصل، والأصفر خلف نص أسود فقط.",
+      "breaks_60_30_10_ar": "الجدران المرسومة في عسير أشرطة كثيفة متعددة الألوان؛ استخدمها للحواف واللحظات الخاصة، لا لشاشات كاملة."
     },
     {
       "id": "india",
@@ -197,7 +208,8 @@
       "extra": {
         "jaipur-pink": "#D9897A",
         "pan-green": "#3F7A3A"
-      }
+      },
+      "rule_ar": "اتجاهات الماندالا للتصنيفات، والأصفر الهندي على النيلي، والوردي للزخرفة لا للنص."
     },
     {
       "id": "china",
@@ -218,7 +230,8 @@
       "extra": {
         "ru-celadon": "#B7CFCB",
         "han-purple": "#5A3E8E"
-      }
+      },
+      "rule_ar": "رماديات الحبر بخمس درجات، وفي الأسواق الصينية الأحمر يعني الحظ والصعود، فالأخطاء تحتاج أيقونة وكلامًا."
     },
     {
       "id": "japan-korea",
@@ -239,7 +252,8 @@
       "extra": {
         "goryeo-celadon": "#9FB8A5",
         "moegi": "#5F6E2E"
-      }
+      },
+      "rule_ar": "فراغ كريم (ما)، وشبكة الحصير 1:2، وحواف بطبقات على طريقة الكاساني."
     },
     {
       "id": "sub-saharan-africa",
@@ -261,7 +275,9 @@
       "extra": {
         "kente-green": "#17673A"
       },
-      "breaks_60_30_10": "Kente cloth runs saturated strips edge to edge; use the strip rhythm in narrow bands and keep reading areas calm."
+      "breaks_60_30_10": "Kente cloth runs saturated strips edge to edge; use the strip rhythm in narrow bands and keep reading areas calm.",
+      "rule_ar": "شبكة أشرطة الكِنتي مكررة بعدة أحجام، والرموز بمعانيها الموثقة فقط.",
+      "breaks_60_30_10_ar": "قماش الكِنتي يمد أشرطة مشبعة من الحافة للحافة؛ استخدم إيقاع الأشرطة في أحزمة ضيقة وأبقِ مناطق القراءة هادئة."
     },
     {
       "id": "mesoamerica-andes",
@@ -281,7 +297,8 @@
       "rule": "Square tocapu icon grid; centre plus four quadrants for dashboards; Maya blue as a fill behind dark text.",
       "extra": {
         "quetzal-green": "#1E6B4E"
-      }
+      },
+      "rule_ar": "شبكة أيقونات مربعة على طريقة التوكابو، ومركز وأربعة أرباع للوحات المعلومات، وأزرق المايا تعبئة خلف نص غامق."
     },
     {
       "id": "europe-medieval-baroque",
@@ -301,7 +318,8 @@
       "extra": {
         "verdigris": "#276A5C",
         "text-gold": "#8A6418"
-      }
+      },
+      "rule_ar": "إجراء أساسي واحد في الشاشة مثل نقطة تلاشٍ واحدة، وتركيز كالبقعة الضوئية، والذهب للزخرفة."
     },
     {
       "id": "bauhaus-modern",
@@ -322,7 +340,9 @@
         "cerulean-link": "#1B6E9E",
         "viridian": "#33705C"
       },
-      "breaks_60_30_10": "Bauhaus and De Stijl compositions give red, blue and yellow whole blocks; use that for posters, covers and brand moments."
+      "breaks_60_30_10": "Bauhaus and De Stijl compositions give red, blue and yellow whole blocks; use that for posters, covers and brand moments.",
+      "rule_ar": "شبكة من 12 عمودًا، وكتل الألوان الأساسية بخطوط سوداء، وكل لون يُحكم عليه في مكانه (ألبرز).",
+      "breaks_60_30_10_ar": "تكوينات الباوهاوس ودي ستيل تعطي الأحمر والأزرق والأصفر كتلًا كاملة؛ استخدم ذلك للملصقات والأغلفة ولحظات الهوية."
     },
     {
       "id": "contemporary-digital",
@@ -341,7 +361,8 @@
       "rule": "OKLCH tokens, a seed colour with a fixed fallback; colour only the primary on glass.",
       "extra": {
         "horizon-violet": "#5F4590"
-      }
+      },
+      "rule_ar": "رموز OKLCH ولون بذرة مع بديل ثابت، ولوّن الزر الأساسي فقط فوق الزجاج."
     },
     {
       "id": "damascus-umayyad",
@@ -359,7 +380,8 @@
         "ornament": "#C9A23F"
       },
       "dark_bg": "#1C1B19",
-      "rule": "Ablaq black-and-white stripes as dividers; mosaic green for action, deep blue second, gold tesserae only behind dark text."
+      "rule": "Ablaq black-and-white stripes as dividers; mosaic green for action, deep blue second, gold tesserae only behind dark text.",
+      "rule_ar": "أشرطة الأبلق بالأبيض والأسود كفواصل، والأخضر الفسيفسائي للإجراء، والأزرق العميق لونًا ثانيًا، والذهب خلف نص غامق فقط."
     },
     {
       "id": "andalusia-alhambra",
@@ -377,7 +399,8 @@
         "ornament": "#C9922E"
       },
       "dark_bg": "#21180F",
-      "rule": "Carved-stucco ivory grounds, cedar-brown text, tile cobalt for action; garden green and ochre in dado-like borders."
+      "rule": "Carved-stucco ivory grounds, cedar-brown text, tile cobalt for action; garden green and ochre in dado-like borders.",
+      "rule_ar": "أرضيات بلون الجص المنقوش، ونص بلون خشب الأرز، وكوبالت البلاط للإجراء، وأخضر الحديقة والمغرة في أشرطة سفلية."
     },
     {
       "id": "mamluk-cairo",
@@ -395,7 +418,8 @@
         "ornament": "#C79A3A"
       },
       "dark_bg": "#141A2B",
-      "rule": "Ablaq stone bands, enamelled-glass blue for action, red for one emphasis, gilt as thin ornament lines."
+      "rule": "Ablaq stone bands, enamelled-glass blue for action, red for one emphasis, gilt as thin ornament lines.",
+      "rule_ar": "أشرطة حجر الأبلق، وأزرق الزجاج المموّه للإجراء، والأحمر لتأكيد واحد، والتذهيب خطوطًا زخرفية رفيعة."
     },
     {
       "id": "ottoman-istanbul",
@@ -413,7 +437,8 @@
         "ornament": "#C8A045"
       },
       "dark_bg": "#1A1417",
-      "rule": "Marble-white grounds, kaftan crimson for the one action, Bosphorus blue for links, gold for seals and rules; give errors an icon and words."
+      "rule": "Marble-white grounds, kaftan crimson for the one action, Bosphorus blue for links, gold for seals and rules; give errors an icon and words.",
+      "rule_ar": "أرضيات بيضاء كالرخام، وقرمزي القفطان للإجراء الوحيد، وأزرق البوسفور للروابط، والذهب للأختام والخطوط، والأخطاء بأيقونة وكلام."
     },
     {
       "id": "maghreb-zellige",
@@ -435,7 +460,9 @@
       "extra": {
         "terracotta": "#B5552F"
       },
-      "breaks_60_30_10": "Zellige covers whole walls in tightly set glazed colours; keep that density to borders, hero bands and pattern panels, not reading areas."
+      "breaks_60_30_10": "Zellige covers whole walls in tightly set glazed colours; keep that density to borders, hero bands and pattern panels, not reading areas.",
+      "rule_ar": "أرضيات جص أبيض، والأخضر المزجج للإجراء، والكوبالت لونًا ثانيًا، والعسلي والطيني في أشرطة النجوم.",
+      "breaks_60_30_10_ar": "الزليج يغطي جدرانًا كاملة بألوان مزججة متراصة؛ أبقِ هذه الكثافة للحواف وأشرطة الواجهة ولوحات النقش، لا لمناطق القراءة."
     },
     {
       "id": "sanaa-yemen",
@@ -458,7 +485,9 @@
         "qamariya-green": "#3C8A4E",
         "qamariya-red": "#C23B32"
       },
-      "breaks_60_30_10": "Qamariya windows set many saturated glass colours side by side; use them in small arched panels or illustration, with brick and gypsum calm around them."
+      "breaks_60_30_10": "Qamariya windows set many saturated glass colours side by side; use them in small arched panels or illustration, with brick and gypsum calm around them.",
+      "rule_ar": "حواف جص بيضاء على الطوب المحروق، والأحمر الطوبي للإجراء، وألوان زجاج القمريات داخل لوحات مقوسة صغيرة فقط.",
+      "breaks_60_30_10_ar": "نوافذ القمريات تضع ألوان زجاج مشبعة كثيرة متجاورة؛ استخدمها في لوحات مقوسة صغيرة أو في الرسوم، مع هدوء الطوب والجص حولها."
     },
     {
       "id": "gulf-modern",
@@ -476,7 +505,8 @@
         "ornament": "#BF9B4E"
       },
       "dark_bg": "#0F1E21",
-      "rule": "Sand and pearl grounds, deep sea teal for action, date-palm green second, gold in hairlines only."
+      "rule": "Sand and pearl grounds, deep sea teal for action, date-palm green second, gold in hairlines only.",
+      "rule_ar": "أرضيات رملية ولؤلؤية، والأخضر المزرق البحري العميق للإجراء، وأخضر النخيل لونًا ثانيًا، والذهب خطوطًا رفيعة فقط."
     },
     {
       "id": "desert",
@@ -494,7 +524,8 @@
         "ornament": "#D8B26A"
       },
       "dark_bg": "#1E1A16",
-      "rule": "Dune-sand grounds, burnt ochre for action, sky blue for links, sun gold only as a fill."
+      "rule": "Dune-sand grounds, burnt ochre for action, sky blue for links, sun gold only as a fill.",
+      "rule_ar": "أرضيات رمل الكثبان، والمغرة المحروقة للإجراء، والأزرق السماوي للروابط، وذهب الشمس تعبئةً فقط."
     },
     {
       "id": "mediterranean",
@@ -512,7 +543,8 @@
         "ornament": "#8A8F3C"
       },
       "dark_bg": "#0F1C2B",
-      "rule": "Whitewash grounds, sea blue for action, terracotta for one emphasis, olive as a quiet fill."
+      "rule": "Whitewash grounds, sea blue for action, terracotta for one emphasis, olive as a quiet fill.",
+      "rule_ar": "أرضيات مطلية بالجير، وأزرق البحر للإجراء، والطيني لتأكيد واحد، والزيتوني تعبئةً هادئة."
     },
     {
       "id": "rainforest",
@@ -530,7 +562,8 @@
         "ornament": "#E8B923"
       },
       "dark_bg": "#0C1A12",
-      "rule": "Layered deep greens for grounds and action; saturated flower and bird colours only in small accents."
+      "rule": "Layered deep greens for grounds and action; saturated flower and bird colours only in small accents.",
+      "rule_ar": "طبقات خضراء عميقة للأرضيات والإجراء، وألوان الزهور والطيور المشبعة في لمسات صغيرة فقط."
     },
     {
       "id": "savanna",
@@ -548,7 +581,8 @@
         "ornament": "#D2A84A"
       },
       "dark_bg": "#1E1912",
-      "rule": "Straw-gold grounds, acacia green for action, umber for text accents; long horizontal bands like the horizon."
+      "rule": "Straw-gold grounds, acacia green for action, umber for text accents; long horizontal bands like the horizon.",
+      "rule_ar": "أرضيات بلون القش الذهبي، وأخضر الأكاسيا للإجراء، والأمبر للنصوص المميزة، وأشرطة أفقية طويلة كالأفق."
     },
     {
       "id": "arctic",
@@ -566,7 +600,8 @@
         "ornament": "#A9D3E8"
       },
       "dark_bg": "#0E1621",
-      "rule": "Blue-white and grey grounds at low chroma; one glacier blue for action; ice blue only as a fill."
+      "rule": "Blue-white and grey grounds at low chroma; one glacier blue for action; ice blue only as a fill.",
+      "rule_ar": "أرضيات بيضاء مزرقة ورمادية قليلة التشبع، وأزرق جليدي واحد للإجراء، وأزرق الثلج تعبئةً فقط."
     },
     {
       "id": "reef",
@@ -584,7 +619,8 @@
         "ornament": "#F08A73"
       },
       "dark_bg": "#0A1E26",
-      "rule": "Clear-water teal for grounds and action, coral for one emphasis; bright fish colours stay in illustration."
+      "rule": "Clear-water teal for grounds and action, coral for one emphasis; bright fish colours stay in illustration.",
+      "rule_ar": "أخضر مزرق كالماء الصافي للأرضيات والإجراء، والمرجاني لتأكيد واحد، وألوان الأسماك الزاهية للرسوم فقط."
     },
     {
       "id": "alpine",
@@ -602,7 +638,8 @@
         "ornament": "#C79A3E"
       },
       "dark_bg": "#121A17",
-      "rule": "Snow and granite neutrals, pine green for action, lake blue for links; large calm fields."
+      "rule": "Snow and granite neutrals, pine green for action, lake blue for links; large calm fields.",
+      "rule_ar": "رماديات الثلج والغرانيت، وأخضر الصنوبر للإجراء، وأزرق البحيرة للروابط، ومساحات هادئة كبيرة."
     },
     {
       "id": "volcanic",
@@ -620,7 +657,8 @@
         "ornament": "#E2C632"
       },
       "dark_bg": "#161517",
-      "rule": "Ash and basalt neutrals, oxide red for the one action, sulphur yellow only as a fill behind dark text."
+      "rule": "Ash and basalt neutrals, oxide red for the one action, sulphur yellow only as a fill behind dark text.",
+      "rule_ar": "رماديات الرماد والبازلت، والأحمر الأكسيدي للإجراء الوحيد، والأصفر الكبريتي تعبئةً خلف نص غامق فقط."
     },
     {
       "id": "spring",
@@ -638,7 +676,8 @@
         "ornament": "#F3C6D3"
       },
       "dark_bg": "#141C16",
-      "rule": "Pale green grounds, young-leaf green for action, blossom pink for one emphasis and soft fills."
+      "rule": "Pale green grounds, young-leaf green for action, blossom pink for one emphasis and soft fills.",
+      "rule_ar": "أرضيات خضراء فاتحة، وأخضر الورق الطري للإجراء، وزهري الأزهار لتأكيد واحد وللتعبئة الناعمة."
     },
     {
       "id": "summer",
@@ -656,7 +695,8 @@
         "ornament": "#FFC22E"
       },
       "dark_bg": "#0E1A2A",
-      "rule": "Warm bright grounds, saturated sea blue for action, a hot red for one emphasis, sun yellow as a fill."
+      "rule": "Warm bright grounds, saturated sea blue for action, a hot red for one emphasis, sun yellow as a fill.",
+      "rule_ar": "أرضيات دافئة ساطعة، وأزرق البحر المشبع للإجراء، والأحمر الحار لتأكيد واحد، وأصفر الشمس تعبئةً."
     },
     {
       "id": "autumn",
@@ -674,7 +714,8 @@
         "ornament": "#D99A2B"
       },
       "dark_bg": "#1E1612",
-      "rule": "Warm parchment grounds, maple red for action, ochre for links, leaf gold only as a fill."
+      "rule": "Warm parchment grounds, maple red for action, ochre for links, leaf gold only as a fill.",
+      "rule_ar": "أرضيات دافئة كالرق، وأحمر القيقب للإجراء، والمغرة للروابط، وذهب الأوراق تعبئةً فقط."
     },
     {
       "id": "winter",
@@ -692,7 +733,8 @@
         "ornament": "#B7C7D9"
       },
       "dark_bg": "#10151D",
-      "rule": "Cool grey grounds, deep winter blue for action, evergreen as the second colour, frost blue only as a fill."
+      "rule": "Cool grey grounds, deep winter blue for action, evergreen as the second colour, frost blue only as a fill.",
+      "rule_ar": "أرضيات رمادية باردة، والأزرق الشتوي العميق للإجراء، والأخضر الدائم لونًا ثانيًا، وأزرق الصقيع تعبئةً فقط."
     }
   ]
 }

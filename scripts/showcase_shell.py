@@ -486,6 +486,8 @@ input.field, textarea.field { display: block; }
 .index-table th, .index-table td { text-align: start; padding: 11px 14px; border-block-end: 1px solid var(--line); vertical-align: top; }
 .index-table tbody tr:last-child td { border-block-end: 0; }
 .index-table thead th { background: var(--surface-2); font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+/* The mono face has no Arabic: Arabic headers fall back glyph by glyph and look spaced out. */
+:lang(ar) .index-table thead th { font-family: var(--font-ui); font-size: 12.5px; }
 select.mode-select { min-inline-size: 176px; flex: 0 0 auto; inline-size: auto; cursor: pointer; padding-inline: 12px; }
 
 .badge {

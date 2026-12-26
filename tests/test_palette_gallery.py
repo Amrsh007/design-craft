@@ -3,6 +3,8 @@
 Run: python3 -m unittest discover -s tests
 """
 
+import html
+import json
 import re
 import sys
 import tempfile
@@ -103,6 +105,32 @@ class GalleryNavigation(unittest.TestCase):
         gallery = (showcase / "palettes.html").read_text(encoding="utf-8")
         self.assertIn('href="palettes.html" aria-current="page"', gallery)
         self.assertIn('href="index.html"', gallery)  # back to the overview
+
+
+class GalleryReview(unittest.TestCase):
+    """Fixes from opening the page in a real browser (light, dark, Arabic, English, 500 px)."""
+
+    def setUp(self):
+        self.page = (ROOT / "showcase" / "palettes.html").read_text(encoding="utf-8")
+        self.data = json.loads((ROOT / "data" / "heritage-palettes.json").read_text(encoding="utf-8"))["palettes"]
+
+    def test_rules_and_reasons_have_arabic(self):
+        for p in self.data:
+            with self.subTest(palette=p["id"]):
+                self.assertTrue(p.get("rule_ar"))
+                self.assertIn(f'data-ar="{html.escape(p["rule_ar"])}"', self.page)
+                if p.get("breaks_60_30_10"):
+                    self.assertTrue(p.get("breaks_60_30_10_ar"))
+
+    def test_ornament_strip_only_when_the_source_has_one(self):
+        for p in self.data:
+            card = self.page.split(f'id="pal-{p["id"]}"', 1)[1].split("</article>", 1)[0]
+            with self.subTest(palette=p["id"]):
+                self.assertEqual('class="demo-orn"' in card, bool(p["light"].get("ornament")))
+
+    def test_table_spans_the_card_and_arabic_headers_use_the_ui_font(self):
+        self.assertIn("grid-template-columns: minmax(0, 1fr)", self.page)
+        self.assertIn(":lang(ar) .index-table thead th { font-family: var(--font-ui)", self.page)
 
 
 if __name__ == "__main__":
