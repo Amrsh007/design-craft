@@ -9,12 +9,20 @@
   - Consumer app transitions, modals, drawers: `250–400ms`
   - Exit animations: `~40%` faster than enter (`120–160ms ease-in`)
   - List stagger: `30–60ms` per item (cap total stagger so lists don't drag)
-- **Proven Curves & Springs:**
-  - Enter / Arrive: `cubic-bezier(0.16, 1, 0.3, 1)` or `cubic-bezier(0.22, 1, 0.36, 1)`
-  - Switch / Slide / Curtain: `cubic-bezier(0.65, 0, 0.35, 1)` or `cubic-bezier(0.76, 0, 0.24, 1)`
-  - Crisp Spring (default): `stiffness: 380, damping: 34, mass: 0.8`
-  - Tactile Elastic Spring: `stiffness: 500, damping: 18, mass: 0.6` (use sparingly; NEVER random bounce on generic cards)
-  - Button Press Feedback: `:active { transform: scale(0.96); }`
+- **Curves & Springs: one table per platform.** Each platform uses its own official motion, so one
+  product feels native everywhere; a style's own curve (`catalog-data.json`) is for brand moments only.
+  `export_tokens.py` writes these per format (Flutter and Compose: Material 3 easing; SwiftUI: springs).
+
+  | Platform | Transitions | Enter / Exit | Springs | Durations |
+  |---|---|---|---|---|
+  | Android, Android TV (Material 3) | standard `cubic-bezier(0.2, 0, 0, 1)` | emphasized decelerate `(0.05, 0.7, 0.1, 1)` in; emphasized accelerate `(0.3, 0, 0.8, 0.15)` out; standard decelerate `(0, 0, 0, 1)`, accelerate `(0.3, 0, 1, 1)` | spatial damping `0.9`, stiffness `1400 / 700 / 300` (fast / default / slow); effects damping `1`, `3800 / 1600 / 800` | short `50–200ms`, medium `250–400ms`, long `450–600ms`, extra long `700–1000ms` |
+  | iOS, iPadOS, tvOS (SwiftUI) | `.smooth` (spring, no bounce) | `.smooth` in and out; `.snappy` (small bounce) for direct manipulation | `.spring(duration:bounce:)`; `.bouncy` only for playful moments | a spring's duration, about `0.2–0.5s` |
+  | Web (CSS) | the style's curve, else arrive below | arrive `cubic-bezier(0.16, 1, 0.3, 1)` or `(0.22, 1, 0.36, 1)`; switch / slide `(0.65, 0, 0.35, 1)` or `(0.76, 0, 0.24, 1)` | JS springs: crisp `stiffness 380, damping 34, mass 0.8`; elastic `500, 18, 0.6` (rarely; NEVER random bounce on generic cards) | the timings above |
+
+  Material values: material-components-android `docs/theming/Motion.md`. Apple gives `.smooth` as a
+  spring with no bounce and `.snappy` / `.bouncy` with more; it publishes the presets, not their
+  internals, so name the preset rather than copying numbers.
+  - Button Press Feedback: `:active { transform: scale(0.96); }` (web); platform press states on native.
 - **Performance & Accessibility:**
   - Animate ONLY `transform` and `opacity` (zero layout shift). Never write `transition: all`: list the properties (`transition: transform 220ms, opacity 220ms`) so a later colour or size change can't start an unplanned animation.
   - Always honor `@media (prefers-reduced-motion: reduce)` — disable decorative motion or collapse to `≤ 160ms` opacity fade.

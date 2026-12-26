@@ -32,6 +32,7 @@ import arabic_demos  # noqa: E402
 import full_demos  # noqa: E402
 import intelligence_pages  # noqa: E402
 import library_pages  # noqa: E402
+import palette_gallery  # noqa: E402
 from font_links import font_href  # noqa: E402
 from icons import inline_svg  # noqa: E402
 from showcase_shell import (  # noqa: E402
@@ -471,10 +472,10 @@ def build_overview_page(systems: list, meta: dict) -> None:
             "shield-check",
             "أدوات الوكيل والأوامر والفاحص الحتمي",
             "CLI Toolkit, 12 Commands & Auditor",
-            "28 قاعدة · 12 أمراً · 15 مرجعاً",
-            "28 Rules · 12 Commands · 15 Refs",
-            "فاحص validate_ui.py بـ28 قاعدة (تباين WCAG و APCA، RTL، أهداف اللمس، zoom الجوال، a11y)، مولّد الألوان palette.py، مستخرج CSS، وموجز القطاع sector_brief.py --remix، و12 أمر مراجعة.",
-            "Deterministic 28-rule auditor (DC-001..DC-028: WCAG/APCA, RTL, tap targets, iOS zoom, a11y), OKLCH palette solver, CSS token extractor, sector brief + remix generator, and 12 review commands.",
+            "30 قاعدة · 12 أمراً · 18 مرجعاً",
+            "30 Rules · 12 Commands · 18 Refs",
+            "فاحص validate_ui.py بـ30 قاعدة (تباين WCAG و APCA، RTL، أهداف اللمس، zoom الجوال، a11y، 60/30/10، حجم العربي)، مولّد الألوان palette.py وباليتات التراث heritage_palette.py، مستخرج CSS، وموجز القطاع sector_brief.py --remix، و12 أمر مراجعة.",
+            "Deterministic 30-rule auditor (DC-001..DC-030: WCAG/APCA, RTL, tap targets, iOS zoom, a11y, 60/30/10, Arabic size), OKLCH palette solver, CSS token extractor, sector brief + remix generator, and 12 review commands.",
             [
                 ("#catalog-index", "جدول المكونات الكامل", "Full Component Index", True),
                 ("library/icons.html", "بحث الأيقونات", "Icon Explorer", False),
@@ -503,7 +504,7 @@ def build_overview_page(systems: list, meta: dict) -> None:
         ("مولّد التصاميم وتصدير الرموز", "Design Generator & Token Exporter", "4 live pages · 8 formats", "generator.html", "HTML, CSS :root, DTCG JSON, Tailwind 4, Flutter, Qt QSS, Compose, SwiftUI, DESIGN.md"),
         ("مكتبة الأنماط ومعرض الأيقونات", "Pattern Library & Lucide Icons", f"11 pages · {counts['icons']} icons", "library/index.html", "states, screens, landing, frames, store-shot, charts, desktop, overlays, tv, icons"),
         ("ذكاء التصميم وقاعدة المواقع", "Design Intelligence Database", f"{counts['sites']} sites · {counts['measured']} measured · {counts['sectors']} sectors", "intelligence/index.html", "directory, industries, systems, colors, type, geometry, components, motion, galleries, compare, reports"),
-        ("المراجع والأوامر والفاحص الحتمي", "References, Commands & Auditor", "16 refs · 12 commands · 28 rules", "intelligence/reports.html", "validate_ui.py, sitedb.py, sector_brief.py, palette.py, icon_colors.py, extract_tokens.py, export_tokens.py, export_design_md.py, generate_design_board.py"),
+        ("المراجع والأوامر والفاحص الحتمي", "References, Commands & Auditor", "18 refs · 12 commands · 30 rules", "intelligence/reports.html", "validate_ui.py, sitedb.py, sector_brief.py, palette.py, heritage_palette.py, arabic_size.py, icon_colors.py, extract_tokens.py, export_tokens.py, export_design_md.py, generate_design_board.py"),
     ]
     rows_html = "".join(
         f'<tr><td><a href="{html.escape(href)}" data-ar="{html.escape(ar)}" data-en="{html.escape(en)}">{html.escape(en)}</a></td>'
@@ -624,7 +625,7 @@ def build_overview_page(systems: list, meta: dict) -> None:
             ("أنظمة التصميم الحيّة", "Multi-Page Systems", f"{len(systems)} × 5 = {len(systems)*5}p", f"{len(systems)} نظاماً ({len(systems)*5} صفحة)"),
             ("عربي · أنماط · أيقونات", "Arabic · Patterns · Icons", f"4 · 11 · {counts['icons']}", None),
             ("المواقع المرجعية المقيسة", "Reference Sites", f"{counts['sites']} ({counts['measured']} measured)", f"{counts['sites']} موقعاً ({counts['measured']} مقيساً)"),
-            ("الأوامر والفاحص", "Commands & Auditor", "12 cmds · 28 rules", "12 أمراً · 28 قاعدة"),
+            ("الأوامر والفاحص", "Commands & Auditor", "12 cmds · 30 rules", "12 أمراً · 30 قاعدة"),
         ],
         default_lang="en",
     )
@@ -641,12 +642,12 @@ def build_overview_page(systems: list, meta: dict) -> None:
     desc_ar = (
         f"الفهرس الكامل لمهارة design-craft: {len(systems)} نظام تصميم أصلي متعدد الصفحات ({len(systems)*5} صفحة حيّة)، "
         f"4 منتجات عربية أولاً، 11 صفحة أنماط و{counts['icons']} أيقونة Lucide، قاعدة بيانات {counts['sites']} موقعاً حقيقياً "
-        f"({counts['measured']} مقيساً في {counts['sectors']} قطاعاً)، مولّد تصاميم وتصدير 8 صيغ، 12 أمر مراجعة، وفاحص حتمي من 28 قاعدة."
+        f"({counts['measured']} مقيساً في {counts['sectors']} قطاعاً)، مولّد تصاميم وتصدير 8 صيغ، 12 أمر مراجعة، وفاحص حتمي من 30 قاعدة."
     )
     desc_en = (
         f"Complete showcase & catalog for design-craft: {len(systems)} original multi-page design systems ({len(systems)*5} live pages), "
         f"4 native Arabic-first products, 11 pattern pages & {counts['icons']} RTL-aware Lucide icons, {counts['sites']} real reference sites "
-        f"({counts['measured']} measured across {counts['sectors']} sectors), interactive 4-page generator, 8 export formats, 12 review commands, and a 28-rule auditor."
+        f"({counts['measured']} measured across {counts['sectors']} sectors), interactive 4-page generator, 8 export formats, 12 review commands, and a 30-rule auditor."
     )
     out_html = render_shell(
         title_ar="نظرة عامة والفهرس الشامل",
@@ -803,13 +804,15 @@ def main() -> None:
     build_overview_page(systems, meta)
     build_category_pages(systems, meta)
     build_generator_page(systems, meta)
+    palette_count = palette_gallery.generate(SHOWCASE / "palettes.html")
     print(
         f"design-craft showcase built:\n"
         f"  - {demo_count} multi-page interactive demos ({demo_count * 5} live pages) in {SHOWCASE / 'demos'}\n"
         f"  - Overview + {len(CATEGORIES)} style-system pages + standalone generator in {SHOWCASE}\n"
         f"  - {arabic_count} Arabic-first demos (+ unified hub) in {SHOWCASE / 'arabic'}\n"
         f"  - {library_count} pattern-library pages in {SHOWCASE / 'library'}\n"
-        f"  - {intelligence_count} design-intelligence pages in {SHOWCASE / 'intelligence'}"
+        f"  - {intelligence_count} design-intelligence pages in {SHOWCASE / 'intelligence'}\n"
+        f"  - Palette gallery ({palette_count} palettes) in {SHOWCASE / 'palettes.html'}"
     )
 
 

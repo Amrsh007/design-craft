@@ -75,6 +75,8 @@ RULES = [
     ("DC-026", "Image alt text", "Every <img> has an alt attribute (empty for decoration)"),
     ("DC-027", "Dialog names", "Every dialog has aria-label or aria-labelledby"),
     ("DC-028", "Field text size", "Text fields use 16px or more on phones, so iOS does not zoom"),
+    ("DC-029", "Accent proportion", "At most about 3 accent-filled elements per region (60/30/10 is a starting point, so this only warns)"),
+    ("DC-030", "Arabic size ratio", "Arabic text is set 1.05-1.20x its Latin partner (default 1.10, tuned per font)"),
 ]
 RULE_ID = {check: rid for rid, check, _ in RULES}
 IGNORE_RE = re.compile(r"dc-ignore\s+(DC-\d{3})(?:\s*:\s*([^\n*>-][^\n]*?))?\s*(?:-->|\*/|$)", re.I | re.M)
@@ -646,6 +648,85 @@ def check_layout_rules(css: str, markup: str) -> list[dict]:
     return issues
 
 
+# Colour proportion and Arabic size (DC-029, DC-030)
+# ---------------------------------------------------------------------------------------------
+ACCENT_FILL_RE = re.compile(r"(?<![\w-])background(?:-color)?\s*:[^;{}]*var\(\s*--(?:accent|cta-bg|primary)\s*[,)]", re.I)
+ACCENT_FILL_MAX = 3
+# Data marks and tiny glyphs carry colour by design and cover little area: chart bars, dots, swatches,
+# meters, progress fills, logo marks. They are not counted.
+DATA_MARK_CLASS_RE = re.compile(r"(?:^|[-_])(?:bars?|dots?|swatch(?:es)?|charts?|spark\w*|meters?|progress|track|fill|marks?|legend)(?:[-_]|$)", re.I)
+AR_SCALE_MIN, AR_SCALE_MAX = 1.05, 1.20
+# Whole-language selectors only (`:lang(ar)`, `html[lang="ar"]`, `[dir="rtl"]`), not `[dir=rtl] .tag`.
+AR_SELECTOR_RE = re.compile(
+    r"^(?:html|body|:root)?(?::lang\(\s*ar\s*\)|\[lang\s*[|^]?=\s*[\"']?ar[\w-]*[\"']?\]|\[dir\s*=\s*[\"']?rtl[\"']?\])$", re.I)
+AR_SCALE_TOKEN_RE = re.compile(r"--(?:ar|arabic)-(?:scale|size-ratio|font-scale)\s*:\s*([\d.]+)\s*[;}]", re.I)
+FONT_SIZE_SCALE_RE = re.compile(
+    r"(?<![\w-])font-size\s*:\s*(?:([\d.]+)em|([\d.]+)%|calc\(\s*1em\s*\*\s*([\d.]+)\s*\)|calc\(\s*([\d.]+)\s*\*\s*1em\s*\))", re.I)
+
+
+def _accent_fill_classes(css: str) -> list[set]:
+    """Class sets of plain rules (no state pseudo-classes) that paint their background with the accent."""
+    found = []
+    for _media, selector, body in _css_rules(css):
+        if not ACCENT_FILL_RE.search(body):
+            continue
+        for part in selector.split(","):
+            part = part.strip()
+            if not part or ":" in part or "[" in part:
+                continue  # :hover, :checked, [aria-selected] are states of an element counted elsewhere
+            last = re.split(r"[\s>+~]+", part)[-1]
+            classes = set(re.findall(r"\.([\w-]+)", last))
+            if classes and not any(DATA_MARK_CLASS_RE.search(c) for c in classes):
+                found.append(classes)
+    return found
+
+
+def check_colour_rules(css: str, markup: str) -> list[dict]:
+    issues = []
+    css_nc = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+
+    fills = _accent_fill_classes(css_nc)
+    worst, worst_n = "", 0
+    if fills and markup:
+        clean = re.sub(r"<(script|style|template)\b.*?</\1>|<!--.*?-->", "", markup, flags=re.S | re.I)
+        for chunk in SECTION_SPLIT_RE.split(clean):
+            n = 0
+            for cm in re.finditer(r"<[a-zA-Z][\w-]*\b[^>]*\bclass\s*=\s*[\"']([^\"']*)[\"']", chunk):
+                have = set(cm.group(1).split())
+                if any(req <= have for req in fills):
+                    n += 1
+            if n > worst_n:
+                worst_n, worst = n, " ".join(_strip_tags(chunk).split()[:6])
+    issues.append({"level": "WARN", "check": "Accent proportion",
+                   "detail": f"{worst_n} accent-filled elements in one region (\"{worst}...\"); 60/30/10 is a starting point: "
+                             "keep about 3 accent fills per screen, or add `dc-ignore DC-029: <reason>` when a heritage "
+                             "palette breaks it on purpose (references/17-palette-sources.md)"}
+                  if worst_n > ACCENT_FILL_MAX else
+                  {"level": "PASS", "check": "Accent proportion",
+                   "detail": f"At most {worst_n} accent-filled element(s) per region" if fills else "No accent-filled rules to count"})
+
+    scales = []
+    for m in AR_SCALE_TOKEN_RE.finditer(css_nc):
+        scales.append(("--ar-scale", float(m.group(1))))
+    for _media, selector, body in _css_rules(css_nc):
+        if not any(AR_SELECTOR_RE.match(part.strip()) for part in selector.split(",")):
+            continue
+        for m in FONT_SIZE_SCALE_RE.finditer(body):
+            em, pct, c1, c2 = m.groups()
+            value = float(em or c1 or c2) if (em or c1 or c2) else float(pct) / 100
+            scales.append((selector.split(",")[0].strip()[:30], value))
+    off = [f"{where} {v:g}" for where, v in scales if not AR_SCALE_MIN - 1e-9 <= v <= AR_SCALE_MAX + 1e-9]
+    if off:
+        issues.append({"level": "WARN", "check": "Arabic size ratio",
+                       "detail": f"Arabic scale outside 1.05-1.20: {', '.join(off[:3])}; start at 1.10 and tune with "
+                                 "scripts/arabic_size.py (matches Arabic body height to the Latin x-height)"})
+    else:
+        issues.append({"level": "PASS", "check": "Arabic size ratio",
+                       "detail": f"Arabic scale {', '.join(f'{v:g}' for _, v in scales[:3])} inside 1.05-1.20" if scales
+                       else "No Arabic scale declared"})
+    return issues
+
+
 UNNAMED_INPUT_TYPES = {"hidden", "submit", "button", "reset", "image"}
 ATTR_RE = re.compile(r"([\w:-]+)(?:\s*=\s*(\"[^\"]*\"|'[^']*'|[^\s\"'>]+))?")
 
@@ -983,6 +1064,9 @@ def audit_ui_file(path: Path) -> list[dict]:
     if markup:
         issues.extend(check_markup_a11y(markup))
     issues.extend(check_field_text_size(css_all, markup))
+
+    # 16. Colour proportion and Arabic size (60/30/10 and 1.05-1.20 only warn).
+    issues.extend(check_colour_rules(css_all, markup))
 
     return apply_ignores(issues, content)
 

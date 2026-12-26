@@ -25,9 +25,9 @@ it. Where sources disagree, both sides are given.
   only when the task is reading exact values off a ruler-like legend, and then with even lightness
   steps. The science gallery (`showcase/intelligence/galleries.html#science`) uses Okabe–Ito
   colours with a name on every line; `references/02-color-type-darkmode.md` carries the rule.
-- **Arabic text:** `references/07-arabic-rtl.md` already sets Arabic 1.05–1.15× the Latin size of
-  the same role; on a 16 px Latin body that lands near 17–18 px, which is where the lab studies
-  meet. Keep one Arabic family per page, and use vowel marks only where they remove real doubt,
+- **Arabic text:** `references/07-arabic-rtl.md` sets Arabic 1.05–1.20× the Latin size of the same
+  role, starting at 1.10× and tuned per font pair from measured letter heights; on a 16 px Latin body
+  that lands near 17–19 px, which is where the lab studies meet. Keep one Arabic family per page, and use vowel marks only where they remove real doubt,
   since they cost reading time. The research does not settle one ideal size, so this is a floor,
   not a law.
 - **Line length:** keep `max-width: 65ch` for reading text (45–75 characters, as in

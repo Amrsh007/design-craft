@@ -16,12 +16,19 @@ Usage:
   python3 scripts/export_tokens.py --style ember-paper --brand "#1F7A6D" --mode light --format flutter --out lib/theme/light.dart
   python3 scripts/export_tokens.py --style ember-paper --brand "#1F7A6D" --mode dark  --format flutter --out lib/theme/dark.dart
 
+  # A palette traced to nature, an era or a region (scripts/heritage_palette.py --list):
+  python3 scripts/export_tokens.py --style ember-paper --heritage ottoman-iznik --mode light --format compose
+
+  # A palette traced from a photo, painting or scene (scripts/image_palette.py):
+  python3 scripts/export_tokens.py --style ember-paper --image photo.png --mode dark --format flutter
+
 Formats: flutter (ThemeData + ColorScheme), qss (PySide6 / PyQt style sheet), compose (Jetpack
 Compose ColorScheme + Typography + Shapes), swiftui (Color and Font extensions), tailwind4 (CSS-first
 @theme block), dtcg (W3C Design Tokens Community Group JSON), css (:root custom properties).
 
 Every value comes from references/catalog-data.json, except the colours when --brand is given: those
-come from scripts/palette.py, which solves each text pair for WCAG and APCA from the one brand colour. Sizes in a clamp() use their largest value,
+come from scripts/palette.py, which solves each text pair for WCAG and APCA from the one brand colour
+(--heritage and --image do the same with scripts/heritage_palette.py and scripts/image_palette.py). Sizes in a clamp() use their largest value,
 because native platforms scale text with the user's own setting (Dynamic Type, font scale) instead.
 """
 
@@ -126,6 +133,30 @@ def with_brand(d: dict, brand: str, mode: str | None = None) -> dict:
             "colors": {name: hexa(tokens[var[2:]]) for var, name in COLOR_KEYS}}
 
 
+def with_heritage(d: dict, palette_id: str, mode: str | None = None) -> dict:
+    """The same style with colours from a heritage palette (scripts/heritage_palette.py) for one mode."""
+    from heritage_palette import build as build_heritage, find  # noqa: E402
+    from palette import hexa  # noqa: E402
+    mode = mode or d["mode"]
+    source = find(palette_id)
+    tokens = build_heritage(palette_id)[0][mode]
+    return {**d, "mode": mode, "id": f"{d['id']}, {palette_id}, {mode}",
+            "name": f"{d['name']} {source['name_en']} {mode.title()}",
+            "colors": {name: hexa(tokens[var[2:]]) for var, name in COLOR_KEYS}}
+
+
+def with_image(d: dict, path: str, mode: str | None = None, k: int = 6, seed: int = 1) -> dict:
+    """The same style with colours traced from a photo or painting (scripts/image_palette.py) for one mode."""
+    from image_palette import build as build_image  # noqa: E402
+    from palette import hexa  # noqa: E402
+    mode = mode or d["mode"]
+    sets, _, source, _ = build_image(path, k, seed)
+    tokens = sets[mode]
+    return {**d, "mode": mode, "id": f"{d['id']}, {source['id']}, {mode}",
+            "name": f"{d['name']} {source['name_en'].split(': ', 1)[-1]} {mode.title()}",
+            "colors": {name: hexa(tokens[var[2:]]) for var, name in COLOR_KEYS}}
+
+
 def bezier(curve: str) -> list[float]:
     m = re.match(r"cubic-bezier\(([^)]+)\)", curve)
     return [float(v) for v in m.group(1).split(",")] if m else [0.2, 0.0, 0.0, 1.0]
@@ -185,12 +216,17 @@ class {cls} {{
 
   static const grid = {d['grid']}.0;
   static const minTapTarget = {d['tap']}.0;
-  static const radiusCard = {num(d['radius_card'])};
-  static const radiusInner = {num(d['radius_inner'])};
-  static const radiusButton = {num(d['radius_btn'])};
+  static const double radiusCard = {num(d['radius_card'])};
+  static const double radiusInner = {num(d['radius_inner'])};
+  static const double radiusButton = {num(d['radius_btn'])};
   static const fast = Duration(milliseconds: {d['ms_fast']});
   static const base = Duration(milliseconds: {d['ms_base']});
+  // The style's own curve: brand moments only (references/03 §1, web table).
   static const ease = Cubic({', '.join(num(v) for v in bezier(d['ease']))});
+  // Material 3 easing for screen and component transitions on Android and TV.
+  static const standard = Cubic(0.2, 0.0, 0.0, 1.0);
+  static const emphasizedDecelerate = Cubic(0.05, 0.7, 0.1, 1.0);
+  static const emphasizedAccelerate = Cubic(0.3, 0.0, 0.8, 0.15);
 
   static ThemeData get theme {{
     final scheme = ColorScheme(
@@ -409,7 +445,14 @@ object {pkg_obj}Tokens {{
     val OnAccent = Color({argb_hex(c['onAccent'])})
     val Grid = {d['grid']}.dp
     val MinTapTarget = {max(d['tap'], 48)}.dp
+    // The style's own curve: brand moments only (references/03 §1, web table).
     val Ease = CubicBezierEasing({', '.join(num(v) + 'f' for v in bezier(d['ease']))})
+    // Material 3 easing and springs for transitions on Android and TV.
+    val Standard = CubicBezierEasing(0.2f, 0f, 0f, 1f)
+    val EmphasizedDecelerate = CubicBezierEasing(0.05f, 0.7f, 0.1f, 1f)
+    val EmphasizedAccelerate = CubicBezierEasing(0.3f, 0f, 0.8f, 0.15f)
+    const val SpringDampingSpatial = 0.9f
+    const val SpringStiffnessDefaultSpatial = 700f
     const val FastMs = {d['ms_fast']}
     const val BaseMs = {d['ms_base']}
 }}
@@ -462,6 +505,7 @@ def to_swiftui(d: dict) -> str:
                      + (".monospacedDigit()" if s["tabular"] else ""))
     return f"""// {d['name']} theme exported from design-craft ({d['id']}). Re-export instead of editing values.
 // Font.custom(..., relativeTo:) keeps Dynamic Type; bundle '{d['font_display']}' / '{d['font_body']}' or the system font is used.
+// Motion uses Animation.smooth / .snappy: needs iOS 17, macOS 14, tvOS 17 (on older targets use .spring(response:dampingFraction:)).
 import SwiftUI
 
 enum {name}Palette {{
@@ -484,8 +528,12 @@ enum {name}Metrics {{
     static let radiusCard: CGFloat = {num(d['radius_card'])}
     static let radiusInner: CGFloat = {num(d['radius_inner'])}
     static let radiusButton: CGFloat = {num(min(d['radius_btn'], d['tap'] / 2))}
-    static let fast = Animation.timingCurve({', '.join(num(v) for v in bezier(d['ease']))}, duration: {d['ms_fast'] / 1000:g})
-    static let base = Animation.timingCurve({', '.join(num(v) for v in bezier(d['ease']))}, duration: {d['ms_base'] / 1000:g})
+    // iOS motion is springs (references/03 §1, Apple table): no bounce for UI changes.
+    static let fast = Animation.smooth(duration: {d['ms_fast'] / 1000:g})
+    static let base = Animation.smooth(duration: {d['ms_base'] / 1000:g})
+    static let snappy = Animation.snappy(duration: {d['ms_base'] / 1000:g})
+    // The style's own curve: brand moments only.
+    static let brand = Animation.timingCurve({', '.join(num(v) for v in bezier(d['ease']))}, duration: {d['ms_base'] / 1000:g})
 }}
 """
 
@@ -568,10 +616,23 @@ def main() -> int:
     ap.add_argument("--out", help="Output path (default: stdout)")
     ap.add_argument("--list", action="store_true", help="List style ids")
     ap.add_argument("--brand", help='Use your brand colour ("#1F7A6D", "oklch(...)") instead of the style\'s colours')
-    ap.add_argument("--mode", choices=["light", "dark"], help="With --brand: which mode to write (default: the style's own)")
+    ap.add_argument("--heritage", help="Use a heritage palette (nature, era, region), e.g. ottoman-iznik; "
+                    "list them with scripts/heritage_palette.py --list")
+    ap.add_argument("--image", help="Use a palette traced from a photo, painting or scene (PNG; other formats "
+                    "with Pillow), see scripts/image_palette.py")
+    ap.add_argument("--k", type=int, help="With --image: number of colour clusters, 5-8 (default 6)")
+    ap.add_argument("--seed", type=int, help="With --image: k-means seed (default 1)")
+    ap.add_argument("--mode", choices=["light", "dark"],
+                    help="With --brand, --heritage or --image: which mode to write (default: the style's own)")
     args = ap.parse_args()
-    if args.mode and not args.brand:
-        print("--mode needs --brand: a catalog style ships one mode.", file=sys.stderr)
+    if sum(bool(v) for v in (args.brand, args.heritage, args.image)) > 1:
+        print("Use only one of --brand, --heritage and --image.", file=sys.stderr)
+        return 2
+    if args.mode and not (args.brand or args.heritage or args.image):
+        print("--mode needs --brand, --heritage or --image: a catalog style ships one mode.", file=sys.stderr)
+        return 2
+    if (args.k is not None or args.seed is not None) and not args.image:
+        print("--k and --seed need --image.", file=sys.stderr)
         return 2
 
     systems = load_systems()
@@ -584,6 +645,19 @@ def main() -> int:
         print(f"Unknown style '{args.style}'. Run --list.", file=sys.stderr)
         return 2
     data = gather(match[0])
+    if args.heritage:
+        try:
+            data = with_heritage(data, args.heritage, args.mode)
+        except KeyError:
+            print(f"Unknown heritage palette '{args.heritage}'. Run scripts/heritage_palette.py --list.", file=sys.stderr)
+            return 2
+    if args.image:
+        try:
+            data = with_image(data, args.image, args.mode, 6 if args.k is None else args.k,
+                              1 if args.seed is None else args.seed)
+        except (ValueError, OSError) as e:
+            print(f"Can't use {args.image}: {e}", file=sys.stderr)
+            return 2
     if args.brand:
         try:
             data = with_brand(data, args.brand, args.mode)
