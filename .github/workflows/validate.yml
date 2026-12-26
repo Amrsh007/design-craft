@@ -59,3 +59,33 @@ jobs:
           for f in /tmp/design-md/*.md; do
             npx --yes @google/design.md@0.5.0 lint "$f" > /dev/null || { echo "Lint failed: $f"; exit 1; }
           done
+
+  android-compose:
+    name: Android build of the Compose themes
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.11.1"
+      - name: Write every exported Compose theme into the check app
+        run: python scripts/compose_check.py
+      - name: Build the Android app (every theme must compile with no warnings)
+        run: gradle -p tests/android-compose assembleDebug --stacktrace
+      - name: Keep the APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: design-craft-compose-check-apk
+          path: tests/android-compose/app/build/outputs/apk/debug/*.apk
+          retention-days: 14

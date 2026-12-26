@@ -1,0 +1,8 @@
+# Written by scripts/compose_check.py on every run
+app/src/main/java/com/designcraft/check/generated/
+# Gradle and Android build output
+.gradle/
+build/
+app/build/
+local.properties
+.kotlin/

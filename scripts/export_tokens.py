@@ -7,6 +7,7 @@ Usage:
   python3 scripts/export_tokens.py --style ember-paper --format flutter  --out lib/theme/app_theme.dart
   python3 scripts/export_tokens.py --style ember-paper --format qss      --out app/theme.qss
   python3 scripts/export_tokens.py --style ember-paper --format compose  --out ui/theme/Theme.kt
+  python3 scripts/export_tokens.py --style ember-paper --format compose --package com.example.app.ui.theme
   python3 scripts/export_tokens.py --style ember-paper --format swiftui  --out Theme.swift
   python3 scripts/export_tokens.py --style ember-paper --format tailwind4 --out app.css
   python3 scripts/export_tokens.py --style ember-paper --format dtcg     --out tokens.json
@@ -47,6 +48,7 @@ from export_design_md import first_family, load_systems, max_size  # noqa: E402
 FORMATS = ["flutter", "qss", "compose", "swiftui", "tailwind4", "dtcg", "css"]
 COLOR_KEYS = [("--bg", "background"), ("--surface", "surface"), ("--ink", "ink"), ("--muted", "muted"),
               ("--line", "line"), ("--accent", "accent"), ("--accent-ink", "onAccent")]
+KOTLIN_PACKAGE_RE = re.compile(r"^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)*$")
 TYPE_LEVELS = ["display", "h1", "h2", "body", "caption", "mono"]
 WEIGHTS = {"display": 700, "h1": 700, "h2": 600, "body": 400, "caption": 500, "mono": 500}
 
@@ -411,6 +413,7 @@ QScrollBar::add-line, QScrollBar::sub-line {{ height: 0; width: 0; }}
 
 def to_compose(d: dict) -> str:
     c = d["colors"]
+    pkg_line = f"package {d['kotlin_package']}\n\n" if d.get("kotlin_package") else ""
     pkg_obj = ident(d["name"])
     dark = d["mode"] == "dark"
     slots = {"display": "displayMedium", "h1": "headlineMedium", "h2": "titleLarge",
@@ -425,7 +428,7 @@ def to_compose(d: dict) -> str:
                      + (', fontFeatureSettings = "tnum"' if s["tabular"] else "") + "),")
     return f"""// {d['name']} theme exported from design-craft ({d['id']}). Re-export instead of editing values.
 // Fonts '{d['font_display']}' / '{d['font_body']}': add them as res/font resources or downloadable fonts.
-import androidx.compose.animation.core.CubicBezierEasing
+{pkg_line}import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -622,6 +625,8 @@ def main() -> int:
                     "with Pillow), see scripts/image_palette.py")
     ap.add_argument("--k", type=int, help="With --image: number of colour clusters, 5-8 (default 6)")
     ap.add_argument("--seed", type=int, help="With --image: k-means seed (default 1)")
+    ap.add_argument("--package", help="With --format compose: the Kotlin package line for the file, "
+                    "e.g. com.example.app.ui.theme (default: none)")
     ap.add_argument("--mode", choices=["light", "dark"],
                     help="With --brand, --heritage or --image: which mode to write (default: the style's own)")
     args = ap.parse_args()
@@ -630,6 +635,12 @@ def main() -> int:
         return 2
     if args.mode and not (args.brand or args.heritage or args.image):
         print("--mode needs --brand, --heritage or --image: a catalog style ships one mode.", file=sys.stderr)
+        return 2
+    if args.package and args.format != "compose":
+        print("--package needs --format compose.", file=sys.stderr)
+        return 2
+    if args.package and not KOTLIN_PACKAGE_RE.match(args.package):
+        print(f"'{args.package}' is not a Kotlin package name (lowercase words joined by dots).", file=sys.stderr)
         return 2
     if (args.k is not None or args.seed is not None) and not args.image:
         print("--k and --seed need --image.", file=sys.stderr)
@@ -664,6 +675,8 @@ def main() -> int:
         except ValueError as e:
             print(e, file=sys.stderr)
             return 2
+    if args.package:
+        data["kotlin_package"] = args.package
     text = WRITERS[args.format](data)
     if args.out:
         Path(args.out).parent.mkdir(parents=True, exist_ok=True)
