@@ -44,7 +44,7 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done (PR open or merged)
 
 ## Phase 4 — Docs, packaging, evaluation (P2)
 - [x] **D1** Fix stale numbers (7 export formats, 32 mirrored icons, Doherty 400ms / instant 100ms, version) and generate counts from one source.
-- [~] **D2** SKILL.md word cap ~500 (or move explanation to a reference); description as trigger words, not counts.
+- [x] **D2** SKILL.md word cap ~500 (or move explanation to a reference); description as trigger words, not counts.
 - [ ] **D3** Light skill package (SKILL.md + references + scripts + needed data, a few MB); showcase and site data kept separately.
 - [ ] **D4** New evals: blind visual judgement of "character / not AI slop" from screenshots, activation test, run on current version.
 - [ ] **D5** Tests for `generate_design_board.py`; a dark mode for each of the 35 systems.
@@ -66,5 +66,6 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done (PR open or merged)
 ## Merge order and where to resume
 Open PRs are stacked; merge in this order: #36 (this file, any time), #37, #38, #39, #40, #41, #42, #43, #44.
 Next items, in order: W3 part 2 (heritage palettes + image in the generator), W4 (study page),
-W5 part 2 (varied demo shells, arabic/store.html cards), D2 (trigger-word description), D3, D4, D5.
+W5 part 2 (varied demo shells, arabic/store.html cards), D3, D4, D5.
 Start new branches from the last open branch (`docs/stale-numbers`) until the stack is merged, then from main.
+| D2 | `docs/stale-numbers` | #44 | word cap 500 in #39; trigger-word description added to #44 |
