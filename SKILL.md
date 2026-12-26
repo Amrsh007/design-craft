@@ -1,6 +1,6 @@
 ---
 name: design-craft
-description: UI/UX design engineering for apps, websites, desktop, dashboards, icons, TV banners and brands, with palettes from nature and eras, Arabic RTL, 35 multi-page systems, 118 reference sites and WCAG/RTL auditing. Skip trivial edits unless invoked via /design-craft.
+description: Design or redesign UI with character, not AI sameness - apps, websites, dashboards, desktop, TV, icons, landing pages, design systems, tokens, palettes from nature or heritage, Arabic RTL, accessibility audits. Skip trivial edits unless invoked via /design-craft.
 ---
 
 # Design Craft
