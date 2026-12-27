@@ -225,7 +225,7 @@ When the skill is installed elsewhere, run the scripts from its folder, e.g. `py
 - **Style dials** (`references/11-style-dials.md`): density, motion and character from 0 to 100 in `PRODUCT.md`, each mapped to the exact tokens it changes, so "calmer" or "bolder" becomes a checkable change.
 - **Native CSS first** (`references/12-modern-css.md`): what the browser now does without a script (container queries, `:has()`, `<dialog>`, popovers, anchor positioning, view transitions, scroll-driven animation, `field-sizing`), each with its Baseline status from December 2026 and a fallback.
 - **Review commands** (`commands/`): `brief` writes `PRODUCT.md` from what the project shows, `extract` turns existing CSS into draft tokens, light and dark (`scripts/extract_tokens.py`), `adapt` carries a design to another platform, `clarify` rewrites UI copy in Arabic and English, `heuristic` walks Nielsen's ten heuristics, `critique` scores five axes, `audit` lists P0–P2, `polish`, `harden`, `stress` (worst-case Arabic and English data from `templates/stress-data.json`), `quieter` and `bolder`. They read `PRODUCT.md` first (`templates/product-md-template.md`).
-- **After-edit check** (`hooks/`): in agents that support edit hooks, every HTML or CSS file the agent writes is audited and the findings go straight back to it.
+- **After-edit check** (`hooks/`): in agents that support edit hooks, every HTML or CSS file the agent writes is audited and the findings go straight back to it. `hooks/hooks.json` is a template: put the absolute path of this folder in its command, because the agent runs it from your project folder.
 - **GitHub Action** (`action.yml`):
 
 ```yaml

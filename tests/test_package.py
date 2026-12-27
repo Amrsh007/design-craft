@@ -43,6 +43,8 @@ class Hooks(unittest.TestCase):
         self.assertIn("PostToolUse", hooks["hooks"])
         cmd = hooks["hooks"]["PostToolUse"][0]["hooks"][0]["command"]
         self.assertIn("hooks/validate_on_edit.py", cmd)
+        # The command runs from the user's project folder, so it must not be relative (review B4).
+        self.assertTrue(cmd.split()[1].startswith("/"), cmd)
         self.assertTrue((ROOT / "hooks" / "validate_on_edit.py").exists())
 
 
