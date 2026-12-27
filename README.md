@@ -102,6 +102,7 @@ Most AI design skills are one long prompt of style opinions. `design-craft` keep
 | Platform | Setup |
 |---|---|
 | **Agent skills CLI** | `npx skills add Amrsh007/design-craft` |
+| **Light package** | `python3 scripts/package_skill.py` writes `dist/design-craft-skill.zip` (about 1 MB): only what an agent needs at run time, without the showcase site, tests or build caches |
 | **Antigravity** | Copy this folder to `~/.gemini/config/skills/design-craft` |
 | **OpenAI Codex** | Copy this folder to `~/.codex/skills/design-craft` |
 | **Cursor** | Copy `platforms/cursor-rule.mdc` to `.cursor/rules/design-craft.mdc` |

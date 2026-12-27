@@ -23,6 +23,8 @@ jobs:
         run: python scripts/validate_ui.py --all
       - name: Unit tests (rules, output formats, exporters, hook)
         run: python -m unittest discover -s tests -v
+      - name: Build the light skill package and run the core tools from it
+        run: python scripts/package_skill.py --check
       - name: Check the site database (schemas, links, duplicates, reports)
         run: |
           python scripts/sitedb.py validate
