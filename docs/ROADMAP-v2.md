@@ -38,7 +38,7 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done (PR open or merged)
 ## Phase 3 — The site practises what it preaches
 - [x] **W1** Rebuild the showcase shell from a heritage palette (e.g. Umayyad Damascus or Alhambra) with a geometric motif and a characterful font pair; remove hero stat strips and eyebrows; replace the six-card directory with an editorial layout.
 - [x] **W2** Palettes page: every palette shown in its own heritage layout and motif (bands for Mesopotamia, field-and-border + `tile-12-hex` for Iznik, ablaq for Damascus). Show APCA Lc next to WCAG; pairs under Lc 60 marked "large text only".
-- [~] **W3** Colour card on the home page; heritage palettes and image source as options in the generator.
+- [x] **W3** Colour card on the home page; heritage palettes and image source as options in the generator.
 - [x] **W4** Study page: the 22-chapter colour study on the site.
 - [~] **W5** Demos: unique content per system (no `$184,920` / "Sample X Co." reuse) and varied page shells, not the same top bar + pills + "5 Pages" badge.
 
@@ -51,23 +51,24 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done (PR open or merged)
 - [x] **D6** Note in commands/README that `$ARGUMENTS` commands need an agent CLI with slash commands.
 
 ## Merge order and where to resume
-Open PRs are stacked; merge in this order: #36 (this file, any time), #37, #38, #39, #40, #41, #42, #43, #44, #45.
+PRs #36 to #45 were merged into main on Dec 27, 2026.
 Next items, in order: W3 part 2 (heritage palettes + image in the generator),
 W5 part 2 (varied demo shells, arabic/store.html cards), D3, D4, D5.
-Start new branches from the last open branch (`feat/study-pages`) until the stack is merged, then from main.
+Start new branches from main.
 
 ## Log
 | Item | Branch | PR | Status |
 |---|---|---|---|
-| B1,B2,B3,B5,B6,B7 | `fix/validator-bugs` | #37 | PR open, waits for merge |
-| B4 | `fix/plugin-hook` | #38 | PR open; template + absolute path (vendor names banned by hygiene rule, so no plugin manifest) |
-| S1,S2,S3,S4,S5,D2(cap) | `feat/signature-step` | #39 | PR open, built on #37 (merge #37 first); held on old site: DC-032 2 pages (W1), DC-036 demos (W5) |
-| S6 | `feat/palette-grounds` | #40 | PR open, built on #39; cream grounds 30 -> 22 of 36 |
-| W1 | `feat/site-shell-damascus` | #41 | PR open, built on #40; shell + home done, not seen in a browser yet; arabic/store.html cards still held |
+| B1,B2,B3,B5,B6,B7 | `fix/validator-bugs` | #37 | merged Dec 27 |
+| B4 | `fix/plugin-hook` | #38 | merged Dec 27; template + absolute path (vendor names banned by hygiene rule, so no plugin manifest) |
+| S1,S2,S3,S4,S5,D2(cap) | `feat/signature-step` | #39 | merged Dec 27, built on #37 (merge #37 first); held on old site: DC-032 2 pages (W1), DC-036 demos (W5) |
+| S6 | `feat/palette-grounds` | #40 | merged Dec 27, built on #39; cream grounds 30 -> 22 of 36 |
+| W1 | `feat/site-shell-damascus` | #41 | merged Dec 27, built on #40; shell + home done, not seen in a browser yet; arabic/store.html cards still held |
 | W5 | `feat/demo-content` | #42 | part 1: unique figures + clients (DC-036 passes); still open: varied demo shells, arabic/store.html cards |
-| W2 | `feat/palettes-character` | #43 | PR open, built on #42; layouts + tiles + APCA |
+| W2 | `feat/palettes-character` | #43 | merged Dec 27, built on #42; layouts + tiles + APCA |
 | W3 | `feat/palettes-character` | #43 | part 1: colour band on home; still open: heritage palettes + image in the generator |
-| D1,D6 | `docs/stale-numbers` | #44 | PR open, built on #43 |
+| D1,D6 | `docs/stale-numbers` | #44 | merged Dec 27, built on #43 |
 
 | D2 | `docs/stale-numbers` | #44 | word cap 500 in #39; trigger-word description added to #44 |
-| W4 | `feat/study-pages` | #45 | PR open, built on #44; 19 of 22 chapters (intro and last two not in the saved files) |
+| W4 | `feat/study-pages` | #45 | merged Dec 27, built on #44; 19 of 22 chapters (intro and last two not in the saved files) |
+| W3 | `feat/generator-sources` | #46 | colour source select: system, 36 heritage palettes, or an image (read in the browser) |

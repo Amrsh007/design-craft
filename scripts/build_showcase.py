@@ -34,6 +34,8 @@ import intelligence_pages  # noqa: E402
 import library_pages  # noqa: E402
 import palette_gallery  # noqa: E402
 import study_pages  # noqa: E402
+import heritage_palette  # noqa: E402
+from palette import hexa  # noqa: E402
 from font_links import font_href  # noqa: E402
 from icons import inline_svg  # noqa: E402
 from showcase_shell import (  # noqa: E402
@@ -130,6 +132,64 @@ def render_system_card(sys_obj: dict, eager: bool = False) -> str:
     </article>"""
 
 
+# Plain JavaScript (not an f-string), inserted into the generator page below.
+GEN_SOURCES_JS = r'''
+    // Colour source (workflow step 3): the system's own colours, a heritage palette, or an image.
+    let IMG_COLOURS = null;
+    function hexToRgb(h) { h = h.replace('#', ''); if (h.length === 3) h = h.split('').map(c => c + c).join(''); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); }
+    function rgbToHex(c) { return '#' + c.map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('').toUpperCase(); }
+    function lum(c) { const f = v => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); }
+    function ratio(a, b) { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+    function mix(a, b, t) { return a.map((v, i) => v + (b[i] - v) * t); }
+    function chroma(c) { return Math.max(...c) - Math.min(...c); }
+    function pushApart(fg, bg, min) { let c = fg.slice(); const to = lum(bg) > 0.18 ? [0, 0, 0] : [255, 255, 255]; for (let i = 0; i < 40 && ratio(c, bg) < min; i++) c = mix(c, to, 0.08); return c; }
+    function coloursFromImage(img, dark) {
+      const cv = document.createElement('canvas'); cv.width = 64; cv.height = 64;
+      const cx = cv.getContext('2d'); cx.drawImage(img, 0, 0, 64, 64);
+      const px = cx.getImageData(0, 0, 64, 64).data, buckets = {};
+      for (let i = 0; i < px.length; i += 4) {
+        if (px[i + 3] < 128) continue;
+        const k = (px[i] >> 4) + ',' + (px[i + 1] >> 4) + ',' + (px[i + 2] >> 4);
+        const b = buckets[k] || (buckets[k] = { n: 0, s: [0, 0, 0] }); b.n++; b.s[0] += px[i]; b.s[1] += px[i + 1]; b.s[2] += px[i + 2];
+      }
+      const top = Object.values(buckets).sort((a, b) => b.n - a.n).slice(0, 10).map(b => b.s.map(v => v / b.n));
+      if (!top.length) return null;
+      const byL = top.slice().sort((a, b) => lum(a) - lum(b));
+      let bg = dark ? mix(byL[0], [0, 0, 0], 0.55) : mix(byL[byL.length - 1], [255, 255, 255], 0.7);
+      let ink = pushApart(dark ? mix(byL[byL.length - 1], [255, 255, 255], 0.6) : mix(byL[0], [0, 0, 0], 0.5), bg, 7);
+      let accent = top.slice().sort((a, b) => chroma(b) - chroma(a))[0];
+      const accentInk = lum(accent) > 0.4 ? [12, 14, 18] : [255, 255, 255];
+      accent = pushApart(accent, accentInk, 4.5); accent = pushApart(accent, bg, 3);
+      return { '--bg': rgbToHex(bg), '--surface': rgbToHex(mix(bg, dark ? [255, 255, 255] : [255, 255, 255], dark ? 0.05 : 0.5)),
+               '--ink': rgbToHex(ink), '--muted': rgbToHex(pushApart(mix(ink, bg, 0.35), bg, 4.5)),
+               '--line': rgbToHex(mix(ink, bg, 0.85)), '--accent': rgbToHex(accent), '--accent-ink': rgbToHex(accentInk) };
+    }
+    function sourceColours(s) {
+      const src = document.getElementById('gSource').value, dark = s.mode === 'dark';
+      if (src === 'image') return IMG_COLOURS;
+      const p = HERITAGE.find(x => x.id === src);
+      return p ? p[dark ? 'dark' : 'light'] : null;
+    }
+    function syncFromSource() {
+      const src = document.getElementById('gSource').value;
+      const pick = document.getElementById('gImageRow');
+      pick.hidden = src !== 'image';
+      const c = sourceColours(getSys(document.getElementById('gStyle').value));
+      if (c && c['--accent']) document.getElementById('gAccent').value = c['--accent'];
+      if (src === 'system') { syncFromStyle(); return; }
+      renderGen();
+    }
+    function readSourceImage(input) {
+      const f = input.files && input.files[0]; if (!f) return;
+      const img = new Image(); img.onload = () => {
+        IMG_COLOURS = coloursFromImage(img, getSys(document.getElementById('gStyle').value).mode === 'dark');
+        URL.revokeObjectURL(img.src); syncFromSource();
+      };
+      img.src = URL.createObjectURL(f);
+    }
+'''
+
+
 def generator_assets(systems: list) -> tuple[str, str, str]:
     """Return (css, html_fragment, js) for the Multi-Page Design Generator & Token Exporter."""
     gen_css = """
@@ -150,6 +210,14 @@ def generator_assets(systems: list) -> tuple[str, str, str]:
         f'<option value="{html.escape(s["id"])}" data-ar="{html.escape(s["name_ar"])} ({"داكن" if s["mode"]=="dark" else "فاتح"})" data-en="{html.escape(s["name_en"])} ({s["mode"]})">{html.escape(s["name_en"])} ({s["mode"]})</option>'
         for s in systems
     )
+    heritage = []
+    for p in heritage_palette.load():
+        built = heritage_palette.build(p["id"])[0]
+        pick = lambda m: {f"--{k}": hexa(built[m][k]) for k in ("bg", "surface", "ink", "muted", "line", "accent", "accent-ink")}  # noqa: E731
+        heritage.append({"id": p["id"], "name_ar": p["name_ar"], "name_en": p["name_en"], "light": pick("light"), "dark": pick("dark")})
+    src_options = "".join(
+        f'<option value="{html.escape(p["id"])}" data-ar="{html.escape(p["name_ar"])}" data-en="{html.escape(p["name_en"])}">{html.escape(p["name_en"])}</option>'
+        for p in heritage)
     gen_html = f"""
     <div class="gen-layout">
       <aside class="panel">
@@ -170,6 +238,18 @@ def generator_assets(systems: list) -> tuple[str, str, str]:
         <div class="form-field">
           <label for="gStyle" data-ar="النظام الأساسي ({len(systems)} نظاماً)" data-en="Base Style System ({len(systems)} Systems)">Base Style System ({len(systems)} Systems)</label>
           <select id="gStyle" onchange="syncFromStyle()">{sys_options}</select>
+        </div>
+        <div class="form-field">
+          <label for="gSource" data-ar="مصدر اللون" data-en="Colour source">Colour source</label>
+          <select id="gSource" onchange="syncFromSource()">
+            <option value="system" data-ar="ألوان النظام نفسه" data-en="The system's own colours">The system's own colours</option>
+            <optgroup label="Heritage palettes · لوحات التراث والطبيعة">{src_options}</optgroup>
+            <option value="image" data-ar="من صورة..." data-en="From an image...">From an image...</option>
+          </select>
+        </div>
+        <div class="form-field" id="gImageRow" hidden>
+          <label for="gImage" data-ar="الصورة (تبقى على جهازك)" data-en="Image (stays on your device)">Image (stays on your device)</label>
+          <input id="gImage" type="file" accept="image/*" onchange="readSourceImage(this)">
         </div>
         <div class="form-field">
           <label for="gDir" data-ar="اتجاه الواجهة واللغة" data-en="Layout Direction &amp; Language">Layout Direction &amp; Language</label>
@@ -216,11 +296,14 @@ def generator_assets(systems: list) -> tuple[str, str, str]:
     """
     gen_js = f"""
     const SYSTEMS = {json.dumps([dict(s, font_href=font_href(s['tokens']['--font-display'], s['tokens']['--font-body'])) for s in systems], ensure_ascii=False)};
+    const HERITAGE = {json.dumps(heritage, ensure_ascii=False)};
     let userEditedTitle = false;
+{GEN_SOURCES_JS}
     function getSys(id) {{ return SYSTEMS.find(s => s.id === id) || SYSTEMS[0]; }}
     function syncFromStyle() {{
       const s = getSys(document.getElementById('gStyle').value);
-      const acc = s.tokens['--accent'];
+      const src = sourceColours(s);
+      const acc = (src && src['--accent']) || s.tokens['--accent'];
       if (acc && acc.startsWith('#')) document.getElementById('gAccent').value = acc;
       const rad = parseInt(s.tokens['--radius-card']) || 16;
       document.getElementById('gRadius').value = Math.min(32, Math.max(4, rad));
@@ -228,7 +311,7 @@ def generator_assets(systems: list) -> tuple[str, str, str]:
     }}
     function buildTokensObj(s, accent, radius) {{
       const inner = Math.max(4, radius - (radius >= 16 ? 8 : 4));
-      return {{ ...s.tokens, '--accent': accent, '--radius-card': radius + 'px', '--radius-inner': inner + 'px' }};
+      return {{ ...s.tokens, ...(sourceColours(s) || {{}}), '--accent': accent, '--radius-card': radius + 'px', '--radius-inner': inner + 'px' }};
     }}
     function buildTokensCss(s, accent, radius) {{
       const tk = buildTokensObj(s, accent, radius);
