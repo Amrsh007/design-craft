@@ -7,6 +7,7 @@ and 1-click Import-Ready Exporters (CSS :root, design-token JSON, Tailwind confi
 """
 
 import html
+import re
 import json
 from pathlib import Path
 
@@ -577,7 +578,38 @@ def _website_pages(sys_obj: dict) -> list[str]:
     return [p1, p2, p3, p4, _specs_page_html(sys_obj)]
 
 
+
+# Each demo gets its own figures and clients, picked from its id, so no two systems share the same
+# invented numbers (validate_ui DC-036, references/04 #7).
+CLIENTS = [
+    ("نسيج الشهباء", "Shahba Textiles"), ("مطبعة الوراق", "Warraq Press"), ("نقل البادية", "Badia Freight"),
+    ("مخبز السنابل", "Sanabel Bakery"), ("ورشة النحاس", "Copperline Works"), ("سحابة المرفأ", "Harbour Cloud"),
+    ("عيادة الياسمين", "Jasmine Clinic"), ("مزارع الغوطة", "Ghouta Farms"), ("دار الخط", "Calligraphy House"),
+    ("بيت القهوة", "Qahwa House"), ("مصنع الزجاج", "Glassworks North"), ("استوديو الضوء", "Daylight Studio"),
+]
+
+
+def _demo_figures(sys_obj: dict) -> dict:
+    import hashlib
+    seed = int(hashlib.sha256(sys_obj["id"].encode()).hexdigest(), 16)
+    pick = lambda n, lo, hi: lo + (seed // (7919 ** n)) % (hi - lo)  # noqa: E731
+    clients = [CLIENTS[(seed >> (5 * i)) % len(CLIENTS)] for i in range(6)]
+    seen, uniq = set(), []
+    for c in clients + CLIENTS:
+        if c not in seen:
+            seen.add(c)
+            uniq.append(c)
+    return {
+        "revenue": f"${pick(1, 41, 389)},{pick(2, 100, 999)}",
+        "growth": f"+{pick(3, 2, 26)}.{pick(4, 0, 9)}%",
+        "inv": [f"${pick(5 + i, 2, 48)},{pick(8 + i, 100, 999)}.00" for i in range(3)],
+        "inv_no": pick(11, 1200, 9800),
+        "clients": uniq[:3],
+    }
+
+
 def _dashboard_pages(sys_obj: dict) -> list[str]:
+    fig = _demo_figures(sys_obj)
     name_en = html.escape(sys_obj["name_en"].split()[0])
     name_ar = html.escape(sys_obj["name_ar"].split()[0] if len(sys_obj["name_ar"].split()) else sys_obj["name_ar"])
     sidebar = f"""
@@ -599,7 +631,7 @@ def _dashboard_pages(sys_obj: dict) -> list[str]:
           <button type="button" class="btn-main" onclick="showToast(tBi('تم تصدير التقرير بنجاح', 'CSV report exported'))" data-ar="تصدير التقرير" data-en="Export Report">Export Report</button>
         </div>
         <div class="grid-3" style="margin-bottom:18px">
-          <div class="card">{_bi("صافي الإيرادات", "Net Revenue", "div", style="font-size:12px;color:var(--muted)")}<div class="num" style="font-size:32px;font-weight:800;margin-top:6px">$184,920</div>{_bi("+18.4% نمو شهري", "+18.4% MoM", "div", style="font-size:12px;color:var(--accent);font-weight:600;margin-top:4px")}</div>
+          <div class="card">{_bi("صافي الإيرادات", "Net Revenue", "div", style="font-size:12px;color:var(--muted)")}<div class="num" style="font-size:32px;font-weight:800;margin-top:6px">{fig["revenue"]}</div>{_bi(f"{fig['growth']} نمو شهري", f"{fig['growth']} MoM", "div", style="font-size:12px;color:var(--accent);font-weight:600;margin-top:4px")}</div>
           <div class="card">{_bi("الحسابات النشطة", "Active Accounts", "div", style="font-size:12px;color:var(--muted)")}<div class="num" style="font-size:32px;font-weight:800;margin-top:6px">4,218</div>{_bi("99.2% نسبة الاحتفاظ", "99.2% retention", "div", style="font-size:12px;color:var(--muted);margin-top:4px")}</div>
           <div class="card">{_bi("سرعة التسوية", "Settlement Speed", "div", style="font-size:12px;color:var(--muted)")}<div class="num" style="font-size:32px;font-weight:800;margin-top:6px" data-ar="1.4 ث" data-en="1.4s">1.4s</div>{_bi("ضمن معيار الجودة", "P99 SLA met", "div", style="font-size:12px;color:var(--accent);font-weight:600;margin-top:4px")}</div>
         </div>
@@ -608,9 +640,9 @@ def _dashboard_pages(sys_obj: dict) -> list[str]:
           <table class="dc-tbl">
             <thead><tr><th>{_bi("الفاتورة", "Invoice")}</th><th>{_bi("الحساب", "Account")}</th><th>{_bi("الحالة", "Status")}</th><th>{_bi("المبلغ", "Amount")}</th></tr></thead>
             <tbody>
-              <tr><td class="mono">#INV-9041</td><td>{_bi("شركة سحابة تجريبية", "Sample Cloud Co.")}</td><td>{_bi("مسددة", "Settled", "span", "pill")}</td><td class="num"><strong>$12,400.00</strong></td></tr>
-              <tr><td class="mono">#INV-9040</td><td>{_bi("شركة نقل تجريبية", "Sample Freight Co.")}</td><td>{_bi("مسددة", "Settled", "span", "pill")}</td><td class="num"><strong>$28,750.00</strong></td></tr>
-              <tr><td class="mono">#INV-9039</td><td>{_bi("ورشة تصنيع تجريبية", "Sample Works Co.")}</td><td>{_bi("قيد الانتظار", "Pending", "span", "pill")}</td><td class="num"><strong>$6,900.00</strong></td></tr>
+              <tr><td class="mono">#INV-{fig["inv_no"] + 2}</td><td>{_bi(*fig["clients"][0])}</td><td>{_bi("مسددة", "Settled", "span", "pill")}</td><td class="num"><strong>{fig["inv"][0]}</strong></td></tr>
+              <tr><td class="mono">#INV-{fig["inv_no"] + 1}</td><td>{_bi(*fig["clients"][1])}</td><td>{_bi("مسددة", "Settled", "span", "pill")}</td><td class="num"><strong>{fig["inv"][1]}</strong></td></tr>
+              <tr><td class="mono">#INV-{fig["inv_no"]}</td><td>{_bi(*fig["clients"][2])}</td><td>{_bi("قيد الانتظار", "Pending", "span", "pill")}</td><td class="num"><strong>{fig["inv"][2]}</strong></td></tr>
             </tbody>
           </table>
         </div>
@@ -729,6 +761,34 @@ def _component_and_brand_pages(sys_obj: dict) -> list[str]:
     return [p1, p2, p3, p4, _specs_page_html(sys_obj)]
 
 
+
+FIGURE_RE = re.compile(r"(?<![\w.,])([$€£])(\d{1,3}(?:,\d{3})+)(\.\d+)?|(?<![\w.])([+−-])(\d{1,2})\.(\d)%")
+
+
+def _vary_figures(page: str, system_id: str) -> str:
+    """Scale every invented money figure and signed percentage by a factor drawn from the system id.
+
+    Shared page templates keep their layout, but no two systems show the same numbers (DC-036).
+    Scripts and styles are left alone; the same figure maps to the same value within a page.
+    """
+    import hashlib
+
+    def factor(fig: str) -> float:
+        h = int(hashlib.sha256(f"{system_id}:{fig}".encode()).hexdigest()[:8], 16)
+        return 0.55 + (h % 1250) / 1000  # 0.55 - 1.80
+
+    def swap(m: re.Match) -> str:
+        if m.group(1):
+            value = int(m.group(2).replace(",", "")) * factor(m.group(0))
+            cents = m.group(3) or ""
+            return f"{m.group(1)}{round(value):,}{cents}"
+        value = float(f"{m.group(5)}.{m.group(6)}") * factor(m.group(0))
+        return f"{m.group(4)}{min(value, 99.9):.1f}%"
+
+    parts = re.split(r"(<script\b.*?</script>|<style\b.*?</style>)", page, flags=re.S | re.I)
+    return "".join(part if i % 2 else FIGURE_RE.sub(swap, part) for i, part in enumerate(parts))
+
+
 def render_demo_html(sys_obj: dict) -> str:
     eng = sys_obj["engineering"]
     arch = eng["architecture"]
@@ -768,7 +828,7 @@ def render_demo_html(sys_obj: dict) -> str:
         for k, v in sys_obj["tokens"].items() if k.startswith(("--bg", "--surface", "--ink", "--muted", "--line", "--accent"))
     )
 
-    return f"""<!DOCTYPE html>
+    return _vary_figures(f"""<!DOCTYPE html>
 <html lang="{default_lang}" dir="{dir_attr}">
 <head>
   <meta charset="UTF-8" />
@@ -945,7 +1005,7 @@ def render_demo_html(sys_obj: dict) -> str:
   </script>
 </body>
 </html>
-"""
+""", sys_obj["id"])
 
 
 def generate_all_demos(systems: list, demos_dir: Path) -> int:

@@ -1351,9 +1351,9 @@ def check_repeated_figures(paths: list[Path], min_files: int = 3) -> list[dict]:
              "detail": f"{listed}. Write content that belongs to each product"}]
 
 
-# Rules the old showcase breaks today. Its pages are rebuilt in ROADMAP-v2 W1 and W5; until then the
+# Rules the old showcase breaks today. Its pages are rebuilt in ROADMAP-v2 W5; until then the
 # findings are shown as IGNORED with that reason, never hidden. Remove an id here once its pages pass.
-SHOWCASE_PENDING = {"DC-032": "W1", "DC-036": "W5"}
+SHOWCASE_PENDING = {"DC-032": "W5"}
 
 
 def _hold_pending(path: Path, issues: list[dict]) -> list[dict]:
