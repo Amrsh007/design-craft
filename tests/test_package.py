@@ -117,7 +117,7 @@ class Library(unittest.TestCase):
             with self.subTest(page=page.relative_to(ROOT).as_posix()):
                 text = page.read_text(encoding="utf-8")
                 self.assertIn('<span class="brand-mark">DC</span>', text)
-                self.assertIn("--accent: #1F7A6D;", text)
+                self.assertIn("--accent: #2F6B4F;", text)  # Umayyad Damascus shell (showcase/DESIGN.md)
                 self.assertIn('data-tab-shell', text)
                 self.assertIn('nav class="cat-bar" data-tab-bar', text)
                 self.assertIn('data-tab-step="-1"', text)

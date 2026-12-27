@@ -363,7 +363,6 @@ def _dir_box(icon: str, title_ar: str, title_en: str, count_ar: str, count_en: s
       <div class="dir-box">
         <div class="dir-head">
           <div class="dir-title">
-            <span class="dir-ico">{inline_svg(icon, 18)}</span>
             <h3 data-ar="{html.escape(title_ar)}" data-en="{html.escape(title_en)}">{html.escape(title_en)}</h3>
           </div>
           <span class="badge badge-ok" data-ar="{html.escape(count_ar)}" data-en="{html.escape(count_en)}">{html.escape(count_en)}</span>
