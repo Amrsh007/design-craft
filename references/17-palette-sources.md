@@ -86,14 +86,14 @@ with sample screens in light and dark, Arabic and English: `showcase/palettes.ht
 |---|---|---|---|---|---|---|---|
 | `sand-sky` | Sand & Sky · رمل وسماء | `#F6F1E7` / `#22252A` 13.66 | `#2D6A8E` (5.89) | `#974D0E` 5.51 | `#D9A441` (8.59) | `#2B3A55` / `#F4EFE5` 9.96 | fits |
 | `desert` | Desert · الصحراء | `#F6EEDF` / `#261E17` 14.22 | `#9A4A17` (6.24) | `#256593` 5.42 | `#D8B26A` (9.65) | `#1E1A16` / `#F2EADB` 14.46 | fits |
-| `mediterranean` | Mediterranean · المتوسط | `#FAF8F3` / `#1A212C` 15.25 | `#1D5D9B` (6.79) | `#A8482B` 5.46 | `#8A8F3C` (5.59) | `#0F1C2B` / `#EDEBE6` 14.43 | fits |
+| `mediterranean` | Mediterranean · المتوسط | `#FAFCFC` / `#1A212C` 15.71 | `#1D5D9B` (6.79) | `#A8482B` 5.62 | `#8A8F3C` (5.59) | `#0F1C2B` / `#EAEBEB` 14.40 | fits |
 | `rainforest` | Rainforest · الغابة المطيرة | `#EEF3EC` / `#14231B` 14.52 | `#1E6B3F` (6.50) | `#A8324A` 5.80 | `#E8B923` (10.48) | `#0C1A12` / `#E8EDE6` 15.09 | fits |
 | `savanna` | Savanna · السافانا | `#F5EEDB` / `#262014` 13.96 | `#4D6B2A` (6.08) | `#7A4A26` 6.40 | `#D2A84A` (8.68) | `#1E1912` / `#F2EBD8` 14.67 | fits |
 | `arctic` | Arctic · القطب الشمالي | `#F3F7FA` / `#16212B` 15.15 | `#1F5F8B` (6.84) | `#3E5468` 7.29 | `#A9D3E8` (12.11) | `#0E1621` / `#E8ECEF` 15.30 | fits |
 | `reef` | Coral reef · الشعاب المرجانية | `#F1F8F7` / `#0E2326` 15.16 | `#0B6E73` (6.01) | `#B4473A` 5.00 | `#F08A73` (7.90) | `#0A1E26` / `#E6EDEC` 14.42 | fits |
 | `alpine` | Alpine · جبال الألب | `#F5F7F6` / `#1B2023` 15.28 | `#2B5E45` (7.53) | `#2C5F86` 6.32 | `#C79A3E` (7.47) | `#121A17` / `#EAECEB` 14.92 | fits |
-| `volcanic` | Volcanic · البركاني | `#F2F0EE` / `#1B1A1C` 15.25 | `#9C2F1C` (7.40) | `#3F4B57` 7.84 | `#E2C632` (11.37) | `#161517` / `#EDEBE9` 15.31 | fits |
-| `trust-calm` | Trust & Calm · ثقة وهدوء | `#FAFAF7` / `#1F2430` 14.84 | `#1F5FA8` (6.44) | `#0F766E` 5.23 | `#1F5FA8` (6.44) | `#1A1D24` / `#EBEBE8` 14.12 | fits |
+| `volcanic` | Volcanic · البركاني | `#EFEFEE` / `#1B1A1C` 15.07 | `#9C2F1C` (7.40) | `#3F4B57` 7.75 | `#E2C632` (11.37) | `#161517` / `#EBEBEA` 15.26 | fits |
+| `trust-calm` | Trust & Calm · ثقة وهدوء | `#F5F7FA` / `#1F2430` 14.46 | `#1F5FA8` (6.44) | `#0F766E` 5.10 | `#1F5FA8` (6.44) | `#1A1D24` / `#E9EBEE` 14.12 | fits |
 | `spring` | Spring · الربيع | `#F6F9F1` / `#1A261D` 14.74 | `#2F6E3A` (6.15) | `#A8436A` 5.37 | `#F3C6D3` (12.72) | `#141C16` / `#E9ECE5` 14.57 | fits |
 | `summer` | Summer · الصيف | `#FFF8EC` / `#1F1A14` 16.36 | `#0B5FB0` (6.41) | `#B8321E` 5.66 | `#FFC22E` (11.97) | `#0E1A2A` / `#F1EADE` 14.64 | fits |
 | `autumn` | Autumn · الخريف | `#F8F1E6` / `#2A1E16` 14.44 | `#A0341E` (6.99) | `#8A5A12` 5.27 | `#D99A2B` (7.92) | `#1E1612` / `#F1EADF` 14.91 | fits |
@@ -101,9 +101,9 @@ with sample screens in light and dark, Arabic and English: `showcase/palettes.ht
 | `prehistoric-caves` | Prehistoric caves · رسوم الكهوف | `#EDE3D1` / `#1F1A17` 13.55 | `#8E2B1E` (8.35) | `#A94823` 4.54 | `#C8962E` (7.23) | `#2B2522` / `#F4EAD8` 12.66 | fits |
 | `mesopotamia-levant` | Mesopotamia & Levant · بلاد الرافدين والشام | `#E9DCC3` / `#1E1B18` 12.64 | `#26428B` (9.40) | `#AB3922` 4.64 | `#D4A63A` (8.57) | `#14213D` / `#F7EAD0` 13.41 | fits |
 | `ancient-egypt` | Ancient Egypt · مصر القديمة | `#EFE4C8` / `#1C1A17` 13.73 | `#1F4FA0` (7.82) | `#A8322A` 5.26 | `#E3B23C` (9.84) | `#0F2A3F` / `#F6EBCE` 12.43 | fits |
-| `greco-roman-byzantine` | Greece, Rome & Byzantium · اليونان وروما وبيزنطة | `#F2EEE6` / `#1A1714` 15.42 | `#9E2B25` (7.43) | `#1F3A93` 8.70 | `#C9A44C` (8.18) | `#141B33` / `#EFEBE3` 14.31 | fits |
+| `greco-roman-byzantine` | Greece, Rome & Byzantium · اليونان وروما وبيزنطة | `#F3F3F1` / `#1A1714` 16.06 | `#9E2B25` (7.43) | `#1F3A93` 9.07 | `#C9A44C` (8.18) | `#141B33` / `#EBEBE9` 14.25 | fits |
 | `safavid-persia` | Safavid Persia · فارس الصفوية | `#F5EEDC` / `#1E1B18` 14.81 | `#1B3F8B` (9.86) | `#B23A24` 5.15 | `#E0C060` (10.93) | `#0A111F` / `#F2EBD9` 15.87 | fits |
-| `ottoman-iznik` | Ottoman Iznik · إزنيق العثمانية | `#F7F5EF` / `#1A2230` 14.64 | `#1F3C88` (10.19) | `#B5332A` 5.55 | `#C9A227` (7.98) | `#121826` / `#EDEBE5` 14.87 | breaks on purpose |
+| `ottoman-iznik` | Ottoman Iznik · إزنيق العثمانية | `#F7F9FA` / `#1A2230` 15.12 | `#1F3C88` (10.19) | `#B5332A` 5.73 | `#C9A227` (7.98) | `#121826` / `#E9EBEC` 14.83 | breaks on purpose |
 | `najd-asir` | Najd & Asir · نجد وعسير | `#FAF7F0` / `#1B1A1A` 16.23 | `#2A5DA8` (6.50) | `#B23B2E` 5.52 | `#E8B931` (10.50) | `#09121F` / `#EEEBE4` 15.78 | breaks on purpose |
 | `india` | India · الهند | `#FBF6EC` / `#1C1A17` 16.12 | `#26306B` (12.23) | `#C52F1C` 5.13 | `#E3A72F` (9.05) | `#0E111D` / `#F0EBE1` 15.83 | fits |
 | `china` | China · الصين | `#F3EBDD` / `#1F1B18` 14.44 | `#B02E1C` (6.45) | `#1E3F8A` 8.32 | `#E8B623` (10.25) | `#1D0C09` / `#F2EADC` 15.85 | fits |
@@ -111,13 +111,13 @@ with sample screens in light and dark, Arabic and English: `showcase/palettes.ht
 | `sub-saharan-africa` | Sub-Saharan Africa · أفريقيا جنوب الصحراء | `#EFE6D6` / `#231B15` 13.69 | `#1E2F57` (13.13) | `#991E16` 6.65 | `#E0A526` (8.81) | `#0D111A` / `#F3EADA` 15.82 | breaks on purpose |
 | `mesoamerica-andes` | Mesoamerica & Andes · أمريكا الوسطى والأنديز | `#F1E7D6` / `#1D1A1A` 14.11 | `#1F6F86` (5.71) | `#A3153A` 6.29 | `#73B7C7` (8.58) | `#071418` / `#F4EAD9` 15.70 | fits |
 | `europe-medieval-baroque` | Medieval to Baroque Europe · أوروبا الوسيطة والباروك | `#F4EDE0` / `#2B221B` 13.39 | `#1E2F6B` (12.54) | `#A8302A` 5.78 | `#B8892A` (6.12) | `#141210` / `#F1EADD` 15.62 | fits |
-| `bauhaus-modern` | Modern & Bauhaus · الحداثة والباوهاوس | `#F5F3EE` / `#111111` 17.03 | `#1F4E9C` (7.99) | `#B8231A` 5.75 | `#F7C600` (11.99) | `#12355B` / `#EDEBE6` 10.45 | breaks on purpose |
-| `contemporary-digital` | Contemporary & digital · المعاصر والرقمي | `#F0EEE9` / `#1C1B1F` 14.77 | `#002FA7` (10.69) | `#B3261E` 5.64 | `#F6A21E` (9.30) | `#0B0B0F` / `#EDEBE6` 16.49 | fits |
-| `damascus-umayyad` | Umayyad Damascus · دمشق الأموية | `#F4EFE4` / `#1E1C1A` 14.81 | `#2F6B4F` (6.29) | `#23477A` 8.13 | `#C9A23F` (8.02) | `#1C1B19` / `#F0EBE0` 14.48 | fits |
+| `bauhaus-modern` | Modern & Bauhaus · الحداثة والباوهاوس | `#F6F6F4` / `#111111` 17.45 | `#1F4E9C` (7.99) | `#B8231A` 5.89 | `#F7C600` (11.99) | `#12355B` / `#EBEBE9` 10.43 | breaks on purpose |
+| `contemporary-digital` | Contemporary & digital · المعاصر والرقمي | `#F4F5F7` / `#1C1B1F` 15.70 | `#002FA7` (10.69) | `#B3261E` 5.99 | `#F6A21E` (9.30) | `#0B0B0F` / `#EAEBED` 16.47 | fits |
+| `damascus-umayyad` | Umayyad Damascus · دمشق الأموية | `#F2F1EE` / `#1E1C1A` 15.04 | `#2F6B4F` (6.29) | `#23477A` 8.25 | `#C9A23F` (8.02) | `#1C1B19` / `#ECEBE8` 14.44 | fits |
 | `andalusia-alhambra` | Al-Andalus: Alhambra · الأندلس: قصر الحمراء | `#F5EEDD` / `#2A1F17` 13.89 | `#23508F` (8.03) | `#3D6B3A` 5.40 | `#C9922E` (7.02) | `#21180F` / `#F2EBDA` 14.70 | fits |
 | `mamluk-cairo` | Mamluk Cairo · القاهرة المملوكية | `#F2EADB` / `#1F1B17` 14.31 | `#1E3F7A` (10.26) | `#A3302A` 5.83 | `#C79A3A` (7.46) | `#141A2B` / `#F2EADB` 14.49 | fits |
-| `ottoman-istanbul` | Ottoman Istanbul (court) · إسطنبول العثمانية (البلاط) | `#F7F5F0` / `#1E1D22` 15.37 | `#9B1B30` (8.10) | `#1F5A7A` 6.88 | `#C8A045` (7.88) | `#1A1417` / `#EDEBE6` 15.24 | fits |
-| `maghreb-zellige` | Maghreb zellige · الزليج المغربي | `#F8F6F0` / `#1C2321` 14.81 | `#1F6B4E` (6.42) | `#24489A` 7.87 | `#D59B32` (7.88) | `#10201B` / `#EDEBE5` 14.16 | breaks on purpose |
+| `ottoman-istanbul` | Ottoman Istanbul (court) · إسطنبول العثمانية (البلاط) | `#F6F7F7` / `#1E1D22` 15.60 | `#9B1B30` (8.10) | `#1F5A7A` 6.98 | `#C8A045` (7.88) | `#1A1417` / `#EAEBEB` 15.20 | fits |
+| `maghreb-zellige` | Maghreb zellige · الزليج المغربي | `#FAFAF8` / `#1C2321` 15.32 | `#1F6B4E` (6.42) | `#24489A` 8.14 | `#D59B32` (7.88) | `#10201B` / `#EBEBE9` 14.14 | breaks on purpose |
 | `sanaa-yemen` | Sana'a tower houses · بيوت صنعاء البرجية | `#F7F3EC` / `#2A1D17` 14.76 | `#8F3B24` (7.45) | `#2A5C9A` 6.13 | `#E0A526` (8.81) | `#22160F` / `#EFEBE4` 14.86 | breaks on purpose |
 | `gulf-modern` | Modern Gulf · الخليج المعاصر | `#F5F0E6` / `#192123` 14.41 | `#0F5E63` (7.50) | `#3F6B35` 5.49 | `#BF9B4E` (7.37) | `#0F1E21` / `#F0EBE1` 14.39 | fits |
 
