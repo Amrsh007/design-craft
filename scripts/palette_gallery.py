@@ -22,12 +22,14 @@ from __future__ import annotations
 import html
 import sys
 from pathlib import Path
+from urllib.parse import quote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import geometry_svg  # noqa: E402
 import heritage_palette  # noqa: E402
 from palette import hexa  # noqa: E402
 from showcase_shell import bi, render_shell, render_stat_chips  # noqa: E402
-from validate_ui import check_contrast, contrast_ratio  # noqa: E402
+from validate_ui import apca_lc, check_contrast, contrast_ratio  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "showcase" / "palettes.html"
@@ -50,6 +52,45 @@ MORE_TOKENS = [k for k in heritage_palette.ORDER if k not in MAIN_TOKENS]
 PAIRS = [  # (foreground, background) shown in the contrast table
     ("ink", "bg"), ("muted", "surface"), ("accent-ink", "accent"), ("accent-2", "bg"), ("ornament-ink", "ornament"),
 ]
+
+
+
+# Each palette's sample is drawn in the layout its source teaches (references/18 §2) and, for the
+# Islamic and Persianate sources, with one constructed geometric tile (scripts/geometry_svg.py),
+# so the gallery shows character, not one card in 36 colour schemes.
+LAYOUTS = {
+    "bands": ["mesopotamia-levant", "ancient-egypt", "greco-roman-byzantine", "damascus-umayyad", "mamluk-cairo",
+              "sanaa-yemen", "savanna", "desert", "sand-sky", "mediterranean"],
+    "field": ["ottoman-iznik", "maghreb-zellige", "andalusia-alhambra", "ottoman-istanbul", "rainforest", "autumn"],
+    "quadrants": ["safavid-persia", "mesoamerica-andes", "gulf-modern"],
+    "strips": ["sub-saharan-africa", "najd-asir", "spring", "summer", "reef"],
+    "medallion": ["india", "prehistoric-caves"],
+    "point": ["europe-medieval-baroque", "volcanic"],
+    "blocks": ["bauhaus-modern", "contemporary-digital"],
+    "ma": ["japan-korea", "china", "alpine", "arctic", "winter", "trust-calm"],
+}
+LAYOUT_OF = {pid: name for name, ids in LAYOUTS.items() for pid in ids}
+LAYOUT_NAMES = {
+    "bands": ("أشرطة أفقية", "Horizontal bands"), "field": ("حقل وإطار", "Field and border"),
+    "quadrants": ("أربعة أرباع حول مركز", "Four quadrants around a centre"), "strips": ("شرائط ضيقة", "Narrow strips"),
+    "medallion": ("ميدالية مركزية", "Central medallion"), "point": ("نقطة تلاشٍ واحدة", "One vanishing point"),
+    "blocks": ("كتل على شبكة", "Blocks on a grid"), "ma": ("فراغ مقصود (ما)", "Deliberate empty space (ma)"),
+}
+MOTIFS = {  # palette id -> (points, lattice) of its geometric tile
+    "ottoman-iznik": (12, "hex"), "maghreb-zellige": (8, "square"), "andalusia-alhambra": (12, "square"),
+    "ottoman-istanbul": (6, "hex"), "damascus-umayyad": (8, "square"), "mamluk-cairo": (10, "square"),
+    "safavid-persia": (6, "hex"), "sanaa-yemen": (8, "square"),
+}
+
+
+def motif_style(p: dict, sets: dict) -> str:
+    if p["id"] not in MOTIFS:
+        return ""
+    points, lattice = MOTIFS[p["id"]]
+    svg = geometry_svg.tile_svg(points, lattice, 48, hexa(sets["light"]["ornament-ink"]), 0.35, 1.0, quote_char="'")
+    uri = "data:image/svg+xml," + quote(svg, safe=" '/:=.,-")
+    h = 48 * (3 ** 0.5) if lattice == "hex" else 48
+    return f"--motif:url(&quot;{uri}&quot;);--motif-h:{h:.2f}px"
 
 
 def t(ar: str, en: str, tag: str = "span", cls: str = "", extra: str = "") -> str:
@@ -93,8 +134,11 @@ def contrast_table(sets: dict) -> str:
         for theme in ("light", "dark"):
             r = ratio(sets, theme, fg, bg)
             cls, ar, en = grade(r)
+            lc = abs(apca_lc((*sets[theme][fg], 1.0), (*sets[theme][bg], 1.0)))
+            apca = (t("للنص الكبير فقط", "large text only", "span", "grade grade-large") if lc < 60 else "")
             cells.append(f'<td><bdi dir="ltr" class="num">{r:.2f}:1</bdi> '
-                         f'{t(ar, en, "span", f"grade grade-{cls}")}</td>')
+                         f'{t(ar, en, "span", f"grade grade-{cls}")}'
+                         f'<br><bdi dir="ltr" class="num apca">Lc {lc:.0f}</bdi> {apca}</td>')
         rows.append(f'<tr><th scope="row"><code dir="ltr">{fg} / {bg}</code></th>{"".join(cells)}</tr>')
     head = (f'<tr><th scope="col">{t("الزوج", "Pair")}</th><th scope="col">{t("فاتح", "Light")}</th>'
             f'<th scope="col">{t("داكن", "Dark")}</th></tr>')
@@ -107,8 +151,11 @@ def sample(p: dict) -> str:
     # A palette with no precious colour borrows the accent for --ornament; showing that as
     # "Ornament" would mislabel it, so the strip appears only when the source names one.
     orn = (f'<p class="demo-orn">{t("زخرفة", "Ornament")}</p>' if p["light"].get("ornament") else "")
-    return f"""<div class="pal-demo" role="group" aria-label="Sample screen in {E(name_en)}" data-ar-label="{E('واجهة تجريبية بلوحة ' + p['name_ar'])}" data-en-label="Sample screen in {E(name_en)}">
-          <p class="demo-status"><span class="demo-dot" aria-hidden="true"></span>{t("متاح", "Available")}</p>
+    layout = LAYOUT_OF.get(p["id"], "ma")
+    lay_ar, lay_en = LAYOUT_NAMES[layout]
+    return f"""<div class="pal-demo lay-{layout}{' has-motif' if p['id'] in MOTIFS else ''}" role="group" aria-label="Sample screen in {E(name_en)}" data-ar-label="{E('واجهة تجريبية بلوحة ' + p['name_ar'])}" data-en-label="Sample screen in {E(name_en)}">
+          <span class="demo-frame" aria-hidden="true"></span>
+          <p class="demo-status"><span class="demo-dot" aria-hidden="true"></span>{t(lay_ar, lay_en)}</p>
           <h4 class="demo-title">{t("مثال واجهة", "Sample screen")}</h4>
           <p class="demo-body">{t("نص أساسي على أرضية اللوحة، بالحبر المحسوب لهذه السمة.", "Body text on the palette ground, in the ink solved for this theme.")}</p>
           <p class="demo-muted">{t("نص ثانوي هادئ", "Quiet secondary text")} · <span class="demo-second" data-ar="اللون الثاني" data-en="Second colour">Second colour</span></p>
@@ -127,7 +174,7 @@ def palette_card(p: dict, sets: dict) -> str:
         breaks = (f'<p class="pal-note">{t("تكسر 60/30/10 عن قصد:", "Breaks 60/30/10 on purpose:", "strong")} '
                   f'{t(p.get("breaks_60_30_10_ar", p["breaks_60_30_10"]), p["breaks_60_30_10"])}</p>')
     css = heritage_palette.to_css(sets, p["id"])
-    return f"""      <article class="pal-card" id="pal-{E(p['id'])}" data-kind="{E(p['kind'])}" style="{card_style(sets)}">
+    return f"""      <article class="pal-card" id="pal-{E(p['id'])}" data-kind="{E(p['kind'])}" style="{card_style(sets)};{motif_style(p, sets)}">
         <header class="pal-head">
           <h3>{t(p['name_ar'], p['name_en'])}</h3>
           <span class="badge">{t(ar_kind, en_kind)}</span>
@@ -203,6 +250,54 @@ CSS = """
   margin-block-start: 6px; padding: 6px 10px; border-radius: var(--radius-inner);
   background: var(--p-ornament); color: var(--p-ornament-ink); font-size: 12.5px; font-weight: 600;
 }
+.pal-table .apca { color: var(--muted); font-size: 12px; }
+/* Heritage layouts for the sample screen (references/18 §2) */
+.pal-demo { position: relative; isolation: isolate; overflow: hidden; }
+.demo-frame { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.lay-bands { padding-block: 30px; }
+.lay-bands .demo-frame {
+  background: repeating-linear-gradient(90deg, var(--p-ink) 0 18px, var(--p-bg) 18px 30px) 0 0 / 100% 8px no-repeat,
+              repeating-linear-gradient(90deg, var(--p-ink) 0 18px, var(--p-bg) 18px 30px) 0 100% / 100% 8px no-repeat;
+}
+.lay-field { padding: 34px; }
+.lay-field .demo-frame {
+  border: 16px solid var(--p-ornament); border-radius: inherit;
+  background: var(--motif, none) 0 0 / auto var(--motif-h, 48px) border-box, var(--p-ornament) border-box;
+  -webkit-mask: linear-gradient(black 0 0) border-box, linear-gradient(black 0 0) padding-box;
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(black 0 0) border-box exclude, linear-gradient(black 0 0) padding-box;
+}
+.lay-quadrants { grid-template-columns: 1fr 1fr; column-gap: 24px; padding: 22px; }
+.lay-quadrants .demo-title, .lay-quadrants .demo-row, .lay-quadrants .demo-status { grid-column: 1 / -1; }
+.lay-quadrants .demo-frame {
+  background: radial-gradient(circle at 50% 50%, var(--p-ornament) 0 12px, transparent 13px),
+              linear-gradient(var(--p-line), var(--p-line)) 50% 0 / 1px 100% no-repeat,
+              linear-gradient(var(--p-line), var(--p-line)) 0 50% / 100% 1px no-repeat;
+}
+.lay-strips { padding-inline-start: 58px; }
+.lay-strips .demo-frame {
+  inline-size: 40px;
+  background: linear-gradient(90deg, var(--p-accent) 0 10px, var(--p-ornament) 10px 20px, var(--p-accent-2) 20px 30px, var(--p-ink) 30px 40px);
+}
+.lay-medallion { justify-items: center; text-align: center; padding-block: 26px; }
+.lay-medallion .demo-frame {
+  background: radial-gradient(circle at 50% 42%, transparent 0 70px, var(--p-ornament) 71px 74px, transparent 75px);
+}
+.lay-point { justify-items: center; text-align: center; padding-block: 28px; }
+.lay-point .demo-frame {
+  background: conic-gradient(from 150deg at 50% 100%, color-mix(in srgb, var(--p-ornament) 22%, transparent) 0 60deg, transparent 60deg);
+}
+.lay-point .demo-btn { min-inline-size: 60%; }
+.lay-blocks { grid-template-columns: 2fr 1fr; }
+.lay-blocks > :not(.demo-frame) { grid-column: 1; }
+.lay-blocks .demo-frame {
+  inset-inline-start: auto; inline-size: 33.33%;
+  background: linear-gradient(var(--p-accent) 0 50%, var(--p-ornament) 50% 75%, var(--p-accent-2) 75%);
+  border-inline-start: 3px solid var(--p-ink);
+}
+.lay-ma { padding: 48px 22px 18px; gap: 6px; }
+.lay-ma .demo-frame { background: linear-gradient(var(--p-line), var(--p-line)) 22px 28px / 40% 1px no-repeat; }
+.lay-ma .demo-body { max-inline-size: 30ch; }
 .pal-table { inline-size: 100%; }
 .pal-table th { white-space: nowrap; }
 .pal-table .num { white-space: nowrap; }
