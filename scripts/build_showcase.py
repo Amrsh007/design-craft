@@ -33,6 +33,7 @@ import full_demos  # noqa: E402
 import intelligence_pages  # noqa: E402
 import library_pages  # noqa: E402
 import palette_gallery  # noqa: E402
+import study_pages  # noqa: E402
 from font_links import font_href  # noqa: E402
 from icons import inline_svg  # noqa: E402
 from showcase_shell import (  # noqa: E402
@@ -392,6 +393,7 @@ def build_overview_page(systems: list, meta: dict) -> None:
             "Every colour from one source: a landscape, an era, a city or a photo. Each palette is shown in the layout its source teaches (bands, field and border, quadrants, ma) and with its geometric tile where it belongs, with WCAG and APCA in both themes.",
             [
                 ("palettes.html", "كل اللوحات (36)", "All Palettes (36)", True),
+                ("study/index.html", "دراسة اللون", "The colour study", False),
                 ("intelligence/geometry.html", "الهندسة والنقش", "Geometry and Ornament", False),
             ],
         ),
@@ -820,6 +822,7 @@ def main() -> None:
     build_category_pages(systems, meta)
     build_generator_page(systems, meta)
     palette_count = palette_gallery.generate(SHOWCASE / "palettes.html")
+    study_count = study_pages.generate(SHOWCASE / "study")
     print(
         f"design-craft showcase built:\n"
         f"  - {demo_count} multi-page interactive demos ({demo_count * 5} live pages) in {SHOWCASE / 'demos'}\n"
@@ -827,7 +830,8 @@ def main() -> None:
         f"  - {arabic_count} Arabic-first demos (+ unified hub) in {SHOWCASE / 'arabic'}\n"
         f"  - {library_count} pattern-library pages in {SHOWCASE / 'library'}\n"
         f"  - {intelligence_count} design-intelligence pages in {SHOWCASE / 'intelligence'}\n"
-        f"  - Palette gallery ({palette_count} palettes) in {SHOWCASE / 'palettes.html'}"
+        f"  - Palette gallery ({palette_count} palettes) in {SHOWCASE / 'palettes.html'}\n"
+        f"  - Colour study ({study_count} chapters) in {SHOWCASE / 'study'}"
     )
 
 

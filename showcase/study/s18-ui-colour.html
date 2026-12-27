@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-ar="الجسر إلى التصميم: لوحات الألوان والتباين وإمكانية الوصول — هندسة التصميم" data-en="الجسر إلى التصميم: لوحات الألوان والتباين وإمكانية الوصول — Design Craft">الجسر إلى التصميم: لوحات الألوان والتباين وإمكانية الوصول — هندسة التصميم</title>
+  <script>(function(){try{var s=new URLSearchParams(location.search),w=window.name&&window.name.indexOf('DC_PREFS:')===0?JSON.parse(window.name.slice(9)):{},l=s.get('lang')||w.lang||localStorage.getItem('dc-lang'),t=s.get('theme')||w.theme||localStorage.getItem('dc-theme'),r=document.documentElement;if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark'||t==='light'){r.setAttribute('data-theme',t);r.style.colorScheme=t;localStorage.setItem('dc-theme',t);localStorage.setItem('dc-ar-theme',t);}if(l==='ar'||l==='en'){r.setAttribute('lang',l);r.setAttribute('dir',l==='ar'?'rtl':'ltr');localStorage.setItem('dc-lang',l);}}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700;800&amp;display=swap">
+  <style>
+:root {
+  --bg: #F2F1EE;
+  --surface: #FAF9F7;
+  --surface-2: #E8E7E4;
+  --ink: #1E1C1A;
+  --muted: #4E4A44;
+  --faint: #5E5A54;
+  --line: #D9D8D5;
+  --line-strong: #C3C2BF;
+  --accent: #2F6B4F;
+  --accent-text: #2F6B4F;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #D8EDE1;
+  --accent-2: #23477A;
+  --ornament: #C9A23F;
+  --success: #157337;
+  --danger: #AA413A;
+  --warn: #875B0D;
+  --cta-bg: #1E1C1A;
+  --cta-bg-hover: #34312D;
+  --cta-ink: #FAF9F7;
+  --code-bg: #1C1B19;
+  --code-ink: #ECEBE8;
+  --lb-ink: #F4F4F1;
+  --modal-bg: rgba(28, 27, 25, 0.86);
+  --focus-ring: var(--accent-text);
+  /* 2:3 proportion: radius and rhythm steps 4 · 6 · 9 · 12 · 18 · 27 */
+  --radius-outer: 9px;
+  --radius-inner: 6px;
+  --radius-btn: 6px;
+  --r-lg: 9px;
+  --r-md: 6px;
+  --r-sm: 4px;
+  --ablaq-dark: 18px;
+  --ablaq-light: 12px;
+  --star-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%231E1C1A' stroke-width='1' stroke-linecap='round' stroke-linejoin='round' opacity='0.07'%3E%3Cpath d='M0 36 L-18 28.544 M0 36 L-18 43.456 M36 0 L43.456 -18 M36 0 L28.544 -18 M61.456 61.456 L43.456 54 M36 72 L43.456 54 M36 72 L28.544 54 M10.544 61.456 L28.544 54 M10.544 61.456 L18 43.456 M0 36 L18 43.456 M0 36 L18 28.544 M10.544 10.544 L18 28.544 M10.544 10.544 L28.544 18 M36 0 L28.544 18 M36 0 L43.456 18 M61.456 10.544 L43.456 18 M61.456 10.544 L54 28.544 M72 36 L54 28.544 M72 36 L54 43.456 M61.456 61.456 L54 43.456 M10.544 10.544 L0 6.177 M-10.544 10.544 L0 6.177 M10.544 -10.544 L6.177 0 M10.544 10.544 L6.177 0 M36 72 L28.544 90 M36 72 L43.456 90 M-10.544 61.456 L0 65.823 M10.544 61.456 L0 65.823 M10.544 61.456 L6.177 72 M10.544 82.544 L6.177 72 M72 36 L90 43.456 M72 36 L90 28.544 M82.544 10.544 L72 6.177 M61.456 10.544 L72 6.177 M61.456 10.544 L65.823 0 M61.456 -10.544 L65.823 0 M61.456 82.544 L65.823 72 M61.456 61.456 L65.823 72 M61.456 61.456 L72 65.823 M82.544 61.456 L72 65.823'/%3E%3C/g%3E%3C/svg%3E");
+  --shadow-float: 0 24px 64px -16px rgba(28, 27, 25, 0.34);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-draw: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --font-display: 'Amiri', 'IBM Plex Sans Arabic', Georgia, serif;
+  --font-ui: 'IBM Plex Sans Arabic', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Amiri', Georgia, serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', ui-monospace, monospace;
+}
+[data-theme="dark"] {
+  --bg: #1C1B19;
+  --surface: #252422;
+  --surface-2: #2F2E2C;
+  --ink: #ECEBE8;
+  --muted: #C0BFBB;
+  --faint: #A9A8A4;
+  --line: #3D3C3A;
+  --line-strong: #504F4D;
+  --accent: #89B99F;
+  --accent-text: #8EC1A6;
+  --accent-ink: #0C0E12;
+  --accent-soft: #293A31;
+  --accent-2: #95B8EA;
+  --success: #76C789;
+  --danger: #FE9C91;
+  --warn: #E5AC59;
+  --cta-bg: #ECEBE8;
+  --cta-bg-hover: #FFFFFF;
+  --cta-ink: #1C1B19;
+  --focus-ring: var(--accent);
+  --star-tile: none;
+  --shadow-float: 0 28px 80px rgba(0, 0, 0, 0.72);
+}
+html[dir="ltr"] { --dir: 1; }
+html[dir="rtl"] { --dir: -1; }
+*, *::before, *::after { box-sizing: border-box; }
+html { color-scheme: light dark; }
+body {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { margin: 0; line-height: 1.28; font-weight: 700; font-family: var(--font-display); }
+p { margin: 0; }
+bdi { unicode-bidi: isolate; }
+a { color: var(--accent-text); text-underline-offset: 3px; }
+code, .mono { font-family: var(--font-mono); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.num { font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.ico { width: 16px; height: 16px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.icon { flex: none; vertical-align: -0.2em; }
+[dir="rtl"] .icon--mirror { transform: scaleX(-1); }
+.ico-sun { display: none; }
+[data-theme="dark"] .ico-moon { display: none; }
+[data-theme="dark"] .ico-sun { display: inline-block; }
+
+.wrap {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(18px, 3vw, 40px);
+}
+main.wrap {
+  border-inline: 1px dashed var(--line);
+  min-height: calc(100vh - 118px);
+  min-height: calc(100dvh - 118px);
+  padding-block-end: 56px;
+}
+@media (max-width: 720px) { main.wrap { border-inline: 0; } }
+
+header.topbar {
+  position: sticky; inset-block-start: 0; z-index: 40;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(14px);
+  border-block-end: 1px solid var(--line);
+}
+.topbar-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; min-height: 58px; flex-wrap: wrap; padding-block: 6px;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 10px;
+  text-decoration: none; color: var(--ink);
+  font-weight: 600; font-size: 14px;
+}
+:lang(en) .brand { letter-spacing: -0.015em; }
+.brand-mark {
+  inline-size: 26px; block-size: 26px; border-radius: 6px;
+  background: var(--cta-bg); color: var(--cta-ink);
+  display: grid; place-items: center;
+  font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;
+}
+.brand-sub {
+  font-family: var(--font-mono); font-size: 11px; color: var(--faint);
+  font-weight: 500; padding-inline-start: 8px; border-inline-start: 1px solid var(--line);
+}
+@media (max-width: 680px) { .brand-sub { display: none; } }
+.controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.spacer { flex: 1; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 44px; padding-inline: 14px; border-radius: var(--radius-btn);
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  font: 500 13.5px/1 var(--font-ui); cursor: pointer; text-decoration: none;
+  transition: transform 140ms var(--ease), background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease);
+}
+.btn:active { transform: scale(0.97); }
+.btn-primary {
+  background: var(--cta-bg); color: var(--cta-ink); border-color: var(--cta-bg);
+  font-weight: 500;
+}
+.btn-accent {
+  background: var(--accent); color: var(--accent-ink); border-color: var(--accent);
+  font-weight: 500;
+}
+.btn-ghost, .btn-quiet {
+  background: transparent; border-color: transparent; color: var(--muted);
+  padding-inline: 10px;
+}
+.btn-danger { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 30%, var(--line)); }
+.icon-btn { inline-size: 44px; min-inline-size: 44px; min-height: 44px; padding: 0; }
+
+/* Scrollable Tab Strip (wheel, drag, step buttons, keyboard, touch, thin scrollbar) */
+.tab-strip-shell {
+  display: flex; align-items: center; gap: 2px;
+  border-block-start: 1px solid var(--line);
+  margin-block-start: 2px;
+  position: relative;
+}
+.sub-strip-shell {
+  border-block-start: 0;
+  border-block-end: 1px solid var(--line);
+  margin-block: 0 22px;
+  padding-block: 2px;
+}
+.tab-step {
+  flex: none; inline-size: 44px; min-inline-size: 44px; min-height: 44px; padding: 0;
+  border: 0; border-radius: 6px; background: transparent; color: var(--muted);
+  display: inline-grid; place-items: center; cursor: pointer;
+  transition: background-color 150ms var(--ease), color 150ms var(--ease);
+}
+.tab-step[hidden] { display: none !important; }
+.tab-step[aria-disabled="true"] {
+  color: var(--line-strong);
+  cursor: default;
+  pointer-events: none;
+}
+nav.cat-bar, nav.sub-bar {
+  flex: 1 1 auto; min-inline-size: 0;
+  display: flex; align-items: center; gap: 2px;
+  padding-inline: 2px;
+  overflow-x: auto; overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+nav.cat-bar::-webkit-scrollbar, nav.sub-bar::-webkit-scrollbar { display: none; }
+nav.cat-bar.is-dragging, nav.sub-bar.is-dragging { cursor: grabbing; user-select: none; }
+nav.cat-bar.fade-left, nav.sub-bar.fade-left {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, black 16px, black 100%);
+  mask-image: linear-gradient(90deg, transparent 0, black 16px, black 100%);
+}
+nav.cat-bar.fade-right, nav.sub-bar.fade-right {
+  -webkit-mask-image: linear-gradient(90deg, black 0, black calc(100% - 16px), transparent 100%);
+  mask-image: linear-gradient(90deg, black 0, black calc(100% - 16px), transparent 100%);
+}
+nav.cat-bar.fade-left.fade-right, nav.sub-bar.fade-left.fade-right {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, black 16px, black calc(100% - 16px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, black 16px, black calc(100% - 16px), transparent 100%);
+}
+.cat-pill, .sub-pill {
+  position: relative; flex: none; display: inline-flex; align-items: center; gap: 6px;
+  min-height: 44px; padding-inline: 12px;
+  color: var(--muted); text-decoration: none; white-space: nowrap;
+  font-size: 13px; font-weight: 500;
+  border-block-end: 2px solid transparent;
+  transition: color 150ms var(--ease), border-color 150ms var(--ease), background-color 150ms var(--ease);
+}
+:lang(en) .cat-pill, :lang(en) .sub-pill { letter-spacing: -0.01em; }
+.cat-pill.active { color: var(--ink); border-block-end-color: var(--ink); font-weight: 600; }
+.sub-pill { font-size: 12.5px; border-radius: 6px 6px 0 0; }
+.sub-pill.active { color: var(--accent-text); border-block-end-color: var(--accent); font-weight: 600; }
+.nav-sep { inline-size: 1px; align-self: center; block-size: 16px; background: var(--line); margin-inline: 6px; flex: none; }
+
+/* Editorial Hero + Stat Strip */
+.hero {
+  /* Ablaq band: alternating dark and light stone courses in a 3:2 rhythm, drawn once from the reading side */
+  position: relative; isolation: isolate;
+  padding-block: 36px 42px;
+  background: repeating-linear-gradient(calc(90deg * var(--dir, 1)), var(--ink) 0 var(--ablaq-dark),
+              transparent var(--ablaq-dark) calc(var(--ablaq-dark) + var(--ablaq-light)))
+              0 100% / 100% 6px no-repeat;
+}
+.hero::before {
+  /* One geometric motif per screen: the 8-point star tile behind the title, on a 2:3 field */
+  content: ""; position: absolute; z-index: -1; inset-block: 0 12px; inset-inline-end: 0;
+  inline-size: min(40%, 360px); aspect-ratio: 2 / 3; max-block-size: calc(100% - 12px);
+  background-image: var(--star-tile);
+  -webkit-mask-image: linear-gradient(calc(-90deg * var(--dir, 1)), #000 30%, transparent);
+  mask-image: linear-gradient(calc(-90deg * var(--dir, 1)), #000 30%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero { animation: ablaq-draw 640ms var(--ease-draw) both; }
+}
+@keyframes ablaq-draw { from { background-size: 0 6px; } }
+@media (max-width: 900px) { .hero { padding-block: 24px 30px; } .hero::before { inline-size: 46%; } }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-ui); font-size: 12px;
+  color: var(--muted); margin-block-end: 12px;
+}
+.eyebrow-dot { inline-size: 6px; block-size: 6px; border-radius: 999px; background: var(--accent); flex: none; }
+.hero h1 {
+  margin-block-end: 12px;
+  font-size: clamp(30px, 4.2vw, 54px);
+  font-weight: 700; line-height: 1.18;
+}
+:lang(ar) .hero h1 { line-height: 1.28; font-weight: 600; }
+.sel-frame {
+  position: relative; display: inline-block; padding-inline: 6px;
+  border: 1px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+}
+:lang(ar) .sel-frame { padding-block: 4px 6px; padding-inline: 10px; }
+.sel-frame::before, .sel-frame::after {
+  content: ""; position: absolute; inline-size: 6px; block-size: 6px;
+  background: var(--surface); border: 1.5px solid var(--accent);
+}
+.sel-frame::before { inset-block-start: -4px; inset-inline-start: -4px; }
+.sel-frame::after { inset-block-end: -4px; inset-inline-end: -4px; }
+.hero p { color: var(--muted); max-inline-size: 62ch; font-size: 15px; line-height: 1.65; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-block-start: 20px; }
+
+.stat-strip {
+  display: flex; flex-direction: column;
+  border: 1px solid var(--line); border-radius: var(--radius-outer);
+  background: var(--surface); overflow: hidden;
+}
+.stat-chip {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  padding: 11px 16px; border-block-end: 1px solid var(--line);
+  font-size: 12.5px; color: var(--muted);
+}
+.stat-chip:last-child { border-block-end: 0; }
+.stat-chip strong {
+  font-family: var(--font-mono); font-size: 13.5px; font-weight: 600;
+  color: var(--ink); font-variant-numeric: tabular-nums;
+}
+
+/* Shared Content Primitives (Cards, Tiles, Inputs, Badges, Tables, Modals) */
+.content-body { padding-block-start: 24px; }
+.filter-row {
+  display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+  margin-block: 0 16px;
+}
+.search-input, .field {
+  min-height: 44px; padding-inline: 12px; border-radius: var(--radius-inner);
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  font-family: var(--font-ui); font-size: 16px; line-height: 1.4;
+}
+select.field { padding-block: 8px; }
+.search-input { flex: 1 1 280px; padding-inline: 14px; }
+.field { inline-size: 100%; }
+input.field, textarea.field { display: block; }
+@media (min-width: 768px) {
+  .search-input, .field { font-size: 13.5px; }
+}
+.field[aria-invalid="true"] { border-color: var(--danger); }
+.label { font-size: 12.5px; font-weight: 500; color: var(--muted); }
+.hint { font-size: 12.5px; color: var(--muted); }
+.err { font-size: 12.5px; color: var(--danger); display: flex; gap: 6px; align-items: center; }
+
+.card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius-outer); padding: 20px;
+}
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.tiles { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+.tile {
+  display: flex; flex-direction: column; gap: 8px; padding: 18px;
+  border-radius: var(--radius-outer); border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink); text-decoration: none;
+  transition: border-color 150ms var(--ease), transform 150ms var(--ease);
+}
+.tile .icon { color: var(--accent-text); }
+.tile strong { font-size: 15px; font-weight: 600; color: var(--ink); }
+.tile .muted { font-size: 13.5px; line-height: 1.55; }
+
+/* Directory & Catalog Map (non-nested boxes, clean visual hierarchy) */
+/* Directory as horizontal registers (bands), numbered like a manuscript's table of contents, not a card grid */
+.dir-grid { display: grid; grid-template-columns: 1fr; counter-reset: dir; border-block-end: 1px solid var(--line); }
+.dir-box {
+  display: grid; grid-template-columns: 3.5rem minmax(0, 2fr) minmax(0, 3fr);
+  column-gap: 27px; row-gap: 6px; padding-block: 18px;
+  border-block-start: 1px solid var(--line);
+}
+.dir-box::before {
+  counter-increment: dir; content: counter(dir, decimal-leading-zero);
+  grid-row: 1 / span 2; font-family: var(--font-display); font-size: 36px; line-height: 1;
+  color: var(--ornament-text, var(--accent-text));
+}
+:lang(ar) .dir-box::before { content: counter(dir, arabic-indic); }
+.dir-head { grid-column: 2; display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; }
+.dir-title { display: flex; align-items: center; gap: 10px; }
+.dir-box h3 { font-size: 22px; font-weight: 700; color: var(--ink); }
+.dir-box p { grid-column: 2; font-size: 14px; color: var(--muted); line-height: 1.6; }
+.dir-box .dir-links { grid-column: 3; grid-row: 1 / span 2; align-content: center; margin: 0; padding: 0; }
+@media (max-width: 760px) {
+  .dir-box { grid-template-columns: 2.5rem minmax(0, 1fr); }
+  .dir-box .dir-links { grid-column: 2; grid-row: auto; }
+}
+.dir-links { display: flex; flex-wrap: wrap; gap: 6px; margin-block-start: auto; padding-block-start: 4px; }
+.dir-link {
+  display: inline-flex; align-items: center; gap: 5px;
+  min-height: 44px; padding-inline: 11px; border-radius: 7px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+  font-size: 12.5px; font-weight: 500; text-decoration: none;
+  transition: border-color 140ms var(--ease), background-color 140ms var(--ease), color 140ms var(--ease);
+}
+.dir-link-main {
+  border-color: var(--accent); background: var(--accent-soft); color: var(--accent-text); font-weight: 600;
+}
+.chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 0 16px; }
+.filter-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 44px; padding-inline: 14px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+  font: 500 13px/1 var(--font-ui); cursor: pointer;
+  transition: border-color 140ms var(--ease), background-color 140ms var(--ease), color 140ms var(--ease);
+}
+.filter-chip[aria-pressed="true"], .filter-chip.is-active {
+  background: var(--cta-bg); border-color: var(--cta-bg); color: var(--cta-ink); font-weight: 600;
+}
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-outer); background: var(--surface); }
+.index-table { inline-size: 100%; border-collapse: collapse; font-size: 13.5px; }
+.index-table th, .index-table td { text-align: start; padding: 11px 14px; border-block-end: 1px solid var(--line); vertical-align: top; }
+.index-table tbody tr:last-child td { border-block-end: 0; }
+.index-table thead th { background: var(--surface-2); font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+/* The mono face has no Arabic: Arabic headers fall back glyph by glyph and look spaced out. */
+:lang(ar) .index-table thead th { font-family: var(--font-ui); font-size: 12.5px; }
+select.mode-select { min-inline-size: 176px; flex: 0 0 auto; inline-size: auto; cursor: pointer; padding-inline: 12px; }
+
+.badge {
+  display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px;
+  border-radius: 999px; font-size: 12px; font-weight: 600;
+  background: var(--surface-2); color: var(--muted);
+}
+.badge-ok { background: var(--accent-soft); color: var(--accent-text); }
+
+.section-title {
+  margin-block: 32px 18px; padding-block-start: 20px; border-block-start: 1px solid var(--line);
+  font-size: 18px; font-weight: 500;
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+:lang(en) .section-title { letter-spacing: -0.02em; }
+.section-title span.count { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+
+.systems-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 20px; }
+@media (max-width: 520px) { .systems-grid { grid-template-columns: 1fr; } }
+.sys-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-outer);
+  overflow: hidden; display: flex; flex-direction: column;
+  transition: border-color 160ms var(--ease);
+}
+.live-frame-wrap {
+  position: relative; inline-size: 100%; aspect-ratio: 16 / 10;
+  overflow: hidden; background: var(--surface-2); border-block-end: 1px solid var(--line);
+  cursor: pointer;
+}
+.live-frame-wrap iframe {
+  position: absolute; inset-block-start: 0; inset-inline-start: 0;
+  inline-size: 1200px; block-size: 750px; border: 0;
+  transform: scale(0.36); pointer-events: none;
+}
+html[dir="ltr"] .live-frame-wrap iframe { transform-origin: top left; }
+html[dir="rtl"] .live-frame-wrap iframe { transform-origin: top right; }
+.frame-overlay-badge {
+  position: absolute; inset-block-end: 10px; inset-inline-end: 10px; z-index: 3;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong);
+  padding: 5px 10px; border-radius: 6px; font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+  opacity: 0; transition: opacity 160ms var(--ease);
+}
+.sys-body { padding: 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.sys-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.sys-meta h3 { margin-block-end: 4px; font-size: 15.5px; font-weight: 600; line-height: 1.3; }
+:lang(en) .sys-meta h3 { letter-spacing: -0.015em; }
+.sys-meta p { font-size: 13px; color: var(--muted); line-height: 1.55; }
+.sys-pages-tag { font-family: var(--font-mono); font-size: 11px; color: var(--faint); flex: none; }
+.eng-line {
+  font-family: var(--font-mono); font-size: 11px; color: var(--muted);
+  padding-block: 7px; border-block: 1px solid var(--line);
+}
+.swatches { display: flex; gap: 6px; flex-wrap: wrap; }
+.swatch {
+  display: inline-flex; align-items: center; gap: 5px; min-height: 44px; padding-inline: 9px; border-radius: 6px;
+  border: 1px solid var(--line); background: var(--bg); font-family: var(--font-mono);
+  font-size: 11px; color: var(--ink); cursor: pointer;
+}
+.swatch i { inline-size: 11px; block-size: 11px; border-radius: 3px; border: 1px solid rgba(128,128,128,0.3); display: inline-block; }
+.card-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-block-start: auto; padding-block-start: 4px; align-items: center; }
+.card-actions .btn-primary { flex: 1 1 130px; min-height: 44px; font-size: 12.5px; }
+.card-actions .btn:not(.btn-primary) { min-height: 44px; padding-inline: 10px; font-size: 12px; color: var(--muted); }
+
+.demo-modal {
+  inline-size: min(97vw, 1400px); block-size: min(94vh, 960px); block-size: min(94dvh, 960px);
+  max-inline-size: none; max-block-size: none;
+  padding: 0; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  overflow: hidden; box-shadow: var(--shadow-float);
+}
+.demo-modal[open] { display: flex; flex-direction: column; }
+.demo-modal::backdrop { background: var(--modal-bg); backdrop-filter: blur(8px); }
+.demo-modal-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 16px; border-block-end: 1px solid var(--line); background: var(--surface); flex-wrap: wrap;
+}
+.demo-modal-frame { flex: 1; inline-size: 100%; border: 0; background: var(--bg); }
+.toast {
+  position: fixed; inset-block-end: 20px; inset-inline-end: 20px; z-index: 110;
+  background: var(--cta-bg); color: var(--cta-ink); padding: 10px 16px; border-radius: 8px;
+  font-size: 13px; font-weight: 500; box-shadow: var(--shadow-float);
+  opacity: 0; transform: translateY(8px);
+  pointer-events: none; transition: opacity 160ms var(--ease), transform 160ms var(--ease);
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+
+footer.foot {
+  padding-block: 24px; border-block-start: 1px solid var(--line);
+  color: var(--muted); font-size: 12.5px;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { border-color: var(--line-strong); color: var(--ink); background: var(--surface-2); }
+  .btn-primary:hover { background: var(--cta-bg-hover); border-color: var(--cta-bg-hover); color: var(--cta-ink); }
+  .btn-accent:hover { background: var(--accent); filter: brightness(1.07); color: var(--accent-ink); }
+  .btn-ghost:hover, .btn-quiet:hover { background: var(--surface-2); color: var(--ink); }
+  .tab-step:hover { background: var(--surface-2); color: var(--ink); }
+  .cat-pill:hover { color: var(--ink); }
+  .sub-pill:hover { color: var(--ink); background: color-mix(in srgb, var(--surface-2) 65%, transparent); }
+  .tile:hover { border-color: var(--accent); }
+  .dir-box:hover { border-color: var(--line-strong); }
+  .dir-link:hover { border-color: var(--accent); color: var(--accent-text); background: var(--surface); }
+  .filter-chip:hover { border-color: var(--line-strong); color: var(--ink); }
+  .filter-chip[aria-pressed="true"]:hover, .filter-chip.is-active:hover { background: var(--cta-bg-hover); border-color: var(--cta-bg-hover); color: var(--cta-ink); }
+  .sys-card:hover { border-color: var(--line-strong); }
+  .sys-card:hover .frame-overlay-badge { opacity: 1; }
+  .swatch:hover { border-color: var(--line-strong); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+.study { max-inline-size: 72ch; margin-block: 24px 48px; font-size: 17px; line-height: 1.85; }
+.study h2 { margin-block: 36px 10px; font-size: 26px; }
+.study h3 { margin-block: 24px 8px; font-size: 20px; }
+.study p, .study ul, .study ol { margin-block: 0 14px; }
+.study li { margin-block-end: 6px; }
+.study .table-wrap { margin-block: 12px 22px; font-size: 14.5px; line-height: 1.6; }
+.study a { color: var(--accent-text); text-underline-offset: 3px; }
+.study-nav { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  border-block-start: 1px solid var(--line); padding-block: 18px; }
+.study-nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent-text); font-weight: 600; }
+.study-toc { counter-reset: ch; list-style: none; padding: 0; margin-block: 24px 48px; border-block-end: 1px solid var(--line); }
+.study-toc li { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); align-items: baseline;
+  border-block-start: 1px solid var(--line); padding-block: 14px; }
+.study-toc li::before { counter-increment: ch; content: counter(ch, arabic-indic);
+  font-family: var(--font-display); font-size: 30px; color: var(--accent-text); }
+.study-toc a { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--font-display);
+  font-size: 22px; color: var(--ink); text-decoration: none; }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark">DC</span>
+        <span data-ar="هندسة التصميم" data-en="Design Craft">هندسة التصميم</span>
+        <span class="brand-sub" data-ar="35 نظاماً · 118 موقعاً · 277 أيقونة" data-en="35 SYSTEMS · 118 SITES · 277 ICONS">35 نظاماً · 118 موقعاً · 277 أيقونة</span>
+      </a>
+      <div class="controls">
+        <button type="button" class="btn btn-ghost" onclick="toggleLang()" data-ar="English" data-en="العربية">English</button>
+        <button type="button" class="btn icon-btn" onclick="toggleTheme()" aria-label="تبديل الثيم" data-ar-label="تبديل الثيم" data-en-label="Toggle theme"><svg class="ico ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg><svg class="ico ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+        <a class="btn btn-primary" href="../generator.html" data-ar="المولّد" data-en="Generator">المولّد</a>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="tab-strip-shell" data-tab-shell>
+        <button type="button" class="tab-step" data-tab-step="-1" hidden aria-label="تمرير التبويبات للخلف" data-ar-label="تمرير التبويبات للخلف" data-en-label="Scroll tabs backward"><svg class="icon icon--mirror" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+        <nav class="cat-bar" data-tab-bar aria-label="أقسام المعرض الرئيسية" data-ar-label="أقسام المعرض الرئيسية" data-en-label="Primary showcase sections">
+          <a class="cat-pill" href="../index.html" data-ar="نظرة عامة والفهرس" data-en="Overview &amp; Catalog">نظرة عامة والفهرس</a>
+          <a class="cat-pill" href="../systems.html" data-ar="أنظمة التصميم (35)" data-en="Style Systems (35)">أنظمة التصميم (35)</a>
+          <a class="cat-pill" href="../arabic/index.html" data-ar="نماذج عربية (4)" data-en="Arabic-First (4)">نماذج عربية (4)</a>
+          <a class="cat-pill" href="../library/index.html" data-ar="مكتبة الأنماط (11)" data-en="Pattern Library (11)">مكتبة الأنماط (11)</a>
+          <a class="cat-pill active" href="../palettes.html" aria-current="page" data-ar="باليتات التراث (36)" data-en="Heritage Palettes (36)">باليتات التراث (36)</a>
+          <a class="cat-pill" href="../intelligence/index.html" data-ar="ذكاء التصميم (118)" data-en="Design Intelligence (118)">ذكاء التصميم (118)</a>
+          <a class="cat-pill" href="../generator.html" data-ar="المولّد والتصدير" data-en="Generator">المولّد والتصدير</a>
+        </nav>
+        <button type="button" class="tab-step" data-tab-step="1" hidden aria-label="تمرير التبويبات للأمام" data-ar-label="تمرير التبويبات للأمام" data-en-label="Scroll tabs forward"><svg class="icon icon--mirror" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero band band--ablaq" data-motif="star-8">
+      <div>
+        <h1><span data-ar="الجسر إلى التصميم: لوحات الألوان والتباين وإمكانية الوصول" data-en="الجسر إلى التصميم: لوحات الألوان والتباين وإمكانية الوصول">الجسر إلى التصميم: لوحات الألوان والتباين وإمكانية الوصول</span></h1>
+        <p data-ar="فصل من دراسة اللون التي بُنيت عليها اللوحات (s18-ui-colour)." data-en="A chapter of the colour study behind the palettes (s18-ui-colour). The study is written in Arabic.">فصل من دراسة اللون التي بُنيت عليها اللوحات (s18-ui-colour).</p>
+        
+      </div>
+    </section>
+    
+    <div class="content-body">
+<article class="study" lang="ar" dir="rtl"><p>الخلاصة الأساسية: اللون المستوحى من الطبيعة يصلح للواجهات فقط حين يُترجم إلى نظام أدوار وتدرّجات مبني على الإضاءة المدركة (Perceived Lightness)، ثم يُختبر رقميًا بمعايير التباين. الطبيعة تعطينا الأصباغ والنِّسَب، أما فضاءات الألوان الحديثة مثل OKLCH ومعادلات WCAG فتعطينا الضمان بأن النص سيُقرأ.</p>
+<p>يشرح هذا الفصل كيف ننتقل من صورة واحة أو لوحة فنية إلى رموز ألوان (Color Tokens) جاهزة للتطبيقات. ونختم بمثال محسوب برمجيًا لنسب التباين.</p>
+<h2>نماذج الألوان وفضاءاتها: أيّها نستعمل ولماذا</h2>
+<p>النموذج اللوني هو طريقة وصف اللون بأرقام. لكل نموذج غاية، ولا يصلح أيٌّ منها لكل المهام.</p>
+<div class="table-wrap"><table class="index-table"><thead><tr><th scope="col">النموذج</th><th scope="col">المحاور</th><th scope="col">نقطة القوة</th><th scope="col">نقطة الضعف</th><th scope="col">الاستعمال المقترح</th></tr></thead><tbody><tr><td>sRGB / HEX</td><td>أحمر، أخضر، أزرق (0-255)</td><td>لغة الشاشات والويب الافتراضية</td><td>غير إدراكي؛ لا يعبّر عن نطاق P3</td><td>التخزين والتصدير النهائي</td></tr><tr><td>HSL</td><td>صبغة، تشبّع، إضاءة</td><td>سهل الفهم للبشر</td><td>الإضاءة فيه ليست إدراكية</td><td>لا يُنصح به لبناء اللوحات</td></tr><tr><td>CIELAB / LCH</td><td>L* و a* و b*</td><td>معيار علمي منذ 1976، أساس قياس الفروق</td><td>انحراف الصبغة في منطقة الأزرق</td><td>القياس والطباعة</td></tr><tr><td>OKLab / OKLCH</td><td>L من 0 إلى 1، C، H بالدرجات</td><td>إضاءة متنبَّأ بها، يدعم P3 في CSS</td><td>الكروما القصوى تختلف حسب الصبغة</td><td>بناء التدرّجات ورموز التصميم</td></tr><tr><td>HCT (Material 3)</td><td>صبغة، كروما، نغمة 0-100</td><td>النغمة (Tone) تضمن التباين</td><td>مرتبط بمكتبة Material Color Utilities</td><td>أنظمة Android والألوان الديناميكية</td></tr><tr><td>Munsell</td><td>صبغة، قيمة 0-10، كروما مفتوحة</td><td>أول نظام مبني على قياس الإدراك (1905)</td><td>أطلس مادي، لا يستعمل مباشرة في الكود</td><td>الفهم النظري وعلوم التربة</td></tr></tbody></table></div>
+<h3>لماذا نتخلى عن HSL</h3>
+<p>في HSL قد يحمل الأزرق والأصفر القيمة نفسها <code dir="ltr">l: 50%</code>، لكن الأصفر يبدو أفتح بكثير. تذكر مواصفة CSS Color 4 أن قيمة الإضاءة في OKLCH هي 0.452 للأزرق و0.968 للأصفر، وهذا يعكس ما تراه العين فعلًا.</p>
+<p>النتيجة العملية أن تفتيح لونين بنسبة 10% في HSL يعطي نتائج غير متساوية بصريًا. وتغيير الصبغة وحدها قد يُسقط تباين النص دون أن ننتبه.</p>
+<h3>OKLCH: الفضاء المفضّل للتصميم</h3>
+<p>تتكون صيغة <code dir="ltr">oklch(L C H / a)</code> من ثلاثة محاور. الإضاءة L بين 0 (أسود) و1 (أبيض). والكروما C تبدأ من 0 (رمادي) وتبقى عمليًا تحت 0.37. والصبغة H زاوية بين 0 و360.</p>
+<p>يدعم <code dir="ltr">oklch()</code> جميع المتصفحات الرئيسية الحالية، ويستطيع وصف ألوان نطاق Display P3 الأوسع بنحو 30% من sRGB. وتوصي Evil Martians بقيمة sRGB افتراضية مع قيمة أعلى كروما داخل استعلام <code dir="ltr">color-gamut: p3</code>.</p>
+<p>``<code dir="ltr">css :root { --palm-600: oklch(0.53 0.09 173);   /* أخضر النخيل */ --clay-500: oklch(0.56 0.14 43);    /* الطين المحروق */ } @media (color-gamut: p3) { :root { --clay-500: oklch(0.56 0.18 43); } } .button:hover { background: oklch(from var(--palm-600) calc(l - 0.06) c h); } </code>``</p>
+<h3>HCT في Material 3</h3>
+<p>يعتمد Material 3 فضاء HCT: صبغة من 0 إلى 360، وكروما تصل إلى نحو 120، ونغمة (Tone) من 0 إلى 100. النغمة هي التي تحدد التباين، لذلك تُختار أزواج الأدوار بفارق نغمات مضمون.</p>
+<p>يحوّل النظام لونًا مصدرًا واحدًا إلى خمس لوحات: أساسي، وثانوي، وثالث، ومحايد، ومحايد متغيّر. ويتوفر اللون الديناميكي المستخرج من خلفية الشاشة منذ Android 12 (API 31)، مع وجوب توفير لوحة ثابتة احتياطية.</p>
+<h2>التناسقات اللونية وتباينات إيتن السبعة</h2>
+<p>التناسق (Harmony) علاقة هندسية على دائرة الصبغات. وهو نقطة بداية، لا قاعدة تُلزم المصمم.</p>
+<div class="table-wrap"><table class="index-table"><thead><tr><th scope="col">التناسق</th><th scope="col">التعريف</th><th scope="col">مثال من الطبيعة</th><th scope="col">الاستعمال في الواجهة</th></tr></thead><tbody><tr><td>متكامل (Complementary)</td><td>صبغتان متقابلتان، فرق 180°</td><td>برتقالي الغروب مع زرقة البحر</td><td>زر الإجراء الرئيسي على خلفية مكمّلة</td></tr><tr><td>متجاور (Analogous)</td><td>3 صبغات متتالية ضمن 30-60°</td><td>أخضر الغابة وأصفرها</td><td>واجهات هادئة ولوحات بيانات</td></tr><tr><td>ثلاثي (Triadic)</td><td>3 صبغات بفارق 120°</td><td>أزهار الربيع</td><td>أيقونات وتصنيفات</td></tr><tr><td>متكامل منقسم (Split)</td><td>صبغة مع جاري مكمّلها</td><td>تمر بني مع فيروز وزرقة</td><td>لوحة غنية بتوتر أقل</td></tr><tr><td>رباعي (Tetradic)</td><td>مستطيل من 4 صبغات</td><td>سجاد شرقي</td><td>يحتاج لونًا مهيمنًا واحدًا</td></tr></tbody></table></div>
+<p>وضع يوهانس إيتن في الباوهاوس سبعة أنواع للتباين: تباين الصبغة، والفاتح والداكن، والبارد والحار، والمتكامل، والمتزامن (Simultaneous)، والتشبّع، والكمية أو الامتداد (Extension). بنى إيتن هذه الأفكار على كرة رونغه اللونية وسطّحها في &quot;نجمة الألوان&quot; عام 1921.</p>
+<p>أهم هذه التباينات للواجهات هو تباين الفاتح والداكن، لأنه وحده يقاس بمعايير الوصول. ويليه تباين الكمية، وهو أصل قاعدة 60-30-10.</p>
+<h2>بناء التدرّجات النغمية من 50 إلى 950</h2>
+<p>التدرّج (Ramp) سلسلة من 11 درجة للصبغة نفسها. نثبّت الصبغة، ونوزّع الإضاءة بخطوات متقاربة، ونخفض الكروما عند الطرفين لأن الألوان شديدة الفتح أو الإعتام لا تحتمل تشبّعًا عاليًا.</p>
+<p>حسبنا ببايثون تدرّجًا لأخضر النخيل بصبغة ثابتة 173.2° في OKLCH، مع قصّ الكروما حتى يبقى كل لون داخل sRGB:</p>
+<div class="table-wrap"><table class="index-table"><thead><tr><th scope="col">الدرجة</th><th scope="col">L</th><th scope="col">C</th><th scope="col">HEX</th><th scope="col">التباين مع الأبيض</th><th scope="col">التباين مع الليل النيلي #14192B</th></tr></thead><tbody><tr><td>50</td><td>0.97</td><td>0.012</td><td>#EDF8F4</td><td>1.09</td><td>16.06</td></tr><tr><td>100</td><td>0.93</td><td>0.022</td><td>#DAEDE6</td><td>1.22</td><td>14.32</td></tr><tr><td>200</td><td>0.87</td><td>0.035</td><td>#BEDCD2</td><td>1.46</td><td>11.93</td></tr><tr><td>300</td><td>0.79</td><td>0.050</td><td>#9AC6B8</td><td>1.88</td><td>9.26</td></tr><tr><td>400</td><td>0.70</td><td>0.065</td><td>#73AC9B</td><td>2.59</td><td>6.73</td></tr><tr><td>500</td><td>0.61</td><td>0.080</td><td>#4A937F</td><td>3.64</td><td>4.79</td></tr><tr><td>600</td><td>0.53</td><td>0.090</td><td>#227D67</td><td>5.00</td><td>3.49</td></tr><tr><td>700</td><td>0.45</td><td>0.085</td><td>#046451</td><td>7.13</td><td>2.45</td></tr><tr><td>800</td><td>0.37</td><td>0.070</td><td>#024B3C</td><td>10.12</td><td>1.72</td></tr><tr><td>900</td><td>0.29</td><td>0.055</td><td>#013429</td><td>13.77</td><td>1.27</td></tr><tr><td>950</td><td>0.22</td><td>0.040</td><td>#022019</td><td>17.17</td><td>1.02</td></tr></tbody></table></div>
+<p>يبيّن الجدول قاعدة مفيدة: الدرجة 600 وما فوقها تحمل نصًا أبيض بمستوى AA، والدرجة 700 وما فوقها تبلغ AAA. وعلى الخلفية الداكنة تنعكس القاعدة، فالدرجة 500 وما دونها تبلغ AA، والدرجة 300 وما دونها تبلغ AAA.</p>
+<p>ولأن الإضاءة في OKLCH متنبَّأ بها، يمكن تكرار قيم L نفسها لكل صبغة أخرى. عندها تتصرف الدرجة 600 من الطين أو الفيروز تقريبًا مثل 600 من النخيل، مع وجوب التحقق الحسابي النهائي.</p>
+<h2>الأدوار الدلالية وقاعدة 60-30-10</h2>
+<p>الدور الدلالي (Semantic Role) يصف وظيفة اللون لا اسمه. المكوّن يستعمل <code dir="ltr">on-surface</code> لا &quot;رمادي داكن&quot;، فيتغير الثيم دون تعديل المكوّنات.</p>
+<div class="table-wrap"><table class="index-table"><thead><tr><th scope="col">الدور</th><th scope="col">الوظيفة</th><th scope="col">النغمة في الوضع الفاتح (Material)</th><th scope="col">النغمة في الوضع الداكن</th></tr></thead><tbody><tr><td>primary</td><td>الإجراء الأهم</td><td>40</td><td>80</td></tr><tr><td>on-primary</td><td>نص فوق primary</td><td>100</td><td>20</td></tr><tr><td>primary-container</td><td>خلفية عناصر مميزة</td><td>90</td><td>30</td></tr><tr><td>on-primary-container</td><td>نص فوقها</td><td>10</td><td>90</td></tr><tr><td>surface</td><td>الخلفيات الكبرى</td><td>98</td><td>6</td></tr><tr><td>on-surface</td><td>النص الأساسي</td><td>10 تقريبًا</td><td>90 تقريبًا</td></tr><tr><td>outline</td><td>الحدود والفواصل</td><td>بتباين 3:1 على الأقل مع الخلفية</td><td>كذلك</td></tr><tr><td>success / warning / danger / info</td><td>الحالات</td><td>تُبنى كلوحات كاملة لا كلون واحد</td><td>كذلك</td></tr></tbody></table></div>
+<p>قيم النغمات أعلاه هي القيم المرجعية الشائعة في Material 3، ويجب مطابقتها مع أداة Material Theme Builder. والقاعدة الثابتة أن الوضع الداكن له إسناد نغمات مستقل ولا يُصنع بقلب الألوان.</p>
+<p>قاعدة 60-30-10 تطبيق مباشر لتباين الكمية عند إيتن. نحو 60% للأسطح المحايدة، و30% للون ثانوي أو للنص والبطاقات، و10% للّون الأساسي الذي يجذب الانتباه.</p>
+<p>في الطبيعة تتكرر هذه النسبة: رمل واسع، ونخيل أقل، وسماء أو زهرة صغيرة نادرة. الندرة هي ما يمنح لون التمييز قوته.</p>
+<h2>استخراج اللوحة من الطبيعة والفن</h2>
+<p>الطريقة المنهجية لأخذ لوحة من صورة أو لوحة فنية تمر بخمس خطوات:</p>
+<ol><li>اختر صورة بإضاءة طبيعية، وتجنّب الصور المفلترة لأن الفلتر يغيّر الصبغات.</li><li>حوّل البكسلات إلى OKLab قبل التجميع، لأن المسافة فيه أقرب للفرق المدرك.</li><li>طبّق خوارزمية k-means بعدد 6 إلى 10 مجموعات، واحتفظ بحجم كل مجموعة.</li><li>رتّب الألوان حسب نسبة المساحة. الأكبر يصبح سطحًا، والمتوسط ثانويًا، والأصغر الأكثر تشبّعًا لونًا مميزًا.</li><li>ابنِ لكل لون مختار تدرّجًا كاملًا، ثم اختبر الأزواج الفعلية بمعادلة التباين.</li></ol>
+<p>حفظ النِّسب الطبيعية هو الفرق بين لوحة &quot;مستوحاة&quot; ولوحة مقلَّدة. لوحة الواحة التي تجعل الفيروز خلفية كاملة تخون الصورة الأصلية، حيث الفيروز لمعة صغيرة.</p>
+<h3>أمثلة على ترجمة المشاهد إلى أدوار</h3>
+<div class="table-wrap"><table class="index-table"><thead><tr><th scope="col">المصدر</th><th scope="col">السطح (60%)</th><th scope="col">الثانوي (30%)</th><th scope="col">التمييز (10%)</th><th scope="col">الطابع الناتج</th></tr></thead><tbody><tr><td>واحة صحراوية</td><td>رمل وعاجي</td><td>أخضر النخيل وبني التمر</td><td>زعفران أو فيروز</td><td>دافئ ومطمئن</td></tr><tr><td>بلاط إزنيق العثماني</td><td>أبيض مزجج</td><td>أزرق كوبالتي وفيروزي</td><td>أحمر طيني بارز</td><td>احتفالي ومنظم</td></tr><tr><td>غابة ضبابية</td><td>رمادي مخضر فاتح</td><td>أخضر طحلبي</td><td>برتقالي فطري</td><td>هادئ وتأملي</td></tr><tr><td>ليل البادية</td><td>نيلي داكن</td><td>رمادي فضي</td><td>ذهبي النجوم</td><td>فاخر ومركّز</td></tr><tr><td>حديقة يابانية</td><td>حجر رمادي دافئ</td><td>أخضر الطحلب</td><td>أحمر القيقب</td><td>متوازن وقليل العناصر</td></tr></tbody></table></div>
+<p>الجدول نقطة انطلاق للاختيار، والقيم الدقيقة تُستخرج من صورة فعلية بالخطوات الخمس السابقة. والمبدأ المشترك أن اللون الأكثر تشبّعًا هو الأقل مساحة في الطبيعة.</p>
+<h2>الوضع الداكن</h2>
+<p>الوضع الداكن ليس قلبًا للألوان. ثلاث قواعد تحكمه:</p>
+<ul><li><strong>لا أسود خالص للخلفية.</strong> يستعمل Material درجة #121212 كأدنى سطح في نسخته السابقة، ويضع M3 السطح عند النغمة 6. النص الأبيض الخالص على الأسود يبدو كأنه &quot;ينزف&quot; ويضعف وضوحه.</li><li><strong>خفّض التشبّع.</strong> الألوان المشبعة &quot;تهتز&quot; بصريًا على الخلفيات الداكنة، لذا تستعمل درجات أفتح وأقل كروما، مثل النغمة 80 بدل 40.</li><li><strong>الارتفاع بالإضاءة لا بالظل.</strong> الظلال لا تُرى على الداكن، فكلما ارتفع السطح صار أفتح قليلًا. في الإرشاد القديم: 2% طبقة بيضاء للبطاقات و12% لشريط التطبيق السفلي.</li></ul>
+<p>مستويات تأكيد النص على الداكن في الإرشاد نفسه: 87% للنص المهم، و60% للمتوسط، و38% للمعطّل. وفي Material 3 صارت الأسطح تعتمد أدوارًا نغمية (Tone-based Surfaces) مثل surface-container بدل الطبقات الشفافة.</p>
+<h2>معايير WCAG 2.2 بالأرقام الدقيقة</h2>
+<div class="table-wrap"><table class="index-table"><thead><tr><th scope="col">المعيار</th><th scope="col">المستوى</th><th scope="col">الحد</th></tr></thead><tbody><tr><td>1.4.3 التباين الأدنى</td><td>AA</td><td>نص عادي 4.5:1، نص كبير 3:1</td></tr><tr><td>1.4.6 التباين المعزز</td><td>AAA</td><td>نص عادي 7:1، نص كبير 4.5:1</td></tr><tr><td>1.4.11 تباين غير النص</td><td>AA</td><td>3:1 للمكوّنات والرسوم الضرورية مقابل الألوان المجاورة</td></tr><tr><td>1.4.1 استعمال اللون</td><td>A</td><td>لا يكون اللون الوسيلة الوحيدة لنقل المعلومة</td></tr><tr><td>2.4.13 مظهر التركيز</td><td>AAA</td><td>مساحة تعادل محيطًا بسماكة 2px، وتباين 3:1 بين حالتي التركيز وعدمه</td></tr></tbody></table></div>
+<p>النص الكبير هو 18pt أو أكثر، أو 14pt عريض. بوحدات CSS يعادل ذلك نحو 24px، أو نحو 18.5px عريض. ويُستثنى النص العارض كالمكوّنات المعطلة، والشعارات.</p>
+<p>النسب لا تُقرَّب: 4.499:1 تفشل أمام 4.5:1، و2.999:1 تفشل أمام 3:1. وللروابط داخل النص بلا تسطير، تقترح تقنية G183 تباينًا 3:1 بين لون الرابط والنص المحيط.</p>
+<p>ملاحظة مهمة للنص العربي: الحروف العربية رقيقة الخطوط في أوزانها الخفيفة، والمعيار نفسه ينبّه إلى أن الخطوط الرفيعة قد تحتاج تباينًا أعلى من الحد.</p>
+<h2>معادلة الإضاءة النسبية ونسبة التباين</h2>
+<p>تحوَّل كل قناة من 8 بت إلى قيمة خطية، ثم تُجمع بأوزان تعكس حساسية العين الأعلى للأخضر.</p>
+<p>``<code dir="ltr">latex C_{sRGB} = \frac{C_{8bit}}{255}, \qquad C = \begin{cases} \dfrac{C_{sRGB}}{12.92} &amp; C_{sRGB} \le 0.04045 \\[6pt] \left(\dfrac{C_{sRGB} + 0.055}{1.055}\right)^{2.4} &amp; C_{sRGB} &gt; 0.04045 \end{cases} </code>``</p>
+<p>``<code dir="ltr">latex L = 0.2126\,R + 0.7152\,G + 0.0722\,B, \qquad \text{Contrast} = \frac{L_1 + 0.05}{L_2 + 0.05} </code>``</p>
+<p>حيث L1 إضاءة اللون الأفتح وL2 إضاءة الأغمق، والنتيجة بين 1:1 و21:1. كانت النسخ القديمة تستعمل الحد 0.03928، وتم تحديثه إلى 0.04045 دون أثر عملي.</p>
+<h2>APCA: النموذج المرشّح لـ WCAG 3</h2>
+<p>خوارزمية APCA تعطي قيمة Lc بدل النسبة، وتأخذ في الحسبان حجم الخط ووزنه وقطبية النص (فاتح على داكن أو العكس). ما زالت مرشحة لمسودة WCAG 3، ولا تُعد معيارًا ملزمًا اليوم.</p>
+<div class="table-wrap"><table class="index-table"><thead><tr><th scope="col">قيمة Lc</th><th scope="col">الاستعمال</th><th scope="col">الحجم والوزن المرجعي</th></tr></thead><tbody><tr><td>90</td><td>المفضّل لنص المتن الطويل</td><td>لا أصغر من 14px بوزن 400</td></tr><tr><td>75</td><td>الحد الأدنى لأعمدة المتن</td><td>18px بوزن 400 أو أكبر</td></tr><tr><td>60</td><td>نص المحتوى غير المتن</td><td>24px بوزن 400 أو 16px بوزن 700</td></tr><tr><td>45</td><td>العناوين الكبيرة والأيقونات الدقيقة</td><td>36px بوزن 400 أو 24px عريض</td></tr><tr><td>30</td><td>الحد المطلق لأي نص آخر، كالنص التوضيحي والمعطّل</td><td>—</td></tr><tr><td>15</td><td>الحد الأدنى للعناصر غير النصية المرئية</td><td>لا يقل أصغر بُعد عن 5px</td></tr></tbody></table></div>
+<p>تقول وثائق APCA إن معادلة WCAG 2 تبالغ في تقدير تباين الألوان الداكنة. لذلك ننصح بالالتزام بـ WCAG 2.2 للامتثال، واستعمال APCA أداةً إضافية خاصة في الوضع الداكن.</p>
+<h2>عمى الألوان والأزواج الآمنة</h2>
+<p>أشيع أنواع قصور رؤية الألوان يخص الأحمر والأخضر. لذلك لا يُعتمد على ثنائية أحمر وأخضر وحدها للنجاح والخطأ.</p>
+<ul><li>أضف شكلًا أو أيقونة أو نصًا مع اللون، كما يشترط 1.4.1.</li><li>اجعل لوني الحالتين مختلفين في الإضاءة لا في الصبغة فقط. في لوحتنا، النخيل L=0.44 والطين L=0.56، فيبقيان مميزين.</li><li>أزواج آمنة نسبيًا: أزرق مع برتقالي، وأزرق مع أصفر، وبنفسجي مع أصفر.</li><li>لوحة Okabe-Ito مرجع شائع للفئات: #E69F00 و#56B4E9 و#009E73 و#F0E442 و#0072B2 و#D55E00 و#CC79A7 و#999999.</li><li>حاكِ الواجهة بأدوات المحاكاة في المتصفح أو في Figma قبل الاعتماد.</li></ul>
+<h2>ألوان الحالات التفاعلية</h2>
+<p>الحالة (State) تغيّر بصري يخبر المستخدم أن العنصر استجاب. في Material 3 تُرسم الحالة بطبقة (State Layer) بلون <code dir="ltr">on-*</code> وشفافية محددة:</p>
+<div class="table-wrap"><table class="index-table"><thead><tr><th scope="col">الحالة</th><th scope="col">الشفافية في Material 3</th><th scope="col">ملاحظة</th></tr></thead><tbody><tr><td>Hover</td><td>8%</td><td>لا يشترط 3:1، لكن لا يجوز أن يخفض التباين</td></tr><tr><td>Focus</td><td>12%</td><td>مع حلقة تركيز مرسومة بتباين 3:1</td></tr><tr><td>Pressed</td><td>12%</td><td>—</td></tr><tr><td>Dragged</td><td>16%</td><td>—</td></tr><tr><td>Disabled</td><td>نص بشفافية 38%</td><td>مستثنى من التباين، لكن يجب أن يبقى مفهومًا</td></tr></tbody></table></div>
+<p>``<code dir="ltr">css :focus-visible { outline: 2px solid var(--focus-ring);  /* تباين 3:1 مع ما يجاوره */ outline-offset: 2px; } .btn:hover  { background: color-mix(in oklch, var(--primary), var(--on-primary) 8%); } .btn:active { background: color-mix(in oklch, var(--primary), var(--on-primary) 12%); } </code>``</p>
+<h2>لوحات تصوير البيانات</h2>
+<p>الرسوم البيانية تحتاج منطقًا مختلفًا عن لوحة الواجهة. هناك أربعة أصناف:</p>
+<ul><li><strong>متتابعة (Sequential):</strong> للبيانات المرتبة، تتغير فيها الإضاءة بانتظام. عائلة viridis و plasma و inferno و magma و cividis تتزايد فيها L* بانتظام.</li><li><strong>متباعدة (Diverging):</strong> لبيانات لها نقطة وسط كالصفر، الوسط فاتح والطرفان داكنان بصبغتين مختلفتين.</li><li><strong>دورية (Cyclic):</strong> للزوايا والاتجاهات وأوقات اليوم.</li><li><strong>نوعية (Qualitative):</strong> للفئات غير المرتبة، تتغير فيها الصبغة مع فروق إضاءة خفيفة.</li></ul>
+<p>تجنّب خريطة jet وقوس قزح، لأن إضاءتها تصعد وتهبط فتوحي بحدود غير موجودة في البيانات. ويقدم ColorBrewer لوحات مجرَّبة للأصناف الثلاثة الأولى.</p>
+<h2>مثال محسوب: لوحة &quot;واحة الصحراء&quot;</h2>
+<p>اشتققنا لوحة من مشهد واحة: رمل #F4ECDD، وعاجي #FBF8F2، وليل نيلي #14192B، وفحم دافئ #23201C، ونخيل #2F5D50، وتمر #5B3A29، وفيروز #1F6F8B، وطين محروق #B5552B، وزعفران #E0A526. وحسبنا النسب ببايثون بمعادلة WCAG أعلاه.</p>
+<div class="table-wrap"><table class="index-table"><thead><tr><th scope="col">النص</th><th scope="col">الخلفية</th><th scope="col">النسبة</th><th scope="col">AA</th><th scope="col">AAA</th></tr></thead><tbody><tr><td>فحم #23201C</td><td>رمل #F4ECDD</td><td>13.82:1</td><td>ناجح</td><td>ناجح</td></tr><tr><td>نخيل #2F5D50</td><td>رمل #F4ECDD</td><td>6.38:1</td><td>ناجح</td><td>للنص الكبير فقط</td></tr><tr><td>تمر #5B3A29</td><td>عاجي #FBF8F2</td><td>9.52:1</td><td>ناجح</td><td>ناجح</td></tr><tr><td>فيروز #1F6F8B</td><td>عاجي #FBF8F2</td><td>5.35:1</td><td>ناجح</td><td>للنص الكبير فقط</td></tr><tr><td>طين #B5552B</td><td>عاجي #FBF8F2</td><td>4.61:1</td><td>ناجح بهامش ضيق</td><td>للنص الكبير فقط</td></tr><tr><td>أبيض #FFFFFF</td><td>طين #B5552B</td><td>4.88:1</td><td>ناجح</td><td>للنص الكبير فقط</td></tr><tr><td>زعفران #E0A526</td><td>عاجي #FBF8F2</td><td>2.07:1</td><td>راسب</td><td>راسب</td></tr><tr><td>فحم #23201C</td><td>زعفران #E0A526</td><td>7.40:1</td><td>ناجح</td><td>ناجح</td></tr><tr><td>رمل #F4ECDD</td><td>ليل #14192B</td><td>14.86:1</td><td>ناجح</td><td>ناجح</td></tr><tr><td>زعفران #E0A526</td><td>ليل #14192B</td><td>7.96:1</td><td>ناجح</td><td>ناجح</td></tr><tr><td>فيروز #1F6F8B</td><td>ليل #14192B</td><td>3.08:1</td><td>للنص الكبير فقط</td><td>راسب</td></tr><tr><td>أبيض #FFFFFF</td><td>نخيل #2F5D50</td><td>7.49:1</td><td>ناجح</td><td>ناجح</td></tr></tbody></table></div>
+<p>الدروس المستخلصة: الزعفران لا يصلح نصًا على الفاتح أبدًا، لكنه ممتاز كخلفية لزر بنص داكن، أو كنص على الليل النيلي. والفيروز يحتاج درجة أفتح، نحو 300 في تدرّجه، ليُستعمل نصًا في الوضع الداكن.</p>
+<h2>قواعد عملية مختصرة</h2>
+<ol><li>عرّف كل الألوان في OKLCH كمتغيرات CSS، وصدّر HEX فقط عند الحاجة.</li><li>ابنِ لكل صبغة تدرّجًا من 11 درجة (50-950) بقيم L ثابتة عبر الصبغات، واخفض الكروما عند الطرفين.</li><li>سمِّ الرموز بأدوارها: primary و on-primary و surface و on-surface و outline، لا بأسماء الألوان.</li><li>نص عادي 4.5:1 على الأقل، ونص كبير (24px أو 18.5px عريض) 3:1، واستهدف 7:1 لنص القراءة الطويلة.</li><li>حدود الحقول والأيقونات الضرورية وحلقة التركيز 3:1 مقابل ما يجاورها.</li><li>لا تنقل أي معلومة باللون وحده؛ أضف أيقونة أو نصًا أو شكلًا.</li><li>في الوضع الداكن: سطح بنغمة 6 تقريبًا لا #000000، وألوان أفتح وأقل تشبّعًا، وارتفاع بالإضاءة.</li><li>وزّع المساحة 60-30-10 واحتفظ بنسب الطبيعة: اللون الأندر هو لون الإجراء.</li><li>استخرج اللوحة بـ k-means في OKLab مع حفظ حجم كل مجموعة.</li><li>حالات التفاعل: hover 8%، و focus و pressed 12%، و dragged 16%، ونص معطّل 38%.</li><li>لرسوم البيانات: viridis للمتتابع، ولوحة متباعدة للبيانات حول الصفر، و Okabe-Ito للفئات، وتجنّب jet.</li><li>احسب التباين برمجيًا لكل زوج فعلي، ولا تعتمد على العين أو على اللوحة النظرية.</li></ol>
+<h2>مصادر هذا الفصل</h2>
+<ul><li><a href="https://www.w3.org/wai/wcag22/understanding/contrast-minimum.html" rel="noopener">Understanding SC 1.4.3 Contrast (Minimum) — W3C WCAG 2.2</a></li><li><a href="https://www.w3.org/WAI/WCAG21/Understanding/contrast-enhanced" rel="noopener">Understanding SC 1.4.6 Contrast (Enhanced) — W3C</a></li><li><a href="https://w3.org/WAI/WCAG22/Understanding/non-text-contrast" rel="noopener">Understanding SC 1.4.11 Non-text Contrast — W3C WCAG 2.2</a></li><li><a href="https://w3.org/WAI/WCAG22/Understanding/use-of-color.html" rel="noopener">Understanding SC 1.4.1 Use of Color — W3C WCAG 2.2</a></li><li><a href="https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance" rel="noopener">Understanding SC 2.4.13 Focus Appearance — W3C WCAG 2.2</a></li><li><a href="https://www.w3.org/TR/2026/CRD-css-color-4-20261103/" rel="noopener">CSS Color Module Level 4 — W3C</a></li><li><a href="https://evilmartians.com/chronicles/oklch-in-css-why-quit-rgb-hsl" rel="noopener">OKLCH in CSS: why we moved from RGB and HSL — Evil Martians</a></li><li><a href="https://developer.android.com/design/ui/mobile/guides/styles/color" rel="noopener">Android color for mobile design (Material 3, HCT)</a></li><li><a href="https://codelabs.developers.google.com/codelabs/design-material-darktheme/" rel="noopener">Design a dark theme with Material and Figma — Google Codelabs</a></li><li><a href="https://flutter.googlesource.com/mirrors/flutter/+/ab928834af66c8fc64c5295d2bc622f7a331e0d7/dev/tools/gen_defaults/data/state.json" rel="noopener">Material state layer tokens (state.json) — Flutter source</a></li><li><a href="https://www.github.com/Myndex/SAPC-APCA/blob/master/documentation/WhyAPCA.md" rel="noopener">Why APCA — Myndex SAPC-APCA documentation</a></li><li><a href="https://matplotlib.org/stable/users/explain/colors/colormaps" rel="noopener">Choosing Colormaps in Matplotlib</a></li><li><a href="https://colorbrewer2.org/learnmore/schemes_full.html" rel="noopener">ColorBrewer: Schemes explained</a></li><li><a href="https://rdrr.io/github/clauswilke/colorblindr/src/R/palettes.R" rel="noopener">Okabe-Ito palette in colorblindr (R source)</a></li><li><a href="https://www.getty.edu/research/exhibitions_events/exhibitions/bauhaus/new_artist/form_color/color/" rel="noopener">Bauhaus: Color — Getty Research Institute</a></li><li><a href="https://www.adobe.com/uk/creativecloud/design/discover/color-contrast.html" rel="noopener">Colour contrast — Adobe</a></li><li><a href="https://en.wikipedia.org/wiki/Munsell_color_system" rel="noopener">Munsell color system — Wikipedia</a></li></ul></article><nav class="study-nav" lang="ar" dir="rtl" aria-label="فصول الدراسة"><a href="s17-contemporary-digital.html">السابق: الفن المعاصر والرقمي</a><a href="index.html">كل الفصول</a><a href="s19-typography.html">التالي: الخطوط والكتابة والأرقام العربية واللاتينية</a></nav>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="wrap foot">
+    <span data-ar="design-craft — مهارة هندسة التصميم الأصلي · رخصة MIT." data-en="design-craft — UI/UX design engineering skill · MIT License.">design-craft — مهارة هندسة التصميم الأصلي · رخصة MIT.</span>
+    <span class="mono" data-ar="النسخة المفتوحة · MIT" data-en="design-craft · MIT">النسخة المفتوحة · MIT</span>
+  </footer>
+  <script>
+const toastEl = document.getElementById('toast');
+let toastTimer;
+function isArLang() {
+  return document.documentElement.getAttribute('lang') === 'ar';
+}
+function tBi(ar, en) {
+  return isArLang() ? ar : en;
+}
+function showToast(msg) {
+  if (!toastEl) return;
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+}
+function copyText(txt, labelAr, labelEn) {
+  const msg = labelEn !== undefined ? tBi(labelAr, labelEn) : (labelAr || tBi('تم النسخ!', 'Copied!'));
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => showToast(msg), () => showToast(msg));
+  } else {
+    showToast(msg);
+  }
+}
+function downloadJsonObj(obj, filename) {
+  const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  showToast(tBi('تم تحميل ' + filename, 'Downloaded ' + filename));
+}
+function _readWinPrefs() {
+  try {
+    if (window.name && window.name.startsWith('DC_PREFS:')) return JSON.parse(window.name.slice(9));
+  } catch (e) {}
+  return {};
+}
+function syncNavLinks(lang, theme) {
+  document.querySelectorAll('a[href]').forEach(a => {
+    const raw = a.getAttribute('href');
+    if (!raw || raw.startsWith('#') || raw.startsWith('http://') || raw.startsWith('https://') || raw.startsWith('mailto:') || a.hasAttribute('download')) return;
+    if (!raw.split('?')[0].split('#')[0].endsWith('.html')) return;
+    const parts = raw.split('#');
+    const pq = parts[0].split('?');
+    const sp = new URLSearchParams(pq[1] || '');
+    if (sp.has('export')) return;
+    sp.set('lang', lang);
+    sp.set('theme', theme);
+    a.setAttribute('href', pq[0] + '?' + sp.toString() + (parts[1] ? '#' + parts[1] : ''));
+  });
+}
+function _savePrefs(lang, theme) {
+  try {
+    localStorage.setItem('dc-lang', lang);
+    localStorage.setItem('dc-theme', theme);
+    localStorage.setItem('dc-lib-lang', lang);
+    localStorage.setItem('dc-lib-theme', theme);
+    localStorage.setItem('dc-ar-theme', theme);
+  } catch (e) {}
+  try { window.name = 'DC_PREFS:' + JSON.stringify({ lang, theme }); } catch (e) {}
+  try {
+    const u = new URL(window.location.href);
+    if (!u.searchParams.has('export')) {
+      u.searchParams.set('lang', lang);
+      u.searchParams.set('theme', theme);
+      history.replaceState(null, '', u.toString());
+    }
+  } catch (e) {}
+  syncNavLinks(lang, theme);
+}
+function applyLang(lang) {
+  const isAr = lang === 'ar';
+  const code = isAr ? 'ar' : 'en';
+  window.DC_LANG = code;
+  document.documentElement.setAttribute('dir', isAr ? 'rtl' : 'ltr');
+  document.documentElement.setAttribute('lang', code);
+  document.querySelectorAll('[data-ar][data-en]').forEach(el => {
+    el.textContent = el.getAttribute(isAr ? 'data-ar' : 'data-en');
+  });
+  document.querySelectorAll('[data-ph-ar][data-ph-en]').forEach(el => {
+    const val = el.getAttribute(isAr ? 'data-ph-ar' : 'data-ph-en');
+    el.setAttribute('placeholder', val);
+    if (el.hasAttribute('aria-label') && !el.hasAttribute('data-ar-label')) el.setAttribute('aria-label', val);
+  });
+  document.querySelectorAll('[data-ar-ph][data-en-ph]').forEach(el => {
+    el.setAttribute('placeholder', el.getAttribute(isAr ? 'data-ar-ph' : 'data-en-ph'));
+  });
+  document.querySelectorAll('[data-ar-label][data-en-label]').forEach(el => {
+    el.setAttribute('aria-label', el.getAttribute(isAr ? 'data-ar-label' : 'data-en-label'));
+  });
+  document.querySelectorAll('[data-title-ar][data-title-en]').forEach(el => {
+    el.setAttribute('title', el.getAttribute(isAr ? 'data-title-ar' : 'data-title-en'));
+  });
+  const titleEl = document.querySelector('title[data-ar][data-en]');
+  if (titleEl) document.title = titleEl.getAttribute(isAr ? 'data-ar' : 'data-en');
+  if (typeof window.onDcLangChange === 'function') window.onDcLangChange(code);
+  document.dispatchEvent(new CustomEvent('dc-lang', { detail: code }));
+  syncPreviewIframes(code, document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+  requestAnimationFrame(() => {
+    if (typeof window.refreshAllTabStrips === 'function') window.refreshAllTabStrips(true);
+    if (typeof window.rescaleIframes === 'function') window.rescaleIframes();
+  });
+}
+function syncPreviewIframes(lang, theme) {
+  document.querySelectorAll('.live-frame-wrap iframe').forEach(frame => {
+    if (!frame.dataset.dcBound) {
+      frame.dataset.dcBound = '1';
+      frame.addEventListener('load', () => {
+        const curLang = document.documentElement.getAttribute('lang') === 'ar' ? 'ar' : 'en';
+        const curTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        try {
+          if (frame.contentWindow) frame.contentWindow.postMessage({ type: 'dc-sync', lang: curLang, theme: curTheme }, '*');
+        } catch (e) {}
+      });
+    }
+    try {
+      if (frame.contentWindow) frame.contentWindow.postMessage({ type: 'dc-sync', lang, theme }, '*');
+    } catch (e) {}
+  });
+}
+function toggleTheme() {
+  const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  const lang = document.documentElement.getAttribute('lang') === 'ar' ? 'ar' : 'en';
+  document.documentElement.setAttribute('data-theme', theme);
+  document.documentElement.style.colorScheme = theme;
+  _savePrefs(lang, theme);
+  syncPreviewIframes(lang, theme);
+}
+function toggleLang() {
+  const next = document.documentElement.getAttribute('lang') === 'ar' ? 'en' : 'ar';
+  const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  applyLang(next);
+  _savePrefs(next, theme);
+}
+
+/* Horizontal Tab Strip Controller: wheel, pointer drag, chevron step buttons, keyboard & active centering */
+(function initTabStrips() {
+  const shells = document.querySelectorAll('[data-tab-shell]');
+  const updaters = [];
+
+  shells.forEach(shell => {
+    const bar = shell.querySelector('[data-tab-bar]');
+    const prevBtn = shell.querySelector('[data-tab-step="-1"]');
+    const nextBtn = shell.querySelector('[data-tab-step="1"]');
+    if (!bar) return;
+
+    function getEdges() {
+      const children = Array.from(bar.children).filter(el => el.offsetParent !== null);
+      if (!children.length) return { overflow: false, canPrev: false, canNext: false, canLeft: false, canRight: false };
+      const br = bar.getBoundingClientRect();
+      const first = children[0].getBoundingClientRect();
+      const last = children[children.length - 1].getBoundingClientRect();
+      const isRtl = getComputedStyle(bar).direction === 'rtl';
+      const overflow = bar.scrollWidth > bar.clientWidth + 4;
+      const leftEdge = Math.min(first.left, last.left);
+      const rightEdge = Math.max(first.right, last.right);
+      const canLeft = overflow && leftEdge < br.left - 4;
+      const canRight = overflow && rightEdge > br.right + 4;
+      return {
+        overflow,
+        isRtl,
+        canLeft,
+        canRight,
+        canPrev: isRtl ? canRight : canLeft,
+        canNext: isRtl ? canLeft : canRight
+      };
+    }
+
+    function updateState(centerActive) {
+      const hasOverflow = bar.scrollWidth > bar.clientWidth + 4;
+      if (prevBtn) prevBtn.hidden = !hasOverflow;
+      if (nextBtn) nextBtn.hidden = !hasOverflow;
+      if (centerActive && hasOverflow) {
+        const active = bar.querySelector('.active, [aria-current="page"]');
+        if (active) {
+          const br = bar.getBoundingClientRect();
+          const ar = active.getBoundingClientRect();
+          if (ar.left < br.left + 8 || ar.right > br.right - 8) {
+            const delta = (ar.left + ar.width / 2) - (br.left + br.width / 2);
+            bar.scrollLeft += delta;
+          }
+        }
+      }
+      const st = getEdges();
+      bar.classList.toggle('fade-left', st.canLeft);
+      bar.classList.toggle('fade-right', st.canRight);
+      if (prevBtn) {
+        prevBtn.hidden = !st.overflow;
+        prevBtn.setAttribute('aria-disabled', st.canPrev ? 'false' : 'true');
+      }
+      if (nextBtn) {
+        nextBtn.hidden = !st.overflow;
+        nextBtn.setAttribute('aria-disabled', st.canNext ? 'false' : 'true');
+      }
+    }
+
+    function stepBy(dir) {
+      const st = getEdges();
+      if (!st.overflow) return;
+      const screenDir = st.isRtl ? -dir : dir;
+      const amount = Math.max(180, Math.round(bar.clientWidth * 0.62)) * screenDir;
+      bar.scrollBy({ left: amount, behavior: 'smooth' });
+    }
+
+    if (prevBtn) prevBtn.addEventListener('click', () => stepBy(-1));
+    if (nextBtn) nextBtn.addEventListener('click', () => stepBy(1));
+
+    bar.addEventListener('wheel', (e) => {
+      const st = getEdges();
+      if (!st.overflow) return;
+      const dy = e.deltaY;
+      const dx = e.deltaX;
+      if (Math.abs(dy) <= Math.abs(dx) || dy === 0) return;
+      const wantNext = dy > 0;
+      if ((wantNext && st.canNext) || (!wantNext && st.canPrev)) {
+        e.preventDefault();
+        const screenDelta = (st.isRtl ? -1 : 1) * dy;
+        bar.scrollLeft += screenDelta;
+        updateState(false);
+      }
+    }, { passive: false });
+
+    let isDown = false, startX = 0, startScroll = 0, moved = false;
+    bar.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      if (bar.scrollWidth <= bar.clientWidth + 3) return;
+      isDown = true;
+      moved = false;
+      startX = e.clientX;
+      startScroll = bar.scrollLeft;
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!isDown) return;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 6) {
+        moved = true;
+        bar.classList.add('is-dragging');
+      }
+      if (moved) {
+        bar.scrollLeft = startScroll - dx;
+        updateState(false);
+      }
+    });
+    window.addEventListener('pointerup', () => {
+      if (!isDown) return;
+      isDown = false;
+      bar.classList.remove('is-dragging');
+      if (moved) setTimeout(() => { moved = false; }, 60);
+    });
+    bar.addEventListener('click', (e) => {
+      if (moved) {
+        e.preventDefault();
+        e.stopPropagation();
+        moved = false;
+      }
+    }, true);
+
+    bar.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const pills = Array.from(bar.querySelectorAll('a, button'));
+      const idx = pills.indexOf(document.activeElement);
+      if (idx < 0) return;
+      const isRtl = getComputedStyle(bar).direction === 'rtl';
+      const step = (e.key === 'ArrowRight') ? (isRtl ? -1 : 1) : (isRtl ? 1 : -1);
+      const next = pills[idx + step];
+      if (next) {
+        e.preventDefault();
+        next.focus();
+      }
+    });
+
+    bar.addEventListener('scroll', () => updateState(false), { passive: true });
+    updaters.push(updateState);
+  });
+
+  window.refreshAllTabStrips = function (centerActive) {
+    updaters.forEach(fn => fn(Boolean(centerActive)));
+  };
+  window.addEventListener('resize', () => window.refreshAllTabStrips(false));
+  window.addEventListener('load', () => window.refreshAllTabStrips(true));
+})();
+
+(function initPrefs() {
+  const sp = new URLSearchParams(window.location.search);
+  const wp = _readWinPrefs();
+  let lsLang = null, lsTheme = null;
+  try {
+    lsLang = localStorage.getItem('dc-lang') || localStorage.getItem('dc-lib-lang');
+    lsTheme = localStorage.getItem('dc-theme') || localStorage.getItem('dc-lib-theme') || localStorage.getItem('dc-ar-theme');
+  } catch (e) {}
+  const defLang = document.documentElement.getAttribute('lang') === 'ar' ? 'ar' : 'en';
+  const sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const attrTheme = document.documentElement.getAttribute('data-theme');
+  const defTheme = attrTheme ? (attrTheme === 'dark' ? 'dark' : 'light') : (sysDark ? 'dark' : 'light');
+  const lang = sp.get('lang') || wp.lang || lsLang || defLang;
+  const theme = sp.get('theme') || wp.theme || lsTheme || defTheme;
+  document.documentElement.setAttribute('data-theme', theme);
+  document.documentElement.style.colorScheme = theme;
+  applyLang(lang);
+  _savePrefs(lang, theme);
+  document.querySelectorAll('[data-swatch-bg]').forEach(el => {
+    el.style.background = el.getAttribute('data-swatch-bg');
+  });
+  if (typeof window.refreshAllTabStrips === 'function') window.refreshAllTabStrips(true);
+})();
+
+function rescaleIframes() {
+  document.querySelectorAll('.live-frame-wrap').forEach(wrap => {
+    const iframe = wrap.querySelector('iframe');
+    if (iframe && wrap.clientWidth > 0) {
+      iframe.style.transform = `scale(${wrap.clientWidth / 1200})`;
+    }
+  });
+}
+window.rescaleIframes = rescaleIframes;
+window.addEventListener('resize', rescaleIframes);
+window.addEventListener('load', rescaleIframes);
+
+const demoModal = document.getElementById('demoModal');
+const demoFrame = document.getElementById('demoFrame');
+const demoTitle = document.getElementById('demoTitle');
+const demoOpenTab = document.getElementById('demoOpenTab');
+function openFullDemo(url, titleAr, titleEn) {
+  if (!demoModal) return;
+  const lang = isArLang() ? 'ar' : 'en';
+  const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  const sep = url.includes('?') ? '&' : '?';
+  const fullUrl = `${url}${sep}lang=${lang}&theme=${theme}`;
+  const tAr = titleAr || titleEn || '';
+  const tEn = titleEn || titleAr || '';
+  demoTitle.setAttribute('data-ar', tAr);
+  demoTitle.setAttribute('data-en', tEn);
+  demoTitle.textContent = isArLang() ? tAr : tEn;
+  demoFrame.src = fullUrl;
+  demoOpenTab.href = fullUrl;
+  if (demoModal.showModal) demoModal.showModal(); else demoModal.setAttribute('open', '');
+}
+function closeFullDemo() {
+  if (!demoModal) return;
+  if (demoModal.close) demoModal.close(); else demoModal.removeAttribute('open');
+}
+if (demoModal) {
+  demoModal.addEventListener('close', () => { demoFrame.src = 'about:blank'; });
+  demoModal.addEventListener('click', (e) => { if (e.target === demoModal) closeFullDemo(); });
+}
+</script>
+</body>
+</html>
