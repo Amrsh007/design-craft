@@ -43,6 +43,9 @@ jobs:
           mkdir -p /tmp/design-md
           for id in $(python scripts/export_design_md.py --list | awk '{print $1}'); do
             python scripts/export_design_md.py --style "$id" --out "/tmp/design-md/$id.md"
+            for mode in light dark; do
+              python scripts/export_design_md.py --style "$id" --mode "$mode" --out "/tmp/design-md/$id-$mode.md"
+            done
           done
           python scripts/export_design_md.py --style ember-paper --brand "#1F7A6D" --mode dark --out /tmp/design-md/brand-dark.md
           python scripts/export_design_md.py --style swiss-rulebook --brand "#C2410C" --mode light --out /tmp/design-md/brand-light.md

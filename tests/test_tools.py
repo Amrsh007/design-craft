@@ -71,7 +71,10 @@ class Exporters(unittest.TestCase):
         self.assertIn("**Brand colour:** #1F7A6D", out.stdout)
         plain = run(SCRIPTS / "export_design_md.py", "--style", "ember-paper")
         self.assertNotIn("Brand colour", plain.stdout)
-        self.assertEqual(run(SCRIPTS / "export_design_md.py", "--style", "ember-paper", "--mode", "dark").returncode, 2)
+        other_mode = run(SCRIPTS / "export_design_md.py", "--style", "ember-paper", "--mode", "dark")
+        self.assertEqual(other_mode.returncode, 0, other_mode.stderr)  # built from the system's own accent
+        self.assertIn("**Mode:** dark", other_mode.stdout)
+        self.assertNotIn("Brand colour", other_mode.stdout)
         self.assertEqual(run(SCRIPTS / "export_design_md.py", "--style", "ember-paper", "--brand", "nope").returncode, 2)
 
     def test_translucent_line_keeps_alpha(self):

@@ -313,7 +313,7 @@ def main() -> int:
     parser.add_argument("--k", type=int, help="With --image: number of colour clusters, 5-8 (default 6)")
     parser.add_argument("--seed", type=int, help="With --image: k-means seed (default 1)")
     parser.add_argument("--mode", choices=["light", "dark"],
-                        help="With --brand, --heritage or --image: which mode (default: the style's)")
+                        help="Which mode (default: the style's). Alone, builds the other mode from the system's own accent")
     args = parser.parse_args()
 
     systems = load_systems()
@@ -330,8 +330,15 @@ def main() -> int:
 
     if sum(bool(v) for v in (args.brand, args.heritage, args.image)) > 1:
         parser.error("use only one of --brand, --heritage and --image")
-    if args.mode and not (args.brand or args.heritage or args.image):
-        parser.error("--mode needs --brand, --heritage or --image")
+    if args.mode and not (args.brand or args.heritage or args.image) and args.mode != match["mode"]:
+        # The other mode of a system is built from its own accent, so every system has light and dark.
+        accent = match["tokens"].get("--accent", "")
+        if not re.fullmatch(r"#[0-9A-Fa-f]{6}", accent.strip()):
+            print(f"{match['id']} has no hex accent to build {args.mode} mode from; use --brand.", file=sys.stderr)
+            return 2
+        match = with_brand(match, accent.strip(), args.mode)
+        match["name_en"] = match["name_en"].replace(f"({accent.strip()}, ", "(")
+        match.pop("brand", None)  # built from the system's own accent, not a brand the user gave
     if (args.k is not None or args.seed is not None) and not args.image:
         parser.error("--k and --seed need --image")
     if args.image:
