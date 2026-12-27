@@ -40,21 +40,20 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done (PR open or merged)
 - [x] **W2** Palettes page: every palette shown in its own heritage layout and motif (bands for Mesopotamia, field-and-border + `tile-12-hex` for Iznik, ablaq for Damascus). Show APCA Lc next to WCAG; pairs under Lc 60 marked "large text only".
 - [x] **W3** Colour card on the home page; heritage palettes and image source as options in the generator.
 - [x] **W4** Study page: the 22-chapter colour study on the site.
-- [~] **W5** Demos: unique content per system (no `$184,920` / "Sample X Co." reuse) and varied page shells, not the same top bar + pills + "5 Pages" badge.
+- [x] **W5** Demos: unique content per system (no `$184,920` / "Sample X Co." reuse) and varied page shells, not the same top bar + pills + "5 Pages" badge.
 
 ## Phase 4 — Docs, packaging, evaluation (P2)
 - [x] **D1** Fix stale numbers (7 export formats, 32 mirrored icons, Doherty 400ms / instant 100ms, version) and generate counts from one source.
 - [x] **D2** SKILL.md word cap ~500 (or move explanation to a reference); description as trigger words, not counts.
-- [ ] **D3** Light skill package (SKILL.md + references + scripts + needed data, a few MB); showcase and site data kept separately.
-- [ ] **D4** New evals: blind visual judgement of "character / not AI slop" from screenshots, activation test, run on current version.
-- [ ] **D5** Tests for `generate_design_board.py`; a dark mode for each of the 35 systems.
+- [x] **D3** Light skill package (SKILL.md + references + scripts + needed data, a few MB); showcase and site data kept separately.
+- [x] **D4** New evals: blind visual judgement of "character / not AI slop" from screenshots, activation test, run on current version.
+- [x] **D5** Tests for `generate_design_board.py`; a dark mode for each of the 35 systems.
 - [x] **D6** Note in commands/README that `$ARGUMENTS` commands need an agent CLI with slash commands.
 
-## Merge order and where to resume
-PRs #36 to #45 were merged into main on Dec 27, 2026.
-Next items, in order: W3 part 2 (heritage palettes + image in the generator),
-W5 part 2 (varied demo shells, arabic/store.html cards), D3, D4, D5.
-Start new branches from main.
+## Status
+Every item is done and merged into main (PRs #36 to #50, Dec 26-27, 2026).
+Follow-up found by the character eval (evals/RESULTS.md): the 35 style-system demos show 2 of 5
+signature decisions each, because the systems declare no heritage layout or motif of their own yet.
 
 ## Log
 | Item | Branch | PR | Status |
@@ -64,11 +63,13 @@ Start new branches from main.
 | S1,S2,S3,S4,S5,D2(cap) | `feat/signature-step` | #39 | merged Dec 27, built on #37 (merge #37 first); held on old site: DC-032 2 pages (W1), DC-036 demos (W5) |
 | S6 | `feat/palette-grounds` | #40 | merged Dec 27, built on #39; cream grounds 30 -> 22 of 36 |
 | W1 | `feat/site-shell-damascus` | #41 | merged Dec 27, built on #40; shell + home done, not seen in a browser yet; arabic/store.html cards still held |
-| W5 | `feat/demo-content` | #42 | part 1: unique figures + clients (DC-036 passes); still open: varied demo shells, arabic/store.html cards |
 | W2 | `feat/palettes-character` | #43 | merged Dec 27, built on #42; layouts + tiles + APCA |
-| W3 | `feat/palettes-character` | #43 | part 1: colour band on home; still open: heritage palettes + image in the generator |
 | D1,D6 | `docs/stale-numbers` | #44 | merged Dec 27, built on #43 |
 
 | D2 | `docs/stale-numbers` | #44 | word cap 500 in #39; trigger-word description added to #44 |
 | W4 | `feat/study-pages` | #45 | merged Dec 27, built on #44; 19 of 22 chapters (intro and last two not in the saved files) |
-| W3 | `feat/generator-sources` | #46 | colour source select: system, 36 heritage palettes, or an image (read in the browser) |
+| W3 | `feat/generator-sources` | #46 | merged Dec 27 |
+| D5 | `test/board-and-dark` | #47 | merged Dec 27 |
+| D3 | `feat/lite-package` | #48 | merged Dec 27 |
+| W5 | `feat/demo-shells` | #49 | merged Dec 27 |
+| D4 | `feat/evals-character` | #50 | merged Dec 27 |
