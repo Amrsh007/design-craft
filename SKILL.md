@@ -14,13 +14,15 @@ description: UI/UX design engineering for apps, websites, desktop, dashboards, i
 - **Language:** Match the user's language. Ask *Arabic, English, or Bilingual?* only when unclear.
 - **With `vibe-kit`:** this skill owns visual design; vibe-kit owns engineering and store review.
 
-## 6-Step Design Workflow
-1. **Palette Source:** One origin (nature, era, region, artwork, mood) for every colour (`scripts/heritage_palette.py`, `scripts/image_palette.py`).
-2. **Frame:** Read `PRODUCT.md` (with dials); state user, primary action, worst-case state. Ask once. Named sector: `scripts/sector_brief.py`.
-3. **Explore Visually:** For redesigns or style choice only, build a 4-direction board with `scripts/generate_design_board.py` (search: `scripts/query_styles.py`).
-4. **Lock Tokens:** Reuse `DESIGN.md` or theme tokens (`scripts/extract_tokens.py`); else define semantic tokens (`scripts/palette.py`, modular type, `4/8pt` spacing, concentric radii, motion) and export via `scripts/export_design_md.py` or `scripts/export_tokens.py` (8 formats). Never scatter raw hex.
-5. **Build Core + Stress:** Design **Home + Busiest Screen** across every state (focus, loading, empty, error, offline, dark, RTL).
-6. **Audit:** Run De-AI checklist and `scripts/validate_ui.py` (30 rules).
+## 8-Step Design Workflow
+1. **Frame:** Read `PRODUCT.md` (with dials); state user, primary action, worst-case state. Ask once. Named sector: `scripts/sector_brief.py`.
+2. **Reuse Project Tokens:** If `DESIGN.md` or theme files exist, extract them (`scripts/extract_tokens.py`) and keep the brand; skip step 3.
+3. **Palette Source (no project tokens only):** One origin (nature, era, region, artwork, mood) for every colour. An image the user gives comes first (`scripts/image_palette.py`), else `scripts/heritage_palette.py`.
+4. **Explore Visually:** For redesigns or style choice only, build a 4-direction board with `scripts/generate_design_board.py` (search: `scripts/query_styles.py`).
+5. **Signature (required):** Declare at least 3 decisions under `## Signature` in `DESIGN.md`: proportion system, heritage layout pattern instead of a card grid, type pairing with a reason, plus one geometric motif and one motion moment when they fit. Each names where it shows (`references/19-signature.md`).
+6. **Lock Tokens:** Define semantic tokens (`scripts/palette.py`, modular type, spacing from the proportion, concentric radii, motion) and export via `scripts/export_design_md.py` or `scripts/export_tokens.py` (7 formats). Never scatter raw hex.
+7. **Build Core + Stress:** Design **Home + Busiest Screen** across every state (focus, loading, empty, error, offline, dark, RTL).
+8. **Audit:** Run the De-AI checklist, `scripts/validate_ui.py` (36 rules) and `scripts/signature_check.py` (swap test: another source must change more than colours).
 
 ## Environment Modes
 - **Tool-enabled:** Deliver code first, then run `python3 <skill-dir>/scripts/validate_ui.py`.
@@ -33,6 +35,7 @@ description: UI/UX design engineering for apps, websites, desktop, dashboards, i
 | Color, OKLCH, WCAG, dark mode, type; palette sources, heritage layout | `references/02-color-type-darkmode.md`, `references/17-palette-sources.md`, `references/18-heritage-proportion-ornament.md` |
 | Motion, states, touch & a11y | `references/03-motion-states-a11y.md` |
 | De-AI checklist, P0–P2 audit | `references/04-de-ai-audit-checklist.md` |
+| Signature step, anti-sameness rules, swap test | `references/19-signature.md` |
 | Apps, web, desktop, dashboards, print | `references/05-domains-apps-web-desktop-icons.md` |
 | 35 systems (175 live pages) | `references/06-style-systems-index.md`, `references/catalog-data.json` |
 | Arabic RTL (4 native demos) | `references/07-arabic-rtl.md` |

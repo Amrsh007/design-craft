@@ -171,8 +171,9 @@ class ColourRules(unittest.TestCase):
 
     def test_rules_are_registered(self):
         ids = [rid for rid, _, _ in validate_ui.RULES]
-        self.assertEqual(ids[-2:], ["DC-029", "DC-030"])
-        self.assertEqual(len(ids), 30)
+        self.assertEqual(ids[28:30], ["DC-029", "DC-030"])
+        self.assertEqual(len(ids), 36)
+        self.assertEqual(ids, [f"DC-{i:03d}" for i in range(1, 37)])
 
 
 if __name__ == "__main__":

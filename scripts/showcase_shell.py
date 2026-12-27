@@ -1122,9 +1122,6 @@ def render_shell(
         <p data-ar="{html.escape(desc_ar)}" data-en="{html.escape(desc_en)}">{html.escape(desc_init)}</p>
         {hero_cta_html}
       </div>
-      <div class="stat-strip">
-        {stats_html}
-      </div>
     </section>
     {sub_nav_html}
     <div class="content-body">
