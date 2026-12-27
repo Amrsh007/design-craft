@@ -87,3 +87,27 @@ Most frequent rule breaks without the skill, out of 8 pages:
 # from evals/briefs.json, then:
 python3 evals/run_eval.py --with runs/with --without runs/without --json report.json
 ```
+
+## Character and activation (2026-12-27, after the v2 roadmap)
+
+Two new evals that do not call a model (see `evals/README.md`).
+
+**Signature proxy on the current site** (`scripts/signature_check.py`):
+
+| Pages | Signature decisions visible | Verdict |
+|---|---|---|
+| Home, palettes, study index | 5 of 5 | signature visible |
+| 35 style-system demos | 2 of 5 each (own fonts and radius steps; no heritage layout or motif) | weak signature |
+| `tests/fixtures/slop-landing.html` (control) | 0 of 5 | generic |
+
+The 35 demos now have 5 different page structures and their own figures, but the style systems
+themselves do not declare a signature yet. That is the next piece of work: give each system a
+proportion, a layout pattern and a motif of its own.
+
+**Activation baseline** (`evals/activation_eval.py --baseline`, word overlap with the description):
+10 of 10 design prompts activate; 1 of 8 non-design prompts also does ("Explain how OAuth refresh
+tokens work", through the word "tokens"). Record a real agent's results with `--results` to compare.
+
+**Blind judgement:** `evals/character_eval.py` writes a side-by-side sheet with A and B shuffled and a
+three-question rubric. It needs the with and without builds of the eight briefs, which are made outside
+the repository; no judged run is recorded yet.
