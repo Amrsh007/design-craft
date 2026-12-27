@@ -789,6 +789,43 @@ def _vary_figures(page: str, system_id: str) -> str:
     return "".join(part if i % 2 else FIGURE_RE.sub(swap, part) for i, part in enumerate(parts))
 
 
+# Four page shells, picked from the system id, so the 35 demos do not share one top bar with pills
+# (references/04 #13, ROADMAP-v2 W5). All keep the same tabs, tools and keyboard order.
+SHELLS = ("bar", "rail", "masthead", "index")
+SHELL_CSS = """
+    /* rail: page list as a vertical rail on the reading side */
+    @media (min-width: 900px) {
+      body.shell-rail { padding-inline-start: 212px; }
+      body.shell-rail .demo-bar { position: fixed; inset-block: 0; inset-inline-start: 0; inline-size: 200px;
+        flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 18px; padding: 22px 14px;
+        border-bottom: 0; border-inline-end: 1px solid var(--line); }
+      body.shell-rail .page-tabs { flex-direction: column; overflow: visible; }
+      body.shell-rail .page-tab { border-radius: 0; border: 0; border-inline-start: 3px solid transparent; justify-content: flex-start; }
+      body.shell-rail .page-tab.active { background: transparent; color: var(--ink); border-inline-start-color: var(--accent); }
+      body.shell-rail .demo-tools { margin-block-start: auto; }
+    }
+    /* masthead: a large name like a journal's masthead, page names as an underlined contents line */
+    body.shell-masthead .demo-bar { position: static; display: grid; justify-items: center; gap: 10px; padding-block: 26px 0;
+      backdrop-filter: none; background: var(--bg); }
+    body.shell-masthead .demo-brand { font-family: var(--font-display); font-size: clamp(24px, 4vw, 40px); font-weight: 700; }
+    body.shell-masthead .demo-brand .demo-dot { display: none; }
+    body.shell-masthead .page-tabs { justify-content: center; gap: 0; border-block: 1px solid var(--ink); inline-size: 100%; }
+    body.shell-masthead .page-tab { border: 0; border-radius: 0; text-transform: none; }
+    body.shell-masthead .page-tab.active { background: transparent; color: var(--ink); box-shadow: inset 0 -3px 0 var(--accent); }
+    body.shell-masthead .demo-tools { position: absolute; inset-block-start: 12px; inset-inline-end: 14px; }
+    /* index: numbered page list with the tools folded to the end, no pill buttons */
+    body.shell-index .demo-bar { counter-reset: pg; }
+    body.shell-index .page-tab { border: 0; border-radius: 0; padding-inline: 10px; }
+    body.shell-index .page-tab::before { counter-increment: pg; content: counter(pg, decimal-leading-zero) " "; color: var(--accent); font-variant-numeric: tabular-nums; }
+    body.shell-index .page-tab.active { background: transparent; color: var(--ink); text-decoration: underline 2px var(--accent); text-underline-offset: 6px; }
+"""
+
+
+def _shell_of(sys_obj: dict) -> str:
+    import hashlib
+    return SHELLS[int(hashlib.sha256(("shell:" + sys_obj["id"]).encode()).hexdigest(), 16) % len(SHELLS)]
+
+
 def render_demo_html(sys_obj: dict) -> str:
     eng = sys_obj["engineering"]
     arch = eng["architecture"]
@@ -835,14 +872,13 @@ def render_demo_html(sys_obj: dict) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title data-ar="{sys_name_ar} — تصميم تفاعلي متعدد الصفحات" data-en="{sys_name_en} — Multi-Page Interactive Design">{sys_name_en} — Multi-Page Interactive Design</title>
   <script>(function(){{try{{var s=new URLSearchParams(location.search),r=document.documentElement;if(s.get('embed')==='1')r.classList.add('embed-mode');var l=s.get('lang');if(l==='ar'||l==='en'){{r.setAttribute('lang',l);r.setAttribute('dir',l==='ar'?'rtl':'ltr');}}}}catch(e){{}}}})();</script>
-{font_link_tags(sys_obj["tokens"]["--font-display"], sys_obj["tokens"]["--font-body"])}  <style>{_base_css(sys_obj)}</style>
+{font_link_tags(sys_obj["tokens"]["--font-display"], sys_obj["tokens"]["--font-body"])}  <style>{_base_css(sys_obj)}{SHELL_CSS}</style>
 </head>
-<body>
+<body class="shell-{_shell_of(sys_obj)}">
   <header class="demo-bar">
     <div class="demo-brand">
       <span class="demo-dot"></span>
       <span data-ar="{sys_name_ar}" data-en="{sys_name_en}">{sys_name_en}</span>
-      <span class="pill" style="font-size:11px" data-ar="5 صفحات" data-en="5 Pages">5 Pages</span>
     </div>
     <nav class="page-tabs" aria-label="Multi-page switcher">{tabs_html}</nav>
     <div class="demo-tools">

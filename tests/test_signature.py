@@ -58,10 +58,11 @@ class AntiSameness(unittest.TestCase):
         self.assertEqual(result["level"], "WARN")
         self.assertIn("$184,920", result["detail"])
 
-    def test_old_showcase_findings_are_held_not_hidden(self):
+    def test_nothing_on_the_showcase_is_held_any_more(self):
+        self.assertEqual(validate_ui.SHOWCASE_PENDING, {})
         issues = validate_ui.audit_ui_file(ROOT / "showcase" / "arabic" / "store.html")
-        held = [i for i in issues if i["level"] == "IGNORED" and "ROADMAP-v2" in i["detail"]]
-        self.assertTrue(held, "the store page's identical cards should be listed as held")
+        self.assertFalse([i for i in issues if i["level"] == "IGNORED" and "ROADMAP-v2" in i["detail"]])
+        self.assertEqual(by_id(issues)["DC-032"]["level"], "PASS")
 
     def test_showcase_declares_its_own_signature(self):
         issues = by_id(validate_ui.audit_ui_file(ROOT / "showcase" / "index.html"))
