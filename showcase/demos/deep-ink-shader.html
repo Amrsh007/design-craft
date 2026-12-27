@@ -195,6 +195,32 @@
     body.shell-index .page-tab { border: 0; border-radius: 0; padding-inline: 10px; }
     body.shell-index .page-tab::before { counter-increment: pg; content: counter(pg, decimal-leading-zero) " "; color: var(--accent); font-variant-numeric: tabular-nums; }
     body.shell-index .page-tab.active { background: transparent; color: var(--ink); text-decoration: underline 2px var(--accent); text-underline-offset: 6px; }
+
+    /* Signature (Girih tiles of Darb-e Imam: ten-fold stars built on the golden ratio): golden, field-border, motion shimmer */
+    .sig-caption { margin: 14px 0 0; font-size: 13px; color: var(--muted); }
+    .sig-motif { grid-column: 1 / -1; block-size: 40px; border-radius: var(--r-inner); margin-block-end: 14px; background-color: var(--surface); }
+    .sig-stage { display: grid; gap: 28px; align-items: start; padding: clamp(16px, 3vw, 32px); border-radius: var(--r-card); }
+    .sig-note { max-inline-size: 34ch; background: var(--bg); padding: 14px 16px; border-radius: var(--r-inner); }
+    .sig-note h2 { font-family: var(--font-display); font-size: clamp(22px, 3vw, 30px); margin: 0 0 8px; }
+    .sig-note p { margin: 0; color: var(--muted); font-size: 14px; }
+    .sig-note .sig-caption { margin-block-start: 10px; }
+    .device-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 380px)); gap: 24px; justify-content: center; }
+    @media (min-width: 1100px) { .sig-stage { grid-template-columns: 1fr 1.618fr; } }
+
+    .sig-layout.field-border { padding: clamp(12px, 2vw, 22px); gap: 12px; background-color: var(--surface);
+      border: 1px solid var(--line); border-radius: var(--r-card); }
+    .sig-layout.field-border > * { aspect-ratio: 1.618 / 1; box-shadow: none; }
+    .sig-stage.field-border { border: 10px solid var(--accent); }
+.pattern-10-square {
+  /* single {10/3} star cell (not a ten-fold tiling); 7% opacity, check text contrast on top */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23D98E5A' stroke-width='1' stroke-linecap='round' stroke-linejoin='round' opacity='0.07'%3E%3Cpath d='M24 8.64 L27.449 13.387 M27.449 13.387 L33.028 11.573 M33.028 11.573 L33.028 17.44 M33.028 17.44 L38.608 19.253 M38.608 19.253 L35.16 24 M35.16 24 L38.608 28.747 M38.608 28.747 L33.028 30.56 M33.028 30.56 L33.028 36.427 M33.028 36.427 L27.449 34.613 M27.449 34.613 L24 39.36 M24 39.36 L20.551 34.613 M20.551 34.613 L14.972 36.427 M14.972 36.427 L14.972 30.56 M14.972 30.56 L9.392 28.747 M9.392 28.747 L12.84 24 M12.84 24 L9.392 19.253 M9.392 19.253 L14.972 17.44 M14.972 17.44 L14.972 11.573 M14.972 11.573 L20.551 13.387 M20.551 13.387 L24 8.64 M24 8.64 L24 0 M33.028 11.573 L41.437 0 M38.608 19.253 L48 16.202 M38.608 28.747 L48 31.798 M33.028 36.427 L41.437 48 M24 39.36 L24 48 M14.972 36.427 L6.563 48 M9.392 28.747 L0 31.798 M9.392 19.253 L0 16.202 M14.972 11.573 L6.563 0'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 48px 48px;
+  background-repeat: repeat;
+}
+
+    @keyframes sig-shimmer { from { background-position: 120% 0; } to { background-position: -20% 0; } }
+    .page-view.active .sig-layout > *, .page-view.active .sig-stage .device { background-image: linear-gradient(100deg, transparent 40%, color-mix(in srgb, var(--accent) 16%, transparent) 50%, transparent 60%);
+      background-size: 300% 100%; background-repeat: no-repeat; animation: sig-shimmer 1600ms var(--ease) both; }
 </style>
 </head>
 <body class="shell-index">
@@ -231,11 +257,11 @@
           <button type="button" class="btn-ghost" onclick="goPage(4)" data-ar="استعراض المواصفات الهندسية" data-en="Inspect Engineering Specs">Inspect Engineering Specs</button>
         </div>
       </section>
-      <section class="grid-3">
+      <section class="grid-3 sig-layout field-border pattern-10-square">
         <article class="card"><span data-ar="01 · الهندسة" data-en="01 · Geometry" class="pill">01 · Geometry</span><h2 data-ar="تداخل الزوايا المتمركز" data-en="Concentric Nesting" style="font-size:1.17em;margin:14px 0 8px;font-family:var(--font-display)">Concentric Nesting</h2><p data-ar="كل سطح داخلي يتبع معادلة رياضية دقيقة لانحناء الزوايا لتبقى الحواف متوازية بصرياً." data-en="Every nested surface follows strict mathematical inner-radius offsets so corners stay visually parallel." style="margin:0;color:var(--muted);font-size:14px">Every nested surface follows strict mathematical inner-radius offsets so corners stay visually parallel.</p></article>
         <article class="card"><span data-ar="02 · الألوان" data-en="02 · Color" class="pill">02 · Color</span><h2 data-ar="انضباط لون تمييز واحد" data-en="Single Accent Discipline" style="font-size:1.17em;margin:14px 0 8px;font-family:var(--font-display)">Single Accent Discipline</h2><p data-ar="90% درجات محايدة هادئة، و10% لون تمييز مخصص للإجراءات الأساسية والإشارات النشطة." data-en="90% calm neutrals, 10% purposeful brand accent reserved for primary actions and active telemetry." style="margin:0;color:var(--muted);font-size:14px">90% calm neutrals, 10% purposeful brand accent reserved for primary actions and active telemetry.</p></article>
         <article class="card"><span data-ar="03 · الحركة" data-en="03 · Motion" class="pill">03 · Motion</span><h2 data-ar="منحنيات حركة معايرة" data-en="Calibrated Easing" style="font-size:1.17em;margin:14px 0 8px;font-family:var(--font-display)">Calibrated Easing</h2><p data-ar="منحنيات تباطؤ ناعمة تستقر بثبات دون ارتداد مبالغ فيه أو إجهاد للمعالج الرسومي." data-en="Exponential ease-out curves settle smoothly without childish overshoot or GPU-blocking blur thrash." style="margin:0;color:var(--muted);font-size:14px">Exponential ease-out curves settle smoothly without childish overshoot or GPU-blocking blur thrash.</p></article>
-      </section>
+      </section><p class="sig-caption" data-ar="التوقيع: بلاطات الگره في درب إمام: نجوم عشرية مبنية على النسبة الذهبية · نسبة golden · حقل هادئ داخل إطار مزخرف" data-en="Signature: Girih tiles of Darb-e Imam: ten-fold stars built on the golden ratio · golden · a calm field inside a patterned border">Signature: Girih tiles of Darb-e Imam: ten-fold stars built on the golden ratio · golden · a calm field inside a patterned border</p>
     </div>
     </section><section class="page-view" id="dc-page-1">
     <div class="wrap">
@@ -391,6 +417,7 @@
     <div class="spec-kv"><span data-ar="أدنى هدف لمس" data-en="Min Tap Target">Min Tap Target</span><strong class="mono">44px</strong></div>
     <div class="spec-kv"><span data-ar="منحنى الحركة" data-en="Motion Curve">Motion Curve</span><strong class="mono" dir="ltr">cubic-bezier(0.2, 0.7, 0.1, 1)</strong></div>
     <div class="spec-kv"><span data-ar="النابض" data-en="Spring">Spring</span><strong class="mono" dir="ltr">stiffness: 380, damping: 32, mass: 1</strong></div>
+    <h3 data-ar="التوقيع" data-en="Signature" style="margin:16px 0 8px;font-size:13px">Signature</h3><div class="spec-kv"><span data-ar="المصدر" data-en="Source">Source</span><strong data-ar="بلاطات الگره في درب إمام: نجوم عشرية مبنية على النسبة الذهبية" data-en="Girih tiles of Darb-e Imam: ten-fold stars built on the golden ratio">Girih tiles of Darb-e Imam: ten-fold stars built on the golden ratio</strong></div><div class="spec-kv"><span data-ar="النسبة" data-en="Proportion">Proportion</span><strong data-ar="golden" data-en="golden">golden</strong></div><div class="spec-kv"><span data-ar="التخطيط" data-en="Layout">Layout</span><strong data-ar="حقل هادئ داخل إطار مزخرف" data-en="a calm field inside a patterned border">a calm field inside a patterned border</strong></div><div class="spec-kv"><span data-ar="الخطوط" data-en="Type">Type</span><strong data-ar="Unbounded للعناوين العريضة مع JetBrains Mono للقراءات الحية" data-en="Unbounded for wide display type + JetBrains Mono for live readouts">Unbounded for wide display type + JetBrains Mono for live readouts</strong></div><div class="spec-kv"><span data-ar="الزخرفة" data-en="Motif">Motif</span><strong data-ar="بلاطة 10 رؤوس في إطار المجموعة الأولى" data-en="10-point square tile in the border of the first group">10-point square tile in the border of the first group</strong></div><div class="spec-kv"><span data-ar="لحظة الحركة" data-en="Motion">Motion</span><strong data-ar="بريق بطيء واحد يمر على المجموعة الأولى" data-en="one slow shimmer across the first group">one slow shimmer across the first group</strong></div>
     <h3 data-ar="رموز الألوان" data-en="Color Tokens" style="margin:16px 0 8px;font-size:13px">Color Tokens</h3>
     <div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--bg)"></span><code class="mono">--bg</code></div><code class="mono">#060504</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--surface)"></span><code class="mono">--surface</code></div><code class="mono">#0F0C0A</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--ink)"></span><code class="mono">--ink</code></div><code class="mono">#F3ECE3</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--muted)"></span><code class="mono">--muted</code></div><code class="mono">#C0B6A9</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--line)"></span><code class="mono">--line</code></div><code class="mono">rgba(217,142,90,0.20)</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--accent)"></span><code class="mono">--accent</code></div><code class="mono">#D98E5A</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--accent-ink)"></span><code class="mono">--accent-ink</code></div><code class="mono">#1A0E06</code></div>
     <div style="display:grid;gap:8px;margin-top:16px">

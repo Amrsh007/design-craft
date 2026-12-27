@@ -14,6 +14,7 @@ from pathlib import Path
 from font_links import font_link_tags
 from icons import inline_svg
 from validate_ui import contrast_ratio, parse_color
+import demo_signature
 
 
 def _bi(ar: str, en: str, tag: str = "span", cls: str = "", style: str = "", extra: str = "") -> str:
@@ -849,6 +850,8 @@ def render_demo_html(sys_obj: dict) -> str:
             f'<button type="button" class="page-tab{active}" data-page="{i}" data-ar="{html.escape(ar_t)}" data-en="{html.escape(en_t)}" onclick="goPage({i})">{html.escape(en_t)}</button>'
         )
     tabs_html = "".join(tabs_list)
+    if sys_obj.get("signature"):
+        pages_html = [demo_signature.apply(pages_html[0], sys_obj), *pages_html[1:]]
     views_html = "".join(
         f'<section class="page-view{" active" if i == 0 else ""}" id="dc-page-{i}">{content}</section>'
         for i, content in enumerate(pages_html)
@@ -872,7 +875,7 @@ def render_demo_html(sys_obj: dict) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title data-ar="{sys_name_ar} — تصميم تفاعلي متعدد الصفحات" data-en="{sys_name_en} — Multi-Page Interactive Design">{sys_name_en} — Multi-Page Interactive Design</title>
   <script>(function(){{try{{var s=new URLSearchParams(location.search),r=document.documentElement;if(s.get('embed')==='1')r.classList.add('embed-mode');var l=s.get('lang');if(l==='ar'||l==='en'){{r.setAttribute('lang',l);r.setAttribute('dir',l==='ar'?'rtl':'ltr');}}}}catch(e){{}}}})();</script>
-{font_link_tags(sys_obj["tokens"]["--font-display"], sys_obj["tokens"]["--font-body"])}  <style>{_base_css(sys_obj)}{SHELL_CSS}</style>
+{font_link_tags(sys_obj["tokens"]["--font-display"], sys_obj["tokens"]["--font-body"])}  <style>{_base_css(sys_obj)}{SHELL_CSS}{demo_signature.css(sys_obj) if sys_obj.get("signature") else ""}</style>
 </head>
 <body class="shell-{_shell_of(sys_obj)}">
   <header class="demo-bar">
@@ -902,6 +905,7 @@ def render_demo_html(sys_obj: dict) -> str:
     <div class="spec-kv">{_bi("أدنى هدف لمس", "Min Tap Target")}<strong class="mono">{eng['min_tap_target_px']}px</strong></div>
     <div class="spec-kv">{_bi("منحنى الحركة", "Motion Curve")}<strong class="mono" dir="ltr">{html.escape(eng['motion']['curve'])}</strong></div>
     <div class="spec-kv">{_bi("النابض", "Spring")}<strong class="mono" dir="ltr">{html.escape(eng['motion']['spring'])}</strong></div>
+    {demo_signature.drawer_rows(sys_obj) if sys_obj.get("signature") else ""}
     {_bi("رموز الألوان", "Color Tokens", "h3", style="margin:16px 0 8px;font-size:13px")}
     {drawer_swatches}
     <div style="display:grid;gap:8px;margin-top:16px">

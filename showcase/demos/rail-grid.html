@@ -195,6 +195,32 @@
     body.shell-index .page-tab { border: 0; border-radius: 0; padding-inline: 10px; }
     body.shell-index .page-tab::before { counter-increment: pg; content: counter(pg, decimal-leading-zero) " "; color: var(--accent); font-variant-numeric: tabular-nums; }
     body.shell-index .page-tab.active { background: transparent; color: var(--ink); text-decoration: underline 2px var(--accent); text-underline-offset: 6px; }
+
+    /* Signature (Railway timetable boards: one line per departure): 1:2, registers, motion rise */
+    .sig-caption { margin: 14px 0 0; font-size: 13px; color: var(--muted); }
+    .sig-motif { grid-column: 1 / -1; block-size: 40px; border-radius: var(--r-inner); margin-block-end: 14px; background-color: var(--surface); }
+    .sig-stage { display: grid; gap: 28px; align-items: start; padding: clamp(16px, 3vw, 32px); border-radius: var(--r-card); }
+    .sig-note { max-inline-size: 34ch; background: var(--bg); padding: 14px 16px; border-radius: var(--r-inner); }
+    .sig-note h2 { font-family: var(--font-display); font-size: clamp(22px, 3vw, 30px); margin: 0 0 8px; }
+    .sig-note p { margin: 0; color: var(--muted); font-size: 14px; }
+    .sig-note .sig-caption { margin-block-start: 10px; }
+    .device-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 380px)); gap: 24px; justify-content: center; }
+    @media (min-width: 1100px) { .sig-stage { grid-template-columns: 1fr 2fr; } }
+
+    .sig-layout.registers { grid-template-columns: 1fr; gap: 0; }
+    .sig-layout.registers > * { display: grid; grid-template-columns: 1fr 2fr; column-gap: 28px; align-items: start;
+      border-radius: 0; border-inline: 0; border-block-start: 0; box-shadow: none; }
+    .sig-layout.registers > * > :first-child { grid-column: 1; grid-row: 1 / span 3; align-self: start; justify-self: start; }
+    .sig-layout.registers > * > :not(:first-child) { grid-column: 2; }
+    @media (max-width: 640px) { .sig-layout.registers > * { grid-template-columns: 1fr; } .sig-layout.registers > * > * { grid-column: 1; grid-row: auto; } }
+    .sig-layout.registers { border-block-start: 2px solid var(--ink); }
+    .sig-layout.registers > * { background: transparent; border-block-end: 1px solid var(--ink); padding-inline: 0; }
+    .sig-stage.registers { border-block: 2px solid var(--ink); }
+
+    @keyframes sig-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    .page-view.active .sig-layout > *, .page-view.active .sig-stage .device { animation: sig-rise 420ms var(--ease) both; }
+    .page-view.active .sig-layout > :nth-child(2), .page-view.active .sig-stage .device:nth-child(2) { animation-delay: 80ms; }
+    .page-view.active .sig-layout > :nth-child(3), .page-view.active .sig-stage .device:nth-child(3) { animation-delay: 160ms; }
 </style>
 </head>
 <body class="shell-masthead">
@@ -228,11 +254,11 @@
           <div><span data-ar="الصفحة 1 · النظرة التنفيذية" data-en="Page 1 · Executive Overview" class="pill">Page 1 · Executive Overview</span><h1 data-ar="الإيرادات والعمليات" data-en="Revenue &amp; Operations" style="font-family:var(--font-display);margin:8px 0 0;font-size:26px">Revenue &amp; Operations</h1></div>
           <button type="button" class="btn-main" onclick="showToast(tBi('تم تصدير التقرير بنجاح', 'CSV report exported'))" data-ar="تصدير التقرير" data-en="Export Report">Export Report</button>
         </div>
-        <div class="grid-3" style="margin-bottom:18px">
+        <div class="grid-3 sig-layout registers" style="margin-bottom:18px">
           <div class="card"><div data-ar="صافي الإيرادات" data-en="Net Revenue" style="font-size:12px;color:var(--muted)">Net Revenue</div><div class="num" style="font-size:32px;font-weight:800;margin-top:6px">$58,047</div><div data-ar="+10.4% نمو شهري" data-en="+10.4% MoM" style="font-size:12px;color:var(--accent);font-weight:600;margin-top:4px">+10.4% MoM</div></div>
           <div class="card"><div data-ar="الحسابات النشطة" data-en="Active Accounts" style="font-size:12px;color:var(--muted)">Active Accounts</div><div class="num" style="font-size:32px;font-weight:800;margin-top:6px">4,218</div><div data-ar="99.2% نسبة الاحتفاظ" data-en="99.2% retention" style="font-size:12px;color:var(--muted);margin-top:4px">99.2% retention</div></div>
           <div class="card"><div data-ar="سرعة التسوية" data-en="Settlement Speed" style="font-size:12px;color:var(--muted)">Settlement Speed</div><div class="num" style="font-size:32px;font-weight:800;margin-top:6px" data-ar="1.4 ث" data-en="1.4s">1.4s</div><div data-ar="ضمن معيار الجودة" data-en="P99 SLA met" style="font-size:12px;color:var(--accent);font-weight:600;margin-top:4px">P99 SLA met</div></div>
-        </div>
+        </div><p class="sig-caption" data-ar="التوقيع: لوحات مواعيد القطارات: سطر لكل رحلة · نسبة 1:2 · سجلات مسطّرة كصفحة دفتر" data-en="Signature: Railway timetable boards: one line per departure · 1:2 · ruled registers, like a ledger page">Signature: Railway timetable boards: one line per departure · 1:2 · ruled registers, like a ledger page</p>
         <div class="card">
           <h2 data-ar="الفواتير الأخيرة" data-en="Recent Invoices" style="font-size:1.17em;margin:0 0 12px">Recent Invoices</h2>
           <table class="dc-tbl">
@@ -389,6 +415,7 @@
     <div class="spec-kv"><span data-ar="أدنى هدف لمس" data-en="Min Tap Target">Min Tap Target</span><strong class="mono">40px</strong></div>
     <div class="spec-kv"><span data-ar="منحنى الحركة" data-en="Motion Curve">Motion Curve</span><strong class="mono" dir="ltr">cubic-bezier(0.16, 1, 0.3, 1)</strong></div>
     <div class="spec-kv"><span data-ar="النابض" data-en="Spring">Spring</span><strong class="mono" dir="ltr">scroll-reveal 700ms + 40ms stagger</strong></div>
+    <h3 data-ar="التوقيع" data-en="Signature" style="margin:16px 0 8px;font-size:13px">Signature</h3><div class="spec-kv"><span data-ar="المصدر" data-en="Source">Source</span><strong data-ar="لوحات مواعيد القطارات: سطر لكل رحلة" data-en="Railway timetable boards: one line per departure">Railway timetable boards: one line per departure</strong></div><div class="spec-kv"><span data-ar="النسبة" data-en="Proportion">Proportion</span><strong data-ar="1:2" data-en="1:2">1:2</strong></div><div class="spec-kv"><span data-ar="التخطيط" data-en="Layout">Layout</span><strong data-ar="سجلات مسطّرة كصفحة دفتر" data-en="ruled registers, like a ledger page">ruled registers, like a ledger page</strong></div><div class="spec-kv"><span data-ar="الخطوط" data-en="Type">Type</span><strong data-ar="خط Inter وحده، أبقيناه لأن المركز يعرض أسماء أدوات كثيرة بأحجام صغيرة" data-en="Inter alone, kept because the hub lists many tool names at small sizes">Inter alone, kept because the hub lists many tool names at small sizes</strong></div><div class="spec-kv"><span data-ar="الزخرفة" data-en="Motif">Motif</span><strong data-ar="لا يوجد: التخطيط يحمل الزخرفة" data-en="none: the layout carries the ornament">none: the layout carries the ornament</strong></div><div class="spec-kv"><span data-ar="لحظة الحركة" data-en="Motion">Motion</span><strong data-ar="المجموعة الأولى تستقر عنصرًا بعد عنصر" data-en="the first group settles in, one item after another">the first group settles in, one item after another</strong></div>
     <h3 data-ar="رموز الألوان" data-en="Color Tokens" style="margin:16px 0 8px;font-size:13px">Color Tokens</h3>
     <div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--bg)"></span><code class="mono">--bg</code></div><code class="mono">#F6F6F4</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--surface)"></span><code class="mono">--surface</code></div><code class="mono">#FDFDFC</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--ink)"></span><code class="mono">--ink</code></div><code class="mono">#212223</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--muted)"></span><code class="mono">--muted</code></div><code class="mono">#585858</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--line)"></span><code class="mono">--line</code></div><code class="mono">#E9E9E4</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--accent)"></span><code class="mono">--accent</code></div><code class="mono">#1D4ED8</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--accent-ink)"></span><code class="mono">--accent-ink</code></div><code class="mono">#FFFFFF</code></div>
     <div style="display:grid;gap:8px;margin-top:16px">

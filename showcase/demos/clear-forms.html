@@ -195,6 +195,26 @@
     body.shell-index .page-tab { border: 0; border-radius: 0; padding-inline: 10px; }
     body.shell-index .page-tab::before { counter-increment: pg; content: counter(pg, decimal-leading-zero) " "; color: var(--accent); font-variant-numeric: tabular-nums; }
     body.shell-index .page-tab.active { background: transparent; color: var(--ink); text-decoration: underline 2px var(--accent); text-underline-offset: 6px; }
+
+    /* Signature (A printed form on A4 paper: a field and its border): 1:√2, field-border, motion spotlight */
+    .sig-caption { margin: 14px 0 0; font-size: 13px; color: var(--muted); }
+    .sig-motif { grid-column: 1 / -1; block-size: 40px; border-radius: var(--r-inner); margin-block-end: 14px; background-color: var(--surface); }
+    .sig-stage { display: grid; gap: 28px; align-items: start; padding: clamp(16px, 3vw, 32px); border-radius: var(--r-card); }
+    .sig-note { max-inline-size: 34ch; background: var(--bg); padding: 14px 16px; border-radius: var(--r-inner); }
+    .sig-note h2 { font-family: var(--font-display); font-size: clamp(22px, 3vw, 30px); margin: 0 0 8px; }
+    .sig-note p { margin: 0; color: var(--muted); font-size: 14px; }
+    .sig-note .sig-caption { margin-block-start: 10px; }
+    .device-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 380px)); gap: 24px; justify-content: center; }
+    @media (min-width: 1100px) { .sig-stage { grid-template-columns: 1fr 1.414fr; } }
+
+    .sig-layout.field-border { padding: clamp(12px, 2vw, 22px); gap: 12px; background-color: var(--accent);
+      border: 1px solid var(--line); border-radius: var(--r-card); }
+    .sig-layout.field-border > * { aspect-ratio: 1.414 / 1; box-shadow: none; }
+    .sig-stage.field-border { border: 10px solid var(--accent); }
+
+    @keyframes sig-spotlight { from { opacity: 0.35; } to { opacity: 1; } }
+    .page-view.active .sig-layout > *, .page-view.active .sig-stage .device { animation: sig-spotlight 520ms var(--ease) 260ms both; }
+    .page-view.active .sig-layout > :nth-child(2), .page-view.active .sig-stage .device:nth-child(2) { animation-delay: 0ms; }
 </style>
 </head>
 <body class="shell-rail">
@@ -215,11 +235,11 @@
     <div class="wrap">
       <span data-ar="الصفحة 1 · الأسس وهرمية الأسطح" data-en="Page 1 · Foundations &amp; Surface Hierarchy" class="pill">Page 1 · Foundations &amp; Surface Hierarchy</span>
       <h1 style="font-family:var(--font-display);font-size:clamp(28px,4vw,42px);margin:10px 0 18px" data-ar="نماذج واضحة" data-en="Clear Forms">Clear Forms</h1>
-      <div class="grid-3">
+      <div class="grid-3 sig-layout field-border">
         <div class="card"><div data-ar="الطبقة 01 · الأساس" data-en="LAYER 01 · BASE" class="mono" style="font-size:11px;color:var(--muted)">LAYER 01 · BASE</div><h2 data-ar="الخلفية والأرضية" data-en="Canvas &amp; Ground" style="font-size:1.17em;margin:8px 0">Canvas &amp; Ground</h2><div class="well" style="height:80px;display:grid;place-items:center"><code class="mono">--bg</code></div></div>
         <div class="card"><div data-ar="الطبقة 02 · السطح" data-en="LAYER 02 · ELEVATED" class="mono" style="font-size:11px;color:var(--muted)">LAYER 02 · ELEVATED</div><h2 data-ar="البطاقة والحدود الدقيقة" data-en="Card &amp; Hairline" style="font-size:1.17em;margin:8px 0">Card &amp; Hairline</h2><div class="well" style="height:80px;display:grid;place-items:center;background:var(--surface)"><code class="mono">--surface</code></div></div>
         <div class="card"><div data-ar="الطبقة 03 · الإشارة" data-en="LAYER 03 · SIGNAL" class="mono" style="font-size:11px;color:var(--muted)">LAYER 03 · SIGNAL</div><h2 data-ar="لون التمييز التفاعلي" data-en="Action Accent" style="font-size:1.17em;margin:8px 0">Action Accent</h2><div class="well" style="height:80px;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink)"><code class="mono">--accent</code></div></div>
-      </div>
+      </div><p class="sig-caption" data-ar="التوقيع: نموذج مطبوع على ورق A4: حقل وإطاره · نسبة 1:√2 · حقل هادئ داخل إطار مزخرف" data-en="Signature: A printed form on A4 paper: a field and its border · 1:√2 · a calm field inside a patterned border">Signature: A printed form on A4 paper: a field and its border · 1:√2 · a calm field inside a patterned border</p>
     </div>
     </section><section class="page-view" id="dc-page-1">
     <div class="wrap">
@@ -347,6 +367,7 @@
     <div class="spec-kv"><span data-ar="أدنى هدف لمس" data-en="Min Tap Target">Min Tap Target</span><strong class="mono">44px</strong></div>
     <div class="spec-kv"><span data-ar="منحنى الحركة" data-en="Motion Curve">Motion Curve</span><strong class="mono" dir="ltr">cubic-bezier(0.22, 1, 0.36, 1)</strong></div>
     <div class="spec-kv"><span data-ar="النابض" data-en="Spring">Spring</span><strong class="mono" dir="ltr">KLM-optimized minimal interaction latency · zero decorative bounce</strong></div>
+    <h3 data-ar="التوقيع" data-en="Signature" style="margin:16px 0 8px;font-size:13px">Signature</h3><div class="spec-kv"><span data-ar="المصدر" data-en="Source">Source</span><strong data-ar="نموذج مطبوع على ورق A4: حقل وإطاره" data-en="A printed form on A4 paper: a field and its border">A printed form on A4 paper: a field and its border</strong></div><div class="spec-kv"><span data-ar="النسبة" data-en="Proportion">Proportion</span><strong data-ar="1:√2" data-en="1:√2">1:√2</strong></div><div class="spec-kv"><span data-ar="التخطيط" data-en="Layout">Layout</span><strong data-ar="حقل هادئ داخل إطار مزخرف" data-en="a calm field inside a patterned border">a calm field inside a patterned border</strong></div><div class="spec-kv"><span data-ar="الخطوط" data-en="Type">Type</span><strong data-ar="خط Source Sans 3 وحده: أرقام وتسميات واضحة للنماذج الطويلة" data-en="Source Sans 3 alone: clear figures and labels for long forms">Source Sans 3 alone: clear figures and labels for long forms</strong></div><div class="spec-kv"><span data-ar="الزخرفة" data-en="Motif">Motif</span><strong data-ar="لا يوجد: التخطيط يحمل الزخرفة" data-en="none: the layout carries the ornament">none: the layout carries the ornament</strong></div><div class="spec-kv"><span data-ar="لحظة الحركة" data-en="Motion">Motion</span><strong data-ar="ضوء على العنصر الأوسط ثم يظهر الباقي" data-en="a spotlight on the middle item, the rest come up after">a spotlight on the middle item, the rest come up after</strong></div>
     <h3 data-ar="رموز الألوان" data-en="Color Tokens" style="margin:16px 0 8px;font-size:13px">Color Tokens</h3>
     <div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--bg)"></span><code class="mono">--bg</code></div><code class="mono">#F5F6F7</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--surface)"></span><code class="mono">--surface</code></div><code class="mono">#FFFFFF</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--ink)"></span><code class="mono">--ink</code></div><code class="mono">#111827</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--muted)"></span><code class="mono">--muted</code></div><code class="mono">#5A6270</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--line)"></span><code class="mono">--line</code></div><code class="mono">#E2E6EC</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--accent)"></span><code class="mono">--accent</code></div><code class="mono">#0B7285</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--accent-ink)"></span><code class="mono">--accent-ink</code></div><code class="mono">#FFFFFF</code></div>
     <div style="display:grid;gap:8px;margin-top:16px">

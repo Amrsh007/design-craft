@@ -195,6 +195,32 @@
     body.shell-index .page-tab { border: 0; border-radius: 0; padding-inline: 10px; }
     body.shell-index .page-tab::before { counter-increment: pg; content: counter(pg, decimal-leading-zero) " "; color: var(--accent); font-variant-numeric: tabular-nums; }
     body.shell-index .page-tab.active { background: transparent; color: var(--ink); text-decoration: underline 2px var(--accent); text-underline-offset: 6px; }
+
+    /* Signature (Aldine octavo pages and the first italic type): 2:3, registers, motion draw */
+    .sig-caption { margin: 14px 0 0; font-size: 13px; color: var(--muted); }
+    .sig-motif { grid-column: 1 / -1; block-size: 40px; border-radius: var(--r-inner); margin-block-end: 14px; background-color: var(--surface); }
+    .sig-stage { display: grid; gap: 28px; align-items: start; padding: clamp(16px, 3vw, 32px); border-radius: var(--r-card); }
+    .sig-note { max-inline-size: 34ch; background: var(--bg); padding: 14px 16px; border-radius: var(--r-inner); }
+    .sig-note h2 { font-family: var(--font-display); font-size: clamp(22px, 3vw, 30px); margin: 0 0 8px; }
+    .sig-note p { margin: 0; color: var(--muted); font-size: 14px; }
+    .sig-note .sig-caption { margin-block-start: 10px; }
+    .device-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 380px)); gap: 24px; justify-content: center; }
+    @media (min-width: 1100px) { .sig-stage { grid-template-columns: 2fr 3fr; } }
+
+    .sig-layout.registers { grid-template-columns: 1fr; gap: 0; }
+    .sig-layout.registers > * { display: grid; grid-template-columns: 2fr 3fr; column-gap: 28px; align-items: start;
+      border-radius: 0; border-inline: 0; border-block-start: 0; box-shadow: none; }
+    .sig-layout.registers > * > :first-child { grid-column: 1; grid-row: 1 / span 3; align-self: start; justify-self: start; }
+    .sig-layout.registers > * > :not(:first-child) { grid-column: 2; }
+    @media (max-width: 640px) { .sig-layout.registers > * { grid-template-columns: 1fr; } .sig-layout.registers > * > * { grid-column: 1; grid-row: auto; } }
+    .sig-layout.registers { border-block-start: 2px solid var(--ink); }
+    .sig-layout.registers > * { background: transparent; border-block-end: 1px solid var(--ink); padding-inline: 0; }
+    .sig-stage.registers { border-block: 2px solid var(--ink); }
+
+    @keyframes sig-draw { from { background-size: 0 2px; } to { background-size: 100% 2px; } }
+    .page-view.active .sig-layout > *, .page-view.active .sig-stage .device { background-image: linear-gradient(var(--accent), var(--accent)); background-repeat: no-repeat;
+      background-size: 100% 2px; background-position: left bottom; animation: sig-draw 520ms var(--ease) both; }
+    [dir="rtl"] .page-view.active .sig-layout > *, [dir="rtl"] .page-view.active .sig-stage .device { background-position: right bottom; }
 </style>
 </head>
 <body class="shell-rail">
@@ -231,11 +257,11 @@
           <button type="button" class="btn-ghost" onclick="goPage(4)" data-ar="استعراض المواصفات الهندسية" data-en="Inspect Engineering Specs">Inspect Engineering Specs</button>
         </div>
       </section>
-      <section class="grid-3">
+      <section class="grid-3 sig-layout registers">
         <article class="card"><span data-ar="01 · الهندسة" data-en="01 · Geometry" class="pill">01 · Geometry</span><h2 data-ar="تداخل الزوايا المتمركز" data-en="Concentric Nesting" style="font-size:1.17em;margin:14px 0 8px;font-family:var(--font-display)">Concentric Nesting</h2><p data-ar="كل سطح داخلي يتبع معادلة رياضية دقيقة لانحناء الزوايا لتبقى الحواف متوازية بصرياً." data-en="Every nested surface follows strict mathematical inner-radius offsets so corners stay visually parallel." style="margin:0;color:var(--muted);font-size:14px">Every nested surface follows strict mathematical inner-radius offsets so corners stay visually parallel.</p></article>
         <article class="card"><span data-ar="02 · الألوان" data-en="02 · Color" class="pill">02 · Color</span><h2 data-ar="انضباط لون تمييز واحد" data-en="Single Accent Discipline" style="font-size:1.17em;margin:14px 0 8px;font-family:var(--font-display)">Single Accent Discipline</h2><p data-ar="90% درجات محايدة هادئة، و10% لون تمييز مخصص للإجراءات الأساسية والإشارات النشطة." data-en="90% calm neutrals, 10% purposeful brand accent reserved for primary actions and active telemetry." style="margin:0;color:var(--muted);font-size:14px">90% calm neutrals, 10% purposeful brand accent reserved for primary actions and active telemetry.</p></article>
         <article class="card"><span data-ar="03 · الحركة" data-en="03 · Motion" class="pill">03 · Motion</span><h2 data-ar="منحنيات حركة معايرة" data-en="Calibrated Easing" style="font-size:1.17em;margin:14px 0 8px;font-family:var(--font-display)">Calibrated Easing</h2><p data-ar="منحنيات تباطؤ ناعمة تستقر بثبات دون ارتداد مبالغ فيه أو إجهاد للمعالج الرسومي." data-en="Exponential ease-out curves settle smoothly without childish overshoot or GPU-blocking blur thrash." style="margin:0;color:var(--muted);font-size:14px">Exponential ease-out curves settle smoothly without childish overshoot or GPU-blocking blur thrash.</p></article>
-      </section>
+      </section><p class="sig-caption" data-ar="التوقيع: صفحات ألدين الصغيرة وأول خط مائل · نسبة 2:3 · سجلات مسطّرة كصفحة دفتر" data-en="Signature: Aldine octavo pages and the first italic type · 2:3 · ruled registers, like a ledger page">Signature: Aldine octavo pages and the first italic type · 2:3 · ruled registers, like a ledger page</p>
     </div>
     </section><section class="page-view" id="dc-page-1">
     <div class="wrap">
@@ -391,6 +417,7 @@
     <div class="spec-kv"><span data-ar="أدنى هدف لمس" data-en="Min Tap Target">Min Tap Target</span><strong class="mono">44px</strong></div>
     <div class="spec-kv"><span data-ar="منحنى الحركة" data-en="Motion Curve">Motion Curve</span><strong class="mono" dir="ltr">cubic-bezier(0.22, 1, 0.36, 1)</strong></div>
     <div class="spec-kv"><span data-ar="النابض" data-en="Spring">Spring</span><strong class="mono" dir="ltr">word-by-word reveal &lt;1s + staggered case grid + fan testimonial stack</strong></div>
+    <h3 data-ar="التوقيع" data-en="Signature" style="margin:16px 0 8px;font-size:13px">Signature</h3><div class="spec-kv"><span data-ar="المصدر" data-en="Source">Source</span><strong data-ar="صفحات ألدين الصغيرة وأول خط مائل" data-en="Aldine octavo pages and the first italic type">Aldine octavo pages and the first italic type</strong></div><div class="spec-kv"><span data-ar="النسبة" data-en="Proportion">Proportion</span><strong data-ar="2:3" data-en="2:3">2:3</strong></div><div class="spec-kv"><span data-ar="التخطيط" data-en="Layout">Layout</span><strong data-ar="سجلات مسطّرة كصفحة دفتر" data-en="ruled registers, like a ledger page">ruled registers, like a ledger page</strong></div><div class="spec-kv"><span data-ar="الخطوط" data-en="Type">Type</span><strong data-ar="Instrument Serif المائل للعناوين مع Geist للنص والشارات" data-en="Instrument Serif italics for headlines + Geist for body and badges">Instrument Serif italics for headlines + Geist for body and badges</strong></div><div class="spec-kv"><span data-ar="الزخرفة" data-en="Motif">Motif</span><strong data-ar="لا يوجد: التخطيط يحمل الزخرفة" data-en="none: the layout carries the ornament">none: the layout carries the ornament</strong></div><div class="spec-kv"><span data-ar="لحظة الحركة" data-en="Motion">Motion</span><strong data-ar="خط يُرسم من جهة البداية" data-en="a rule draws in from the reading side">a rule draws in from the reading side</strong></div>
     <h3 data-ar="رموز الألوان" data-en="Color Tokens" style="margin:16px 0 8px;font-size:13px">Color Tokens</h3>
     <div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--bg)"></span><code class="mono">--bg</code></div><code class="mono">#FFFFFF</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--surface)"></span><code class="mono">--surface</code></div><code class="mono">#F4F4F5</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--ink)"></span><code class="mono">--ink</code></div><code class="mono">#0A0B12</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--muted)"></span><code class="mono">--muted</code></div><code class="mono">#666666</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--line)"></span><code class="mono">--line</code></div><code class="mono">#E4E4E8</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--accent)"></span><code class="mono">--accent</code></div><code class="mono">#B42318</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--accent-ink)"></span><code class="mono">--accent-ink</code></div><code class="mono">#FFFFFF</code></div>
     <div style="display:grid;gap:8px;margin-top:16px">

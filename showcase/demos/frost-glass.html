@@ -195,6 +195,27 @@
     body.shell-index .page-tab { border: 0; border-radius: 0; padding-inline: 10px; }
     body.shell-index .page-tab::before { counter-increment: pg; content: counter(pg, decimal-leading-zero) " "; color: var(--accent); font-variant-numeric: tabular-nums; }
     body.shell-index .page-tab.active { background: transparent; color: var(--ink); text-decoration: underline 2px var(--accent); text-underline-offset: 6px; }
+
+    /* Signature (Murano glass window: four panes around a cross): 3:4, quadrants, motion sheen */
+    .sig-caption { margin: 14px 0 0; font-size: 13px; color: var(--muted); }
+    .sig-motif { grid-column: 1 / -1; block-size: 40px; border-radius: var(--r-inner); margin-block-end: 14px; background-color: var(--surface); }
+    .sig-stage { display: grid; gap: 28px; align-items: start; padding: clamp(16px, 3vw, 32px); border-radius: var(--r-card); }
+    .sig-note { max-inline-size: 34ch; background: var(--bg); padding: 14px 16px; border-radius: var(--r-inner); }
+    .sig-note h2 { font-family: var(--font-display); font-size: clamp(22px, 3vw, 30px); margin: 0 0 8px; }
+    .sig-note p { margin: 0; color: var(--muted); font-size: 14px; }
+    .sig-note .sig-caption { margin-block-start: 10px; }
+    .device-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 380px)); gap: 24px; justify-content: center; }
+    @media (min-width: 1100px) { .sig-stage { grid-template-columns: 3fr 4fr; } }
+
+    .sig-layout.quadrants { grid-template-columns: 3fr 4fr; gap: 8px; padding: 8px; background: var(--line); border-radius: var(--r-card); }
+    .sig-layout.quadrants > * { border-radius: var(--r-inner); box-shadow: none; border: 0; }
+    .sig-layout.quadrants::after { content: ""; border-radius: var(--r-inner); background-color: var(--bg); min-block-size: 96px; }
+    @media (max-width: 640px) { .sig-layout.quadrants { grid-template-columns: 1fr; } }
+    .sig-stage.quadrants { background: var(--line); }
+
+    @keyframes sig-sheen { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+    #dc-page-0.active .btn-main { background-image: linear-gradient(110deg, transparent 35%, color-mix(in srgb, var(--accent-ink) 28%, transparent) 50%, transparent 65%);
+      background-size: 250% 100%; background-repeat: no-repeat; animation: sig-sheen 900ms var(--ease) 1 both; }
 </style>
 </head>
 <body class="shell-rail">
@@ -215,11 +236,11 @@
     <div class="wrap">
       <span data-ar="الصفحة 1 · الأسس وهرمية الأسطح" data-en="Page 1 · Foundations &amp; Surface Hierarchy" class="pill">Page 1 · Foundations &amp; Surface Hierarchy</span>
       <h1 style="font-family:var(--font-display);font-size:clamp(28px,4vw,42px);margin:10px 0 18px" data-ar="الزجاج المصقع" data-en="Frost Glass">Frost Glass</h1>
-      <div class="grid-3">
+      <div class="grid-3 sig-layout quadrants">
         <div class="card"><div data-ar="الطبقة 01 · الأساس" data-en="LAYER 01 · BASE" class="mono" style="font-size:11px;color:var(--muted)">LAYER 01 · BASE</div><h2 data-ar="الخلفية والأرضية" data-en="Canvas &amp; Ground" style="font-size:1.17em;margin:8px 0">Canvas &amp; Ground</h2><div class="well" style="height:80px;display:grid;place-items:center"><code class="mono">--bg</code></div></div>
         <div class="card"><div data-ar="الطبقة 02 · السطح" data-en="LAYER 02 · ELEVATED" class="mono" style="font-size:11px;color:var(--muted)">LAYER 02 · ELEVATED</div><h2 data-ar="البطاقة والحدود الدقيقة" data-en="Card &amp; Hairline" style="font-size:1.17em;margin:8px 0">Card &amp; Hairline</h2><div class="well" style="height:80px;display:grid;place-items:center;background:var(--surface)"><code class="mono">--surface</code></div></div>
         <div class="card"><div data-ar="الطبقة 03 · الإشارة" data-en="LAYER 03 · SIGNAL" class="mono" style="font-size:11px;color:var(--muted)">LAYER 03 · SIGNAL</div><h2 data-ar="لون التمييز التفاعلي" data-en="Action Accent" style="font-size:1.17em;margin:8px 0">Action Accent</h2><div class="well" style="height:80px;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink)"><code class="mono">--accent</code></div></div>
-      </div>
+      </div><p class="sig-caption" data-ar="التوقيع: نافذة زجاج مورانو: أربعة ألواح حول صليب · نسبة 3:4 · أربعة أرباع حول قنوات متقاطعة" data-en="Signature: Murano glass window: four panes around a cross · 3:4 · four quarters around crossing channels">Signature: Murano glass window: four panes around a cross · 3:4 · four quarters around crossing channels</p>
     </div>
     </section><section class="page-view" id="dc-page-1">
     <div class="wrap">
@@ -347,6 +368,7 @@
     <div class="spec-kv"><span data-ar="أدنى هدف لمس" data-en="Min Tap Target">Min Tap Target</span><strong class="mono">44px</strong></div>
     <div class="spec-kv"><span data-ar="منحنى الحركة" data-en="Motion Curve">Motion Curve</span><strong class="mono" dir="ltr">cubic-bezier(0.3, 0.8, 0.3, 1)</strong></div>
     <div class="spec-kv"><span data-ar="النابض" data-en="Spring">Spring</span><strong class="mono" dir="ltr">stiffness: 380, damping: 32, mass: 1</strong></div>
+    <h3 data-ar="التوقيع" data-en="Signature" style="margin:16px 0 8px;font-size:13px">Signature</h3><div class="spec-kv"><span data-ar="المصدر" data-en="Source">Source</span><strong data-ar="نافذة زجاج مورانو: أربعة ألواح حول صليب" data-en="Murano glass window: four panes around a cross">Murano glass window: four panes around a cross</strong></div><div class="spec-kv"><span data-ar="النسبة" data-en="Proportion">Proportion</span><strong data-ar="3:4" data-en="3:4">3:4</strong></div><div class="spec-kv"><span data-ar="التخطيط" data-en="Layout">Layout</span><strong data-ar="أربعة أرباع حول قنوات متقاطعة" data-en="four quarters around crossing channels">four quarters around crossing channels</strong></div><div class="spec-kv"><span data-ar="الخطوط" data-en="Type">Type</span><strong data-ar="Urbanist للعناوين الدائرية مع Plus Jakarta Sans للنماذج" data-en="Urbanist for round display type + Plus Jakarta Sans for forms">Urbanist for round display type + Plus Jakarta Sans for forms</strong></div><div class="spec-kv"><span data-ar="الزخرفة" data-en="Motif">Motif</span><strong data-ar="لا يوجد: التخطيط يحمل الزخرفة" data-en="none: the layout carries the ornament">none: the layout carries the ornament</strong></div><div class="spec-kv"><span data-ar="لحظة الحركة" data-en="Motion">Motion</span><strong data-ar="لمعة واحدة تمر على الزر الرئيسي" data-en="one glazed sheen across the main button">one glazed sheen across the main button</strong></div>
     <h3 data-ar="رموز الألوان" data-en="Color Tokens" style="margin:16px 0 8px;font-size:13px">Color Tokens</h3>
     <div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--bg)"></span><code class="mono">--bg</code></div><code class="mono">#F3F4F7</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--surface)"></span><code class="mono">--surface</code></div><code class="mono">rgba(255,255,255,0.78)</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--ink)"></span><code class="mono">--ink</code></div><code class="mono">#1C1D22</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--muted)"></span><code class="mono">--muted</code></div><code class="mono">#64656E</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--line)"></span><code class="mono">--line</code></div><code class="mono">#D3D5DC</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--accent)"></span><code class="mono">--accent</code></div><code class="mono">#C2255C</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--accent-ink)"></span><code class="mono">--accent-ink</code></div><code class="mono">#FFFFFF</code></div>
     <div style="display:grid;gap:8px;margin-top:16px">

@@ -195,6 +195,36 @@
     body.shell-index .page-tab { border: 0; border-radius: 0; padding-inline: 10px; }
     body.shell-index .page-tab::before { counter-increment: pg; content: counter(pg, decimal-leading-zero) " "; color: var(--accent); font-variant-numeric: tabular-nums; }
     body.shell-index .page-tab.active { background: transparent; color: var(--ink); text-decoration: underline 2px var(--accent); text-underline-offset: 6px; }
+
+    /* Signature (Levantine olive-press courtyards and striped Mamluk stone): 2:3, ablaq, motion sheen */
+    .sig-caption { margin: 14px 0 0; font-size: 13px; color: var(--muted); }
+    .sig-motif { grid-column: 1 / -1; block-size: 40px; border-radius: var(--r-inner); margin-block-end: 14px; background-color: var(--surface); }
+    .sig-stage { display: grid; gap: 28px; align-items: start; padding: clamp(16px, 3vw, 32px); border-radius: var(--r-card); }
+    .sig-note { max-inline-size: 34ch; background: var(--bg); padding: 14px 16px; border-radius: var(--r-inner); }
+    .sig-note h2 { font-family: var(--font-display); font-size: clamp(22px, 3vw, 30px); margin: 0 0 8px; }
+    .sig-note p { margin: 0; color: var(--muted); font-size: 14px; }
+    .sig-note .sig-caption { margin-block-start: 10px; }
+    .device-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 380px)); gap: 24px; justify-content: center; }
+    @media (min-width: 1100px) { .sig-stage { grid-template-columns: 2fr 3fr; } }
+
+    .sig-layout.ablaq { grid-template-columns: 1fr; gap: 0; }
+    .sig-layout.ablaq > * { display: grid; grid-template-columns: 2fr 3fr; column-gap: 28px; align-items: start;
+      border-radius: 0; border-inline: 0; border-block-start: 0; box-shadow: none; }
+    .sig-layout.ablaq > * > :first-child { grid-column: 1; grid-row: 1 / span 3; align-self: start; justify-self: start; }
+    .sig-layout.ablaq > * > :not(:first-child) { grid-column: 2; }
+    @media (max-width: 640px) { .sig-layout.ablaq > * { grid-template-columns: 1fr; } .sig-layout.ablaq > * > * { grid-column: 1; grid-row: auto; } }
+    .sig-layout.ablaq > * { border-block-start: 10px solid transparent; border-image: repeating-linear-gradient(90deg, var(--accent) 0 24px, var(--bg) 24px 48px) 10; }
+    .sig-stage.ablaq { border-block: 12px solid transparent; border-image: repeating-linear-gradient(90deg, var(--accent) 0 28px, var(--bg) 28px 56px) 12; }
+.pattern-6-hex {
+  /* 6.6.6 hexagons; 7% opacity, check text contrast on top */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='55.426' viewBox='0 0 32 55.426'%3E%3Cg fill='none' stroke='%23556B2F' stroke-width='1' stroke-linecap='round' stroke-linejoin='round' opacity='0.07'%3E%3Cpath d='M8 13.856 L0 9.238 M-8 13.856 L0 9.238 M16 0 L8 -4.619 M16 0 L8 4.619 M8 13.856 L8 4.619 M40 13.856 L32 9.238 M24 13.856 L32 9.238 M24 13.856 L24 4.619 M16 0 L24 4.619 M16 0 L24 -4.619 M0 27.713 L-8 23.094 M0 27.713 L-8 32.332 M24 41.569 L16 36.95 M8 41.569 L16 36.95 M8 41.569 L8 32.332 M0 27.713 L8 32.332 M0 27.713 L8 23.094 M8 13.856 L8 23.094 M8 13.856 L16 18.475 M24 13.856 L16 18.475 M24 13.856 L24 23.094 M32 27.713 L24 23.094 M32 27.713 L24 32.332 M24 41.569 L24 32.332 M32 27.713 L40 32.332 M32 27.713 L40 23.094 M-8 41.569 L0 46.188 M8 41.569 L0 46.188 M8 41.569 L8 50.807 M16 55.426 L8 50.807 M16 55.426 L8 60.044 M16 55.426 L24 60.044 M16 55.426 L24 50.807 M24 41.569 L24 50.807 M24 41.569 L32 46.188 M40 41.569 L32 46.188'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 32px 55.426px;
+  background-repeat: repeat;
+}
+
+    @keyframes sig-sheen { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+    #dc-page-0.active .btn-main { background-image: linear-gradient(110deg, transparent 35%, color-mix(in srgb, var(--accent-ink) 28%, transparent) 50%, transparent 65%);
+      background-size: 250% 100%; background-repeat: no-repeat; animation: sig-sheen 900ms var(--ease) 1 both; }
 </style>
 </head>
 <body class="shell-masthead">
@@ -213,7 +243,7 @@
 
   <section class="page-view active" id="dc-page-0">
     <div class="wrap">
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,380px));gap:24px;justify-content:center">
+      <div class="sig-stage ablaq"><div class="sig-motif pattern-6-hex" aria-hidden="true"></div><aside class="sig-note"><h2 data-ar="دفع الزيتون" data-en="Olive Checkout">Olive Checkout</h2><p data-ar="صفحات منتجات تركّز على التحويل: خلفية تجارية دافئة وشريط ثقة وبطاقات باقات من ثلاث فئات وزر إضافة للسلة بعرض كامل بلون الزيتون." data-en="Conversion-focused product pages: warm commerce paper, a trust bar, three-tier bundle cards and a full-width olive add-to-cart.">Conversion-focused product pages: warm commerce paper, a trust bar, three-tier bundle cards and a full-width olive add-to-cart.</p><p class="sig-caption" data-ar="التوقيع: ساحات معاصر الزيتون في الشام وحجر الأبلق المملوكي · نسبة 2:3 · أشرطة الأبلق بحجر متناوب" data-en="Signature: Levantine olive-press courtyards and striped Mamluk stone · 2:3 · ablaq bands of alternating stone">Signature: Levantine olive-press courtyards and striped Mamluk stone · 2:3 · ablaq bands of alternating stone</p></aside><div class="device-row">
         <section class="device" style="border-radius:36px;padding:18px;display:flex;flex-direction:column;min-height:660px">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
             <div><div data-ar="صباح الخير" data-en="Good morning" style="font-size:12px;color:var(--muted)">Good morning</div><strong style="font-family:var(--font-display);font-size:18px" data-ar="دفع" data-en="Olive">Olive</strong></div>
@@ -275,7 +305,7 @@
           </div>
           <button type="button" class="btn-main" style="width:100%" onclick="goPage(3)" data-ar="فتح شاشة الدفع" data-en="Open Checkout Screen">Open Checkout Screen</button>
         </section>
-      </div>
+      </div></div>
     </div>
     </section><section class="page-view" id="dc-page-1">
     <div class="wrap">
@@ -410,6 +440,7 @@
     <div class="spec-kv"><span data-ar="أدنى هدف لمس" data-en="Min Tap Target">Min Tap Target</span><strong class="mono">46px</strong></div>
     <div class="spec-kv"><span data-ar="منحنى الحركة" data-en="Motion Curve">Motion Curve</span><strong class="mono" dir="ltr">cubic-bezier(0.22, 1, 0.36, 1)</strong></div>
     <div class="spec-kv"><span data-ar="النابض" data-en="Spring">Spring</span><strong class="mono" dir="ltr">instant bundle price swap + sticky cart drawer</strong></div>
+    <h3 data-ar="التوقيع" data-en="Signature" style="margin:16px 0 8px;font-size:13px">Signature</h3><div class="spec-kv"><span data-ar="المصدر" data-en="Source">Source</span><strong data-ar="ساحات معاصر الزيتون في الشام وحجر الأبلق المملوكي" data-en="Levantine olive-press courtyards and striped Mamluk stone">Levantine olive-press courtyards and striped Mamluk stone</strong></div><div class="spec-kv"><span data-ar="النسبة" data-en="Proportion">Proportion</span><strong data-ar="2:3" data-en="2:3">2:3</strong></div><div class="spec-kv"><span data-ar="التخطيط" data-en="Layout">Layout</span><strong data-ar="أشرطة الأبلق بحجر متناوب" data-en="ablaq bands of alternating stone">ablaq bands of alternating stone</strong></div><div class="spec-kv"><span data-ar="الخطوط" data-en="Type">Type</span><strong data-ar="Literata لأسماء المنتجات مع Inter للأسعار وشريط الثقة" data-en="Literata for product names + Inter for prices and the trust bar">Literata for product names + Inter for prices and the trust bar</strong></div><div class="spec-kv"><span data-ar="الزخرفة" data-en="Motif">Motif</span><strong data-ar="بلاطة 6 رؤوس في فاصل فوق المجموعة الأولى" data-en="6-point hex tile in a divider above the first group">6-point hex tile in a divider above the first group</strong></div><div class="spec-kv"><span data-ar="لحظة الحركة" data-en="Motion">Motion</span><strong data-ar="لمعة واحدة تمر على الزر الرئيسي" data-en="one glazed sheen across the main button">one glazed sheen across the main button</strong></div>
     <h3 data-ar="رموز الألوان" data-en="Color Tokens" style="margin:16px 0 8px;font-size:13px">Color Tokens</h3>
     <div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--bg)"></span><code class="mono">--bg</code></div><code class="mono">#FAF9F6</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--surface)"></span><code class="mono">--surface</code></div><code class="mono">#FFFFFF</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--ink)"></span><code class="mono">--ink</code></div><code class="mono">#151A14</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--muted)"></span><code class="mono">--muted</code></div><code class="mono">#5C6359</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--line)"></span><code class="mono">--line</code></div><code class="mono">#E5E3DC</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--accent)"></span><code class="mono">--accent</code></div><code class="mono">#556B2F</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--accent-ink)"></span><code class="mono">--accent-ink</code></div><code class="mono">#FFFFFF</code></div>
     <div style="display:grid;gap:8px;margin-top:16px">

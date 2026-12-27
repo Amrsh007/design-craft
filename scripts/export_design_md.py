@@ -27,6 +27,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import demo_signature  # noqa: E402
+
 SKILL_ROOT = Path(__file__).resolve().parent.parent
 CATALOG = SKILL_ROOT / "references" / "catalog-data.json"
 
@@ -272,6 +275,12 @@ def build(system: dict) -> str:
         "",
         "## Signature",
         "",
+    ]
+    if system.get("signature") and not system.get("signature_source"):
+        # The system's own declared signature (catalog-data.json); a new palette source keeps the TODO lines.
+        md += demo_signature.design_md_lines(system, display_font, body_font)
+    else:
+        md += [
         f"Source: {system.get('signature_source') or 'TODO: the one palette origin (nature, era, region, artwork or image)'}",
         "- Proportion: TODO: one ratio from references/18 §1 and what it sizes (page split, card, crop, spacing)",
         "- Layout: TODO: one heritage pattern (bands, field + border, four quadrants, strips, ma, medallion) and the screen it replaces a card grid on",
@@ -281,6 +290,8 @@ def build(system: dict) -> str:
         "- Motion: TODO: the one animated moment and its curve; everything else stays calm",
         "",
         "Replace every TODO before building (references/19-signature.md). validate_ui.py DC-031 checks that at least 3 are filled.",
+        ]
+    md += [
         "",
         "## Components",
         "",

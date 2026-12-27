@@ -195,6 +195,26 @@
     body.shell-index .page-tab { border: 0; border-radius: 0; padding-inline: 10px; }
     body.shell-index .page-tab::before { counter-increment: pg; content: counter(pg, decimal-leading-zero) " "; color: var(--accent); font-variant-numeric: tabular-nums; }
     body.shell-index .page-tab.active { background: transparent; color: var(--ink); text-decoration: underline 2px var(--accent); text-underline-offset: 6px; }
+
+    /* Signature (Sunflower head: seeds placed at the golden angle): golden, medallion, motion crossfade */
+    .sig-caption { margin: 14px 0 0; font-size: 13px; color: var(--muted); }
+    .sig-motif { grid-column: 1 / -1; block-size: 40px; border-radius: var(--r-inner); margin-block-end: 14px; background-color: var(--surface); }
+    .sig-stage { display: grid; gap: 28px; align-items: start; padding: clamp(16px, 3vw, 32px); border-radius: var(--r-card); }
+    .sig-note { max-inline-size: 34ch; background: var(--bg); padding: 14px 16px; border-radius: var(--r-inner); }
+    .sig-note h2 { font-family: var(--font-display); font-size: clamp(22px, 3vw, 30px); margin: 0 0 8px; }
+    .sig-note p { margin: 0; color: var(--muted); font-size: 14px; }
+    .sig-note .sig-caption { margin-block-start: 10px; }
+    .device-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 380px)); gap: 24px; justify-content: center; }
+    @media (min-width: 1100px) { .sig-stage { grid-template-columns: 1fr 1.618fr; } }
+
+    .sig-layout.medallion { grid-template-columns: 1fr minmax(0, 1.3fr) 1fr; align-items: center; gap: 24px; }
+    .sig-layout.medallion > :nth-child(2) { aspect-ratio: 1.618 / 1; display: grid; align-content: center; text-align: center;
+      padding: 32px; outline: 1px solid var(--accent); outline-offset: 8px; background-color: var(--surface); }
+    @media (max-width: 860px) { .sig-layout.medallion { grid-template-columns: 1fr; } .sig-layout.medallion > :nth-child(2) { aspect-ratio: auto; } }
+    .sig-stage.medallion { background: radial-gradient(circle at 62% 50%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 62%); } .sig-stage.medallion .device:nth-child(2) { outline: 1px solid var(--accent); outline-offset: 10px; }
+
+    @keyframes sig-crossfade { from { opacity: 0; } to { opacity: 1; } }
+    .page-view.active .sig-layout > *, .page-view.active .sig-stage .device { animation: sig-crossfade 280ms var(--ease) both; }
 </style>
 </head>
 <body class="shell-bar">
@@ -228,11 +248,11 @@
           <div><span data-ar="الصفحة 1 · النظرة التنفيذية" data-en="Page 1 · Executive Overview" class="pill">Page 1 · Executive Overview</span><h1 data-ar="الإيرادات والعمليات" data-en="Revenue &amp; Operations" style="font-family:var(--font-display);margin:8px 0 0;font-size:26px">Revenue &amp; Operations</h1></div>
           <button type="button" class="btn-main" onclick="showToast(tBi('تم تصدير التقرير بنجاح', 'CSV report exported'))" data-ar="تصدير التقرير" data-en="Export Report">Export Report</button>
         </div>
-        <div class="grid-3" style="margin-bottom:18px">
+        <div class="grid-3 sig-layout medallion" style="margin-bottom:18px">
           <div class="card"><div data-ar="صافي الإيرادات" data-en="Net Revenue" style="font-size:12px;color:var(--muted)">Net Revenue</div><div class="num" style="font-size:32px;font-weight:800;margin-top:6px">$85,798</div><div data-ar="+19.9% نمو شهري" data-en="+19.9% MoM" style="font-size:12px;color:var(--accent);font-weight:600;margin-top:4px">+19.9% MoM</div></div>
           <div class="card"><div data-ar="الحسابات النشطة" data-en="Active Accounts" style="font-size:12px;color:var(--muted)">Active Accounts</div><div class="num" style="font-size:32px;font-weight:800;margin-top:6px">4,218</div><div data-ar="99.2% نسبة الاحتفاظ" data-en="99.2% retention" style="font-size:12px;color:var(--muted);margin-top:4px">99.2% retention</div></div>
           <div class="card"><div data-ar="سرعة التسوية" data-en="Settlement Speed" style="font-size:12px;color:var(--muted)">Settlement Speed</div><div class="num" style="font-size:32px;font-weight:800;margin-top:6px" data-ar="1.4 ث" data-en="1.4s">1.4s</div><div data-ar="ضمن معيار الجودة" data-en="P99 SLA met" style="font-size:12px;color:var(--accent);font-weight:600;margin-top:4px">P99 SLA met</div></div>
-        </div>
+        </div><p class="sig-caption" data-ar="التوقيع: قرص دوار الشمس: بذور مرتبة بالزاوية الذهبية · نسبة golden · ميدالية مركزية بين لوحين" data-en="Signature: Sunflower head: seeds placed at the golden angle · golden · a central medallion between two panels">Signature: Sunflower head: seeds placed at the golden angle · golden · a central medallion between two panels</p>
         <div class="card">
           <h2 data-ar="الفواتير الأخيرة" data-en="Recent Invoices" style="font-size:1.17em;margin:0 0 12px">Recent Invoices</h2>
           <table class="dc-tbl">
@@ -389,6 +409,7 @@
     <div class="spec-kv"><span data-ar="أدنى هدف لمس" data-en="Min Tap Target">Min Tap Target</span><strong class="mono">44px</strong></div>
     <div class="spec-kv"><span data-ar="منحنى الحركة" data-en="Motion Curve">Motion Curve</span><strong class="mono" dir="ltr">cubic-bezier(0.16, 1, 0.3, 1)</strong></div>
     <div class="spec-kv"><span data-ar="النابض" data-en="Spring">Spring</span><strong class="mono" dir="ltr">gdFade 350ms + gdPulse 2400ms volt glow</strong></div>
+    <h3 data-ar="التوقيع" data-en="Signature" style="margin:16px 0 8px;font-size:13px">Signature</h3><div class="spec-kv"><span data-ar="المصدر" data-en="Source">Source</span><strong data-ar="قرص دوار الشمس: بذور مرتبة بالزاوية الذهبية" data-en="Sunflower head: seeds placed at the golden angle">Sunflower head: seeds placed at the golden angle</strong></div><div class="spec-kv"><span data-ar="النسبة" data-en="Proportion">Proportion</span><strong data-ar="golden" data-en="golden">golden</strong></div><div class="spec-kv"><span data-ar="التخطيط" data-en="Layout">Layout</span><strong data-ar="ميدالية مركزية بين لوحين" data-en="a central medallion between two panels">a central medallion between two panels</strong></div><div class="spec-kv"><span data-ar="الخطوط" data-en="Type">Type</span><strong data-ar="Albert Sans للعناوين مع Work Sans لتسميات الرسوم البيانية" data-en="Albert Sans for headings + Work Sans for chart labels">Albert Sans for headings + Work Sans for chart labels</strong></div><div class="spec-kv"><span data-ar="الزخرفة" data-en="Motif">Motif</span><strong data-ar="لا يوجد: التخطيط يحمل الزخرفة" data-en="none: the layout carries the ornament">none: the layout carries the ornament</strong></div><div class="spec-kv"><span data-ar="لحظة الحركة" data-en="Motion">Motion</span><strong data-ar="ظهور تدريجي بطيء عند فتح الصفحة الأولى" data-en="a slow crossfade as the first page opens">a slow crossfade as the first page opens</strong></div>
     <h3 data-ar="رموز الألوان" data-en="Color Tokens" style="margin:16px 0 8px;font-size:13px">Color Tokens</h3>
     <div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--bg)"></span><code class="mono">--bg</code></div><code class="mono">#FBFAF3</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--surface)"></span><code class="mono">--surface</code></div><code class="mono">#F4F2E8</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--ink)"></span><code class="mono">--ink</code></div><code class="mono">#0F2A1E</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--muted)"></span><code class="mono">--muted</code></div><code class="mono">#3F6155</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--line)"></span><code class="mono">--line</code></div><code class="mono">#E0DCC9</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--accent)"></span><code class="mono">--accent</code></div><code class="mono">#F2C230</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--accent-ink)"></span><code class="mono">--accent-ink</code></div><code class="mono">#1F1A04</code></div>
     <div style="display:grid;gap:8px;margin-top:16px">

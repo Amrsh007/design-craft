@@ -195,6 +195,27 @@
     body.shell-index .page-tab { border: 0; border-radius: 0; padding-inline: 10px; }
     body.shell-index .page-tab::before { counter-increment: pg; content: counter(pg, decimal-leading-zero) " "; color: var(--accent); font-variant-numeric: tabular-nums; }
     body.shell-index .page-tab.active { background: transparent; color: var(--ink); text-decoration: underline 2px var(--accent); text-underline-offset: 6px; }
+
+    /* Signature (Soft-fired clay tiles laid by hand): 3:4, tatami, motion sheen */
+    .sig-caption { margin: 14px 0 0; font-size: 13px; color: var(--muted); }
+    .sig-motif { grid-column: 1 / -1; block-size: 40px; border-radius: var(--r-inner); margin-block-end: 14px; background-color: var(--surface); }
+    .sig-stage { display: grid; gap: 28px; align-items: start; padding: clamp(16px, 3vw, 32px); border-radius: var(--r-card); }
+    .sig-note { max-inline-size: 34ch; background: var(--bg); padding: 14px 16px; border-radius: var(--r-inner); }
+    .sig-note h2 { font-family: var(--font-display); font-size: clamp(22px, 3vw, 30px); margin: 0 0 8px; }
+    .sig-note p { margin: 0; color: var(--muted); font-size: 14px; }
+    .sig-note .sig-caption { margin-block-start: 10px; }
+    .device-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 380px)); gap: 24px; justify-content: center; }
+    @media (min-width: 1100px) { .sig-stage { grid-template-columns: 3fr 4fr; } }
+
+    .sig-layout.tatami { grid-template-columns: 4fr 3fr; gap: 6px; }
+    .sig-layout.tatami > * { border-radius: var(--r-inner); }
+    .sig-layout.tatami > :first-child { grid-row: span 2; }
+    @media (max-width: 640px) { .sig-layout.tatami { grid-template-columns: 1fr; } .sig-layout.tatami > :first-child { grid-row: auto; } }
+    .sig-stage.tatami { background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 240px 120px; }
+
+    @keyframes sig-sheen { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+    #dc-page-0.active .btn-main { background-image: linear-gradient(110deg, transparent 35%, color-mix(in srgb, var(--accent-ink) 28%, transparent) 50%, transparent 65%);
+      background-size: 250% 100%; background-repeat: no-repeat; animation: sig-sheen 900ms var(--ease) 1 both; }
 </style>
 </head>
 <body class="shell-index">
@@ -213,7 +234,7 @@
 
   <section class="page-view active" id="dc-page-0">
     <div class="wrap">
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,380px));gap:24px;justify-content:center">
+      <div class="sig-stage tatami"><aside class="sig-note"><h2 data-ar="الحواف الناعمة" data-en="Soft Bevel">Soft Bevel</h2><p data-ar="أداة إبداعية مرحة بعناصر تحكم ذات حواف ناعمة ودرجات محايدة دافئة ولون لافندر يدعو للمس." data-en="A playful creative tool with soft bevelled controls, warm neutrals and a lavender accent that feels touchable.">A playful creative tool with soft bevelled controls, warm neutrals and a lavender accent that feels touchable.</p><p class="sig-caption" data-ar="التوقيع: بلاطات طين مشوية تُرصف باليد · نسبة 3:4 · حُصُر التاتامي: حصيرة طويلة واثنتان قصيرتان" data-en="Signature: Soft-fired clay tiles laid by hand · 3:4 · tatami mats: one long mat and two short ones">Signature: Soft-fired clay tiles laid by hand · 3:4 · tatami mats: one long mat and two short ones</p></aside><div class="device-row">
         <section class="device" style="border-radius:36px;padding:18px;display:flex;flex-direction:column;min-height:660px">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
             <div><div data-ar="صباح الخير" data-en="Good morning" style="font-size:12px;color:var(--muted)">Good morning</div><strong style="font-family:var(--font-display);font-size:18px" data-ar="الحواف" data-en="Soft">Soft</strong></div>
@@ -275,7 +296,7 @@
           </div>
           <button type="button" class="btn-main" style="width:100%" onclick="goPage(3)" data-ar="فتح شاشة الدفع" data-en="Open Checkout Screen">Open Checkout Screen</button>
         </section>
-      </div>
+      </div></div>
     </div>
     </section><section class="page-view" id="dc-page-1">
     <div class="wrap">
@@ -410,6 +431,7 @@
     <div class="spec-kv"><span data-ar="أدنى هدف لمس" data-en="Min Tap Target">Min Tap Target</span><strong class="mono">44px</strong></div>
     <div class="spec-kv"><span data-ar="منحنى الحركة" data-en="Motion Curve">Motion Curve</span><strong class="mono" dir="ltr">cubic-bezier(0.22, 1, 0.36, 1)</strong></div>
     <div class="spec-kv"><span data-ar="النابض" data-en="Spring">Spring</span><strong class="mono" dir="ltr">stiffness: 380, damping: 32, mass: 1</strong></div>
+    <h3 data-ar="التوقيع" data-en="Signature" style="margin:16px 0 8px;font-size:13px">Signature</h3><div class="spec-kv"><span data-ar="المصدر" data-en="Source">Source</span><strong data-ar="بلاطات طين مشوية تُرصف باليد" data-en="Soft-fired clay tiles laid by hand">Soft-fired clay tiles laid by hand</strong></div><div class="spec-kv"><span data-ar="النسبة" data-en="Proportion">Proportion</span><strong data-ar="3:4" data-en="3:4">3:4</strong></div><div class="spec-kv"><span data-ar="التخطيط" data-en="Layout">Layout</span><strong data-ar="حُصُر التاتامي: حصيرة طويلة واثنتان قصيرتان" data-en="tatami mats: one long mat and two short ones">tatami mats: one long mat and two short ones</strong></div><div class="spec-kv"><span data-ar="الخطوط" data-en="Type">Type</span><strong data-ar="خط Nunito وحده: نهايات دائرية تطابق الحواف اللينة" data-en="Nunito alone: rounded ends that match the soft bevels">Nunito alone: rounded ends that match the soft bevels</strong></div><div class="spec-kv"><span data-ar="الزخرفة" data-en="Motif">Motif</span><strong data-ar="لا يوجد: التخطيط يحمل الزخرفة" data-en="none: the layout carries the ornament">none: the layout carries the ornament</strong></div><div class="spec-kv"><span data-ar="لحظة الحركة" data-en="Motion">Motion</span><strong data-ar="لمعة واحدة تمر على الزر الرئيسي" data-en="one glazed sheen across the main button">one glazed sheen across the main button</strong></div>
     <h3 data-ar="رموز الألوان" data-en="Color Tokens" style="margin:16px 0 8px;font-size:13px">Color Tokens</h3>
     <div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--bg)"></span><code class="mono">--bg</code></div><code class="mono">#F4F2ED</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--surface)"></span><code class="mono">--surface</code></div><code class="mono">#FFFDF9</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--ink)"></span><code class="mono">--ink</code></div><code class="mono">#181715</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--muted)"></span><code class="mono">--muted</code></div><code class="mono">#67635A</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--line)"></span><code class="mono">--line</code></div><code class="mono">#E2DDD2</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--accent)"></span><code class="mono">--accent</code></div><code class="mono">#6E56CF</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--accent-ink)"></span><code class="mono">--accent-ink</code></div><code class="mono">#FFFFFF</code></div>
     <div style="display:grid;gap:8px;margin-top:16px">
