@@ -1,0 +1,23 @@
+{
+  "note": "Should the skill load for this request? Run each prompt in an agent with the skill installed, record whether it loaded, then score with activation_eval.py.",
+  "cases": [
+    {"id": "a01", "prompt": "Design a landing page for a small Damascus bakery that ships sweets abroad", "activate": true},
+    {"id": "a02", "prompt": "صمّم تطبيق جوال لحجز مواعيد عيادة أسنان", "activate": true},
+    {"id": "a03", "prompt": "Redesign our admin dashboard, it looks like every other SaaS", "activate": true},
+    {"id": "a04", "prompt": "Make me a colour palette from this photo of the Wadi Rum desert", "activate": true},
+    {"id": "a05", "prompt": "Build a design system with tokens for Flutter and SwiftUI", "activate": true},
+    {"id": "a06", "prompt": "Audit this page for contrast and RTL problems", "activate": true},
+    {"id": "a07", "prompt": "Design an Android TV home screen for an IPTV app", "activate": true},
+    {"id": "a08", "prompt": "اعمل أيقونة تطبيق وبانر تلفاز بلونين هادئين", "activate": true},
+    {"id": "a09", "prompt": "Create a portfolio website for an Arabic calligrapher", "activate": true},
+    {"id": "a10", "prompt": "Our onboarding screens feel generic, give them character", "activate": true},
+    {"id": "n01", "prompt": "Change the button margin from 12px to 16px", "activate": false},
+    {"id": "n02", "prompt": "Fix the null pointer exception in the login handler", "activate": false},
+    {"id": "n03", "prompt": "Write a SQL query for monthly revenue by region", "activate": false},
+    {"id": "n04", "prompt": "ترجم هذه الفقرة إلى الإنجليزية", "activate": false},
+    {"id": "n05", "prompt": "Rename the variable userList to users across the file", "activate": false},
+    {"id": "n06", "prompt": "Explain how OAuth refresh tokens work", "activate": false},
+    {"id": "n07", "prompt": "Add a unit test for the date parser", "activate": false},
+    {"id": "n08", "prompt": "Summarise this meeting transcript", "activate": false}
+  ]
+}
