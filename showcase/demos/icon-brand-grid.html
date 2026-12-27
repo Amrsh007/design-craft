@@ -169,14 +169,39 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
     }
-    </style>
+    
+    /* rail: page list as a vertical rail on the reading side */
+    @media (min-width: 900px) {
+      body.shell-rail { padding-inline-start: 212px; }
+      body.shell-rail .demo-bar { position: fixed; inset-block: 0; inset-inline-start: 0; inline-size: 200px;
+        flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 18px; padding: 22px 14px;
+        border-bottom: 0; border-inline-end: 1px solid var(--line); }
+      body.shell-rail .page-tabs { flex-direction: column; overflow: visible; }
+      body.shell-rail .page-tab { border-radius: 0; border: 0; border-inline-start: 3px solid transparent; justify-content: flex-start; }
+      body.shell-rail .page-tab.active { background: transparent; color: var(--ink); border-inline-start-color: var(--accent); }
+      body.shell-rail .demo-tools { margin-block-start: auto; }
+    }
+    /* masthead: a large name like a journal's masthead, page names as an underlined contents line */
+    body.shell-masthead .demo-bar { position: static; display: grid; justify-items: center; gap: 10px; padding-block: 26px 0;
+      backdrop-filter: none; background: var(--bg); }
+    body.shell-masthead .demo-brand { font-family: var(--font-display); font-size: clamp(24px, 4vw, 40px); font-weight: 700; }
+    body.shell-masthead .demo-brand .demo-dot { display: none; }
+    body.shell-masthead .page-tabs { justify-content: center; gap: 0; border-block: 1px solid var(--ink); inline-size: 100%; }
+    body.shell-masthead .page-tab { border: 0; border-radius: 0; text-transform: none; }
+    body.shell-masthead .page-tab.active { background: transparent; color: var(--ink); box-shadow: inset 0 -3px 0 var(--accent); }
+    body.shell-masthead .demo-tools { position: absolute; inset-block-start: 12px; inset-inline-end: 14px; }
+    /* index: numbered page list with the tools folded to the end, no pill buttons */
+    body.shell-index .demo-bar { counter-reset: pg; }
+    body.shell-index .page-tab { border: 0; border-radius: 0; padding-inline: 10px; }
+    body.shell-index .page-tab::before { counter-increment: pg; content: counter(pg, decimal-leading-zero) " "; color: var(--accent); font-variant-numeric: tabular-nums; }
+    body.shell-index .page-tab.active { background: transparent; color: var(--ink); text-decoration: underline 2px var(--accent); text-underline-offset: 6px; }
+</style>
 </head>
-<body>
+<body class="shell-masthead">
   <header class="demo-bar">
     <div class="demo-brand">
       <span class="demo-dot"></span>
       <span data-ar="نظام الشبكة البصرية للأيقونات والشعارات والهويات" data-en="Optical Icon &amp; Brand Grid System">Optical Icon &amp; Brand Grid System</span>
-      <span class="pill" style="font-size:11px" data-ar="5 صفحات" data-en="5 Pages">5 Pages</span>
     </div>
     <nav class="page-tabs" aria-label="Multi-page switcher"><button type="button" class="page-tab active" data-page="0" data-ar="الهوية" data-en="Brand Book" onclick="goPage(0)">Brand Book</button><button type="button" class="page-tab" data-page="1" data-ar="الأيقونات" data-en="1024px Grid" onclick="goPage(1)">1024px Grid</button><button type="button" class="page-tab" data-page="2" data-ar="الخطوط" data-en="Type Scale" onclick="goPage(2)">Type Scale</button><button type="button" class="page-tab" data-page="3" data-ar="الألوان" data-en="Palette" onclick="goPage(3)">Palette</button><button type="button" class="page-tab" data-page="4" data-ar="التصدير" data-en="Export Kit" onclick="goPage(4)">Export Kit</button></nav>
     <div class="demo-tools">

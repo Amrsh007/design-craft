@@ -570,7 +570,13 @@ def store() -> str:
 .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .products { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
 .product { display: flex; flex-direction: column; gap: 8px; padding: 14px; }
-.thumb { aspect-ratio: 4 / 3; border-radius: var(--r-md); background: var(--accent-soft); border: 1px solid var(--line); display: grid; place-items: center; color: var(--accent-text); }
+.thumb { aspect-ratio: 4 / 3; border-radius: var(--r-md); border: 1px solid var(--line); background-color: var(--accent-soft); }
+/* Product photos stand in as Najdi and Sadu weave patterns, each item its own (no stock icon per card) */
+.thumb--0 { background-image: repeating-linear-gradient(45deg, var(--accent) 0 6px, transparent 6px 18px), repeating-linear-gradient(-45deg, var(--warn) 0 6px, transparent 6px 18px); }
+.thumb--1 { background-image: repeating-linear-gradient(90deg, var(--ink) 0 18px, var(--surface) 18px 30px); }
+.thumb--2 { background-image: radial-gradient(circle, var(--accent) 0 3px, transparent 4px); background-size: 16px 16px; }
+.thumb--3 { background-image: linear-gradient(135deg, var(--danger) 25%, transparent 25%), linear-gradient(225deg, var(--danger) 25%, transparent 25%); background-size: 24px 24px; }
+@media (min-width: 720px) { .products > .product:first-child { grid-column: span 2; } .products > .product:first-child .thumb { aspect-ratio: 2 / 1; } }
 .name { font-size: 16px; font-weight: 600; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 3em; }
 .rating { display: flex; align-items: center; gap: 2px; color: var(--warn); font-size: 14px; }
 .rating span { color: var(--muted); margin-inline-start: 6px; }
@@ -602,11 +608,11 @@ def store() -> str:
         ("سجادة صلاة مبطنة مع حقيبة حمل", "book-open", "75.00", "", "", 4, True, "42", "توصيل خلال 2–3 أيام"),
     ]
     cards = []
-    for name, icon_name, price, old, sale, full, half, reviews, ship in items:
+    for n, (name, icon_name, price, old, sale, full, half, reviews, ship) in enumerate(items):
         old_html = f'<s>{bdi(old)} ر.س</s><span class="sale">{bdi(sale)}</span>' if old else ""
         cards.append(f"""
         <article class="card product">
-          <div class="thumb">{ic(icon_name, 34)}</div>
+          <div class="thumb thumb--{n % 4}" role="img" aria-label="صورة {html.escape(name)}"></div>
           <h2 class="name">{html.escape(name)}</h2>
           <p class="rating" aria-label="التقييم {full}{' ونصف' if half else ''} من 5">{stars(full, half)}<span>({bdi(reviews)})</span></p>
           <p class="price"><strong>{bdi(price)} ر.س</strong>{old_html}</p>
