@@ -25,7 +25,7 @@ description: Design or redesign UI with character, not AI sameness - apps, websi
 8. **Audit:** Run the De-AI checklist, `scripts/validate_ui.py` (37 rules) and `scripts/signature_check.py` (swap test: another source must change more than colours).
 
 ## Quick Start (one screen)
-`scripts/sector_brief.py "<brief>"` → `scripts/heritage_palette.py --list` → `<id> --format css` → `PRODUCT.md` + `DESIGN.md` `## Signature` → build the screen in every state → `scripts/validate_ui.py --ui page.html` → `scripts/signature_check.py page.html`.
+`sector_brief.py "<brief>"` → `heritage_palette.py <id> --format css` → `DESIGN.md` `## Signature` → build every state → `validate_ui.py --ui` → `signature_check.py`.
 
 ## Environment Modes
 - **Tool-enabled:** Deliver code first, then run `python3 <skill-dir>/scripts/validate_ui.py`.
@@ -40,7 +40,7 @@ description: Design or redesign UI with character, not AI sameness - apps, websi
 | De-AI checklist, P0–P2 audit | `references/04-de-ai-audit-checklist.md` |
 | Signature step, anti-sameness rules, swap test | `references/19-signature.md` |
 | Apps, web, desktop, dashboards, print | `references/05-domains-apps-web-desktop-icons.md` |
-| 35 systems (175 pages at https://amrsh007.github.io/design-craft/) | `references/06-style-systems-index.md`, `references/catalog-data.json` |
+| 35 systems (175 pages, live site in README) | `references/06-style-systems-index.md`, `references/catalog-data.json` |
 | Arabic RTL (4 native demos) | `references/07-arabic-rtl.md` |
 | 277 Lucide icons; app-icon, logo, TV-banner colours | `references/08-icon-system.md`, `references/16-icon-banner-color.md` |
 | Platforms, TV; style dials; native CSS | `references/10-platform-conventions.md`, `references/11-style-dials.md`, `references/12-modern-css.md` |
