@@ -25,7 +25,12 @@ Where the colours come from (nature, an era, a region, an artwork, a mood) is st
 - **Dual Brand Shades:** Keep a lighter tint for surface fills (`#E6DDFF`) and a darker shade for readable text (`#6440E0` at `6.27:1` on white).
 
 ## 3. Dark Mode Engineering
-- **Canvas:** `#0B0D10` to `#121212` (pure `#000000` only for deliberate OLED/minimalist aesthetics).
+- **Canvas:** a tinted near-black, `oklch(0.14–0.24 L, chroma ≤ 0.04)`: neutral `#0B0D10`–`#121212` (L 0.16–0.18), or the
+  palette's hue as a tint (`#141A2B` Mamluk night, `#111F30` Bauhaus). Below L 0.14, down to pure `#000000`, only for
+  a deliberate OLED or noir look. A lighter or more saturated dark from the source (Prussian blue `#12355B`, dusk
+  `#2B3A55`) is a colour field for one band, header or panel, never the page: the surface ladder needs the headroom
+  and the ink its 7:1. `palette.py` and `heritage_palette.py` follow the bound; a heritage `dark_bg` outside it is
+  moved inside with its hue kept, and the report says so.
 - **Elevation via Surface Lightness + Hairlines:** Step surfaces (`#0F0F12 → #18181D → #222229`) with `1px` borders at `rgba(255,255,255, 0.08)` instead of heavy black drop shadows.
 - **Desaturate Accents:** Reduce chroma by `20–30%` in dark mode so colors don't vibrate against dark surfaces.
 - **Text Tiers:** Primary `87%` (off-white `#F2F2F0` / `#E5E7EB`, not blinding `#FFFFFF`), Secondary about `70%` (60% lands near APCA `Lc 50` on `#121212`, too faint for reading), Disabled `38%` for things nobody needs to read. Bake the tiers into solid tokens rather than opacity, so they keep their contrast on every surface.

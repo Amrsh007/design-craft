@@ -17,7 +17,8 @@ bank, a ministry) and you need to know what works there before drawing anything.
 5. **Build tokens.** Three original directions: *sector norm*, *calmer and airier*, *bolder and
    denser*. Each brand hue comes from the sector's hue list and moves until it is at least 20°
    from every reference accent; `palette.py` solves it into light and dark tokens that pass WCAG AA
-   and the validator.
+   and the validator. These hues are a reference, not the palette: the user's brand and a chosen
+   palette source come first (`17 §1`); a direction's colours are used only when the user picks it.
 6. **Pick icons** from the sector's subject areas (`icons.py list --domain medical`).
 7. **Build and audit** as in the main workflow: Home and the busiest screen with every state, then
    `validate_ui.py`.

@@ -35,6 +35,11 @@ MIX_START = (60, 30, 10)  # ground, secondary, accent: the starting point
 # Body text: 7:1 and APCA Lc 75 (references/02 §2). palette.py aims for Lc 90 on its own neutrals; on
 # warm heritage grounds that target would push the ink to pure black, which 02 §1 rules out.
 INK_TARGET = (7.0, 75)
+# Dark canvas (references/02 §3): a tinted near-black, OKLCH lightness 0.14-0.24 and chroma at most 0.04.
+# A lighter or more saturated dark from the source (a Prussian blue, a dusk navy) is a colour field for a
+# band or panel, not the page; a dark_bg outside the bound is brought into it with its hue kept.
+DARK_CANVAS_L = (0.14, 0.24)
+DARK_CANVAS_C = 0.04
 
 
 def load() -> list[dict]:
@@ -92,6 +97,15 @@ def _accent_fill(source, grounds, dark, notes):
     return fill, on_colour(fill)
 
 
+def dark_canvas(colour) -> tuple[tuple[int, int, int], bool]:
+    """The colour brought inside the dark-canvas bound, hue kept; True when it had to move."""
+    big_l, c, h = to_oklch(colour)
+    lo, hi = DARK_CANVAS_L
+    if lo <= big_l <= hi and c <= DARK_CANVAS_C:
+        return tuple(colour), False
+    return from_oklch(min(max(big_l, lo + 0.005), hi - 0.005), min(c, DARK_CANVAS_C - 0.002), h), True
+
+
 def _ladder(bg, steps):
     big_l, c, h = to_oklch(bg)
     return [from_oklch(min(max(big_l + d, 0.0), 1.0), c, h) for d in steps]
@@ -108,7 +122,10 @@ def build_theme(p: dict, theme: str, notes: list) -> dict:
         t["surface-2"], t["line"], t["line-strong"] = _ladder(t["bg"], [-0.03, -0.075, -0.145])
     else:
         if p.get("dark_bg"):
-            t["bg"] = rgb(p["dark_bg"])
+            t["bg"], moved = dark_canvas(rgb(p["dark_bg"]))
+            if moved:
+                notes.append(f"dark --bg {p['dark_bg']} is a colour field, not a canvas (references/02 §3): "
+                             f"canvas {hexa(t['bg'])}; keep {p['dark_bg']} for one band or panel")
         else:  # night of the palette's own primary hue
             _, pc, ph = to_oklch(rgb(src["primary"]))
             t["bg"] = from_oklch(0.18, min(pc * 0.25, 0.03), ph)

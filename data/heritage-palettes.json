@@ -16,7 +16,7 @@
         "accent-2": "#9A4F12",
         "ornament": "#D9A441"
       },
-      "dark_bg": "#2B3A55",
+      "dark_bg": "#141E30",
       "rule": "Desert light: sand and limestone grounds, one sky-blue action, gold only behind dark text.",
       "rule_ar": "ضوء الصحراء: أرضيات رملية وحجرية، لون واحد أزرق سماوي للإجراء، والذهبي خلف نص غامق فقط."
     },
@@ -52,7 +52,7 @@
         "accent-2": "#B5532F",
         "ornament": "#C8962E"
       },
-      "dark_bg": "#2B2522",
+      "dark_bg": "#221D1A",
       "rule": "Red, black and white earths only; hand-drawn line icons; 2-4% stone grain.",
       "rule_ar": "تراب أحمر وأسود وأبيض فقط، أيقونات خطية مرسومة باليد، وحبيبات حجر بنسبة 2-4%."
     },
@@ -70,7 +70,7 @@
         "accent-2": "#B3412A",
         "ornament": "#D4A63A"
       },
-      "dark_bg": "#14213D",
+      "dark_bg": "#151E30",
       "rule": "Horizontal bands like the Standard of Ur; spacing in 12s; Tyrian purple only for premium.",
       "extra": {
         "tyrian-purple": "#66023C",
@@ -92,7 +92,7 @@
         "accent-2": "#A8322A",
         "ornament": "#E3B23C"
       },
-      "dark_bg": "#0F2A3F",
+      "dark_bg": "#0D202F",
       "rule": "One meaning per colour; 18-unit grid; flat silhouette icons with a dark outline.",
       "extra": {
         "wadj-green": "#2E7D5B"
@@ -113,7 +113,7 @@
         "accent-2": "#1F3A93",
         "ornament": "#C9A44C"
       },
-      "dark_bg": "#141B33",
+      "dark_bg": "#161C2F",
       "rule": "Simple ratios 1:2, 2:3, 3:4; inscriptional capitals for display only; one gold touch.",
       "extra": {
         "imperial-purple": "#5E1A4A"
@@ -334,7 +334,7 @@
         "accent-2": "#B8231A",
         "ornament": "#F7C600"
       },
-      "dark_bg": "#12355B",
+      "dark_bg": "#111F30",
       "rule": "12-column grid; primary blocks with black rules; judge each colour in its setting (Albers).",
       "extra": {
         "cerulean-link": "#1B6E9E",
