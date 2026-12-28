@@ -25,7 +25,7 @@ description: Design or redesign UI with character, not AI sameness - apps, websi
 8. **Audit:** Run the De-AI checklist, `scripts/validate_ui.py` (37 rules) and `scripts/signature_check.py` (swap test: another source must change more than colours).
 
 ## Quick Start (one screen)
-`sector_brief.py "<brief>"` → `heritage_palette.py <id> --format css` → `DESIGN.md` `## Signature` → build every state → `validate_ui.py --ui` → `signature_check.py`.
+`scripts/sector_brief.py "<brief>"` → `scripts/heritage_palette.py <id> --format css` → `DESIGN.md` `## Signature` → build every state → `scripts/validate_ui.py --ui page.html` → `scripts/signature_check.py page.html`.
 
 ## Environment Modes
 - **Tool-enabled:** Deliver code first, then run `python3 <skill-dir>/scripts/validate_ui.py`.
