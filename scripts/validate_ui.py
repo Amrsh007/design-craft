@@ -625,7 +625,10 @@ PHYSICAL_PROP_RE = re.compile(
     r"|(?:^|;)\s*(?:text-align|float|clear)\s*:\s*(?:left|right)\b",
     re.I,
 )
-TRACKING_RE = re.compile(r"(?:^|;)\s*letter-spacing\s*:\s*(?!0(?:\.0+)?(?:em|px|rem)?\s*(?:;|$)|normal)[^;]+", re.I)
+# The lookahead starts with \s so `:\s*` cannot give back a space and let `0` or `normal` through.
+TRACKING_RE = re.compile(
+    r"(?:^|;)\s*letter-spacing\s*:\s*(?!\s|[+-]?(?:0+(?:\.0*)?|\.0+)(?:em|px|rem|ch|ex|%)?\s*(?:!important\s*)?(?:;|$)"
+    r"|normal\b)[^;]+", re.I)
 UPPERCASE_RE = re.compile(r"(?:^|;)\s*text-transform\s*:\s*uppercase", re.I)
 MIRROR_RE = re.compile(r"scaleX\(\s*-1\s*\)|scale\(\s*-1\s*,\s*1\s*\)", re.I)
 # Selectors that already say which direction or script they are for are left alone.
@@ -799,8 +802,12 @@ ACCENT_FILL_MAX = 3
 DATA_MARK_CLASS_RE = re.compile(r"(?:^|[-_])(?:bars?|dots?|swatch(?:es)?|charts?|spark\w*|meters?|progress|track|fill|marks?|legend)(?:[-_]|$)", re.I)
 AR_SCALE_MIN, AR_SCALE_MAX = 1.05, 1.20
 # Whole-language selectors only (`:lang(ar)`, `html[lang="ar"]`, `[dir="rtl"]`), not `[dir=rtl] .tag`.
+# `:lang(ar):not(html):not(:lang(ar) *)` is the outermost Arabic block only, so it scales once too.
 AR_SELECTOR_RE = re.compile(
-    r"^(?:html|body|:root)?(?::lang\(\s*ar\s*\)|\[lang\s*[|^]?=\s*[\"']?ar[\w-]*[\"']?\]|\[dir\s*=\s*[\"']?rtl[\"']?\])$", re.I)
+    r"^(html|body|:root)?(:lang\(\s*ar\s*\)|\[lang\s*[|^]?=\s*[\"']?ar[\w-]*[\"']?\]|\[dir\s*=\s*[\"']?rtl[\"']?\])"
+    r"((?::not\(\s*html\s*\))?:not\(\s*(?::lang\(\s*ar\s*\)|\[lang[^\]]*\])\s+\*\s*\))?$", re.I)
+# A font-size relative to the parent (em, %, larger/smaller), which multiplies on every nested match.
+RELATIVE_FONT_SIZE_RE = re.compile(r"(?<![\w-])font-size\s*:\s*[^;]*(?:\d(?:em|%)(?![\w-])|\b(?:larger|smaller)\b)", re.I)
 AR_SCALE_TOKEN_RE = re.compile(r"--(?:ar|arabic)-(?:scale|size-ratio|font-scale)\s*:\s*([\d.]+)\s*[;}]", re.I)
 FONT_SIZE_SCALE_RE = re.compile(
     r"(?<![\w-])font-size\s*:\s*(?:([\d.]+)em|([\d.]+)%|calc\(\s*1em\s*\*\s*([\d.]+)\s*\)|calc\(\s*([\d.]+)\s*\*\s*1em\s*\))", re.I)
@@ -850,15 +857,28 @@ def check_colour_rules(css: str, markup: str) -> list[dict]:
     scales = []
     for m in AR_SCALE_TOKEN_RE.finditer(css_nc):
         scales.append(("--ar-scale", float(m.group(1))))
+    compounding = []
     for _media, selector, body in _css_rules(css_nc):
-        if not any(AR_SELECTOR_RE.match(part.strip()) for part in selector.split(",")):
+        matches = [m for m in (AR_SELECTOR_RE.match(part.strip()) for part in selector.split(",")) if m]
+        if not matches:
             continue
+        # Bare :lang(ar) / [lang=ar] (no html, body or :root, no :not(:lang(ar) *)) in em or % compounds.
+        if RELATIVE_FONT_SIZE_RE.search(body) and any(
+                not m.group(1) and not m.group(3) and not m.group(2).lower().startswith("[dir") for m in matches):
+            compounding.append(selector.split(",")[0].strip()[:30])
         for m in FONT_SIZE_SCALE_RE.finditer(body):
             em, pct, c1, c2 = m.groups()
             value = float(em or c1 or c2) if (em or c1 or c2) else float(pct) / 100
             scales.append((selector.split(",")[0].strip()[:30], value))
     off = [f"{where} {v:g}" for where, v in scales if not AR_SCALE_MIN - 1e-9 <= v <= AR_SCALE_MAX + 1e-9]
-    if off:
+    if compounding:
+        issues.append({"level": "WARN", "check": "Arabic size ratio",
+                       "detail": f"Arabic scale compounds: {', '.join(compounding[:3])} sets font-size in em/% and matches "
+                                 "every nested element (about 2x four levels down); scale once with "
+                                 "`html:lang(ar) { font-size: calc(100% * var(--ar-scale)); }` and rem type, or "
+                                 "`:lang(ar):not(html):not(:lang(ar) *)` for an Arabic block in a Latin page "
+                                 "(scripts/arabic_size.py --format css)"})
+    elif off:
         issues.append({"level": "WARN", "check": "Arabic size ratio",
                        "detail": f"Arabic scale outside 1.05-1.20: {', '.join(off[:3])}; start at 1.10 and tune with "
                                  "scripts/arabic_size.py (matches Arabic body height to the Latin x-height)"})

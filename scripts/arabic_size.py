@@ -93,6 +93,17 @@ def lookup(table: dict, family: str, key: str) -> float | None:
     return None
 
 
+def css_snippet(scale: float) -> str:
+    """The scale applied once: a bare `:lang(ar)` rule in em would match every nested element and compound."""
+    return (
+        f":root {{ --ar-scale: {scale}; }}\n"
+        "/* Arabic page (<html lang=\"ar\">): scale once at the root and size type in rem */\n"
+        "html:lang(ar) { font-size: calc(100% * var(--ar-scale)); line-height: 1.75; }\n"
+        "/* Arabic block inside a Latin page: scale its outermost element only and size type inside it in em */\n"
+        ":lang(ar):not(html):not(:lang(ar) *) { font-size: calc(1em * var(--ar-scale)); line-height: 1.75; }"
+    )
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--list", action="store_true", help="Print the measured pairs from the table")
@@ -130,8 +141,7 @@ def main(argv=None) -> int:
     if args.format == "json":
         print(json.dumps(result, indent=2))
     elif args.format == "css":
-        print(f':root {{ --ar-scale: {result["scale"]}; }}\n:lang(ar) {{ font-size: calc(1em * var(--ar-scale)); '
-              "line-height: 1.75; letter-spacing: 0; }")
+        print(css_snippet(result["scale"]))
     else:
         why = {"default": "no measurement, so the default",
                "measured": f"measured ratio {result['raw']}" + (", kept inside 1.05-1.20" if result["clamped"] else "")}

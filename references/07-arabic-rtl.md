@@ -72,9 +72,13 @@ names. Without isolation the Unicode bidi algorithm reorders the punctuation aro
   Set Arabic `1.05–1.20×` the Latin size of the same role. Start at `1.10×`, then tune per font pair
   by matching heights: `Latin x-height ÷ Arabic body height` (heh, meem, waw, sad, seen), kept inside
   the range. `scripts/arabic_size.py --arabic Cairo --latin Inter` reads the measured table
-  (`data/arabic-font-metrics.json`); `--measure ar.ttf la.ttf` measures your own files. Declare it once
-  (`--ar-scale: 1.1; :lang(ar) { font-size: calc(1em * var(--ar-scale)); }`); `validate_ui.py` warns
-  when a declared scale leaves the range (`DC-030`).
+  (`data/arabic-font-metrics.json`); `--measure ar.ttf la.ttf` measures your own files. Apply it once
+  (`--format css` prints this): on an Arabic page `html:lang(ar) { font-size: calc(100% * var(--ar-scale)); }`
+  with type sized in `rem`; for an Arabic block inside a Latin page
+  `:lang(ar):not(html):not(:lang(ar) *) { font-size: calc(1em * var(--ar-scale)); }` with type inside it in `em`.
+  Never scale on bare `:lang(ar)` or `[lang="ar"]` in `em`/`%`: it matches every nested element, so the
+  scale compounds (about `2×` four levels down). `validate_ui.py` warns on that pattern and when a
+  declared scale leaves the range (`DC-030`).
 
   | Arabic + Latin (Google Fonts, measured 2026-12-25) | Scale |
   |---|---|
