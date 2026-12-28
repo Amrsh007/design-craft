@@ -42,15 +42,19 @@ screen (`scripts/demo_signature.py --list` prints them all). Use them as worked 
 
 ## 3. Anti-sameness (what the validator checks)
 - **DC-031** Signature declared: a `DESIGN.md` next to the page must carry `## Signature` with at least
-  three filled decisions.
+  three filled decisions, each naming something concrete (a ratio such as `2:3` or `1:√2`, a heritage
+  layout from `18 §2`, a font family, a named motif, a curve or duration); "Layout: good" only warns.
 - **DC-032** Identical card runs: three or more sibling cards with the same icon + title + paragraph shape.
 - **DC-033** Hero stat strip, or uppercase/mono eyebrows above most headings.
 - **DC-034** Inter or system-ui as the only typeface on a landing page.
 - **DC-035** One border-radius value on every element.
 - **DC-036** The same demo figure (for example `$184,920`) repeated across pages (`--all`).
 - **DC-037** The same sentence on five or more demos (`--all`); the spec page and drawer are left out.
+- **DC-038** Model default taste (`04` telltale #13): warm cream ground + display serif + a red-orange
+  accent, Inter alone + slate text + one large radius everywhere, or a dark ground + neon accent. Always a
+  WARN; keep it with `dc-ignore DC-038: <reason>` when the product really calls for that look.
 
-Levels: WARN in product screens, FAIL on landing and brand pages, marked with
+Levels (DC-031 to DC-035): WARN in product screens, FAIL on landing and brand pages, marked with
 `<meta name="dc-page" content="landing">` (or `brand`).
 
 ## 4. The swap test

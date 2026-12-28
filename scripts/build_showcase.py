@@ -600,7 +600,7 @@ def build_overview_page(systems: list, meta: dict) -> None:
             "أدوات الوكيل والأوامر والفاحص الحتمي",
             "CLI Toolkit, 12 Commands & Auditor",
             f"{RULE_COUNT} قاعدة · 12 أمراً · {REF_COUNT} مرجعاً",
-            "30 Rules · 12 Commands · 18 Refs",
+            f"{RULE_COUNT} Rules · 12 Commands · {REF_COUNT} Refs",
             f"فاحص validate_ui.py بـ{RULE_COUNT} قاعدة (تباين WCAG و APCA، RTL، أهداف اللمس، zoom الجوال، a11y، 60/30/10، حجم العربي، التوقيع وضد التشابه)، مولّد الألوان palette.py وباليتات التراث heritage_palette.py، مستخرج CSS، وموجز القطاع sector_brief.py --remix، و12 أمر مراجعة.",
             f"Deterministic {RULE_COUNT}-rule auditor (DC-001..DC-{RULE_COUNT:03d}: WCAG/APCA, RTL, tap targets, iOS zoom, a11y, 60/30/10, Arabic size, signature and anti-sameness), OKLCH palette solver, CSS token extractor, sector brief + remix generator, and 12 review commands.",
             [
