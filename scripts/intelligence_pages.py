@@ -933,7 +933,11 @@ def reports_page(records: list[dict]) -> str:
                 pg = f'<p>{conf("Unavailable")} {E(page_rec["note"])}</p>'
         unavailable = ", ".join(s["analysis"]["unavailable"]) or "—"
         arts.append(f"""
-      <article class="card report" id="{E(s['id'])}" data-item data-sector="{s['sector']}" data-depth="{s['analysis']['depth']}" data-q="{E(s['name'] + ' ' + s['domain'])}">
+      <details class="report-row" id="{E(s['id'])}" data-item data-sector="{s['sector']}" data-depth="{s['analysis']['depth']}" data-q="{E(s['name'] + ' ' + s['domain'])}">
+        <summary><strong class="r-name">{E(s['name'])}</strong><span class="r-sector">{t(names[s['sector']]['ar'], names[s['sector']]['en'])}</span>
+          <span class="r-depth">{t(*DEPTH[s['analysis']['depth']])}</span>
+          <span class="r-score"><bdi dir="ltr" class="num">{(format(sc['percent_of_checked'], '.0f') + '%') if sc['checked'] else '—'}</bdi><span class="r-bar"><span style="inline-size:{sc['percent_of_checked'] if sc['checked'] else 0:.0f}%"></span></span></span></summary>
+        <div class="r-body">
         <h2>{site_link(s)}</h2>
         <p class="note">{t(names[s['sector']]['ar'], names[s['sector']]['en'])} · {E(s['subsector'])} · {t(*DEPTH[s['analysis']['depth']])} · {E(s['analysis']['date'])}</p>
         <p>{t(s['selection']['rationale_ar'], s['selection']['rationale_en'])} {conf(s['selection']['confidence'])}</p>
@@ -944,8 +948,9 @@ def reports_page(records: list[dict]) -> str:
           <dt>{t("غير مقيس", "Not measured")}</dt><dd>{E(unavailable)}</dd>
         </dl>
         <div class="table-wrap"><table><thead><tr><th scope="col">{t("المجموعة", "Group")}</th><th scope="col">{t("النتيجة", "Score")}</th><th scope="col">{t("الممكن", "Max")}</th><th scope="col">{t("الثقة", "Confidence")}</th></tr></thead><tbody>{groups}</tbody></table></div>
-        <details><summary>{t("المعايير والمصادر", "Criteria and sources")}</summary><ul>{crit}</ul>{f'<ul>{srcs}</ul>' if srcs else ''}{pg}</details>
-      </article>""")
+        <h3>{t("المعايير والمصادر", "Criteria and sources")}</h3><ul>{crit}</ul>{f'<ul>{srcs}</ul>' if srcs else ''}{pg}
+        </div>
+      </details>""")
     body = f"""
     <div data-filter-scope>
       <div class="filters">
@@ -954,11 +959,32 @@ def reports_page(records: list[dict]) -> str:
         {select("depth", ("عمق التحليل", "Analysis depth"), [(k, *v) for k, v in DEPTH.items()])}
       </div>
       {count_line(len(arts))}
-      <div class="reports-grid">{"".join(arts)}</div>
+      <div class="reports-ledger" role="list">{"".join(arts)}</div>
     </div>"""
+    js = """
+    (function () {
+      function openHash() { const id = decodeURIComponent(location.hash.slice(1)); const el = id && document.getElementById(id);
+        if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView({block: 'start'}); } }
+      window.addEventListener('hashchange', openHash); openHash();
+    })();
+    """
+    body += """<style>
+    .reports-ledger { border-block-start: 2px solid var(--ink); }
+    .report-row { border-block-end: 1px solid var(--line); }
+    .report-row summary { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1.6fr) minmax(0, 1fr) 11em; gap: 14px; align-items: center;
+      padding-block: 12px; cursor: pointer; list-style: none; }
+    .report-row summary::-webkit-details-marker { display: none; }
+    .report-row[open] summary { border-block-end: 1px dashed var(--line); }
+    .r-sector, .r-depth { color: var(--muted); font-size: 13px; }
+    .r-score { display: grid; grid-template-columns: 3em 1fr; gap: 8px; align-items: center; font-size: 13px; }
+    .r-bar { block-size: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+    .r-bar span { display: block; block-size: 100%; background: var(--accent); }
+    .r-body { padding: 14px 0 22px; max-inline-size: 860px; }
+    @media (max-width: 760px) { .report-row summary { grid-template-columns: 1fr 9em; } .r-sector, .r-depth { display: none; } }
+    </style>"""
     return build("reports", ("تقارير تحليل المواقع", "Website analysis reports"),
                  ("لكل موقع: لماذا اخترناه، ونتيجته من النقاط التي أمكن فحصها فقط، وما لم يُقَس ولماذا.",
-                  "For each site: why it was picked, its score on the points that could be checked, and what was not measured and why."), body)
+                  "For each site: why it was picked, its score on the points that could be checked, and what was not measured and why."), body, js=js)
 
 
 PAGES = {

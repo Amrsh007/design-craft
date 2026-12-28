@@ -43,7 +43,7 @@ class Pages(unittest.TestCase):
         directory, reports = self.read("directory.html"), self.read("reports.html")
         sites = db.load_sites()
         self.assertEqual(directory.count("<tr data-item"), len(sites))
-        ids = set(re.findall(r'<article class="card report" id="([^"]+)"', reports))
+        ids = set(re.findall(r'<details class="report-row" id="([^"]+)"', reports))
         self.assertEqual(ids, {s["id"] for s in sites})
         for name in intelligence_pages.PAGES:
             for target in re.findall(r'href="reports\.html#([^"]+)"', self.read(name)):

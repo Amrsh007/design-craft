@@ -501,6 +501,29 @@ footer.foot {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+.sys-brief { color: var(--ink); font-size: 13.5px; margin: 6px 0 0; }
+.kind-band { padding-block: 22px; border-block-start: 1px solid var(--line); }
+.kind-title { font-family: var(--font-display); font-size: 20px; margin: 0 0 14px; display: flex; gap: 10px; align-items: baseline; }
+.kind-title .num { color: var(--muted); font-size: 14px; font-family: var(--font-mono); }
+/* Each hub frames its demos as what they are: phones, browser windows, app windows or specimen sheets */
+.frames-phone { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+.frames-phone .live-frame-wrap { aspect-ratio: 3 / 4; }
+.frames-browser { grid-template-columns: 1fr; }
+.frames-browser .sys-card { display: grid; grid-template-columns: 2fr 1fr; }
+.frames-browser .live-frame-wrap { aspect-ratio: 16 / 9; border-block-end: 0; border-inline-end: 1px solid var(--line); padding-block-start: 30px; }
+.frames-window { grid-template-columns: repeat(auto-fill, minmax(440px, 1fr)); }
+.frames-window .live-frame-wrap { aspect-ratio: 16 / 10; padding-block-start: 26px; }
+.frames-sheet { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.frames-sheet .live-frame-wrap { aspect-ratio: 1 / 1; }
+.frame-chrome { position: absolute; inset-inline: 0; inset-block-start: 0; z-index: 2; display: flex; gap: 6px; align-items: center;
+  block-size: 30px; padding-inline: 12px; background: var(--surface); border-block-end: 1px solid var(--line); font-size: 11px; color: var(--muted); }
+.frames-window .frame-chrome { block-size: 26px; justify-content: center; }
+.frame-chrome .dot { inline-size: 9px; block-size: 9px; border-radius: 50%; background: var(--line-strong); }
+.frame-chrome b { font-weight: 500; font-family: var(--font-mono); margin-inline-start: 8px; }
+.frames-browser .live-frame-wrap iframe, .frames-window .live-frame-wrap iframe { inset-block-start: var(--chrome, 30px); }
+.frames-window .live-frame-wrap iframe { --chrome: 26px; }
+@media (max-width: 860px) { .frames-browser .sys-card { grid-template-columns: 1fr; } .frames-window { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -572,9 +595,9 @@ footer.foot {
           <span data-ar="أنظمة التصميم الكاملة متعددة الصفحات (5 صفحات لكل نظام + درج القياسات + تصدير)" data-en="Complete Multi-Page Interactive Design Systems (5 Pages Each + Spec Drawer + Export)">Complete Multi-Page Interactive Design Systems (5 Pages Each + Spec Drawer + Export)</span>
           <span class="count" id="sysCountLbl">13 systems · 65 live pages</span>
         </h2>
-        <section class="systems-grid" aria-label="Design systems" data-ar-label="أنظمة التصميم" data-en-label="Design systems">
+        <section class="systems-grid frames-sheet" aria-label="Design systems" data-ar-label="أنظمة التصميم" data-en-label="Design systems">
     <article class="sys-card" data-sys-search="Tactile Noir اللمس الداكن Micro-interactions Spring Physics OLED Dark Hairline Amber Signal dark components desktop motion-shaders" data-sys-mode="dark" data-sys-cats="components desktop motion-shaders">
-      <div class="live-frame-wrap" onclick="openFullDemo(&quot;demos/tactile-noir.html&quot;, &quot;اللمس الداكن&quot;, &quot;Tactile Noir&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
+      <div class="live-frame-wrap frame-sheet" onclick="openFullDemo(&quot;demos/tactile-noir.html&quot;, &quot;اللمس الداكن&quot;, &quot;Tactile Noir&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
         <iframe src="demos/tactile-noir.html?embed=1" loading="eager" tabindex="-1" title="Tactile Noir"></iframe>
         <span class="frame-overlay-badge" data-ar="معاينة 5 صفحات" data-en="Inspect 5 Pages">Inspect 5 Pages</span>
       </div>
@@ -585,6 +608,7 @@ footer.foot {
             <span class="sys-pages-tag" data-ar="5 صفحات · داكن" data-en="5P · dark">5P · dark</span>
           </div>
           <p data-ar="أسطح تحكم بسواد OLED وخطوط شعرية 1px ونوابض حادة ولون كهرماني محجوز للإجراء الأهم فقط." data-en="OLED-black control surfaces with 1px hairlines, crisp springs and an amber signal reserved for the one action that matters.">OLED-black control surfaces with 1px hairlines, crisp springs and an amber signal reserved for the one action that matters.</p>
+          <p class="sys-brief" data-ar="أمبر ديسك · أدوات تحكم لطاولة مزج صوت" data-en="Amber Desk · Controls for a studio mixing desk">Amber Desk · Controls for a studio mixing desk</p>
         </div>
         <div class="eng-line" data-ar="الشبكة 4 بكسل · الزوايا 20←12 بكسل · اللمس ≥44 بكسل · 140 م.ث" data-en="Grid 4px · R 20→12px · Tap ≥44px · 140ms">Grid 4px · R 20→12px · Tap ≥44px · 140ms</div>
         <div class="swatches"><button type="button" class="swatch" onclick="copyText(&quot;#050505&quot;, &quot;تم نسخ اللون #050505&quot;, &quot;Copied #050505&quot;)"><i data-swatch-bg="#050505"></i><bdi dir="ltr">#050505</bdi></button><button type="button" class="swatch" onclick="copyText(&quot;#161616&quot;, &quot;تم نسخ اللون #161616&quot;, &quot;Copied #161616&quot;)"><i data-swatch-bg="#161616"></i><bdi dir="ltr">#161616</bdi></button><button type="button" class="swatch" onclick="copyText(&quot;#F5F5F5&quot;, &quot;تم نسخ اللون #F5F5F5&quot;, &quot;Copied #F5F5F5&quot;)"><i data-swatch-bg="#F5F5F5"></i><bdi dir="ltr">#F5F5F5</bdi></button><button type="button" class="swatch" onclick="copyText(&quot;#F5A524&quot;, &quot;تم نسخ اللون #F5A524&quot;, &quot;Copied #F5A524&quot;)"><i data-swatch-bg="#F5A524"></i><bdi dir="ltr">#F5A524</bdi></button></div>
@@ -598,7 +622,7 @@ footer.foot {
     </article>
 
     <article class="sys-card" data-sys-search="Keyline Shell هيكل الخطوط الدقيقة App Shell Concentric Radius Accessibility Keyboard First Tabs dark components desktop dashboards" data-sys-mode="dark" data-sys-cats="components desktop dashboards">
-      <div class="live-frame-wrap" onclick="openFullDemo(&quot;demos/keyline-shell.html&quot;, &quot;هيكل الخطوط الدقيقة&quot;, &quot;Keyline Shell&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
+      <div class="live-frame-wrap frame-sheet" onclick="openFullDemo(&quot;demos/keyline-shell.html&quot;, &quot;هيكل الخطوط الدقيقة&quot;, &quot;Keyline Shell&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
         <iframe src="demos/keyline-shell.html?embed=1" loading="eager" tabindex="-1" title="Keyline Shell"></iframe>
         <span class="frame-overlay-badge" data-ar="معاينة 5 صفحات" data-en="Inspect 5 Pages">Inspect 5 Pages</span>
       </div>
@@ -609,6 +633,7 @@ footer.foot {
             <span class="sys-pages-tag" data-ar="5 صفحات · داكن" data-en="5P · dark">5P · dark</span>
           </div>
           <p data-ar="هيكل تطبيق داكن سهل الوصول مبني على زوايا متداخلة وترتيب تركيز بلوحة المفاتيح أولاً ولون تركيز سماوي هادئ." data-en="An accessible dark app shell built on concentric radii, keyboard-first focus order and a calm cyan focus colour.">An accessible dark app shell built on concentric radii, keyboard-first focus order and a calm cyan focus colour.</p>
+          <p class="sys-brief" data-ar="كيلاين ديسك · صندوق دعم تديره من لوحة المفاتيح" data-en="Keyline Desk · A support inbox you can run from the keyboard">Keyline Desk · A support inbox you can run from the keyboard</p>
         </div>
         <div class="eng-line" data-ar="الشبكة 8 بكسل · الزوايا 14←10 بكسل · اللمس ≥44 بكسل · 140 م.ث" data-en="Grid 8px · R 14→10px · Tap ≥44px · 140ms">Grid 8px · R 14→10px · Tap ≥44px · 140ms</div>
         <div class="swatches"><button type="button" class="swatch" onclick="copyText(&quot;#0E1014&quot;, &quot;تم نسخ اللون #0E1014&quot;, &quot;Copied #0E1014&quot;)"><i data-swatch-bg="#0E1014"></i><bdi dir="ltr">#0E1014</bdi></button><button type="button" class="swatch" onclick="copyText(&quot;#171A21&quot;, &quot;تم نسخ اللون #171A21&quot;, &quot;Copied #171A21&quot;)"><i data-swatch-bg="#171A21"></i><bdi dir="ltr">#171A21</bdi></button><button type="button" class="swatch" onclick="copyText(&quot;#F3F4F6&quot;, &quot;تم نسخ اللون #F3F4F6&quot;, &quot;Copied #F3F4F6&quot;)"><i data-swatch-bg="#F3F4F6"></i><bdi dir="ltr">#F3F4F6</bdi></button><button type="button" class="swatch" onclick="copyText(&quot;#2BB3C8&quot;, &quot;تم نسخ اللون #2BB3C8&quot;, &quot;Copied #2BB3C8&quot;)"><i data-swatch-bg="#2BB3C8"></i><bdi dir="ltr">#2BB3C8</bdi></button></div>
@@ -622,7 +647,7 @@ footer.foot {
     </article>
 
     <article class="sys-card" data-sys-search="Frost Glass الزجاج المصقع Glassmorphism OTP Floating Dock Dock Spring Rose Accent light components dashboards apps" data-sys-mode="light" data-sys-cats="components dashboards apps">
-      <div class="live-frame-wrap" onclick="openFullDemo(&quot;demos/frost-glass.html&quot;, &quot;الزجاج المصقع&quot;, &quot;Frost Glass&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
+      <div class="live-frame-wrap frame-sheet" onclick="openFullDemo(&quot;demos/frost-glass.html&quot;, &quot;الزجاج المصقع&quot;, &quot;Frost Glass&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
         <iframe src="demos/frost-glass.html?embed=1" loading="eager" tabindex="-1" title="Frost Glass"></iframe>
         <span class="frame-overlay-badge" data-ar="معاينة 5 صفحات" data-en="Inspect 5 Pages">Inspect 5 Pages</span>
       </div>
@@ -633,6 +658,7 @@ footer.foot {
             <span class="sys-pages-tag" data-ar="5 صفحات · فاتح" data-en="5P · light">5P · light</span>
           </div>
           <p data-ar="لوحات زجاجية مصقعة وتدفقات تحقق مع شريط عائم وحركة نابضية ناعمة ولون وردي." data-en="Frosted glass dashboards and verification flows with a floating dock, soft spring motion and a rose accent.">Frosted glass dashboards and verification flows with a floating dock, soft spring motion and a rose accent.</p>
+          <p class="sys-brief" data-ar="فروست باس · شاشات دخول تبقى هادئة" data-en="Frost Pass · Sign-in screens that stay calm">Frost Pass · Sign-in screens that stay calm</p>
         </div>
         <div class="eng-line" data-ar="الشبكة 4 بكسل · الزوايا 22←14 بكسل · اللمس ≥44 بكسل · 140 م.ث" data-en="Grid 4px · R 22→14px · Tap ≥44px · 140ms">Grid 4px · R 22→14px · Tap ≥44px · 140ms</div>
         <div class="swatches"><button type="button" class="swatch" onclick="copyText(&quot;#F3F4F7&quot;, &quot;تم نسخ اللون #F3F4F7&quot;, &quot;Copied #F3F4F7&quot;)"><i data-swatch-bg="#F3F4F7"></i><bdi dir="ltr">#F3F4F7</bdi></button><button type="button" class="swatch" onclick="copyText(&quot;#1C1D22&quot;, &quot;تم نسخ اللون #1C1D22&quot;, &quot;Copied #1C1D22&quot;)"><i data-swatch-bg="#1C1D22"></i><bdi dir="ltr">#1C1D22</bdi></button><button type="button" class="swatch" onclick="copyText(&quot;#C2255C&quot;, &quot;تم نسخ اللون #C2255C&quot;, &quot;Copied #C2255C&quot;)"><i data-swatch-bg="#C2255C"></i><bdi dir="ltr">#C2255C</bdi></button></div>
@@ -646,7 +672,7 @@ footer.foot {
     </article>
 
     <article class="sys-card" data-sys-search="Swiss Rulebook دفتر القواعد السويسري Swiss Grid Documentation Monospace Labels 4px Radius Signal Red light components websites desktop" data-sys-mode="light" data-sys-cats="components websites desktop">
-      <div class="live-frame-wrap" onclick="openFullDemo(&quot;demos/swiss-rulebook.html&quot;, &quot;دفتر القواعد السويسري&quot;, &quot;Swiss Rulebook&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
+      <div class="live-frame-wrap frame-sheet" onclick="openFullDemo(&quot;demos/swiss-rulebook.html&quot;, &quot;دفتر القواعد السويسري&quot;, &quot;Swiss Rulebook&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
         <iframe src="demos/swiss-rulebook.html?embed=1" loading="eager" tabindex="-1" title="Swiss Rulebook"></iframe>
         <span class="frame-overlay-badge" data-ar="معاينة 5 صفحات" data-en="Inspect 5 Pages">Inspect 5 Pages</span>
       </div>
@@ -657,6 +683,7 @@ footer.foot {
             <span class="sys-pages-tag" data-ar="5 صفحات · فاتح" data-en="5P · light">5P · light</span>
           </div>
           <p data-ar="نظام توثيق سويسري صارم: زوايا 4px وقواعد مرقّمة وعناوين بخط أحادي المسافة ولون أحمر إشاري واحد." data-en="A strict Swiss documentation system: 4px corners, numbered rules, monospace labels and a single signal red.">A strict Swiss documentation system: 4px corners, numbered rules, monospace labels and a single signal red.</p>
+          <p class="sys-brief" data-ar="رولبوك · قواعد التصميم، مرقمة" data-en="Rulebook · The design rules, numbered">Rulebook · The design rules, numbered</p>
         </div>
         <div class="eng-line" data-ar="الشبكة 4 بكسل · الزوايا 4←4 بكسل · اللمس ≥44 بكسل · 80 م.ث" data-en="Grid 4px · R 4→4px · Tap ≥44px · 80ms">Grid 4px · R 4→4px · Tap ≥44px · 80ms</div>
         <div class="swatches"><button type="button" class="swatch" onclick="copyText(&quot;#FFFFFF&quot;, &quot;تم نسخ اللون #FFFFFF&quot;, &quot;Copied #FFFFFF&quot;)"><i data-swatch-bg="#FFFFFF"></i><bdi dir="ltr">#FFFFFF</bdi></button><button type="button" class="swatch" onclick="copyText(&quot;#F8F8F8&quot;, &quot;تم نسخ اللون #F8F8F8&quot;, &quot;Copied #F8F8F8&quot;)"><i data-swatch-bg="#F8F8F8"></i><bdi dir="ltr">#F8F8F8</bdi></button><button type="button" class="swatch" onclick="copyText(&quot;#1F1F24&quot;, &quot;تم نسخ اللون #1F1F24&quot;, &quot;Copied #1F1F24&quot;)"><i data-swatch-bg="#1F1F24"></i><bdi dir="ltr">#1F1F24</bdi></button><button type="button" class="swatch" onclick="copyText(&quot;#C8231B&quot;, &quot;تم نسخ اللون #C8231B&quot;, &quot;Copied #C8231B&quot;)"><i data-swatch-bg="#C8231B"></i><bdi dir="ltr">#C8231B</bdi></button></div>
@@ -670,7 +697,7 @@ footer.foot {
     </article>
 
     <article class="sys-card" data-sys-search="Iris Console السوسن الليلي Desktop Software Issue Tracker Dense 13px Fast Hover Command Palette dark desktop dashboards components" data-sys-mode="dark" data-sys-cats="desktop dashboards components">
-      <div class="live-frame-wrap" onclick="openFullDemo(&quot;demos/iris-console.html&quot;, &quot;السوسن الليلي&quot;, &quot;Iris Console&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
+      <div class="live-frame-wrap frame-sheet" onclick="openFullDemo(&quot;demos/iris-console.html&quot;, &quot;السوسن الليلي&quot;, &quot;Iris Console&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
         <iframe src="demos/iris-console.html?embed=1" loading="eager" tabindex="-1" title="Iris Console"></iframe>
         <span class="frame-overlay-badge" data-ar="معاينة 5 صفحات" data-en="Inspect 5 Pages">Inspect 5 Pages</span>
       </div>
@@ -681,6 +708,7 @@ footer.foot {
             <span class="sys-pages-tag" data-ar="5 صفحات · داكن" data-en="5P · dark">5P · dark</span>
           </div>
           <p data-ar="مساحة عمل داكنة كثيفة لتتبع المهام: نص 13px وصفوف 32px وخطوط شعرية 8% ولون قزحي وقائمة أوامر." data-en="A dense dark workspace for issue tracking: 13px body, 32px rows, 8% hairlines, an iris accent and a command palette.">A dense dark workspace for issue tracking: 13px body, 32px rows, 8% hairlines, an iris accent and a command palette.</p>
+          <p class="sys-brief" data-ar="آيرس · مهام بسرعة الكتابة" data-en="Iris · Issues at the speed of typing">Iris · Issues at the speed of typing</p>
         </div>
         <div class="eng-line" data-ar="الشبكة 8 بكسل · الزوايا 12←8 بكسل · اللمس ≥44 بكسل · 140 م.ث" data-en="Grid 8px · R 12→8px · Tap ≥44px · 140ms">Grid 8px · R 12→8px · Tap ≥44px · 140ms</div>
         <div class="swatches"><button type="button" class="swatch" onclick="copyText(&quot;#0B0C10&quot;, &quot;تم نسخ اللون #0B0C10&quot;, &quot;Copied #0B0C10&quot;)"><i data-swatch-bg="#0B0C10"></i><bdi dir="ltr">#0B0C10</bdi></button><button type="button" class="swatch" onclick="copyText(&quot;#14161C&quot;, &quot;تم نسخ اللون #14161C&quot;, &quot;Copied #14161C&quot;)"><i data-swatch-bg="#14161C"></i><bdi dir="ltr">#14161C</bdi></button><button type="button" class="swatch" onclick="copyText(&quot;#ECEDEF&quot;, &quot;تم نسخ اللون #ECEDEF&quot;, &quot;Copied #ECEDEF&quot;)"><i data-swatch-bg="#ECEDEF"></i><bdi dir="ltr">#ECEDEF</bdi></button><button type="button" class="swatch" onclick="copyText(&quot;#8B7CF6&quot;, &quot;تم نسخ اللون #8B7CF6&quot;, &quot;Copied #8B7CF6&quot;)"><i data-swatch-bg="#8B7CF6"></i><bdi dir="ltr">#8B7CF6</bdi></button></div>
@@ -694,7 +722,7 @@ footer.foot {
     </article>
 
     <article class="sys-card" data-sys-search="Pocket Cards بطاقات الجيب Mobile Consumer App Bottom Sheet 44px Touch Berry Accent light apps components" data-sys-mode="light" data-sys-cats="apps components">
-      <div class="live-frame-wrap" onclick="openFullDemo(&quot;demos/pocket-cards.html&quot;, &quot;بطاقات الجيب&quot;, &quot;Pocket Cards&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
+      <div class="live-frame-wrap frame-sheet" onclick="openFullDemo(&quot;demos/pocket-cards.html&quot;, &quot;بطاقات الجيب&quot;, &quot;Pocket Cards&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
         <iframe src="demos/pocket-cards.html?embed=1" loading="eager" tabindex="-1" title="Pocket Cards"></iframe>
         <span class="frame-overlay-badge" data-ar="معاينة 5 صفحات" data-en="Inspect 5 Pages">Inspect 5 Pages</span>
       </div>
@@ -705,6 +733,7 @@ footer.foot {
             <span class="sys-pages-tag" data-ar="5 صفحات · فاتح" data-en="5P · light">5P · light</span>
           </div>
           <p data-ar="مجموعة واجهات جوال من بطاقات متراكبة ولوحات سفلية وأهداف لمس 44px ولون توتي على خلفية رمادية باردة." data-en="A consumer mobile kit of stacked cards and bottom sheets, 44px touch targets and a berry accent on a cool grey canvas.">A consumer mobile kit of stacked cards and bottom sheets, 44px touch targets and a berry accent on a cool grey canvas.</p>
+          <p class="sys-brief" data-ar="بوكيت · قائمة تسوق واحدة للبيت كله" data-en="Pocket · One shopping list for the whole house">Pocket · One shopping list for the whole house</p>
         </div>
         <div class="eng-line" data-ar="الشبكة 8 بكسل · الزوايا 22←14 بكسل · اللمس ≥44 بكسل · 140 م.ث" data-en="Grid 8px · R 22→14px · Tap ≥44px · 140ms">Grid 8px · R 22→14px · Tap ≥44px · 140ms</div>
         <div class="swatches"><button type="button" class="swatch" onclick="copyText(&quot;#F6F7F9&quot;, &quot;تم نسخ اللون #F6F7F9&quot;, &quot;Copied #F6F7F9&quot;)"><i data-swatch-bg="#F6F7F9"></i><bdi dir="ltr">#F6F7F9</bdi></button><button type="button" class="swatch" onclick="copyText(&quot;#FFFFFF&quot;, &quot;تم نسخ اللون #FFFFFF&quot;, &quot;Copied #FFFFFF&quot;)"><i data-swatch-bg="#FFFFFF"></i><bdi dir="ltr">#FFFFFF</bdi></button><button type="button" class="swatch" onclick="copyText(&quot;#10141C&quot;, &quot;تم نسخ اللون #10141C&quot;, &quot;Copied #10141C&quot;)"><i data-swatch-bg="#10141C"></i><bdi dir="ltr">#10141C</bdi></button><button type="button" class="swatch" onclick="copyText(&quot;#B4236A&quot;, &quot;تم نسخ اللون #B4236A&quot;, &quot;Copied #B4236A&quot;)"><i data-swatch-bg="#B4236A"></i><bdi dir="ltr">#B4236A</bdi></button></div>
@@ -718,7 +747,7 @@ footer.foot {
     </article>
 
     <article class="sys-card" data-sys-search="Choreo Dark كوريغرافيا داكنة Choreography Springs Shared Element Micro-UI Lime Accent dark motion-shaders components apps" data-sys-mode="dark" data-sys-cats="motion-shaders components apps">
-      <div class="live-frame-wrap" onclick="openFullDemo(&quot;demos/choreo-dark.html&quot;, &quot;كوريغرافيا داكنة&quot;, &quot;Choreo Dark&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
+      <div class="live-frame-wrap frame-sheet" onclick="openFullDemo(&quot;demos/choreo-dark.html&quot;, &quot;كوريغرافيا داكنة&quot;, &quot;Choreo Dark&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
         <iframe src="demos/choreo-dark.html?embed=1" loading="lazy" tabindex="-1" title="Choreo Dark"></iframe>
         <span class="frame-overlay-badge" data-ar="معاينة 5 صفحات" data-en="Inspect 5 Pages">Inspect 5 Pages</span>
       </div>
@@ -729,6 +758,7 @@ footer.foot {
             <span class="sys-pages-tag" data-ar="5 صفحات · داكن" data-en="5P · dark">5P · dark</span>
           </div>
           <p data-ar="تصميم حركة على مسرح داكن: انتقالات بعناصر مشتركة ونوابض مضبوطة ولون ليموني للجزء المتحرك." data-en="Motion choreography on a dark stage: shared-element transitions, tuned springs and a lime accent for the moving part.">Motion choreography on a dark stage: shared-element transitions, tuned springs and a lime accent for the moving part.</p>
+          <p class="sys-brief" data-ar="كوريو · إعدادات حركة تعرف متى تتوقف" data-en="Choreo · Motion presets that know when to stop">Choreo · Motion presets that know when to stop</p>
         </div>
         <div class="eng-line" data-ar="الشبكة 4 بكسل · الزوايا 20←12 بكسل · اللمس ≥44 بكسل · 140 م.ث" data-en="Grid 4px · R 20→12px · Tap ≥44px · 140ms">Grid 4px · R 20→12px · Tap ≥44px · 140ms</div>
         <div class="swatches"><button type="button" class="swatch" onclick="copyText(&quot;#0A0B0F&quot;, &quot;تم نسخ اللون #0A0B0F&quot;, &quot;Copied #0A0B0F&quot;)"><i data-swatch-bg="#0A0B0F"></i><bdi dir="ltr">#0A0B0F</bdi></button><button type="button" class="swatch" onclick="copyText(&quot;#14161F&quot;, &quot;تم نسخ اللون #14161F&quot;, &quot;Copied #14161F&quot;)"><i data-swatch-bg="#14161F"></i><bdi dir="ltr">#14161F</bdi></button><button type="button" class="swatch" onclick="copyText(&quot;#F4F6FC&quot;, &quot;تم نسخ اللون #F4F6FC&quot;, &quot;Copied #F4F6FC&quot;)"><i data-swatch-bg="#F4F6FC"></i><bdi dir="ltr">#F4F6FC</bdi></button><button type="button" class="swatch" onclick="copyText(&quot;#A3E635&quot;, &quot;تم نسخ اللون #A3E635&quot;, &quot;Copied #A3E635&quot;)"><i data-swatch-bg="#A3E635"></i><bdi dir="ltr">#A3E635</bdi></button></div>
@@ -742,7 +772,7 @@ footer.foot {
     </article>
 
     <article class="sys-card" data-sys-search="Soft Bevel الحواف الناعمة Tactile Soft Bevel Creative Tool Warm Neutral Playful light apps components branding-icons" data-sys-mode="light" data-sys-cats="apps components branding-icons">
-      <div class="live-frame-wrap" onclick="openFullDemo(&quot;demos/soft-bevel.html&quot;, &quot;الحواف الناعمة&quot;, &quot;Soft Bevel&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
+      <div class="live-frame-wrap frame-sheet" onclick="openFullDemo(&quot;demos/soft-bevel.html&quot;, &quot;الحواف الناعمة&quot;, &quot;Soft Bevel&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
         <iframe src="demos/soft-bevel.html?embed=1" loading="lazy" tabindex="-1" title="Soft Bevel"></iframe>
         <span class="frame-overlay-badge" data-ar="معاينة 5 صفحات" data-en="Inspect 5 Pages">Inspect 5 Pages</span>
       </div>
@@ -753,6 +783,7 @@ footer.foot {
             <span class="sys-pages-tag" data-ar="5 صفحات · فاتح" data-en="5P · light">5P · light</span>
           </div>
           <p data-ar="أداة إبداعية مرحة بعناصر تحكم ذات حواف ناعمة ودرجات محايدة دافئة ولون لافندر يدعو للمس." data-en="A playful creative tool with soft bevelled controls, warm neutrals and a lavender accent that feels touchable.">A playful creative tool with soft bevelled controls, warm neutrals and a lavender accent that feels touchable.</p>
+          <p class="sys-brief" data-ar="كلاي · دفتر رسم يشبه الطين" data-en="Clay · A sketch pad that feels like clay">Clay · A sketch pad that feels like clay</p>
         </div>
         <div class="eng-line" data-ar="الشبكة 8 بكسل · الزوايا 24←16 بكسل · اللمس ≥44 بكسل · 140 م.ث" data-en="Grid 8px · R 24→16px · Tap ≥44px · 140ms">Grid 8px · R 24→16px · Tap ≥44px · 140ms</div>
         <div class="swatches"><button type="button" class="swatch" onclick="copyText(&quot;#F4F2ED&quot;, &quot;تم نسخ اللون #F4F2ED&quot;, &quot;Copied #F4F2ED&quot;)"><i data-swatch-bg="#F4F2ED"></i><bdi dir="ltr">#F4F2ED</bdi></button><button type="button" class="swatch" onclick="copyText(&quot;#FFFDF9&quot;, &quot;تم نسخ اللون #FFFDF9&quot;, &quot;Copied #FFFDF9&quot;)"><i data-swatch-bg="#FFFDF9"></i><bdi dir="ltr">#FFFDF9</bdi></button><button type="button" class="swatch" onclick="copyText(&quot;#181715&quot;, &quot;تم نسخ اللون #181715&quot;, &quot;Copied #181715&quot;)"><i data-swatch-bg="#181715"></i><bdi dir="ltr">#181715</bdi></button><button type="button" class="swatch" onclick="copyText(&quot;#6E56CF&quot;, &quot;تم نسخ اللون #6E56CF&quot;, &quot;Copied #6E56CF&quot;)"><i data-swatch-bg="#6E56CF"></i><bdi dir="ltr">#6E56CF</bdi></button></div>
@@ -766,7 +797,7 @@ footer.foot {
     </article>
 
     <article class="sys-card" data-sys-search="Optical Icon &amp; Brand Grid System نظام الشبكة البصرية للأيقونات والشعارات والهويات 1024px Grid Squircle 24px Keylines Stroke 1.75px Brand Book light branding-icons components" data-sys-mode="light" data-sys-cats="branding-icons components">
-      <div class="live-frame-wrap" onclick="openFullDemo(&quot;demos/icon-brand-grid.html&quot;, &quot;نظام الشبكة البصرية للأيقونات والشعارات والهويات&quot;, &quot;Optical Icon &amp; Brand Grid System&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
+      <div class="live-frame-wrap frame-sheet" onclick="openFullDemo(&quot;demos/icon-brand-grid.html&quot;, &quot;نظام الشبكة البصرية للأيقونات والشعارات والهويات&quot;, &quot;Optical Icon &amp; Brand Grid System&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
         <iframe src="demos/icon-brand-grid.html?embed=1" loading="lazy" tabindex="-1" title="Optical Icon &amp; Brand Grid System"></iframe>
         <span class="frame-overlay-badge" data-ar="معاينة 5 صفحات" data-en="Inspect 5 Pages">Inspect 5 Pages</span>
       </div>
@@ -777,6 +808,7 @@ footer.foot {
             <span class="sys-pages-tag" data-ar="5 صفحات · فاتح" data-en="5P · light">5P · light</span>
           </div>
           <p data-ar="نظام متكامل لهندسة أيقونات التطبيقات (1024px squircle، خطوط إرشادية 24px بسماكة 1.75px) مع اختبارات التصغير من 16px إلى 512px ودليل هوية كامل." data-en="Complete optical icon &amp; brand engineering kit: 1024px squircle grid, 24px keylines with 1.75px stroke, 16px-to-512px legibility tests, and brand sheet.">Complete optical icon &amp; brand engineering kit: 1024px squircle grid, 24px keylines with 1.75px stroke, 16px-to-512px legibility tests, and brand sheet.</p>
+          <p class="sys-brief" data-ar="غريد بوك · كتاب أيقونات مرسوم على دائرة واحدة" data-en="Grid Book · An icon book drawn on one circle">Grid Book · An icon book drawn on one circle</p>
         </div>
         <div class="eng-line" data-ar="الشبكة 8 بكسل · الزوايا 18←10 بكسل · اللمس ≥44 بكسل · 140 م.ث" data-en="Grid 8px · R 18→10px · Tap ≥44px · 140ms">Grid 8px · R 18→10px · Tap ≥44px · 140ms</div>
         <div class="swatches"><button type="button" class="swatch" onclick="copyText(&quot;#F8F8F7&quot;, &quot;تم نسخ اللون #F8F8F7&quot;, &quot;Copied #F8F8F7&quot;)"><i data-swatch-bg="#F8F8F7"></i><bdi dir="ltr">#F8F8F7</bdi></button><button type="button" class="swatch" onclick="copyText(&quot;#FFFFFF&quot;, &quot;تم نسخ اللون #FFFFFF&quot;, &quot;Copied #FFFFFF&quot;)"><i data-swatch-bg="#FFFFFF"></i><bdi dir="ltr">#FFFFFF</bdi></button><button type="button" class="swatch" onclick="copyText(&quot;#121212&quot;, &quot;تم نسخ اللون #121212&quot;, &quot;Copied #121212&quot;)"><i data-swatch-bg="#121212"></i><bdi dir="ltr">#121212</bdi></button><button type="button" class="swatch" onclick="copyText(&quot;#0F766E&quot;, &quot;تم نسخ اللون #0F766E&quot;, &quot;Copied #0F766E&quot;)"><i data-swatch-bg="#0F766E"></i><bdi dir="ltr">#0F766E</bdi></button></div>
@@ -790,7 +822,7 @@ footer.foot {
     </article>
 
     <article class="sys-card" data-sys-search="Rail Grid شبكة القضبان Cobalt Product Hub 1024px Grid Tool Directory Minimal light websites desktop components" data-sys-mode="light" data-sys-cats="websites desktop components">
-      <div class="live-frame-wrap" onclick="openFullDemo(&quot;demos/rail-grid.html&quot;, &quot;شبكة القضبان&quot;, &quot;Rail Grid&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
+      <div class="live-frame-wrap frame-sheet" onclick="openFullDemo(&quot;demos/rail-grid.html&quot;, &quot;شبكة القضبان&quot;, &quot;Rail Grid&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
         <iframe src="demos/rail-grid.html?embed=1" loading="lazy" tabindex="-1" title="Rail Grid"></iframe>
         <span class="frame-overlay-badge" data-ar="معاينة 5 صفحات" data-en="Inspect 5 Pages">Inspect 5 Pages</span>
       </div>
@@ -801,6 +833,7 @@ footer.foot {
             <span class="sys-pages-tag" data-ar="5 صفحات · فاتح" data-en="5P · light">5P · light</span>
           </div>
           <p data-ar="مركز منتجات بسيط على شبكة قضبان متقطعة بعرض 1024px وزوايا صغيرة 6-12px وروابط كوبالت وظهور متتابع مع التمرير." data-en="A minimal product hub on a 1024px dashed rail grid, small 6-12px radii, cobalt links and staggered scroll reveals.">A minimal product hub on a 1024px dashed rail grid, small 6-12px radii, cobalt links and staggered scroll reveals.</p>
+          <p class="sys-brief" data-ar="ريل يارد · دليل لأدوات صغيرة ودقيقة" data-en="Railyard · A directory of small, sharp tools">Railyard · A directory of small, sharp tools</p>
         </div>
         <div class="eng-line" data-ar="الشبكة 8 بكسل · الزوايا 12←6 بكسل · اللمس ≥40 بكسل · 150 م.ث" data-en="Grid 8px · R 12→6px · Tap ≥40px · 150ms">Grid 8px · R 12→6px · Tap ≥40px · 150ms</div>
         <div class="swatches"><button type="button" class="swatch" onclick="copyText(&quot;#F6F6F4&quot;, &quot;تم نسخ اللون #F6F6F4&quot;, &quot;Copied #F6F6F4&quot;)"><i data-swatch-bg="#F6F6F4"></i><bdi dir="ltr">#F6F6F4</bdi></button><button type="button" class="swatch" onclick="copyText(&quot;#FDFDFC&quot;, &quot;تم نسخ اللون #FDFDFC&quot;, &quot;Copied #FDFDFC&quot;)"><i data-swatch-bg="#FDFDFC"></i><bdi dir="ltr">#FDFDFC</bdi></button><button type="button" class="swatch" onclick="copyText(&quot;#212223&quot;, &quot;تم نسخ اللون #212223&quot;, &quot;Copied #212223&quot;)"><i data-swatch-bg="#212223"></i><bdi dir="ltr">#212223</bdi></button><button type="button" class="swatch" onclick="copyText(&quot;#1D4ED8&quot;, &quot;تم نسخ اللون #1D4ED8&quot;, &quot;Copied #1D4ED8&quot;)"><i data-swatch-bg="#1D4ED8"></i><bdi dir="ltr">#1D4ED8</bdi></button></div>
@@ -814,7 +847,7 @@ footer.foot {
     </article>
 
     <article class="sys-card" data-sys-search="Rose Glass الزجاج الوردي Mobile Glassmorphism Floating Pill Nav Rose Quartz Wellness dark apps components" data-sys-mode="dark" data-sys-cats="apps components">
-      <div class="live-frame-wrap" onclick="openFullDemo(&quot;demos/rose-glass.html&quot;, &quot;الزجاج الوردي&quot;, &quot;Rose Glass&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
+      <div class="live-frame-wrap frame-sheet" onclick="openFullDemo(&quot;demos/rose-glass.html&quot;, &quot;الزجاج الوردي&quot;, &quot;Rose Glass&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
         <iframe src="demos/rose-glass.html?embed=1" loading="lazy" tabindex="-1" title="Rose Glass"></iframe>
         <span class="frame-overlay-badge" data-ar="معاينة 5 صفحات" data-en="Inspect 5 Pages">Inspect 5 Pages</span>
       </div>
@@ -825,6 +858,7 @@ footer.foot {
             <span class="sys-pages-tag" data-ar="5 صفحات · داكن" data-en="5P · dark">5P · dark</span>
           </div>
           <p data-ar="شاشات عافية زجاجية داكنة ببطاقات مصقعة 24px وتنقل عائم على شكل كبسولة ولون كوارتز وردي." data-en="Dark glass wellness screens with 24px frosted cards, a floating pill navigation and a rose-quartz accent.">Dark glass wellness screens with 24px frosted cards, a floating pill navigation and a rose-quartz accent.</p>
+          <p class="sys-brief" data-ar="روز · دقيقتان من التنفس الأبطأ" data-en="Rose · Two minutes of slower breathing">Rose · Two minutes of slower breathing</p>
         </div>
         <div class="eng-line" data-ar="الشبكة 8 بكسل · الزوايا 24←14 بكسل · اللمس ≥44 بكسل · 140 م.ث" data-en="Grid 8px · R 24→14px · Tap ≥44px · 140ms">Grid 8px · R 24→14px · Tap ≥44px · 140ms</div>
         <div class="swatches"><button type="button" class="swatch" onclick="copyText(&quot;#141417&quot;, &quot;تم نسخ اللون #141417&quot;, &quot;Copied #141417&quot;)"><i data-swatch-bg="#141417"></i><bdi dir="ltr">#141417</bdi></button><button type="button" class="swatch" onclick="copyText(&quot;#1F2026&quot;, &quot;تم نسخ اللون #1F2026&quot;, &quot;Copied #1F2026&quot;)"><i data-swatch-bg="#1F2026"></i><bdi dir="ltr">#1F2026</bdi></button><button type="button" class="swatch" onclick="copyText(&quot;#F6F6F8&quot;, &quot;تم نسخ اللون #F6F6F8&quot;, &quot;Copied #F6F6F8&quot;)"><i data-swatch-bg="#F6F6F8"></i><bdi dir="ltr">#F6F6F8</bdi></button><button type="button" class="swatch" onclick="copyText(&quot;#F0A6CA&quot;, &quot;تم نسخ اللون #F0A6CA&quot;, &quot;Copied #F0A6CA&quot;)"><i data-swatch-bg="#F0A6CA"></i><bdi dir="ltr">#F0A6CA</bdi></button></div>
@@ -838,7 +872,7 @@ footer.foot {
     </article>
 
     <article class="sys-card" data-sys-search="Catalog Mono الكتالوج الأحادي Marketplace Weight 400-600 4:3 Product Cards Neutral Skeleton Fade light websites components" data-sys-mode="light" data-sys-cats="websites components">
-      <div class="live-frame-wrap" onclick="openFullDemo(&quot;demos/catalog-mono.html&quot;, &quot;الكتالوج الأحادي&quot;, &quot;Catalog Mono&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
+      <div class="live-frame-wrap frame-sheet" onclick="openFullDemo(&quot;demos/catalog-mono.html&quot;, &quot;الكتالوج الأحادي&quot;, &quot;Catalog Mono&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
         <iframe src="demos/catalog-mono.html?embed=1" loading="lazy" tabindex="-1" title="Catalog Mono"></iframe>
         <span class="frame-overlay-badge" data-ar="معاينة 5 صفحات" data-en="Inspect 5 Pages">Inspect 5 Pages</span>
       </div>
@@ -849,6 +883,7 @@ footer.foot {
             <span class="sys-pages-tag" data-ar="5 صفحات · فاتح" data-en="5P · light">5P · light</span>
           </div>
           <p data-ar="سوق محايد بالأبيض والأسود: بطاقات منتجات 4:3 وأزرار 46px وأوزان خط من 400 إلى 600 فقط وتلاشي هياكل التحميل." data-en="A neutral black-and-white marketplace: 4:3 product cards, 46px buttons, weights 400 to 600 only and skeleton fades.">A neutral black-and-white marketplace: 4:3 product cards, 46px buttons, weights 400 to 600 only and skeleton fades.</p>
+          <p class="sys-brief" data-ar="الرف الثاني · أثاث مستعمل، مفحوص ومصوّر ببساطة" data-en="Second Shelf · Secondhand furniture, checked and photographed plainly">Second Shelf · Secondhand furniture, checked and photographed plainly</p>
         </div>
         <div class="eng-line" data-ar="الشبكة 8 بكسل · الزوايا 12←8 بكسل · اللمس ≥46 بكسل · 140 م.ث" data-en="Grid 8px · R 12→8px · Tap ≥46px · 140ms">Grid 8px · R 12→8px · Tap ≥46px · 140ms</div>
         <div class="swatches"><button type="button" class="swatch" onclick="copyText(&quot;#FFFFFF&quot;, &quot;تم نسخ اللون #FFFFFF&quot;, &quot;Copied #FFFFFF&quot;)"><i data-swatch-bg="#FFFFFF"></i><bdi dir="ltr">#FFFFFF</bdi></button><button type="button" class="swatch" onclick="copyText(&quot;#F4F4F4&quot;, &quot;تم نسخ اللون #F4F4F4&quot;, &quot;Copied #F4F4F4&quot;)"><i data-swatch-bg="#F4F4F4"></i><bdi dir="ltr">#F4F4F4</bdi></button><button type="button" class="swatch" onclick="copyText(&quot;#0A0A0A&quot;, &quot;تم نسخ اللون #0A0A0A&quot;, &quot;Copied #0A0A0A&quot;)"><i data-swatch-bg="#0A0A0A"></i><bdi dir="ltr">#0A0A0A</bdi></button><button type="button" class="swatch" onclick="copyText(&quot;#1E1E1E&quot;, &quot;تم نسخ اللون #1E1E1E&quot;, &quot;Copied #1E1E1E&quot;)"><i data-swatch-bg="#1E1E1E"></i><bdi dir="ltr">#1E1E1E</bdi></button></div>
@@ -862,7 +897,7 @@ footer.foot {
     </article>
 
     <article class="sys-card" data-sys-search="Clear Forms نماذج واضحة Usability 12px Spatial Base 60px Inputs WCAG 4.5:1+ Before/After Patterns light components dashboards apps" data-sys-mode="light" data-sys-cats="components dashboards apps">
-      <div class="live-frame-wrap" onclick="openFullDemo(&quot;demos/clear-forms.html&quot;, &quot;نماذج واضحة&quot;, &quot;Clear Forms&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
+      <div class="live-frame-wrap frame-sheet" onclick="openFullDemo(&quot;demos/clear-forms.html&quot;, &quot;نماذج واضحة&quot;, &quot;Clear Forms&quot;)" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
         <iframe src="demos/clear-forms.html?embed=1" loading="lazy" tabindex="-1" title="Clear Forms"></iframe>
         <span class="frame-overlay-badge" data-ar="معاينة 5 صفحات" data-en="Inspect 5 Pages">Inspect 5 Pages</span>
       </div>
@@ -873,6 +908,7 @@ footer.foot {
             <span class="sys-pages-tag" data-ar="5 صفحات · فاتح" data-en="5P · light">5P · light</span>
           </div>
           <p data-ar="نماذج ولوحات تحكم عالية الاستخدامية: قاعدة مسافات 12px وحقول إدخال 60px بعناوين داخلية وتباين لا يقل عن 4.5:1." data-en="High-usability forms and dashboards: a 12px spatial base, 60px inside-label inputs and contrast that never drops below 4.5:1.">High-usability forms and dashboards: a 12px spatial base, 60px inside-label inputs and contrast that never drops below 4.5:1.</p>
+          <p class="sys-brief" data-ar="كلير فورمز · نماذج يُكملها الناس" data-en="Clear Forms · Forms people finish">Clear Forms · Forms people finish</p>
         </div>
         <div class="eng-line" data-ar="الشبكة 12 بكسل · الزوايا 16←8 بكسل · اللمس ≥44 بكسل · 140 م.ث" data-en="Grid 12px · R 16→8px · Tap ≥44px · 140ms">Grid 12px · R 16→8px · Tap ≥44px · 140ms</div>
         <div class="swatches"><button type="button" class="swatch" onclick="copyText(&quot;#F5F6F7&quot;, &quot;تم نسخ اللون #F5F6F7&quot;, &quot;Copied #F5F6F7&quot;)"><i data-swatch-bg="#F5F6F7"></i><bdi dir="ltr">#F5F6F7</bdi></button><button type="button" class="swatch" onclick="copyText(&quot;#FFFFFF&quot;, &quot;تم نسخ اللون #FFFFFF&quot;, &quot;Copied #FFFFFF&quot;)"><i data-swatch-bg="#FFFFFF"></i><bdi dir="ltr">#FFFFFF</bdi></button><button type="button" class="swatch" onclick="copyText(&quot;#111827&quot;, &quot;تم نسخ اللون #111827&quot;, &quot;Copied #111827&quot;)"><i data-swatch-bg="#111827"></i><bdi dir="ltr">#111827</bdi></button><button type="button" class="swatch" onclick="copyText(&quot;#0B7285&quot;, &quot;تم نسخ اللون #0B7285&quot;, &quot;Copied #0B7285&quot;)"><i data-swatch-bg="#0B7285"></i><bdi dir="ltr">#0B7285</bdi></button></div>
@@ -1275,6 +1311,25 @@ if (demoModal) {
         }
         window.onDcLangChange = () => updateSysCountLabel();
         updateSysCountLabel();
-        </script>
+        
+(function () {
+  const widthOf = (wrap) => wrap.classList.contains('frame-phone') ? 820 : wrap.classList.contains('frame-sheet') ? 1000 :
+    wrap.classList.contains('frame-browser') ? 1440 : 1280;
+  function fit() {
+    document.querySelectorAll('.live-frame-wrap[class*="frame-"]').forEach(wrap => {
+      const f = wrap.querySelector('iframe');
+      if (!f) return;
+      const w = widthOf(wrap), s = wrap.clientWidth / w;
+      const chrome = wrap.querySelector('.frame-chrome');
+      const top = chrome ? chrome.offsetHeight : 0;
+      f.style.inlineSize = w + 'px';
+      f.style.blockSize = Math.ceil((wrap.clientHeight - top) / s) + 'px';
+      f.style.transform = 'scale(' + s + ')';
+    });
+  }
+  fit();
+  window.addEventListener('resize', fit);
+})();
+</script>
 </body>
 </html>

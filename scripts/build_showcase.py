@@ -65,7 +65,20 @@ def tokens_to_css(sys_obj: dict) -> str:
     return "\n".join(lines)
 
 
-def render_system_card(sys_obj: dict, eager: bool = False) -> str:
+BRIEFS = json.loads((Path(__file__).resolve().parent.parent / "data" / "system-briefs.json").read_text(encoding="utf-8"))
+KIND_NAMES = {
+    "launch": ("مواقع إطلاق منتجات", "Product launch sites"), "commerce": ("متاجر", "Shops"),
+    "editorial": ("مجلات ومواقع تحريرية", "Editorial and magazines"), "dashboard": ("لوحات تحكم", "Dashboards"),
+    "desktop": ("برامج مكتبية", "Desktop software"), "component": ("مجموعات مكونات", "Component kits"),
+    "brand": ("هويات وأيقونات", "Brand and icon kits"), "mobile": ("تطبيقات جوال", "Mobile apps"),
+}
+FRAME_OF_KIND = {"mobile": "phone", "launch": "browser", "commerce": "browser", "editorial": "browser",
+                 "dashboard": "window", "desktop": "window", "component": "sheet", "brand": "sheet"}
+HUB_FRAME = {"apps": "phone", "websites": "browser", "dashboards": "window", "desktop": "window",
+             "components": "sheet", "branding-icons": "sheet", "motion-shaders": "sheet"}
+
+
+def render_system_card(sys_obj: dict, eager: bool = False, frame: str = "") -> str:
     t = sys_obj["tokens"]
     eng = sys_obj["engineering"]
     demo_url = f"demos/{sys_obj['id']}.html"
@@ -106,11 +119,23 @@ def render_system_card(sys_obj: dict, eager: bool = False) -> str:
     )
     json_call = html.escape(f"downloadJsonObj({w3c_js}, {fname_js})", quote=True)
     load_attr = "eager" if eager else "lazy"
+    brief = BRIEFS.get(sys_obj["id"])
+    brief_line = ""
+    if brief:
+        pe, pa = brief["product"]
+        he, ha = brief["headline"]
+        brief_line = (f'<p class="sys-brief" data-ar="{html.escape(pa + " · " + ha)}" data-en="{html.escape(pe + " · " + he)}">'
+                      f'{html.escape(pe + " · " + he)}</p>')
+    chrome = ""
+    if frame == "browser":
+        chrome = f'<span class="frame-chrome" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span><b dir="ltr">{html.escape(demo_url)}</b></span>'
+    elif frame == "window":
+        chrome = f'<span class="frame-chrome" aria-hidden="true"><b>{html.escape(sys_obj["name_en"])}</b></span>'
 
     return f"""
     <article class="sys-card" data-sys-search="{html.escape(search_blob)}" data-sys-mode="{sys_obj['mode']}" data-sys-cats="{html.escape(cats_str)}">
-      <div class="live-frame-wrap" onclick="{open_call}" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
-        <iframe src="{html.escape(embed_url)}" loading="{load_attr}" tabindex="-1" title="{html.escape(sys_obj['name_en'])}"></iframe>
+      <div class="live-frame-wrap{(" frame-" + frame) if frame else ""}" onclick="{open_call}" data-title-ar="فتح التصميم التفاعلي من 5 صفحات" data-title-en="Open 5-page interactive design" title="Open 5-page interactive design">
+        {chrome}<iframe src="{html.escape(embed_url)}" loading="{load_attr}" tabindex="-1" title="{html.escape(sys_obj['name_en'])}"></iframe>
         <span class="frame-overlay-badge" data-ar="معاينة 5 صفحات" data-en="Inspect 5 Pages">Inspect 5 Pages</span>
       </div>
       <div class="sys-body">
@@ -120,6 +145,7 @@ def render_system_card(sys_obj: dict, eager: bool = False) -> str:
             <span class="sys-pages-tag" data-ar="5 صفحات · {mode_ar}" data-en="5P · {mode_en}">5P · {mode_en}</span>
           </div>
           <p data-ar="{html.escape(sys_obj['summary_ar'])}" data-en="{html.escape(sys_obj['summary_en'])}">{html.escape(sys_obj['summary_en'])}</p>
+          {brief_line}
         </div>
         <div class="eng-line" data-ar="{html.escape(eng_ar)}" data-en="{html.escape(eng_en)}">{html.escape(eng_en)}</div>
         <div class="swatches">{"".join(swatches)}</div>
@@ -774,12 +800,74 @@ def build_overview_page(systems: list, meta: dict) -> None:
     (SHOWCASE / "index.html").write_text(out_html, encoding="utf-8", newline="\n")
 
 
+HUB_CSS = """
+.sys-brief { color: var(--ink); font-size: 13.5px; margin: 6px 0 0; }
+.kind-band { padding-block: 22px; border-block-start: 1px solid var(--line); }
+.kind-title { font-family: var(--font-display); font-size: 20px; margin: 0 0 14px; display: flex; gap: 10px; align-items: baseline; }
+.kind-title .num { color: var(--muted); font-size: 14px; font-family: var(--font-mono); }
+/* Each hub frames its demos as what they are: phones, browser windows, app windows or specimen sheets */
+.frames-phone { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+.frames-phone .live-frame-wrap { aspect-ratio: 3 / 4; }
+.frames-browser { grid-template-columns: 1fr; }
+.frames-browser .sys-card { display: grid; grid-template-columns: 2fr 1fr; }
+.frames-browser .live-frame-wrap { aspect-ratio: 16 / 9; border-block-end: 0; border-inline-end: 1px solid var(--line); padding-block-start: 30px; }
+.frames-window { grid-template-columns: repeat(auto-fill, minmax(440px, 1fr)); }
+.frames-window .live-frame-wrap { aspect-ratio: 16 / 10; padding-block-start: 26px; }
+.frames-sheet { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.frames-sheet .live-frame-wrap { aspect-ratio: 1 / 1; }
+.frame-chrome { position: absolute; inset-inline: 0; inset-block-start: 0; z-index: 2; display: flex; gap: 6px; align-items: center;
+  block-size: 30px; padding-inline: 12px; background: var(--surface); border-block-end: 1px solid var(--line); font-size: 11px; color: var(--muted); }
+.frames-window .frame-chrome { block-size: 26px; justify-content: center; }
+.frame-chrome .dot { inline-size: 9px; block-size: 9px; border-radius: 50%; background: var(--line-strong); }
+.frame-chrome b { font-weight: 500; font-family: var(--font-mono); margin-inline-start: 8px; }
+.frames-browser .live-frame-wrap iframe, .frames-window .live-frame-wrap iframe { inset-block-start: var(--chrome, 30px); }
+.frames-window .live-frame-wrap iframe { --chrome: 26px; }
+@media (max-width: 860px) { .frames-browser .sys-card { grid-template-columns: 1fr; } .frames-window { grid-template-columns: 1fr; } }
+"""
+
+# Fit each preview to its frame: the demo renders at a desktop or phone width, scaled to the frame's width.
+FRAME_FIT_JS = """
+(function () {
+  const widthOf = (wrap) => wrap.classList.contains('frame-phone') ? 820 : wrap.classList.contains('frame-sheet') ? 1000 :
+    wrap.classList.contains('frame-browser') ? 1440 : 1280;
+  function fit() {
+    document.querySelectorAll('.live-frame-wrap[class*="frame-"]').forEach(wrap => {
+      const f = wrap.querySelector('iframe');
+      if (!f) return;
+      const w = widthOf(wrap), s = wrap.clientWidth / w;
+      const chrome = wrap.querySelector('.frame-chrome');
+      const top = chrome ? chrome.offsetHeight : 0;
+      f.style.inlineSize = w + 'px';
+      f.style.blockSize = Math.ceil((wrap.clientHeight - top) / s) + 'px';
+      f.style.transform = 'scale(' + s + ')';
+    });
+  }
+  fit();
+  window.addEventListener('resize', fit);
+})();
+"""
+
+
 def build_category_pages(systems: list, meta: dict) -> None:
     counts = live_counts()
     for c in CATEGORIES:
         slug = c["slug"]
         matched_sys = systems if slug == "systems" else [s for s in systems if slug in s["categories"]]
-        sys_cards = "\n".join(render_system_card(s, eager=(i < 6)) for i, s in enumerate(matched_sys))
+        frame = HUB_FRAME.get(slug, "")
+        if slug == "systems":
+            bands = []
+            for kind, (k_ar, k_en) in KIND_NAMES.items():
+                group = [s for s in matched_sys if BRIEFS.get(s["id"], {}).get("kind") == kind]
+                if not group:
+                    continue
+                kf = FRAME_OF_KIND[kind]
+                cards_k = "\n".join(render_system_card(s, eager=False, frame=kf) for s in group)
+                bands.append(f'<section class="kind-band" aria-labelledby="kind-{kind}"><h3 id="kind-{kind}" class="kind-title">'
+                             f'<span data-ar="{html.escape(k_ar)}" data-en="{html.escape(k_en)}">{html.escape(k_en)}</span>'
+                             f' <span class="num">{len(group)}</span></h3><div class="systems-grid frames-{kf}">{cards_k}</div></section>')
+            sys_cards = "".join(bands)
+        else:
+            sys_cards = "\n".join(render_system_card(s, eager=(i < 6), frame=frame) for i, s in enumerate(matched_sys))
         ph_ar = f"ابحث في {len(matched_sys)} نظام تصميم متعدد الصفحات (مثلاً: جوال، داكن، لوحة، تحريري، زجاجي)..."
         ph_en = f"Search {len(matched_sys)} multi-page design systems (e.g., mobile, SaaS, terminal, editorial, glass, dark)..."
 
@@ -797,7 +885,7 @@ def build_category_pages(systems: list, meta: dict) -> None:
           <span data-ar="أنظمة التصميم الكاملة متعددة الصفحات (5 صفحات لكل نظام + درج القياسات + تصدير)" data-en="Complete Multi-Page Interactive Design Systems (5 Pages Each + Spec Drawer + Export)">Complete Multi-Page Interactive Design Systems (5 Pages Each + Spec Drawer + Export)</span>
           <span class="count" id="sysCountLbl">{len(matched_sys)} systems · {len(matched_sys) * 5} live pages</span>
         </h2>
-        <section class="systems-grid" aria-label="Design systems" data-ar-label="أنظمة التصميم" data-en-label="Design systems">{sys_cards}</section>
+        <section class="{"kind-bands" if slug == "systems" else "systems-grid frames-" + frame}" aria-label="Design systems" data-ar-label="أنظمة التصميم" data-en-label="Design systems">{sys_cards}</section>
         """
 
         filter_js = f"""
@@ -856,7 +944,8 @@ def build_category_pages(systems: list, meta: dict) -> None:
             eyebrow_en=f"ORIGINAL STYLE SYSTEMS · {meta['sys_count']} SYSTEMS · {meta['sys_count']*5} LIVE PAGES",
             stats_html=stats,
             sub_nav_html=sub_nav,
-            extra_js=filter_js,
+            extra_js=filter_js + FRAME_FIT_JS,
+            extra_css=HUB_CSS,
             include_modal=True,
             foot_ar=f"design-craft — {meta['sys_count']} نظام تصميم أصلي ({meta['sys_count']*5} صفحة تفاعلية) · {counts['sites']} موقعاً مرجعياً · رخصة MIT.",
             foot_en=f"design-craft — {meta['sys_count']} original multi-page systems ({meta['sys_count']*5} interactive pages) · {counts['sites']} reference sites · MIT License.",
