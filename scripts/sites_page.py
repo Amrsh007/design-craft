@@ -66,9 +66,12 @@ def specimen_data(rec: dict) -> dict | None:
     bg = (roles.get("background") or {}).get("hex") or "#FFFFFF"
     if not _rgb(bg):
         bg = "#FFFFFF"
-    ink, ink_adjusted = _readable_on(bg, (roles.get("text") or {}).get("hex"))
-    accent = (roles.get("accent") or {}).get("hex") or d.get("accent_hex") or ink
-    if not _rgb(accent):
+    measured_text = (roles.get("text") or {}).get("hex") if _rgb((roles.get("text") or {}).get("hex")) else None
+    ink, ink_adjusted = _readable_on(bg, measured_text)
+    ink_adjusted = ink_adjusted and measured_text is not None  # no note when the text colour was never measured
+    accent = (roles.get("accent") or {}).get("hex") or d.get("accent_hex")
+    accent_measured = bool(_rgb(accent))
+    if not accent_measured:
         accent = ink
     accent_ink, _ = _readable_on(accent, "#FFFFFF")
     swatches = []
@@ -77,11 +80,11 @@ def specimen_data(rec: dict) -> dict | None:
         if hexv and _rgb(hexv) and hexv.upper() not in swatches:
             swatches.append(hexv.upper())
     radius = 999 if d.get("pill") and d.get("median_radius_px", 0) > 14 else min(int(round(d.get("median_radius_px") or 0)), 24)
-    text_contrast = round(C.contrast(_rgb((roles.get("text") or {}).get("hex")) or _rgb(ink), _rgb(bg)), 2)
+    text_contrast = round(C.contrast(_rgb(measured_text or ink), _rgb(bg)), 2)
     mono = bool(m["typography"].get("mono_family")) and m["typography"].get("ui_family") == m["typography"].get("mono_family")
     return {
         "id": s["id"], "name": s["name"], "url": s["url"], "sector": s["sector"], "domain": s["domain"],
-        "bg": bg.upper(), "ink": ink, "ink_adjusted": ink_adjusted, "accent": accent.upper(), "accent_ink": accent_ink,
+        "bg": bg.upper(), "ink": ink, "ink_adjusted": ink_adjusted, "accent": accent.upper(), "accent_measured": accent_measured, "accent_ink": accent_ink,
         "swatches": swatches[:7], "radius": radius, "font": d.get("ui_family"), "arabic_font": d.get("arabic_family"),
         "font_css": _family_css(d.get("ui_family"), mono), "density": d.get("density") or "regular",
         "geometry": d.get("geometry") or "soft", "theme": d.get("default_theme") or "light",
@@ -136,7 +139,8 @@ CSS = """
   .spec-aa { margin: 0; font-size: 46px; line-height: 1; letter-spacing: -0.02em; align-self: center; }
   .spec-btn { justify-self: start; font: 600 12px/1 var(--s-font); padding: 8px 12px; border-radius: var(--s-r);
     background: var(--s-accent); color: var(--s-accent-ink); }
-  .spec-swatches { margin: 0; display: flex; gap: 0; block-size: 10px; border-radius: 2px; overflow: hidden; }
+  .spec-swatches { margin: 0; display: flex; gap: 0; block-size: 10px; border-radius: 2px; overflow: hidden;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--s-ink) 22%, transparent); }
   .spec-swatches i { flex: 1; }
   .spec-meta { padding: 10px 12px 12px; font-size: 12.5px; color: var(--muted); display: grid; gap: 4px; }
   .spec-meta p { margin: 0; }
@@ -156,9 +160,10 @@ CSS = """
   .accent-wheel { inline-size: 100%; max-inline-size: 420px; block-size: auto; }
   .accent-wheel circle.dot { stroke: var(--bg); stroke-width: 1.5; }
   .ledger { list-style: none; margin: 0; padding: 0; counter-reset: rank; }
-  .ledger li { counter-increment: rank; display: grid; grid-template-columns: 2.2em 1fr 7em; gap: 10px; align-items: center;
+  .ledger li { counter-increment: rank; display: grid; grid-template-columns: 2.2em 1fr 10em; gap: 10px; align-items: center;
     padding-block: 7px; border-block-end: 1px solid var(--line); font-size: 14px; }
   .ledger li::before { content: counter(rank, decimal-leading-zero); color: var(--muted); font-variant-numeric: tabular-nums; }
+  .ledger-score { display: grid; grid-template-columns: 3em 1fr; gap: 8px; align-items: center; font-size: 13px; }
   .ledger .bar { block-size: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
   .ledger .bar i { display: block; block-size: 100%; background: var(--accent); }
   .ledger small { color: var(--muted); }
@@ -172,14 +177,14 @@ def accent_wheel(specs: list[dict]) -> str:
     size, cx, r_max = 400, 200, 180
     rings = "".join(f'<circle cx="{cx}" cy="{cx}" r="{r}" fill="none" stroke="var(--line)" stroke-width="1"/>' for r in (60, 120, 180))
     dots = []
-    for sp in specs:
+    for sp in (s for s in specs if s["accent_measured"]):
         rgb = _rgb(sp["accent"])
         l, c, h = C.to_oklch(rgb)
         dist = min(c / 0.3, 1.0) * r_max
         x = cx + dist * math.cos(math.radians(h - 90))
         y = cx + dist * math.sin(math.radians(h - 90))
         dots.append(f'<circle class="dot" cx="{x:.1f}" cy="{y:.1f}" r="7" fill="{sp["accent"]}"><title>{E(sp["name"])} {sp["accent"]}</title></circle>')
-    label = f"Accent colours of {len(specs)} measured sites placed by hue (angle) and chroma (distance from the centre)"
+    label = f"Accent colours of {sum(1 for s in specs if s['accent_measured'])} measured sites placed by hue (angle) and chroma (distance from the centre)"
     return (f'<svg class="accent-wheel" viewBox="0 0 {size} {size}" role="img" aria-label="{E(label)}">{rings}'
             f'<line x1="{cx}" y1="20" x2="{cx}" y2="380" stroke="var(--line)"/><line x1="20" y1="{cx}" x2="380" y2="{cx}" stroke="var(--line)"/>'
             f'{"".join(dots)}</svg>')
@@ -235,10 +240,10 @@ def render() -> str:
     ranked = sorted((sp for sp in specs if isinstance(sp["score"], (int, float))), key=lambda sp: -sp["score"])[:12]
     ledger = "".join(
         f'<li><span><a href="#site-{E(sp["id"])}">{E(sp["name"])}</a> <small>{t(sectors.get(sp["sector"], {}).get("ar", sp["sector"]), sectors.get(sp["sector"], {}).get("en", sp["sector"]))}</small></span>'
-        f'<span class="bar"><i style="inline-size:{sp["score"]:.0f}%"></i></span></li>'
+        f'<span class="ledger-score"><bdi dir="ltr" class="num">{sp["score"]:.0f}%</bdi><span class="bar"><i style="inline-size:{sp["score"]:.0f}%"></i></span></span></li>'
         for sp in ranked)
     families = {}
-    for sp in specs:
+    for sp in (s for s in specs if s["accent_measured"]):
         fam = C.hue_family(_rgb(sp["accent"]))
         families[fam] = families.get(fam, 0) + 1
     top_fam = sorted(families.items(), key=lambda kv: -kv[1])[:3]
