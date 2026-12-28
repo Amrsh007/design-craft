@@ -211,7 +211,7 @@
     .sig-layout.medallion > :nth-child(2) { aspect-ratio: 4 / 3; display: grid; align-content: center; text-align: center;
       padding: 32px; outline: 1px solid var(--accent); outline-offset: 8px; background-color: var(--surface); }
     @media (max-width: 860px) { .sig-layout.medallion { grid-template-columns: 1fr; } .sig-layout.medallion > :nth-child(2) { aspect-ratio: auto; } }
-    .sig-stage.medallion { background: radial-gradient(circle at 62% 50%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 62%); } .sig-stage.medallion .device:nth-child(2) { outline: 1px solid var(--accent); outline-offset: 10px; }
+    .sig-stage.medallion .device-row { background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 62%); } .sig-stage.medallion .device:nth-child(2) { outline: 1px solid var(--accent); outline-offset: 10px; }
 
     @keyframes sig-crossfade { from { opacity: 0; } to { opacity: 1; } }
     .page-view.active .sig-layout > *, .page-view.active .sig-stage .device { animation: sig-crossfade 280ms var(--ease) both; }
