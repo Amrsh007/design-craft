@@ -35,7 +35,8 @@ design-craft token set (`--bg … --accent-ink`, status colours, a dark theme, p
 and the report lists each change. Export it like any style:
 `scripts/export_tokens.py --style <style> --heritage <id> --mode light|dark --format compose`
 (also `flutter`, `qss`, `swiftui`, `tailwind4`, `dtcg`, `css`) and
-`scripts/export_design_md.py --style <style> --heritage <id>`.
+`scripts/export_design_md.py --heritage <id>` (no style needed; add `--style <style> --take type,shape`
+to borrow only those parts of a catalogue style, never its product copy).
 
 ### 2.3 Roles, not colours
 - Every colour gets one fixed job, as Egyptian painters and Forbidden City roof tiles did: page,

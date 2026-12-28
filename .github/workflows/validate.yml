@@ -53,6 +53,7 @@ jobs:
           python scripts/export_design_md.py --style swiss-rulebook --brand "#C2410C" --mode light --out /tmp/design-md/brand-light.md
           python scripts/export_design_md.py --style ember-paper --heritage ottoman-iznik --mode light --out /tmp/design-md/heritage-light.md
           python scripts/export_design_md.py --style swiss-rulebook --heritage bauhaus-modern --mode dark --out /tmp/design-md/heritage-dark.md
+          python scripts/export_design_md.py --heritage mamluk-cairo --lang ar --out /tmp/design-md/heritage-ar.md
       - name: Check every heritage palette (contrast in both themes)
         run: |
           for id in $(python scripts/heritage_palette.py --list | awk '{print $1}'); do

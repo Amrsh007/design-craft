@@ -10,6 +10,10 @@ colors:
   line: "<1px dividers and borders>"
   primary: "<the one accent>"
   on-primary: "<text on the accent, >= 4.5:1>"
+  # The other mode, when the palette has one: the same roles with a -dark (or -light) suffix.
+  background-dark: "<dark canvas>"
+  ink-dark: "<text on the dark canvas>"
+  primary-dark: "<the accent in dark mode>"
 typography:
   display:
     fontFamily: "<display family>"
@@ -28,9 +32,15 @@ typography:
     fontFamily: "<body family>"
     fontSize: "<12-13px>"
     lineHeight: 1.4
+  # Arabic pages: an Arabic family paired with the Latin one (references/07 §4), sized by
+  # scripts/arabic_size.py (1.05-1.20x the Latin size of the same role).
+  body-ar:
+    fontFamily: "<Arabic body family, e.g. IBM Plex Sans Arabic>"
+    fontSize: "<Latin body size x the Arabic scale>"
+    lineHeight: 1.75
 rounded:
   card: "<outer radius, e.g. 16px>"
-  inner: "<card radius minus padding, at least 4px>"
+  inner: "<card radius minus the inset, at least 4px; the Shapes section uses these same numbers>"
   button: "<e.g. 999px or 8px>"
 spacing:
   base: 8px
@@ -62,11 +72,13 @@ components:
 DESIGN.md template (design-craft)
 
 Use this when no script can run. With file and shell tools, export a filled file instead:
+  python3 scripts/export_design_md.py --heritage <palette-id> --out DESIGN.md   (add --lang ar for Arabic)
   python3 scripts/export_design_md.py --style <id> --out DESIGN.md
 
-Fill every <...> from the chosen style system or the project's own brand, never from another
-project's palette. Keep the YAML front matter above at the very top and the ## sections in this order; the
-format is checked by `npx @google/design.md lint DESIGN.md`. Delete this comment when done.
+Fill every <...> from the chosen palette, style system or the project's own brand, never from another
+project's palette or product description. Keep the YAML front matter above at the very top and the ## sections
+in this order. Google's checker (`npx @google/design.md lint DESIGN.md`) is optional: it needs npm and a
+network, and design-craft does not ship or run it. Delete this comment when done.
 -->
 
 ## Overview
@@ -81,7 +93,8 @@ format is checked by `npx @google/design.md lint DESIGN.md`. Delete this comment
 
 ## Typography
 
-<Families, the scale above, tabular numerals for prices and tables, Arabic fallback family.>
+<Families, the scale above, tabular numerals for prices and tables. Arabic pages: the Arabic family and its
+Latin pair, the Arabic size scale, line height 1.75, no letter-spacing, capitals or italic.>
 
 ## Layout
 
@@ -93,7 +106,7 @@ format is checked by `npx @google/design.md lint DESIGN.md`. Delete this comment
 
 ## Shapes
 
-<Radii and the concentric rule: inner radius = outer radius - padding, never below 4px.>
+<Radii and the concentric rule with the same numbers as `rounded:` above: inner radius = max(4px, card radius - inset).>
 
 ## Motion & Micro-interaction
 

@@ -127,11 +127,12 @@ python3 scripts/validate_ui.py --all
 # 4) Rebuild the showcase (8 category pages, the generator, the 35 demos and the Arabic demos)
 python3 scripts/build_showcase.py
 
-# 5) Export a chosen style as DESIGN.md for coding agents, then lint it
+# 5) Export a palette or a chosen style as DESIGN.md for coding agents (light and dark together)
 python3 scripts/export_design_md.py --list
+python3 scripts/export_design_md.py --heritage mamluk-cairo --lang ar --out DESIGN.md
 python3 scripts/export_design_md.py --style ember-paper --out DESIGN.md
-python3 scripts/export_design_md.py --style ember-paper --brand "#1F7A6D" --mode dark --out DESIGN.md
-npx @google/design.md lint DESIGN.md
+python3 scripts/export_design_md.py --brand "#1F7A6D" --style ember-paper --take type,shape --out DESIGN.md
+# optional, needs npm and a network: npx @google/design.md lint DESIGN.md
 
 # 6) Find an icon (English or Arabic) and print inline SVG with the RTL class
 python3 scripts/icons.py search cart
