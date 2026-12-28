@@ -48,6 +48,7 @@ screen (`scripts/demo_signature.py --list` prints them all). Use them as worked 
 - **DC-034** Inter or system-ui as the only typeface on a landing page.
 - **DC-035** One border-radius value on every element.
 - **DC-036** The same demo figure (for example `$184,920`) repeated across pages (`--all`).
+- **DC-037** The same sentence on five or more demos (`--all`); the spec page and drawer are left out.
 
 Levels: WARN in product screens, FAIL on landing and brand pages, marked with
 `<meta name="dc-page" content="landing">` (or `brand`).

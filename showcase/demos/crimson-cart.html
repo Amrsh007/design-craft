@@ -222,7 +222,7 @@
       <span class="demo-dot"></span>
       <span data-ar="سلة القرمز" data-en="Crimson Cart">Crimson Cart</span>
     </div>
-    <nav class="page-tabs" aria-label="Multi-page switcher"><button type="button" class="page-tab active" data-page="0" data-ar="الرئيسية" data-en="Home" onclick="goPage(0)">Home</button><button type="button" class="page-tab" data-page="1" data-ar="المميزات" data-en="Features" onclick="goPage(1)">Features</button><button type="button" class="page-tab" data-page="2" data-ar="الأعمال" data-en="Case Study" onclick="goPage(2)">Case Study</button><button type="button" class="page-tab" data-page="3" data-ar="الأسعار" data-en="Pricing" onclick="goPage(3)">Pricing</button><button type="button" class="page-tab" data-page="4" data-ar="الدليل الهندسي" data-en="Specs" onclick="goPage(4)">Specs</button></nav>
+    <nav class="page-tabs" aria-label="Multi-page switcher"><button type="button" class="page-tab active" data-page="0" data-ar="العقارات" data-en="Listings" onclick="goPage(0)">Listings</button><button type="button" class="page-tab" data-page="1" data-ar="العقار" data-en="Home" onclick="goPage(1)">Home</button><button type="button" class="page-tab" data-page="2" data-ar="المحفوظة" data-en="Saved" onclick="goPage(2)">Saved</button><button type="button" class="page-tab" data-page="3" data-ar="احجز معاينة" data-en="Book a viewing" onclick="goPage(3)">Book a viewing</button><button type="button" class="page-tab" data-page="4" data-ar="المواصفات" data-en="Specs" onclick="goPage(4)">Specs</button></nav>
     <div class="demo-tools">
       <button type="button" class="tool-btn" onclick="toggleLang()"><svg class="icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg><span data-ar="English" data-en="العربية">العربية</span></button>
       <button type="button" class="tool-btn" onclick="toggleDrawer()"><svg class="icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></svg><span data-ar="القياسات" data-en="Specs">Specs</span></button>
@@ -232,107 +232,43 @@
 
   <section class="page-view active" id="dc-page-0">
     <div class="wrap">
-      <header style="display:flex;justify-content:space-between;align-items:center;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:44px;flex-wrap:wrap;gap:12px">
-        <strong style="font-family:var(--font-display);font-size:20px;letter-spacing:-0.02em" data-ar="سلة القرمز" data-en="Crimson Cart">Crimson Cart</strong>
-        <nav style="display:flex;gap:18px;font-size:14px;color:var(--muted)">
-          <a href="#f" onclick="goPage(1);return false" style="color:inherit;text-decoration:none" data-ar="المميزات" data-en="Features">Features</a>
-          <a href="#c" onclick="goPage(2);return false" style="color:inherit;text-decoration:none" data-ar="دراسة الحالة" data-en="Case Study">Case Study</a>
-          <a href="#p" onclick="goPage(3);return false" style="color:inherit;text-decoration:none" data-ar="الأسعار" data-en="Pricing">Pricing</a>
-        </nav>
-        <button type="button" class="btn-main" onclick="goPage(3)" data-ar="ابدأ مشروعك" data-en="Start Project">Start Project</button>
+      <header style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:32px">
+        <strong style="font-family:var(--font-display);font-size:22px;margin-inline-end:auto" data-ar="كارمن هومز" data-en="Carmine Homes">Carmine Homes</strong>
+        <input class="field" type="search" style="max-width:280px" aria-label="Search" data-label-ar="بحث" data-label-en="Search">
+        <button type="button" class="tool-btn" onclick="goPage(2)"><svg class="icon icon--mirror" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18"/><path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25"/><circle cx="18" cy="20" r="2"/><circle cx="8" cy="20" r="2"/></svg><span data-ar="المحفوظة" data-en="Saved">Saved</span></button>
       </header>
-      <section style="text-align:center;max-width:780px;margin:0 auto 48px">
-        <span data-ar="الصفحة 1 · نظام تصميم متعدد الصفحات" data-en="Page 1 · Flagship Multi-Page System" class="pill" style="margin-bottom:16px">Page 1 · Flagship Multi-Page System</span>
-        <h1 data-ar="واجهات مُهندَسة بدقة بصرية فائقة." data-en="Interfaces engineered with optical precision." style="font-family:var(--font-display);font-size:clamp(34px,5.2vw,60px);line-height:1.05;letter-spacing:-0.035em;margin:0 0 18px">Interfaces engineered with optical precision.</h1>
-        <p style="font-size:17px;color:var(--muted);margin:0 0 28px" data-ar="صفحات تجارة جريئة بكتل مستديرة كبيرة ولون قرمزي واثق وظهور تدريجي مع التمرير." data-en="Bold commerce pages with oversized rounded blocks, a confident crimson accent and scroll-driven reveals.">Bold commerce pages with oversized rounded blocks, a confident crimson accent and scroll-driven reveals.</p>
-        <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap">
-          <button type="button" class="btn-main" onclick="goPage(1)" data-ar="استكشاف المميزات" data-en="Explore Features">Explore Features</button>
-          <button type="button" class="btn-ghost" onclick="goPage(4)" data-ar="استعراض المواصفات الهندسية" data-en="Inspect Engineering Specs">Inspect Engineering Specs</button>
-        </div>
+      <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;align-items:center;margin-bottom:40px">
+        <div><h1 style="font-family:var(--font-display);font-size:clamp(30px,4.6vw,54px);line-height:1.06;letter-spacing:-0.025em;margin:0 0 16px" data-ar="بيوت تستحق أن تعبر المدينة لأجلها" data-en="Homes worth crossing town for">Homes worth crossing town for</h1><p style="color:var(--muted);margin:0;font-size:17px" data-ar="تعرض كارمن هومز بيوتًا أقل وتُظهر أكثر عن كل بيت: مخطط حقيقي وضوء الظهيرة والمسافة إلى المخبز." data-en="Carmine Homes lists fewer homes and shows more of each: real floor plans, light at noon and the walk to the bakery.">Carmine Homes lists fewer homes and shows more of each: real floor plans, light at noon and the walk to the bakery.</p></div>
+        <article class="card" style="display:grid;gap:10px"><div aria-hidden="true" style="aspect-ratio:4 / 3;border-radius:var(--r-inner);background:var(--soft-tint);border:1px solid var(--line)"></div><h2 style="font-family:var(--font-display);font-size:1.2em;margin:0 0 8px" data-ar="شقة بفناء، الحي القديم" data-en="Courtyard flat, Old Quarter">Courtyard flat, Old Quarter</h2><p style="color:var(--muted);margin:0" data-ar="غرفتان · 84 م² · الطابق 3" data-en="2 bed · 84 m² · 3rd floor">2 bed · 84 m² · 3rd floor</p>
+          <div style="display:flex;justify-content:space-between;align-items:center"><strong class="num" style="font-size:22px">$625,416</strong><button type="button" class="btn-main" onclick="goPage(1)" data-ar="احجز معاينة" data-en="Book a viewing">Book a viewing</button></div></article>
       </section>
-      <section class="grid-3 sig-layout field-border">
-        <article class="card"><span data-ar="01 · الهندسة" data-en="01 · Geometry" class="pill">01 · Geometry</span><h2 data-ar="تداخل الزوايا المتمركز" data-en="Concentric Nesting" style="font-size:1.17em;margin:14px 0 8px;font-family:var(--font-display)">Concentric Nesting</h2><p data-ar="كل سطح داخلي يتبع معادلة رياضية دقيقة لانحناء الزوايا لتبقى الحواف متوازية بصرياً." data-en="Every nested surface follows strict mathematical inner-radius offsets so corners stay visually parallel." style="margin:0;color:var(--muted);font-size:14px">Every nested surface follows strict mathematical inner-radius offsets so corners stay visually parallel.</p></article>
-        <article class="card"><span data-ar="02 · الألوان" data-en="02 · Color" class="pill">02 · Color</span><h2 data-ar="انضباط لون تمييز واحد" data-en="Single Accent Discipline" style="font-size:1.17em;margin:14px 0 8px;font-family:var(--font-display)">Single Accent Discipline</h2><p data-ar="90% درجات محايدة هادئة، و10% لون تمييز مخصص للإجراءات الأساسية والإشارات النشطة." data-en="90% calm neutrals, 10% purposeful brand accent reserved for primary actions and active telemetry." style="margin:0;color:var(--muted);font-size:14px">90% calm neutrals, 10% purposeful brand accent reserved for primary actions and active telemetry.</p></article>
-        <article class="card"><span data-ar="03 · الحركة" data-en="03 · Motion" class="pill">03 · Motion</span><h2 data-ar="منحنيات حركة معايرة" data-en="Calibrated Easing" style="font-size:1.17em;margin:14px 0 8px;font-family:var(--font-display)">Calibrated Easing</h2><p data-ar="منحنيات تباطؤ ناعمة تستقر بثبات دون ارتداد مبالغ فيه أو إجهاد للمعالج الرسومي." data-en="Exponential ease-out curves settle smoothly without childish overshoot or GPU-blocking blur thrash." style="margin:0;color:var(--muted);font-size:14px">Exponential ease-out curves settle smoothly without childish overshoot or GPU-blocking blur thrash.</p></article>
-      </section><p class="sig-caption" data-ar="التوقيع: رسوم بيوت النديبيلي: كتل جريئة محاطة بخط أسود · نسبة 3:4 · حقل هادئ داخل إطار مزخرف" data-en="Signature: Ndebele house painting: bold blocks outlined in black · 3:4 · a calm field inside a patterned border">Signature: Ndebele house painting: bold blocks outlined in black · 3:4 · a calm field inside a patterned border</p>
-    </div>
-    </section><section class="page-view" id="dc-page-1">
+      <section class="grid-3 sig-layout field-border"><article class="card"><h2 style="font-family:var(--font-display);font-size:1.2em;margin:0 0 8px" data-ar="المخطط أولًا" data-en="Floor plans first">Floor plans first</h2><p style="color:var(--muted);margin:0;font-size:14px" data-ar="كل إعلان يبدأ بمخططه لا بصورة واسعة الزاوية." data-en="Every listing opens on its plan, not a wide-angle photo.">Every listing opens on its plan, not a wide-angle photo.</p></article><article class="card"><h2 style="font-family:var(--font-display);font-size:1.2em;margin:0 0 8px" data-ar="ضوء صادق" data-en="Honest light">Honest light</h2><p style="color:var(--muted);margin:0;font-size:14px" data-ar="صور عند الظهر وعند الخامسة، دون تعديل." data-en="Photos at noon and at five, unedited.">Photos at noon and at five, unedited.</p></article><article class="card"><h2 style="font-family:var(--font-display);font-size:1.2em;margin:0 0 8px" data-ar="مسافات المشي" data-en="Walk times">Walk times</h2><p style="color:var(--muted);margin:0;font-size:14px" data-ar="المدرسة والمخبز ومحطة الترام، بالدقائق." data-en="School, bakery and tram stop, in minutes.">School, bakery and tram stop, in minutes.</p></article></section><p class="sig-caption" data-ar="التوقيع: رسوم بيوت النديبيلي: كتل جريئة محاطة بخط أسود · نسبة 3:4 · حقل هادئ داخل إطار مزخرف" data-en="Signature: Ndebele house painting: bold blocks outlined in black · 3:4 · a calm field inside a patterned border">Signature: Ndebele house painting: bold blocks outlined in black · 3:4 · a calm field inside a patterned border</p>
+      <section class="grid-4" style="margin-top:32px"><article style="display:grid;gap:8px"><div aria-hidden="true" style="aspect-ratio:4 / 3;border-radius:var(--r-inner);background:var(--badge-bg);border:1px solid var(--line)"></div><h2 style="font-size:15px;margin:0" data-ar="بيت طوبي، صف القناة" data-en="Brick terrace, Canal Row">Brick terrace, Canal Row</h2><p style="color:var(--muted);margin:0;font-size:13px" data-ar="3 غرف · 126 م² · حديقة" data-en="3 bed · 126 m² · garden">3 bed · 126 m² · garden</p><strong class="num">$372,592</strong></article><article style="display:grid;gap:8px"><div aria-hidden="true" style="aspect-ratio:4 / 3;border-radius:var(--r-inner);background:var(--surface);border:1px solid var(--line)"></div><h2 style="font-size:15px;margin:0" data-ar="علية فوق المخبز" data-en="Loft over the bakery">Loft over the bakery</h2><p style="color:var(--muted);margin:0;font-size:13px" data-ar="غرفة · 61 م² · نوافذ سقفية" data-en="1 bed · 61 m² · skylights">1 bed · 61 m² · skylights</p><strong class="num">$289,750</strong></article><article style="display:grid;gap:8px"><div aria-hidden="true" style="aspect-ratio:4 / 3;border-radius:var(--r-inner);background:var(--soft-tint);border:1px solid var(--line)"></div><h2 style="font-size:15px;margin:0" data-ar="بيت زاوية، درب التلة" data-en="Corner house, Hill Lane">Corner house, Hill Lane</h2><p style="color:var(--muted);margin:0;font-size:13px" data-ar="4 غرف · 172 م² · شرفة" data-en="4 bed · 172 m² · terrace">4 bed · 172 m² · terrace</p><strong class="num">$610,905</strong></article><article style="display:grid;gap:8px"><div aria-hidden="true" style="aspect-ratio:4 / 3;border-radius:var(--r-inner);background:var(--badge-bg);border:1px solid var(--line)"></div><h2 style="font-size:15px;margin:0" data-ar="استوديو قرب الترام" data-en="Studio by the tram">Studio by the tram</h2><p style="color:var(--muted);margin:0;font-size:13px" data-ar="استوديو · 38 م² · جديد" data-en="Studio · 38 m² · new">Studio · 38 m² · new</p><strong class="num">$194,098</strong></article></section>
+    </div></section><section class="page-view" id="dc-page-1">
     <div class="wrap">
-      <span data-ar="الصفحة 2 · بنية المنتج والمميزات" data-en="Page 2 · Product Architecture &amp; Features" class="pill">Page 2 · Product Architecture &amp; Features</span>
-      <h1 data-ar="مصمم لفرق الإنتاج التي تطلق بسرعة وجودة عالية" data-en="Built for production teams shipping fast" style="font-family:var(--font-display);font-size:clamp(28px,4vw,44px);margin:10px 0 24px;letter-spacing:-0.03em">Built for production teams shipping fast</h1>
-      <div class="grid-2" style="margin-bottom:20px">
-        <div class="card">
-          <span data-ar="خط أنابيب الرموز" data-en="Token Pipeline" class="pill">Token Pipeline</span>
-          <h2 data-ar="رموز تصميم بلا انحراف" data-en="Zero-Drift Design Tokens" style="font-family:var(--font-display);margin:14px 0 8px">Zero-Drift Design Tokens</h2>
-          <p data-ar="صدّر متغيرات الأنماط ورموز التصميم وإعدادات تايلويند مباشرة من مصدر حقيقة موحّد." data-en="Export CSS custom properties, design-token JSON and Tailwind themes directly from one verified source of truth." style="color:var(--muted);font-size:14px">Export CSS custom properties, design-token JSON and Tailwind themes directly from one verified source of truth.</p>
-          <div class="well mono" style="font-size:12px;margin-top:14px" dir="ltr">--radius-card: 32px<br>--accent: #C81E3A<br>--ease: cubic-bezier(0.16, 1, 0.3, 1)</div>
-        </div>
-        <div class="card">
-          <span data-ar="النظام المكاني" data-en="Spatial System" class="pill">Spatial System</span>
-          <h2 data-ar="إيقاع متجاوب من 12 عموداً" data-en="12-Column Responsive Rhythm" style="font-family:var(--font-display);margin:14px 0 8px">12-Column Responsive Rhythm</h2>
-          <p data-ar="مضاعفات مسافات 8 بكسل متناسقة ومحاذاة بصرية للأيقونات ودعم تلقائي للاتجاهين." data-en="Consistent 8px spacing multiples, optical alignment for icons at 1lh, and automatic RTL logical properties." style="color:var(--muted);font-size:14px">Consistent 8px spacing multiples, optical alignment for icons at 1lh, and automatic RTL logical properties.</p>
-          <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:16px">
-            <div style="height:56px;border-radius:var(--r-inner);background:var(--badge-bg)"></div>
-            <div style="height:56px;border-radius:var(--r-inner);background:var(--badge-bg)"></div>
-            <div style="height:56px;border-radius:var(--r-inner);background:var(--badge-bg)"></div>
-            <div style="height:56px;border-radius:var(--r-inner);background:var(--badge-bg)"></div>
-            <div style="height:56px;border-radius:var(--r-inner);background:var(--badge-bg)"></div>
-            <div style="height:56px;border-radius:var(--r-inner);background:var(--accent)"></div>
-          </div>
-        </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;align-items:start">
+        <div aria-hidden="true" style="aspect-ratio:3 / 4;border-radius:var(--r-inner);background:var(--soft-tint);border:1px solid var(--line)"></div>
+        <div><h1 style="font-family:var(--font-display);font-size:clamp(26px,3.4vw,40px);line-height:1.1;margin:0 0 14px" data-ar="شقة بفناء، الحي القديم" data-en="Courtyard flat, Old Quarter">Courtyard flat, Old Quarter</h1><p style="color:var(--muted);margin:0;margin-bottom:12px" data-ar="غرفتان · 84 م² · الطابق 3" data-en="2 bed · 84 m² · 3rd floor">2 bed · 84 m² · 3rd floor</p>
+          <div class="num" style="font-size:30px;font-weight:700;margin-bottom:18px">$625,416</div>
+          <button type="button" class="btn-main" style="width:100%" onclick="goPage(2)" data-ar="احجز معاينة" data-en="Book a viewing">Book a viewing</button><div style="margin-top:20px"><div style="padding-block:12px;border-block-end:1px solid var(--line)"><strong data-ar="المخطط أولًا" data-en="Floor plans first">Floor plans first</strong><p style="color:var(--muted);margin:0;font-size:14px" data-ar="كل إعلان يبدأ بمخططه لا بصورة واسعة الزاوية." data-en="Every listing opens on its plan, not a wide-angle photo.">Every listing opens on its plan, not a wide-angle photo.</p></div><div style="padding-block:12px;border-block-end:1px solid var(--line)"><strong data-ar="ضوء صادق" data-en="Honest light">Honest light</strong><p style="color:var(--muted);margin:0;font-size:14px" data-ar="صور عند الظهر وعند الخامسة، دون تعديل." data-en="Photos at noon and at five, unedited.">Photos at noon and at five, unedited.</p></div><div style="padding-block:12px;border-block-end:1px solid var(--line)"><strong data-ar="مسافات المشي" data-en="Walk times">Walk times</strong><p style="color:var(--muted);margin:0;font-size:14px" data-ar="المدرسة والمخبز ومحطة الترام، بالدقائق." data-en="School, bakery and tram stop, in minutes.">School, bakery and tram stop, in minutes.</p></div></div></div>
       </div>
-      <div style="text-align:end"><button type="button" class="btn-main" onclick="goPage(2)" data-ar="قراءة دراسة الحالة" data-en="Read Case Study">Read Case Study</button></div>
-    </div>
-    </section><section class="page-view" id="dc-page-2">
+    </div></section><section class="page-view" id="dc-page-2">
     <div class="wrap">
-      <span data-ar="الصفحة 3 · دراسة حالة مرجعية" data-en="Page 3 · Flagship Case Study" class="pill">Page 3 · Flagship Case Study</span>
-      <h1 data-ar="إعادة تصميم تجربة الدفع المؤسسي بنسبة إتمام 98.4%" data-en="Redesigning Enterprise Checkout to 98.4% Completion" style="font-family:var(--font-display);font-size:clamp(28px,4vw,44px);margin:10px 0 12px;letter-spacing:-0.03em">Redesigning Enterprise Checkout to 98.4% Completion</h1>
-      <p data-ar="كيف أدى توحيد طبقات الأسطح وإزالة التشويش البصري وضبط أهداف اللمس إلى رفع التحويل خلال 6 أسابيع." data-en="How unifying surface hierarchy, removing visual noise, and tightening mobile tap targets lifted conversion in 6 weeks." style="color:var(--muted);max-width:68ch;margin:0 0 24px">How unifying surface hierarchy, removing visual noise, and tightening mobile tap targets lifted conversion in 6 weeks.</p>
-      <div class="grid-3" style="margin-bottom:20px">
-        <div class="card"><div data-ar="نمو معدل التحويل" data-en="Conversion Lift" style="font-size:12px;color:var(--muted)">Conversion Lift</div><div class="num" style="font-size:38px;font-weight:800;color:var(--accent)">+42.6%</div></div>
-        <div class="card"><div data-ar="زمن الإتمام" data-en="Time to Complete" style="font-size:12px;color:var(--muted)">Time to Complete</div><div class="num" style="font-size:38px;font-weight:800" data-ar="19.2 ث" data-en="19.2s">19.2s</div></div>
-        <div class="card"><div data-ar="تقييم إتاحة الوصول" data-en="Accessibility Score" style="font-size:12px;color:var(--muted)">Accessibility Score</div><div class="num" style="font-size:38px;font-weight:800">100/100</div></div>
+      <h1 style="font-family:var(--font-display);font-size:clamp(26px,3.4vw,40px);line-height:1.1;margin:0 0 14px" data-ar="المحفوظة" data-en="Saved">Saved</h1>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;align-items:start">
+        <table class="dc-tbl" style="grid-column:span 2"><thead><tr><th><span data-ar="الصنف" data-en="Item">Item</span></th><th><span data-ar="التفاصيل" data-en="Detail">Detail</span></th><th><span data-ar="الكمية" data-en="Qty">Qty</span></th><th><span data-ar="السعر" data-en="Price">Price</span></th></tr></thead><tbody><tr><td><strong data-ar="شقة بفناء، الحي القديم" data-en="Courtyard flat, Old Quarter">Courtyard flat, Old Quarter</strong></td><td><span data-ar="غرفتان · 84 م² · الطابق 3" data-en="2 bed · 84 m² · 3rd floor">2 bed · 84 m² · 3rd floor</span></td><td>1</td><td class="num">$625,416</td></tr><tr><td><strong data-ar="علية فوق المخبز" data-en="Loft over the bakery">Loft over the bakery</strong></td><td><span data-ar="غرفة · 61 م² · نوافذ سقفية" data-en="1 bed · 61 m² · skylights">1 bed · 61 m² · skylights</span></td><td>1</td><td class="num">$289,750</td></tr><tr><td><strong data-ar="استوديو قرب الترام" data-en="Studio by the tram">Studio by the tram</strong></td><td><span data-ar="استوديو · 38 م² · جديد" data-en="Studio · 38 m² · new">Studio · 38 m² · new</span></td><td>1</td><td class="num">$194,098</td></tr></tbody></table>
+        <div class="card"><p style="margin:0 0 14px" data-ar="ثلاثة أصناف في سلتك" data-en="Three items in your basket">Three items in your basket</p><button type="button" class="btn-main" style="width:100%" onclick="goPage(3)" data-ar="احجز معاينة" data-en="Book a viewing">Book a viewing</button></div>
       </div>
-      <div class="card">
-        <h2 data-ar="مقارنة التدقيق الهندسي قبل وبعد" data-en="Before vs. After Engineering Audit" style="font-size:1.17em;margin:0 0 10px">Before vs. After Engineering Audit</h2>
-        <table class="dc-tbl">
-          <thead><tr><th><span data-ar="المعيار" data-en="Dimension">Dimension</span></th><th><span data-ar="الواجهة القديمة" data-en="Legacy UI">Legacy UI</span></th><th><span data-ar="النظام المُعاد هندسته" data-en="Redesigned System">Redesigned System</span></th></tr></thead>
-          <tbody>
-            <tr><td><span data-ar="مساحات النقر واللمس" data-en="Interactive Hit Targets">Interactive Hit Targets</span></td><td><span data-ar="30 بكسل غير متسقة" data-en="30px inconsistent">30px inconsistent</span></td><td><strong data-ar="44 بكسل كحد أدنى إلزامي" data-en="44px minimum enforced">44px minimum enforced</strong></td></tr>
-            <tr><td><span data-ar="هرمية الألوان" data-en="Color Hierarchy">Color Hierarchy</span></td><td><span data-ar="7 ألوان متنافسة" data-en="7 competing accents">7 competing accents</span></td><td><strong data-ar="لون تمييز واحد منضبط" data-en="1 disciplined brand accent">1 disciplined brand accent</strong></td></tr>
-            <tr><td><span data-ar="محاذاة الأرقام" data-en="Numeric Alignment">Numeric Alignment</span></td><td><span data-ar="اهتزاز عرضي للأرقام" data-en="Proportional jitter">Proportional jitter</span></td><td><strong data-ar="أرقام مجدولة ثابتة العرض" data-en="tabular-nums everywhere">tabular-nums everywhere</strong></td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-    </section><section class="page-view" id="dc-page-3">
-    <div class="wrap">
-      <div style="text-align:center;margin-bottom:28px">
-        <span data-ar="الصفحة 4 · أسعار شفافة وواضحة" data-en="Page 4 · Transparent Pricing" class="pill">Page 4 · Transparent Pricing</span>
-        <h1 data-ar="خطط واضحة تناسب كل فريق عمل" data-en="Predictable Plans for Every Team" style="font-family:var(--font-display);font-size:clamp(28px,4vw,44px);margin:10px 0 8px">Predictable Plans for Every Team</h1>
-      </div>
-      <div class="grid-3">
-        <article class="card">
-          <div data-ar="الباقة الأساسية" data-en="Starter" style="font-size:13px;color:var(--muted);font-weight:600">Starter</div>
-          <div class="num" style="font-size:38px;font-weight:800;margin:10px 0">$0<span data-ar="/شهرياً" data-en="/mo" style="font-size:14px;color:var(--muted)">/mo</span></div>
-          <p data-ar="الرموز الأساسية و5 شاشات وتصدير الأنماط." data-en="Core tokens, 5 screens, and CSS export." style="font-size:13px;color:var(--muted);margin-bottom:18px">Core tokens, 5 screens, and CSS export.</p>
-          <button type="button" class="btn-ghost" style="width:100%" onclick="showToast(tBi('تم اختيار الباقة الأساسية', 'Starter workspace selected'))" data-ar="ابدأ مجاناً" data-en="Get Started">Get Started</button>
-        </article>
-        <article class="card" style="border-color:var(--accent);border-width:2px">
-          <div style="display:flex;justify-content:space-between;align-items:center"><span data-ar="خطة الفريق" data-en="Team Plan" style="font-size:13px;font-weight:700">Team Plan</span><span data-ar="موصى بها" data-en="Recommended" class="pill">Recommended</span></div>
-          <div class="num" style="font-size:38px;font-weight:800;margin:10px 0;color:var(--accent)">$49<span data-ar="/شهرياً" data-en="/mo" style="font-size:14px;color:var(--muted)">/mo</span></div>
-          <p data-ar="جميع الأنظمة الـ 35 ورموز التصميم ودعم كامل للاتجاهين وأداة الفحص." data-en="All 35 systems, design-token JSON, RTL &amp; audit CLI." style="font-size:13px;color:var(--muted);margin-bottom:18px">All 35 systems, design-token JSON, RTL &amp; audit CLI.</p>
-          <button type="button" class="btn-main" style="width:100%" onclick="showToast(tBi('تم تفعيل تجربة خطة الفريق', 'Team plan trial activated'))" data-ar="ابدأ تجربة 14 يوماً" data-en="Start 14-Day Trial">Start 14-Day Trial</button>
-        </article>
-        <article class="card">
-          <div data-ar="باقة المؤسسات" data-en="Enterprise" style="font-size:13px;color:var(--muted);font-weight:600">Enterprise</div>
-          <div class="num" style="font-size:38px;font-weight:800;margin:10px 0">$199<span data-ar="/شهرياً" data-en="/mo" style="font-size:14px;color:var(--muted)">/mo</span></div>
-          <p data-ar="رموز علامة مخصصة وفحص تلقائي للمستودعات واتفاقية مستوى خدمة." data-en="Custom brand tokens, multi-repo CI gate, SLA." style="font-size:13px;color:var(--muted);margin-bottom:18px">Custom brand tokens, multi-repo CI gate, SLA.</p>
-          <button type="button" class="btn-ghost" style="width:100%" onclick="showToast(tBi('تم فتح نموذج تواصل المؤسسات', 'Enterprise contact opened'))" data-ar="تواصل مع المبيعات" data-en="Contact Sales">Contact Sales</button>
-        </article>
-      </div>
-    </div>
-    </section><section class="page-view" id="dc-page-4">
+    </div></section><section class="page-view" id="dc-page-3">
+    <div class="wrap" style="max-width:760px">
+      <h1 style="font-family:var(--font-display);font-size:clamp(26px,3.4vw,40px);line-height:1.1;margin:0 0 14px" data-ar="احجز معاينة" data-en="Book a viewing">Book a viewing</h1>
+      <form class="card" onsubmit="event.preventDefault();showToast(tBi('تم تأكيد الطلب', 'Order confirmed'))" style="display:grid;gap:12px">
+        <label style="display:grid;gap:6px;font-size:13px"><span data-ar="الاسم الكامل" data-en="Full name">Full name</span><input class="field" autocomplete="name"></label>
+        <label style="display:grid;gap:6px;font-size:13px"><span data-ar="عنوان التوصيل" data-en="Delivery address">Delivery address</span><input class="field" autocomplete="street-address"></label>
+        <label style="display:grid;gap:6px;font-size:13px"><span data-ar="يوم التوصيل" data-en="Delivery day">Delivery day</span><select class="field"><option>Thursday</option><option>Friday</option><option>Saturday</option></select></label>
+        <button type="submit" class="btn-main" data-ar="أكّد الطلب" data-en="Confirm order">Confirm order</button>
+      </form>
+    </div></section><section class="page-view" id="dc-page-4">
     <div class="wrap">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:24px">
         <div>

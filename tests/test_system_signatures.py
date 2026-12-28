@@ -80,3 +80,35 @@ class Export(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RepeatedCopy(unittest.TestCase):
+    def test_rule_flags_a_shared_sentence(self):
+        import tempfile
+        import validate_ui
+        with tempfile.TemporaryDirectory() as tmp:
+            paths = []
+            for i in range(5):
+                p = Path(tmp) / f"d{i}.html"
+                p.write_text(f'<h1 data-en="Interfaces engineered with optical precision.">x</h1><p data-en="Own words for product {i} only">y</p>'
+                             '<section class="page-view" id="dc-page-4"><span data-en="Engineering Specifications here">z</span></section>',
+                             encoding="utf-8")
+                paths.append(p)
+            result = validate_ui.check_repeated_copy(paths)[0]
+            self.assertEqual(result["level"], "WARN")
+            self.assertIn("optical precision", result["detail"])
+            self.assertNotIn("Engineering Specifications", result["detail"])
+
+    def test_current_demos_share_no_sentence(self):
+        import validate_ui
+        result = validate_ui.check_repeated_copy(sorted((ROOT / "showcase" / "demos").glob("*.html")))[0]
+        self.assertEqual(result["level"], "PASS", result["detail"])
+
+    def test_every_system_has_its_own_brief(self):
+        briefs = json.loads((ROOT / "data" / "system-briefs.json").read_text(encoding="utf-8"))
+        self.assertEqual(set(briefs), {s["id"] for s in SYSTEMS})
+        headlines = [b["headline"][0] for b in briefs.values()]
+        self.assertEqual(len(set(headlines)), len(headlines))
+        for sid, b in briefs.items():
+            self.assertIn(b["kind"], ("launch", "commerce", "editorial", "dashboard", "desktop", "component", "brand", "mobile"), sid)
+            self.assertTrue(re.search(r"[\u0600-\u06FF]", b["headline"][1]), sid)

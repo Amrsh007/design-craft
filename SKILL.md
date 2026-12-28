@@ -22,7 +22,7 @@ description: Design or redesign UI with character, not AI sameness - apps, websi
 5. **Signature (required):** Declare at least 3 decisions under `## Signature` in `DESIGN.md`: proportion system, heritage layout pattern instead of a card grid, type pairing with a reason, plus one geometric motif and one motion moment when they fit. Each names where it shows (`references/19-signature.md`).
 6. **Lock Tokens:** Define semantic tokens (`scripts/palette.py`, modular type, spacing from the proportion, concentric radii, motion) and export via `scripts/export_design_md.py` or `scripts/export_tokens.py` (7 token formats, plus DESIGN.md). Never scatter raw hex.
 7. **Build Core + Stress:** Design **Home + Busiest Screen** across every state (focus, loading, empty, error, offline, dark, RTL).
-8. **Audit:** Run the De-AI checklist, `scripts/validate_ui.py` (36 rules) and `scripts/signature_check.py` (swap test: another source must change more than colours).
+8. **Audit:** Run the De-AI checklist, `scripts/validate_ui.py` (37 rules) and `scripts/signature_check.py` (swap test: another source must change more than colours).
 
 ## Environment Modes
 - **Tool-enabled:** Deliver code first, then run `python3 <skill-dir>/scripts/validate_ui.py`.

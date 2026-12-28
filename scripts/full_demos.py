@@ -15,6 +15,7 @@ from font_links import font_link_tags
 from icons import inline_svg
 from validate_ui import contrast_ratio, parse_color
 import demo_signature
+import brief_pages
 
 
 def _bi(ar: str, en: str, tag: str = "span", cls: str = "", style: str = "", extra: str = "") -> str:
@@ -792,6 +793,7 @@ def _vary_figures(page: str, system_id: str) -> str:
 
 # Four page shells, picked from the system id, so the 35 demos do not share one top bar with pills
 # (references/04 #13, ROADMAP-v2 W5). All keep the same tabs, tools and keyboard order.
+BRIEFS = brief_pages.load()
 SHELLS = ("bar", "rail", "masthead", "index")
 SHELL_CSS = """
     /* rail: page list as a vertical rail on the reading side */
@@ -839,12 +841,14 @@ def render_demo_html(sys_obj: dict) -> str:
     else:
         pages_html = _website_pages(sys_obj)
 
+    brief = BRIEFS.get(sys_obj["id"])
+    if brief:
+        pages_html = brief_pages.pages(sys_obj, brief) + [_specs_page_html(sys_obj)]
     default_lang = "ar" if sys_obj.get("rtl") else "en"
     dir_attr = "rtl" if default_lang == "ar" else "ltr"
-    page_titles = eng["pages"]
+    labels = brief_pages.tab_labels(brief) if brief else [_split_page_label(pt) for pt in eng["pages"]]
     tabs_list = []
-    for i, pt in enumerate(page_titles):
-        ar_t, en_t = _split_page_label(pt)
+    for i, (ar_t, en_t) in enumerate(labels):
         active = " active" if i == 0 else ""
         tabs_list.append(
             f'<button type="button" class="page-tab{active}" data-page="{i}" data-ar="{html.escape(ar_t)}" data-en="{html.escape(en_t)}" onclick="goPage({i})">{html.escape(en_t)}</button>'
