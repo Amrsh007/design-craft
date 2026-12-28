@@ -524,7 +524,8 @@ footer.foot {
   .spec-aa { margin: 0; font-size: 46px; line-height: 1; letter-spacing: -0.02em; align-self: center; }
   .spec-btn { justify-self: start; font: 600 12px/1 var(--s-font); padding: 8px 12px; border-radius: var(--s-r);
     background: var(--s-accent); color: var(--s-accent-ink); }
-  .spec-swatches { margin: 0; display: flex; gap: 0; block-size: 10px; border-radius: 2px; overflow: hidden; }
+  .spec-swatches { margin: 0; display: flex; gap: 0; block-size: 10px; border-radius: 2px; overflow: hidden;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--s-ink) 22%, transparent); }
   .spec-swatches i { flex: 1; }
   .spec-meta { padding: 10px 12px 12px; font-size: 12.5px; color: var(--muted); display: grid; gap: 4px; }
   .spec-meta p { margin: 0; }
@@ -544,9 +545,10 @@ footer.foot {
   .accent-wheel { inline-size: 100%; max-inline-size: 420px; block-size: auto; }
   .accent-wheel circle.dot { stroke: var(--bg); stroke-width: 1.5; }
   .ledger { list-style: none; margin: 0; padding: 0; counter-reset: rank; }
-  .ledger li { counter-increment: rank; display: grid; grid-template-columns: 2.2em 1fr 7em; gap: 10px; align-items: center;
+  .ledger li { counter-increment: rank; display: grid; grid-template-columns: 2.2em 1fr 10em; gap: 10px; align-items: center;
     padding-block: 7px; border-block-end: 1px solid var(--line); font-size: 14px; }
   .ledger li::before { content: counter(rank, decimal-leading-zero); color: var(--muted); font-variant-numeric: tabular-nums; }
+  .ledger-score { display: grid; grid-template-columns: 3em 1fr; gap: 8px; align-items: center; font-size: 13px; }
   .ledger .bar { block-size: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
   .ledger .bar i { display: block; block-size: 100%; background: var(--accent); }
   .ledger small { color: var(--muted); }
@@ -691,7 +693,7 @@ footer.foot {
   <div class="spec-meta">
     <p class="spec-font" dir="ltr">ReithSans</p>
     <p><span data-ar="حادة · متوسطة" data-en="sharp corners · regular">sharp corners · regular</span> · <bdi dir="ltr" class="num">100%</bdi> <span data-ar="من المفحوص" data-en="of checked">of checked</span></p>
-    <p class="spec-note" data-ar="لون النص معدّل هنا؛ نسبة الموقع 18.88:1" data-en="Text colour adjusted here; the site&#x27;s own ratio is 18.88:1">Text colour adjusted here; the site&#x27;s own ratio is 18.88:1</p>
+    
     <p class="spec-links"><a href="intelligence/reports.html#bbc"><span data-ar="التقرير" data-en="Report">Report</span></a> · <a href="https://www.bbc.co.uk/" rel="noopener"><span data-ar="الموقع" data-en="Site">Site</span></a></p>
   </div>
 </article>
@@ -705,7 +707,7 @@ footer.foot {
   <div class="spec-meta">
     <p class="spec-font" dir="ltr">Atlassian Sans</p>
     <p><span data-ar="ناعمة · متوسطة" data-en="soft corners · regular">soft corners · regular</span> · <bdi dir="ltr" class="num">100%</bdi> <span data-ar="من المفحوص" data-en="of checked">of checked</span></p>
-    <p class="spec-note" data-ar="لون النص معدّل هنا؛ نسبة الموقع 18.88:1" data-en="Text colour adjusted here; the site&#x27;s own ratio is 18.88:1">Text colour adjusted here; the site&#x27;s own ratio is 18.88:1</p>
+    
     <p class="spec-links"><a href="intelligence/reports.html#atlassian"><span data-ar="التقرير" data-en="Report">Report</span></a> · <a href="https://www.atlassian.com/" rel="noopener"><span data-ar="الموقع" data-en="Site">Site</span></a></p>
   </div>
 </article>
@@ -733,7 +735,7 @@ footer.foot {
   <div class="spec-meta">
     <p class="spec-font" dir="ltr">SEB SansSerif</p>
     <p><span data-ar="مستديرة · متوسطة" data-en="rounded · regular">rounded · regular</span> · <bdi dir="ltr" class="num">94%</bdi> <span data-ar="من المفحوص" data-en="of checked">of checked</span></p>
-    <p class="spec-note" data-ar="لون النص معدّل هنا؛ نسبة الموقع 18.88:1" data-en="Text colour adjusted here; the site&#x27;s own ratio is 18.88:1">Text colour adjusted here; the site&#x27;s own ratio is 18.88:1</p>
+    
     <p class="spec-links"><a href="intelligence/reports.html#seb"><span data-ar="التقرير" data-en="Report">Report</span></a> · <a href="https://sebgroup.com/" rel="noopener"><span data-ar="الموقع" data-en="Site">Site</span></a></p>
   </div>
 </article>
@@ -761,7 +763,7 @@ footer.foot {
   <div class="spec-meta">
     <p class="spec-font" dir="ltr">Helvetica Neue</p>
     <p><span data-ar="حادة · متوسطة" data-en="sharp corners · regular">sharp corners · regular</span> · <bdi dir="ltr" class="num">91%</bdi> <span data-ar="من المفحوص" data-en="of checked">of checked</span></p>
-    <p class="spec-note" data-ar="لون النص معدّل هنا؛ نسبة الموقع 18.88:1" data-en="Text colour adjusted here; the site&#x27;s own ratio is 18.88:1">Text colour adjusted here; the site&#x27;s own ratio is 18.88:1</p>
+    
     <p class="spec-links"><a href="intelligence/reports.html#wikipedia"><span data-ar="التقرير" data-en="Report">Report</span></a> · <a href="https://www.wikipedia.org/" rel="noopener"><span data-ar="الموقع" data-en="Site">Site</span></a></p>
   </div>
 </article>
@@ -775,7 +777,7 @@ footer.foot {
   <div class="spec-meta">
     <p class="spec-font" dir="ltr">Open Sans</p>
     <p><span data-ar="ناعمة · متوسطة" data-en="soft corners · regular">soft corners · regular</span> · <bdi dir="ltr" class="num">90%</bdi> <span data-ar="من المفحوص" data-en="of checked">of checked</span></p>
-    <p class="spec-note" data-ar="لون النص معدّل هنا؛ نسبة الموقع 18.88:1" data-en="Text colour adjusted here; the site&#x27;s own ratio is 18.88:1">Text colour adjusted here; the site&#x27;s own ratio is 18.88:1</p>
+    
     <p class="spec-links"><a href="intelligence/reports.html#mapbox"><span data-ar="التقرير" data-en="Report">Report</span></a> · <a href="https://www.mapbox.com/" rel="noopener"><span data-ar="الموقع" data-en="Site">Site</span></a></p>
   </div>
 </article>
@@ -803,7 +805,7 @@ footer.foot {
   <div class="spec-meta">
     <p class="spec-font" dir="ltr">system font</p>
     <p><span data-ar="حادة · متوسطة" data-en="sharp corners · regular">sharp corners · regular</span> · <bdi dir="ltr" class="num">88%</bdi> <span data-ar="من المفحوص" data-en="of checked">of checked</span></p>
-    <p class="spec-note" data-ar="لون النص معدّل هنا؛ نسبة الموقع 18.88:1" data-en="Text colour adjusted here; the site&#x27;s own ratio is 18.88:1">Text colour adjusted here; the site&#x27;s own ratio is 18.88:1</p>
+    
     <p class="spec-links"><a href="intelligence/reports.html#dhis2"><span data-ar="التقرير" data-en="Report">Report</span></a> · <a href="https://dhis2.org/" rel="noopener"><span data-ar="الموقع" data-en="Site">Site</span></a></p>
   </div>
 </article>
@@ -845,7 +847,7 @@ footer.foot {
   <div class="spec-meta">
     <p class="spec-font" dir="ltr">Roboto</p>
     <p><span data-ar="مستديرة · متوسطة" data-en="rounded · regular">rounded · regular</span> · <bdi dir="ltr" class="num">87%</bdi> <span data-ar="من المفحوص" data-en="of checked">of checked</span></p>
-    <p class="spec-note" data-ar="لون النص معدّل هنا؛ نسبة الموقع 18.88:1" data-en="Text colour adjusted here; the site&#x27;s own ratio is 18.88:1">Text colour adjusted here; the site&#x27;s own ratio is 18.88:1</p>
+    
     <p class="spec-links"><a href="intelligence/reports.html#kiwi"><span data-ar="التقرير" data-en="Report">Report</span></a> · <a href="https://www.kiwi.com/" rel="noopener"><span data-ar="الموقع" data-en="Site">Site</span></a></p>
   </div>
 </article>
