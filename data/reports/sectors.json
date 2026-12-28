@@ -41,8 +41,7 @@
    "dark_theme_share": 0.71,
    "spacing_base": {
     "4": 1,
-    "None": 5,
-    "2": 1
+    "None": 6
    },
    "median_body_px": 16.0,
    "median_scale_ratio": 1.09,
@@ -109,8 +108,7 @@
    "dark_theme_share": 0.7,
    "spacing_base": {
     "None": 3,
-    "4": 6,
-    "2": 1
+    "4": 7
    },
    "median_body_px": 16.0,
    "median_scale_ratio": 1.1,
@@ -173,8 +171,7 @@
    "dark_theme_share": 0.75,
    "spacing_base": {
     "None": 4,
-    "4": 3,
-    "2": 1
+    "4": 4
    },
    "median_body_px": 16.0,
    "median_scale_ratio": 1.09,
@@ -236,8 +233,8 @@
    },
    "dark_theme_share": 1.0,
    "spacing_base": {
-    "2": 3,
-    "None": 5
+    "4": 4,
+    "None": 4
    },
    "median_body_px": 16.0,
    "median_scale_ratio": 1.14,
@@ -299,9 +296,8 @@
    },
    "dark_theme_share": 0.71,
    "spacing_base": {
-    "None": 4,
-    "4": 2,
-    "2": 1
+    "None": 5,
+    "4": 2
    },
    "median_body_px": 16.0,
    "median_scale_ratio": 1.09,
@@ -363,8 +359,8 @@
    },
    "dark_theme_share": 0.62,
    "spacing_base": {
-    "None": 7,
-    "4": 1
+    "None": 6,
+    "4": 2
    },
    "median_body_px": 16.0,
    "median_scale_ratio": 1.07,
@@ -426,8 +422,7 @@
    },
    "dark_theme_share": 0.71,
    "spacing_base": {
-    "2": 1,
-    "None": 6
+    "None": 7
    },
    "median_body_px": 16.0,
    "median_scale_ratio": 1.09,
@@ -491,7 +486,7 @@
    },
    "dark_theme_share": 0.25,
    "spacing_base": {
-    "2": 2,
+    "4": 2,
     "None": 6
    },
    "median_body_px": 16.0,
@@ -554,8 +549,8 @@
    },
    "dark_theme_share": 0.89,
    "spacing_base": {
-    "None": 5,
-    "2": 4
+    "None": 7,
+    "4": 2
    },
    "median_body_px": 16.0,
    "median_scale_ratio": 1.17,
@@ -619,7 +614,7 @@
    "dark_theme_share": 0.71,
    "spacing_base": {
     "None": 6,
-    "2": 1
+    "4": 1
    },
    "median_body_px": 16.0,
    "median_scale_ratio": 1.11,
@@ -681,8 +676,7 @@
    },
    "dark_theme_share": 0.83,
    "spacing_base": {
-    "None": 5,
-    "2": 1
+    "None": 6
    },
    "median_body_px": 16.0,
    "median_scale_ratio": 1.12,
@@ -748,10 +742,9 @@
    },
    "dark_theme_share": 0.75,
    "spacing_base": {
-    "2": 6,
-    "None": 4,
-    "8": 1,
-    "4": 1
+    "4": 5,
+    "None": 6,
+    "8": 1
    },
    "median_body_px": 16.0,
    "median_scale_ratio": 1.14,
@@ -807,8 +800,8 @@
    },
    "dark_theme_share": 1.0,
    "spacing_base": {
-    "2": 2,
-    "None": 1
+    "None": 1,
+    "4": 2
    },
    "median_body_px": 16.0,
    "median_scale_ratio": 1.2,
@@ -864,8 +857,7 @@
    },
    "dark_theme_share": 0.5,
    "spacing_base": {
-    "None": 3,
-    "2": 1
+    "None": 4
    },
    "median_body_px": 16.0,
    "median_scale_ratio": 1.07,

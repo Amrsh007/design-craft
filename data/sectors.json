@@ -1,5 +1,5 @@
 {
- "_about": "Design guidance per sector. These rules are design-craft's own guidance (confidence: Inferred), written from the patterns recorded in the site database and general UX practice. Measured figures per sector live in data/reports/sectors.json, built by: python3 scripts/sitedb.py report. direction_hues are OKLCH hue angles (degrees) that fit each sector's colour guidance; scripts/sector_brief.py builds original palettes from them.",
+ "_about": "Design guidance per sector. These rules are design-craft's own guidance (confidence: Inferred), written from the patterns recorded in the site database and general UX practice. Measured figures per sector live in data/reports/sectors.json, built by: python3 scripts/sitedb.py report. direction_hues are OKLCH hue angles (degrees) that fit each sector's colour guidance; scripts/sector_brief.py builds original palettes from them. A sector may also carry its own en and ar names and reference_subsectors: such a sector is used by the brief only, and its references are the sites whose subsector is listed, whatever sector they are filed under. icons_first lists icons the brief shows before the ones picked by subject area.",
  "sectors": {
   "health": {
    "goals_en": [
@@ -347,6 +347,12 @@
     255,
     180,
     280
+   ],
+   "icons_first": [
+    "wallet",
+    "receipt",
+    "lock",
+    "shield-check"
    ]
   },
   "industry": {
@@ -389,6 +395,65 @@
     240,
     90,
     20
+   ]
+  },
+  "logistics": {
+   "en": "Logistics and delivery",
+   "ar": "النقل والتوصيل",
+   "reference_subsectors": [
+    "shipping-logistics",
+    "logistics"
+   ],
+   "reference_note": "The site database files its logistics sites under Industry; this sector's references are the sites whose subsector is shipping or logistics.",
+   "goals_en": [
+    "Show where every order, parcel or vehicle is now and what is late",
+    "Let dispatchers act on an exception in one step: reassign, call, reroute"
+   ],
+   "goals_ar": [
+    "إظهار مكان كل طلب أو شحنة أو مركبة الآن وما تأخر منها",
+    "تمكين المشرف من معالجة الاستثناء بخطوة واحدة: إعادة إسناد أو اتصال أو تغيير مسار"
+   ],
+   "components": [
+    "shipment-tracking",
+    "status-timeline",
+    "exception-queue",
+    "map-with-list",
+    "driver-roster",
+    "data-tables",
+    "schedules"
+   ],
+   "color": "Strong neutrals; one brand accent; status colours fixed by meaning (on time, at risk, late, failed) and always paired with an icon or label.",
+   "type": "Plain sans with tabular figures for times, counts and IDs; codes and plate numbers in a mono face.",
+   "density": "compact",
+   "geometry": "soft",
+   "motion": "Only to show change: a row that turns late, a new exception; no looping map animation.",
+   "accessibility": [
+    "Late and failed states never shown by colour alone",
+    "Every map position also listed as text in a table",
+    "Times shown with their time zone"
+   ],
+   "avoid": [
+    "A map as the only view of the fleet",
+    "Red and green alone for on-time and late",
+    "Totals with no time window"
+   ],
+   "icon_domains": [
+    "transportation",
+    "navigation",
+    "data-visualization"
+   ],
+   "icons_first": [
+    "truck",
+    "package",
+    "route",
+    "map-pin",
+    "container"
+   ],
+   "direction_hues": [
+    60,
+    30,
+    220,
+    150
    ]
   },
   "technology": {

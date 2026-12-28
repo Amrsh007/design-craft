@@ -180,7 +180,11 @@ def cmd_sector(a) -> int:
         print("Sectors: " + ", ".join(rules))
         return 1
     recs = db.full_records()
-    summary = report.sector_summary(recs)[a.sector]
+    summary = report.sector_summary(recs).get(a.sector)
+    if summary is None:  # a brief-only sector: its sites are the ones whose subsector it lists (data/sectors.json)
+        subs = rules[a.sector]["reference_subsectors"]
+        summary = report.summarise([r for r in recs if r["site"]["subsector"] in subs], rules[a.sector]["en"],
+                                   rules[a.sector]["ar"])
     out = {"rules": rules[a.sector], "rules_confidence": "Inferred (design-craft guidance)", "measured": summary}
     if a.json:
         _print(out, True)

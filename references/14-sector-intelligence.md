@@ -7,18 +7,32 @@ bank, a ministry) and you need to know what works there before drawing anything.
 `scripts/sector_brief.py` runs the steps in order and prints each result:
 
 1. **Understand the sector.** Arabic or English words pick it (`مستشفى`, `نادي`, `مرصد`, `مصنع`,
-   `hospital`, `league`, `telescope`, `factory`...), or pass `--sector`.
+   `hospital`, `league`, `telescope`, `factory`, `invoice`, `delivery`...), or pass `--sector`. Words
+   match whole, never inside a longer word (`art` is not found in `chart`, `طبي` not in `تطبيق`);
+   Arabic prefixes (`و ف ب ل ال لل بال`) and endings (`ة ات ي ية ين ون`) are cut from the request, and
+   English plurals and `-ing`/`-er` forms are read as the base word. The sector with the most distinct
+   matched words wins; a tie goes to the first in `SECTOR_PRIORITY` (`scripts/dbkit/search.py`:
+   specific fields first, `commerce` and `technology` last). The brief names the runner-up and says
+   when a tie decided it. With no sector word it falls back to a general brief with no references and
+   says so; `--sector` still chooses one. `logistics` (delivery, shipping, couriers, fleet, drivers,
+   `توصيل`, `شحن`, `سائق`) is a brief-only sector: the database files its sites under Industry, so its
+   references are the sites whose subsector is shipping or logistics (Maersk, Swiss Post), and the
+   brief says so.
 2. **Find references.** The best analysed sites in that sector: measured first, then by the share
    of checked points they earn.
 3. **Compare.** What the measured references share: geometry, density, light or dark, median
-   radius, body size, type-scale ratio, spacing base, common UI families, accent families.
+   radius, body size, type-scale ratio, spacing grid (4 or 8 px, or none when most references have
+   no single grid; steps under 4 px do not decide it, and 2 px is never reported as a grid because
+   any list of even numbers sits on it), common UI families, accent families.
 4. **Read the sector guidance** (`data/sectors.json`): goals, the components it needs, colour, type,
    motion, accessibility, what to avoid, icon subject areas.
 5. **Build tokens.** Three original directions: *sector norm*, *calmer and airier*, *bolder and
    denser*. Each brand hue comes from the sector's hue list and moves until it is at least 20°
    from every reference accent; `palette.py` solves it into light and dark tokens that pass WCAG AA
    and the validator.
-6. **Pick icons** from the sector's subject areas (`icons.py list --domain medical`).
+6. **Pick icons** from the sector's subject areas (`icons.py list --domain medical`), after any
+   `icons_first` the sector lists; an icon whose main area is a subject the sector does not list
+   (radiation is physics) is skipped.
 7. **Build and audit** as in the main workflow: Home and the busiest screen with every state, then
    `validate_ui.py`.
 
@@ -56,6 +70,7 @@ A short digest of `data/sectors.json` (design-craft's own guidance, `Inferred`):
 | Media | Reading comfort; section colours as small keys | Autoplay video with sound; late ads that shift the layout |
 | Finance | Calm base, one accent; never red and green alone for up and down | Hidden fees; dark patterns in consent |
 | Industry | Strong neutrals; status colours mapped to standards | Video-only product pages; thin low-contrast type over photos |
+| Logistics | Where each order or vehicle is now and what is late; status fixed by meaning, with a label | A map as the only view; red and green alone for on time and late |
 | Government | Restrained palette; strong focus; colour never the only signal | Marketing language; requirements hidden until after Start |
 
 Measured figures per sector are in `data/reports/README.md`; the full guidance is in
