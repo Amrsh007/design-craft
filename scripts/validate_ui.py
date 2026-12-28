@@ -27,6 +27,8 @@ import re
 import sys
 from pathlib import Path
 
+sys.dont_write_bytecode = True  # keep the skill folder free of __pycache__ (it imports font_links)
+
 SKILL_ROOT = Path(__file__).resolve().parent.parent
 
 # Pictographic emoji only: the U+1F000+ blocks, the BMP characters that render as emoji by
