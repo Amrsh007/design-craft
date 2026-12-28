@@ -829,6 +829,12 @@ def _shell_of(sys_obj: dict) -> str:
     return SHELLS[int(hashlib.sha256(("shell:" + sys_obj["id"]).encode()).hexdigest(), 16) % len(SHELLS)]
 
 
+def _ignore_css(sys_obj: dict) -> str:
+    """Audit exceptions a system's brief states on purpose, written as reasoned dc-ignore comments."""
+    brief = BRIEFS.get(sys_obj.get("id"), {}) if isinstance(BRIEFS, dict) else {}
+    return "".join(f"/* dc-ignore {rule}: {why} */\n" for rule, why in sorted((brief.get("dc_ignore") or {}).items()))
+
+
 def render_demo_html(sys_obj: dict) -> str:
     eng = sys_obj["engineering"]
     arch = eng["architecture"]
@@ -879,7 +885,7 @@ def render_demo_html(sys_obj: dict) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title data-ar="{sys_name_ar} — تصميم تفاعلي متعدد الصفحات" data-en="{sys_name_en} — Multi-Page Interactive Design">{sys_name_en} — Multi-Page Interactive Design</title>
   <script>(function(){{try{{var s=new URLSearchParams(location.search),r=document.documentElement;if(s.get('embed')==='1')r.classList.add('embed-mode');var l=s.get('lang');if(l==='ar'||l==='en'){{r.setAttribute('lang',l);r.setAttribute('dir',l==='ar'?'rtl':'ltr');}}}}catch(e){{}}}})();</script>
-{font_link_tags(sys_obj["tokens"]["--font-display"], sys_obj["tokens"]["--font-body"])}  <style>{_base_css(sys_obj)}{SHELL_CSS}{demo_signature.css(sys_obj) if sys_obj.get("signature") else ""}</style>
+{font_link_tags(sys_obj["tokens"]["--font-display"], sys_obj["tokens"]["--font-body"])}  <style>{_ignore_css(sys_obj)}{_base_css(sys_obj)}{SHELL_CSS}{demo_signature.css(sys_obj) if sys_obj.get("signature") else ""}</style>
 </head>
 <body class="shell-{_shell_of(sys_obj)}">
   <header class="demo-bar">

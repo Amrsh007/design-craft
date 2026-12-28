@@ -2237,7 +2237,10 @@
   "cta": [
    "Open the kit",
    "افتح المجموعة"
-  ]
+  ],
+  "dc_ignore": {
+   "DC-038": "a motion kit shows the moving part in one lime accent on a still dark stage; the contrast is the subject, not a default look"
+  }
  },
  "soft-bevel": {
   "kind": "mobile",
