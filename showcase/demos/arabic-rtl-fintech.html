@@ -195,6 +195,37 @@
     body.shell-index .page-tab { border: 0; border-radius: 0; padding-inline: 10px; }
     body.shell-index .page-tab::before { counter-increment: pg; content: counter(pg, decimal-leading-zero) " "; color: var(--accent); font-variant-numeric: tabular-nums; }
     body.shell-index .page-tab.active { background: transparent; color: var(--ink); text-decoration: underline 2px var(--accent); text-underline-offset: 6px; }
+
+    /* Signature (Andalusian zellige and the striped ablaq arches of Córdoba): 3:4, ablaq, motion draw */
+    .sig-caption { margin: 14px 0 0; font-size: 13px; color: var(--muted); }
+    .sig-motif { grid-column: 1 / -1; block-size: 40px; border-radius: var(--r-inner); margin-block-end: 14px; background-color: var(--surface); }
+    .sig-stage { display: grid; gap: 28px; align-items: start; padding: clamp(16px, 3vw, 32px); border-radius: var(--r-card); }
+    .sig-note { max-inline-size: 34ch; background: var(--bg); padding: 14px 16px; border-radius: var(--r-inner); }
+    .sig-note h2 { font-family: var(--font-display); font-size: clamp(22px, 3vw, 30px); margin: 0 0 8px; }
+    .sig-note p { margin: 0; color: var(--muted); font-size: 14px; }
+    .sig-note .sig-caption { margin-block-start: 10px; }
+    .device-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 380px)); gap: 24px; justify-content: center; }
+    @media (min-width: 1100px) { .sig-stage { grid-template-columns: 3fr 4fr; } }
+
+    .sig-layout.ablaq { grid-template-columns: 1fr; gap: 0; }
+    .sig-layout.ablaq > * { display: grid; grid-template-columns: 3fr 4fr; column-gap: 28px; align-items: start;
+      border-radius: 0; border-inline: 0; border-block-start: 0; box-shadow: none; }
+    .sig-layout.ablaq > * > :first-child { grid-column: 1; grid-row: 1 / span 3; align-self: start; justify-self: start; }
+    .sig-layout.ablaq > * > :not(:first-child) { grid-column: 2; }
+    @media (max-width: 640px) { .sig-layout.ablaq > * { grid-template-columns: 1fr; } .sig-layout.ablaq > * > * { grid-column: 1; grid-row: auto; } }
+    .sig-layout.ablaq > * { border-block-start: 10px solid transparent; border-image: repeating-linear-gradient(90deg, var(--accent) 0 24px, var(--bg) 24px 48px) 10; }
+    .sig-stage.ablaq { border-block: 12px solid transparent; border-image: repeating-linear-gradient(90deg, var(--accent) 0 28px, var(--bg) 28px 56px) 12; }
+.pattern-8-square {
+  /* 4.8.8 octagons and squares; 7% opacity, check text contrast on top */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%2310B981' stroke-width='1' stroke-linecap='round' stroke-linejoin='round' opacity='0.07'%3E%3Cpath d='M0 24 L-12 19.029 M0 24 L-12 28.971 M24 0 L28.971 -12 M24 0 L19.029 -12 M40.971 40.971 L28.971 36 M24 48 L28.971 36 M24 48 L19.029 36 M7.029 40.971 L19.029 36 M7.029 40.971 L12 28.971 M0 24 L12 28.971 M0 24 L12 19.029 M7.029 7.029 L12 19.029 M7.029 7.029 L19.029 12 M24 0 L19.029 12 M24 0 L28.971 12 M40.971 7.029 L28.971 12 M40.971 7.029 L36 19.029 M48 24 L36 19.029 M48 24 L36 28.971 M40.971 40.971 L36 28.971 M7.029 7.029 L0 4.118 M-7.029 7.029 L0 4.118 M7.029 -7.029 L4.118 0 M7.029 7.029 L4.118 0 M24 48 L19.029 60 M24 48 L28.971 60 M-7.029 40.971 L0 43.882 M7.029 40.971 L0 43.882 M7.029 40.971 L4.118 48 M7.029 55.029 L4.118 48 M48 24 L60 28.971 M48 24 L60 19.029 M55.029 7.029 L48 4.118 M40.971 7.029 L48 4.118 M40.971 7.029 L43.882 0 M40.971 -7.029 L43.882 0 M40.971 55.029 L43.882 48 M40.971 40.971 L43.882 48 M40.971 40.971 L48 43.882 M55.029 40.971 L48 43.882'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 48px 48px;
+  background-repeat: repeat;
+}
+
+    @keyframes sig-draw { from { background-size: 0 2px; } to { background-size: 100% 2px; } }
+    .page-view.active .sig-layout > *, .page-view.active .sig-stage .device { background-image: linear-gradient(var(--accent), var(--accent)); background-repeat: no-repeat;
+      background-size: 100% 2px; background-position: left bottom; animation: sig-draw 520ms var(--ease) both; }
+    [dir="rtl"] .page-view.active .sig-layout > *, [dir="rtl"] .page-view.active .sig-stage .device { background-position: right bottom; }
 </style>
 </head>
 <body class="shell-index">
@@ -228,11 +259,11 @@
           <div><span data-ar="الصفحة 1 · النظرة التنفيذية" data-en="Page 1 · Executive Overview" class="pill">Page 1 · Executive Overview</span><h1 data-ar="الإيرادات والعمليات" data-en="Revenue &amp; Operations" style="font-family:var(--font-display);margin:8px 0 0;font-size:26px">Revenue &amp; Operations</h1></div>
           <button type="button" class="btn-main" onclick="showToast(tBi('تم تصدير التقرير بنجاح', 'CSV report exported'))" data-ar="تصدير التقرير" data-en="Export Report">Export Report</button>
         </div>
-        <div class="grid-3" style="margin-bottom:18px">
+        <div class="sig-motif pattern-8-square" aria-hidden="true"></div><div class="grid-3 sig-layout ablaq" style="margin-bottom:18px">
           <div class="card"><div data-ar="صافي الإيرادات" data-en="Net Revenue" style="font-size:12px;color:var(--muted)">Net Revenue</div><div class="num" style="font-size:32px;font-weight:800;margin-top:6px">$607,512</div><div data-ar="+6.6% نمو شهري" data-en="+6.6% MoM" style="font-size:12px;color:var(--accent);font-weight:600;margin-top:4px">+6.6% MoM</div></div>
           <div class="card"><div data-ar="الحسابات النشطة" data-en="Active Accounts" style="font-size:12px;color:var(--muted)">Active Accounts</div><div class="num" style="font-size:32px;font-weight:800;margin-top:6px">4,218</div><div data-ar="99.2% نسبة الاحتفاظ" data-en="99.2% retention" style="font-size:12px;color:var(--muted);margin-top:4px">99.2% retention</div></div>
           <div class="card"><div data-ar="سرعة التسوية" data-en="Settlement Speed" style="font-size:12px;color:var(--muted)">Settlement Speed</div><div class="num" style="font-size:32px;font-weight:800;margin-top:6px" data-ar="1.4 ث" data-en="1.4s">1.4s</div><div data-ar="ضمن معيار الجودة" data-en="P99 SLA met" style="font-size:12px;color:var(--accent);font-weight:600;margin-top:4px">P99 SLA met</div></div>
-        </div>
+        </div><p class="sig-caption" data-ar="التوقيع: الزليج الأندلسي وأقواس الأبلق المخططة في قرطبة · نسبة 3:4 · أشرطة الأبلق بحجر متناوب" data-en="Signature: Andalusian zellige and the striped ablaq arches of Córdoba · 3:4 · ablaq bands of alternating stone">Signature: Andalusian zellige and the striped ablaq arches of Córdoba · 3:4 · ablaq bands of alternating stone</p>
         <div class="card">
           <h2 data-ar="الفواتير الأخيرة" data-en="Recent Invoices" style="font-size:1.17em;margin:0 0 12px">Recent Invoices</h2>
           <table class="dc-tbl">
@@ -389,6 +420,7 @@
     <div class="spec-kv"><span data-ar="أدنى هدف لمس" data-en="Min Tap Target">Min Tap Target</span><strong class="mono">44px</strong></div>
     <div class="spec-kv"><span data-ar="منحنى الحركة" data-en="Motion Curve">Motion Curve</span><strong class="mono" dir="ltr">cubic-bezier(0.22, 1, 0.36, 1)</strong></div>
     <div class="spec-kv"><span data-ar="النابض" data-en="Spring">Spring</span><strong class="mono" dir="ltr">stiffness: 380, damping: 32, mass: 1</strong></div>
+    <h3 data-ar="التوقيع" data-en="Signature" style="margin:16px 0 8px;font-size:13px">Signature</h3><div class="spec-kv"><span data-ar="المصدر" data-en="Source">Source</span><strong data-ar="الزليج الأندلسي وأقواس الأبلق المخططة في قرطبة" data-en="Andalusian zellige and the striped ablaq arches of Córdoba">Andalusian zellige and the striped ablaq arches of Córdoba</strong></div><div class="spec-kv"><span data-ar="النسبة" data-en="Proportion">Proportion</span><strong data-ar="3:4" data-en="3:4">3:4</strong></div><div class="spec-kv"><span data-ar="التخطيط" data-en="Layout">Layout</span><strong data-ar="أشرطة الأبلق بحجر متناوب" data-en="ablaq bands of alternating stone">ablaq bands of alternating stone</strong></div><div class="spec-kv"><span data-ar="الخطوط" data-en="Type">Type</span><strong data-ar="IBM Plex Sans Arabic: أرقام جدولية وفتحات واسعة تناسب المال" data-en="IBM Plex Sans Arabic: tabular figures and wide counters for money">IBM Plex Sans Arabic: tabular figures and wide counters for money</strong></div><div class="spec-kv"><span data-ar="الزخرفة" data-en="Motif">Motif</span><strong data-ar="بلاطة 8 رؤوس في فاصل فوق المجموعة الأولى" data-en="8-point square tile in a divider above the first group">8-point square tile in a divider above the first group</strong></div><div class="spec-kv"><span data-ar="لحظة الحركة" data-en="Motion">Motion</span><strong data-ar="خط يُرسم من جهة البداية" data-en="a rule draws in from the reading side">a rule draws in from the reading side</strong></div>
     <h3 data-ar="رموز الألوان" data-en="Color Tokens" style="margin:16px 0 8px;font-size:13px">Color Tokens</h3>
     <div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--bg)"></span><code class="mono">--bg</code></div><code class="mono">#070B0E</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--surface)"></span><code class="mono">--surface</code></div><code class="mono">#10171D</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--ink)"></span><code class="mono">--ink</code></div><code class="mono">#F1F5F9</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--muted)"></span><code class="mono">--muted</code></div><code class="mono">#A7BBCD</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--line)"></span><code class="mono">--line</code></div><code class="mono">rgba(255,255,255,0.10)</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--accent)"></span><code class="mono">--accent</code></div><code class="mono">#10B981</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--accent-ink)"></span><code class="mono">--accent-ink</code></div><code class="mono">#041610</code></div>
     <div style="display:grid;gap:8px;margin-top:16px">

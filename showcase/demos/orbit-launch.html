@@ -195,6 +195,31 @@
     body.shell-index .page-tab { border: 0; border-radius: 0; padding-inline: 10px; }
     body.shell-index .page-tab::before { counter-increment: pg; content: counter(pg, decimal-leading-zero) " "; color: var(--accent); font-variant-numeric: tabular-nums; }
     body.shell-index .page-tab.active { background: transparent; color: var(--ink); text-decoration: underline 2px var(--accent); text-underline-offset: 6px; }
+
+    /* Signature (Pompeian wall: light registers and one dark room): 1:2, bands, motion rise */
+    .sig-caption { margin: 14px 0 0; font-size: 13px; color: var(--muted); }
+    .sig-motif { grid-column: 1 / -1; block-size: 40px; border-radius: var(--r-inner); margin-block-end: 14px; background-color: var(--surface); }
+    .sig-stage { display: grid; gap: 28px; align-items: start; padding: clamp(16px, 3vw, 32px); border-radius: var(--r-card); }
+    .sig-note { max-inline-size: 34ch; background: var(--bg); padding: 14px 16px; border-radius: var(--r-inner); }
+    .sig-note h2 { font-family: var(--font-display); font-size: clamp(22px, 3vw, 30px); margin: 0 0 8px; }
+    .sig-note p { margin: 0; color: var(--muted); font-size: 14px; }
+    .sig-note .sig-caption { margin-block-start: 10px; }
+    .device-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 380px)); gap: 24px; justify-content: center; }
+    @media (min-width: 1100px) { .sig-stage { grid-template-columns: 1fr 2fr; } }
+
+    .sig-layout.bands { grid-template-columns: 1fr; gap: 0; }
+    .sig-layout.bands > * { display: grid; grid-template-columns: 1fr 2fr; column-gap: 28px; align-items: start;
+      border-radius: 0; border-inline: 0; border-block-start: 0; box-shadow: none; }
+    .sig-layout.bands > * > :first-child { grid-column: 1; grid-row: 1 / span 3; align-self: start; justify-self: start; }
+    .sig-layout.bands > * > :not(:first-child) { grid-column: 2; }
+    @media (max-width: 640px) { .sig-layout.bands > * { grid-template-columns: 1fr; } .sig-layout.bands > * > * { grid-column: 1; grid-row: auto; } }
+    .sig-layout.bands > :nth-child(even) { background: var(--bg); }
+    .sig-stage.bands { background: repeating-linear-gradient(180deg, var(--surface) 0 140px, var(--bg) 140px 280px); }
+
+    @keyframes sig-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    .page-view.active .sig-layout > *, .page-view.active .sig-stage .device { animation: sig-rise 420ms var(--ease) both; }
+    .page-view.active .sig-layout > :nth-child(2), .page-view.active .sig-stage .device:nth-child(2) { animation-delay: 80ms; }
+    .page-view.active .sig-layout > :nth-child(3), .page-view.active .sig-stage .device:nth-child(3) { animation-delay: 160ms; }
 </style>
 </head>
 <body class="shell-masthead">
@@ -231,11 +256,11 @@
           <button type="button" class="btn-ghost" onclick="goPage(4)" data-ar="استعراض المواصفات الهندسية" data-en="Inspect Engineering Specs">Inspect Engineering Specs</button>
         </div>
       </section>
-      <section class="grid-3">
+      <section class="grid-3 sig-layout bands">
         <article class="card"><span data-ar="01 · الهندسة" data-en="01 · Geometry" class="pill">01 · Geometry</span><h2 data-ar="تداخل الزوايا المتمركز" data-en="Concentric Nesting" style="font-size:1.17em;margin:14px 0 8px;font-family:var(--font-display)">Concentric Nesting</h2><p data-ar="كل سطح داخلي يتبع معادلة رياضية دقيقة لانحناء الزوايا لتبقى الحواف متوازية بصرياً." data-en="Every nested surface follows strict mathematical inner-radius offsets so corners stay visually parallel." style="margin:0;color:var(--muted);font-size:14px">Every nested surface follows strict mathematical inner-radius offsets so corners stay visually parallel.</p></article>
         <article class="card"><span data-ar="02 · الألوان" data-en="02 · Color" class="pill">02 · Color</span><h2 data-ar="انضباط لون تمييز واحد" data-en="Single Accent Discipline" style="font-size:1.17em;margin:14px 0 8px;font-family:var(--font-display)">Single Accent Discipline</h2><p data-ar="90% درجات محايدة هادئة، و10% لون تمييز مخصص للإجراءات الأساسية والإشارات النشطة." data-en="90% calm neutrals, 10% purposeful brand accent reserved for primary actions and active telemetry." style="margin:0;color:var(--muted);font-size:14px">90% calm neutrals, 10% purposeful brand accent reserved for primary actions and active telemetry.</p></article>
         <article class="card"><span data-ar="03 · الحركة" data-en="03 · Motion" class="pill">03 · Motion</span><h2 data-ar="منحنيات حركة معايرة" data-en="Calibrated Easing" style="font-size:1.17em;margin:14px 0 8px;font-family:var(--font-display)">Calibrated Easing</h2><p data-ar="منحنيات تباطؤ ناعمة تستقر بثبات دون ارتداد مبالغ فيه أو إجهاد للمعالج الرسومي." data-en="Exponential ease-out curves settle smoothly without childish overshoot or GPU-blocking blur thrash." style="margin:0;color:var(--muted);font-size:14px">Exponential ease-out curves settle smoothly without childish overshoot or GPU-blocking blur thrash.</p></article>
-      </section>
+      </section><p class="sig-caption" data-ar="التوقيع: جدار بومبي: أشرطة فاتحة وغرفة داكنة واحدة · نسبة 1:2 · أشرطة أفقية، موضوع لكل شريط" data-en="Signature: Pompeian wall: light registers and one dark room · 1:2 · horizontal bands, one theme per band">Signature: Pompeian wall: light registers and one dark room · 1:2 · horizontal bands, one theme per band</p>
     </div>
     </section><section class="page-view" id="dc-page-1">
     <div class="wrap">
@@ -391,6 +416,7 @@
     <div class="spec-kv"><span data-ar="أدنى هدف لمس" data-en="Min Tap Target">Min Tap Target</span><strong class="mono">44px</strong></div>
     <div class="spec-kv"><span data-ar="منحنى الحركة" data-en="Motion Curve">Motion Curve</span><strong class="mono" dir="ltr">cubic-bezier(0.65, 0, 0.35, 1)</strong></div>
     <div class="spec-kv"><span data-ar="النابض" data-en="Spring">Spring</span><strong class="mono" dir="ltr">stiffness: 380, damping: 32, mass: 1</strong></div>
+    <h3 data-ar="التوقيع" data-en="Signature" style="margin:16px 0 8px;font-size:13px">Signature</h3><div class="spec-kv"><span data-ar="المصدر" data-en="Source">Source</span><strong data-ar="جدار بومبي: أشرطة فاتحة وغرفة داكنة واحدة" data-en="Pompeian wall: light registers and one dark room">Pompeian wall: light registers and one dark room</strong></div><div class="spec-kv"><span data-ar="النسبة" data-en="Proportion">Proportion</span><strong data-ar="1:2" data-en="1:2">1:2</strong></div><div class="spec-kv"><span data-ar="التخطيط" data-en="Layout">Layout</span><strong data-ar="أشرطة أفقية، موضوع لكل شريط" data-en="horizontal bands, one theme per band">horizontal bands, one theme per band</strong></div><div class="spec-kv"><span data-ar="الخطوط" data-en="Type">Type</span><strong data-ar="خط Instrument Sans وحده: ضيق وسريع كعدّ تنازلي للإطلاق" data-en="Instrument Sans alone: narrow and quick, like a launch countdown">Instrument Sans alone: narrow and quick, like a launch countdown</strong></div><div class="spec-kv"><span data-ar="الزخرفة" data-en="Motif">Motif</span><strong data-ar="لا يوجد: التخطيط يحمل الزخرفة" data-en="none: the layout carries the ornament">none: the layout carries the ornament</strong></div><div class="spec-kv"><span data-ar="لحظة الحركة" data-en="Motion">Motion</span><strong data-ar="المجموعة الأولى تستقر عنصرًا بعد عنصر" data-en="the first group settles in, one item after another">the first group settles in, one item after another</strong></div>
     <h3 data-ar="رموز الألوان" data-en="Color Tokens" style="margin:16px 0 8px;font-size:13px">Color Tokens</h3>
     <div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--bg)"></span><code class="mono">--bg</code></div><code class="mono">#F4F4F6</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--surface)"></span><code class="mono">--surface</code></div><code class="mono">#FFFFFF</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--ink)"></span><code class="mono">--ink</code></div><code class="mono">#0B0B0F</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--muted)"></span><code class="mono">--muted</code></div><code class="mono">#56565F</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--line)"></span><code class="mono">--line</code></div><code class="mono">#E2E2E8</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--accent)"></span><code class="mono">--accent</code></div><code class="mono">#0E7C66</code></div><div class="swatch-row"><div style="display:flex;align-items:center;gap:8px"><span class="swatch-chip" style="background:var(--accent-ink)"></span><code class="mono">--accent-ink</code></div><code class="mono">#FFFFFF</code></div>
     <div style="display:grid;gap:8px;margin-top:16px">

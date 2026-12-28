@@ -36,6 +36,10 @@ Source: Umayyad Damascus (ablaq stone, mosaic gold)
 - Motion: the active band's rule draws in from the reading side, 320ms emphasized-decelerate
 ```
 
+The 35 catalogue systems each declare one under `signature` in `catalog-data.json`;
+`export_design_md.py --style <id>` writes it into `## Signature`, and their demos draw it on the first
+screen (`scripts/demo_signature.py --list` prints them all). Use them as worked examples.
+
 ## 3. Anti-sameness (what the validator checks)
 - **DC-031** Signature declared: a `DESIGN.md` next to the page must carry `## Signature` with at least
   three filled decisions.

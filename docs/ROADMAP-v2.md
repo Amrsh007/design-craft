@@ -52,8 +52,9 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done (PR open or merged)
 
 ## Status
 Every item is done and merged into main (PRs #36 to #50, Dec 26-27, 2026).
-Follow-up found by the character eval (evals/RESULTS.md): the 35 style-system demos show 2 of 5
-signature decisions each, because the systems declare no heritage layout or motif of their own yet.
+Follow-up found by the character eval (evals/RESULTS.md): the 35 style-system demos showed 2 of 5
+signature decisions each. Done (Dec 27): every system now declares its own signature
+(`references/catalog-data.json`, drawn by `scripts/demo_signature.py`); the demos show 4 or 5 of 5.
 
 ## Log
 | Item | Branch | PR | Status |

@@ -97,12 +97,14 @@ Two new evals that do not call a model (see `evals/README.md`).
 | Pages | Signature decisions visible | Verdict |
 |---|---|---|
 | Home, palettes, study index | 5 of 5 | signature visible |
-| 35 style-system demos | 2 of 5 each (own fonts and radius steps; no heritage layout or motif) | weak signature |
+| 35 style-system demos | 4 of 5 (29 demos) or 5 of 5 (6 demos with a motif) | signature visible |
 | `tests/fixtures/slop-landing.html` (control) | 0 of 5 | generic |
 
-The 35 demos now have 5 different page structures and their own figures, but the style systems
-themselves do not declare a signature yet. That is the next piece of work: give each system a
-proportion, a layout pattern and a motif of its own.
+Each of the 35 style systems now declares its own signature in `references/catalog-data.json`
+(source, proportion, heritage layout, type reason, optional motif, motion moment), and
+`scripts/demo_signature.py` draws it on the demo's first screen. Before that they scored 2 of 5.
+No two systems share the same proportion, layout, motif and motion; nine layouts are used.
+The 29 demos without a motif score 4 of 5 by design: a motif is used only where it fits the source.
 
 **Activation baseline** (`evals/activation_eval.py --baseline`, word overlap with the description):
 10 of 10 design prompts activate; 1 of 8 non-design prompts also does ("Explain how OAuth refresh

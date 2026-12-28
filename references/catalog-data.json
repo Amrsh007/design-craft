@@ -74,6 +74,16 @@
         1280,
         1440
       ]
+    },
+    "signature": {
+      "source_en": "Song-dynasty album leaf: paper, ink and one red seal",
+      "source_ar": "ورقة ألبوم من عهد سونغ: ورق وحبر وختم أحمر واحد",
+      "ratio": "2:3",
+      "layout": "ma-space",
+      "motif": null,
+      "motion": "fill",
+      "type_en": "Manrope alone: plain open forms leave the paper and the one seal-red to speak",
+      "type_ar": "خط Manrope وحده: أشكال مفتوحة بسيطة تترك الكلام للورق وللختم الأحمر الواحد"
     }
   },
   {
@@ -151,6 +161,16 @@
         1280,
         1440
       ]
+    },
+    "signature": {
+      "source_en": "Japanese tatami room: mats laid in a 1:2 module",
+      "source_ar": "غرفة التاتامي اليابانية: حُصُر بوحدة 1:2",
+      "ratio": "1:2",
+      "layout": "tatami",
+      "motif": null,
+      "motion": "rise",
+      "type_en": "Sora for headlines (geometric, like the mat seams) + Inter for UI text",
+      "type_ar": "Sora للعناوين (هندسي كخطوط الحصر) مع Inter لنصوص الواجهة"
     }
   },
   {
@@ -228,6 +248,16 @@
         1280,
         1440
       ]
+    },
+    "signature": {
+      "source_en": "Venetian double-entry ledger books",
+      "source_ar": "دفاتر القيد المزدوج في البندقية",
+      "ratio": "1:√2",
+      "layout": "registers",
+      "motif": null,
+      "motion": "crossfade",
+      "type_en": "Schibsted Grotesk, a newspaper grotesque for column heads, + Inter for figures",
+      "type_ar": "Schibsted Grotesk خط صحفي لرؤوس الأعمدة مع Inter للأرقام"
     }
   },
   {
@@ -304,6 +334,16 @@
         1280,
         1440
       ]
+    },
+    "signature": {
+      "source_en": "Open sky at dawn with one sun in the middle",
+      "source_ar": "سماء الفجر المفتوحة وشمس واحدة في الوسط",
+      "ratio": "3:4",
+      "layout": "medallion",
+      "motif": null,
+      "motion": "crossfade",
+      "type_en": "Figtree alone: soft round shapes that read calmly at small sizes",
+      "type_ar": "خط Figtree وحده: أشكال دائرية لينة تُقرأ بهدوء في الأحجام الصغيرة"
     }
   },
   {
@@ -381,6 +421,16 @@
         1280,
         1440
       ]
+    },
+    "signature": {
+      "source_en": "Edo lacquerware: black lacquer with one gold rim",
+      "source_ar": "أواني اللك من عصر إيدو: لك أسود بحافة ذهبية واحدة",
+      "ratio": "3:4",
+      "layout": "field-border",
+      "motif": null,
+      "motion": "sheen",
+      "type_en": "Onest alone: crisp, even strokes like a lacquer box edge",
+      "type_ar": "خط Onest وحده: خطوط حادة متساوية كحافة علبة اللك"
     }
   },
   {
@@ -458,6 +508,16 @@
         1280,
         1440
       ]
+    },
+    "signature": {
+      "source_en": "Persian chahar-bagh garden: four quarters around a centre",
+      "source_ar": "حديقة الجهار باغ الفارسية: أربعة أرباع حول مركز",
+      "ratio": "2:3",
+      "layout": "quadrants",
+      "motif": null,
+      "motion": "spotlight",
+      "type_en": "IBM Plex Sans alone: built for screens, keyboards and long sessions",
+      "type_ar": "خط IBM Plex Sans وحده: مصمم للشاشات ولوحات المفاتيح والجلسات الطويلة"
     }
   },
   {
@@ -534,6 +594,16 @@
         1280,
         1440
       ]
+    },
+    "signature": {
+      "source_en": "Pompeian wall: light registers and one dark room",
+      "source_ar": "جدار بومبي: أشرطة فاتحة وغرفة داكنة واحدة",
+      "ratio": "1:2",
+      "layout": "bands",
+      "motif": null,
+      "motion": "rise",
+      "type_en": "Instrument Sans alone: narrow and quick, like a launch countdown",
+      "type_ar": "خط Instrument Sans وحده: ضيق وسريع كعدّ تنازلي للإطلاق"
     }
   },
   {
@@ -610,6 +680,16 @@
         1280,
         1440
       ]
+    },
+    "signature": {
+      "source_en": "Ndebele house painting: bold blocks outlined in black",
+      "source_ar": "رسوم بيوت النديبيلي: كتل جريئة محاطة بخط أسود",
+      "ratio": "3:4",
+      "layout": "field-border",
+      "motif": null,
+      "motion": "fill",
+      "type_en": "Bricolage Grotesque for big hand-cut headlines + Inter for prices",
+      "type_ar": "Bricolage Grotesque للعناوين الكبيرة كأنها مقصوصة باليد مع Inter للأسعار"
     }
   },
   {
@@ -686,6 +766,16 @@
         1280,
         1440
       ]
+    },
+    "signature": {
+      "source_en": "Night harbour seen through sea glass",
+      "source_ar": "ميناء ليلي يُرى من خلال زجاج البحر",
+      "ratio": "golden",
+      "layout": "bands",
+      "motif": null,
+      "motion": "crossfade",
+      "type_en": "Fraunces old-style numerals for calm sums + Inter for labels",
+      "type_ar": "أرقام Fraunces القديمة الطراز لمجاميع هادئة مع Inter للتسميات"
     }
   },
   {
@@ -762,6 +852,16 @@
         1280,
         1440
       ]
+    },
+    "signature": {
+      "source_en": "Letterpress broadsides and wood-type posters",
+      "source_ar": "ملصقات الطباعة البارزة والحروف الخشبية",
+      "ratio": "1:√2",
+      "layout": "registers",
+      "motif": null,
+      "motion": "fill",
+      "type_en": "Archivo for poster headlines + Newsreader for the reading text, as a print shop pairs them",
+      "type_ar": "Archivo لعناوين الملصق مع Newsreader لنص القراءة، كما تجمعهما المطبعة"
     }
   },
   {
@@ -839,6 +939,16 @@
         1280,
         1440
       ]
+    },
+    "signature": {
+      "source_en": "Caravaggio's chiaroscuro: one lit figure in a dark room",
+      "source_ar": "ضوء كارافاجيو وظله: شخص واحد مضاء في غرفة مظلمة",
+      "ratio": "2:3",
+      "layout": "medallion",
+      "motif": null,
+      "motion": "spotlight",
+      "type_en": "Inter Tight for close-set headings + Inter for dense data",
+      "type_ar": "Inter Tight للعناوين المتقاربة مع Inter للبيانات الكثيفة"
     }
   },
   {
@@ -916,6 +1026,16 @@
         1280,
         1440
       ]
+    },
+    "signature": {
+      "source_en": "Murano glass window: four panes around a cross",
+      "source_ar": "نافذة زجاج مورانو: أربعة ألواح حول صليب",
+      "ratio": "3:4",
+      "layout": "quadrants",
+      "motif": null,
+      "motion": "sheen",
+      "type_en": "Urbanist for round display type + Plus Jakarta Sans for forms",
+      "type_ar": "Urbanist للعناوين الدائرية مع Plus Jakarta Sans للنماذج"
     }
   },
   {
@@ -993,6 +1113,16 @@
         1280,
         1440
       ]
+    },
+    "signature": {
+      "source_en": "Girih tiles of Darb-e Imam: ten-fold stars built on the golden ratio",
+      "source_ar": "بلاطات الگره في درب إمام: نجوم عشرية مبنية على النسبة الذهبية",
+      "ratio": "golden",
+      "layout": "field-border",
+      "motif": "10-square",
+      "motion": "shimmer",
+      "type_en": "Unbounded for wide display type + JetBrains Mono for live readouts",
+      "type_ar": "Unbounded للعناوين العريضة مع JetBrains Mono للقراءات الحية"
     }
   },
   {
@@ -1070,6 +1200,16 @@
         1280,
         1440
       ]
+    },
+    "signature": {
+      "source_en": "Swiss poster grid on A-series paper",
+      "source_ar": "شبكة الملصق السويسري على ورق مقاس A",
+      "ratio": "1:√2",
+      "layout": "registers",
+      "motif": null,
+      "motion": "draw",
+      "type_en": "Public Sans for rules + IBM Plex Mono for numbered labels",
+      "type_ar": "Public Sans للقواعد مع IBM Plex Mono للتسميات المرقمة"
     }
   },
   {
@@ -1147,6 +1287,16 @@
         1280,
         1440
       ]
+    },
+    "signature": {
+      "source_en": "Kente strip-weaving: narrow strips sewn edge to edge",
+      "source_ar": "نسيج الكِنتي: أشرطة ضيقة مخيطة جنبًا إلى جنب",
+      "ratio": "1:2",
+      "layout": "kente-strips",
+      "motif": null,
+      "motion": "rise",
+      "type_en": "Geist alone: small sizes stay sharp in dense 13px rows",
+      "type_ar": "خط Geist وحده: يبقى حادًا في الصفوف الكثيفة بحجم 13px"
     }
   },
   {
@@ -1223,6 +1373,16 @@
         1280,
         1440
       ]
+    },
+    "signature": {
+      "source_en": "Harbour charts: depth bands from shore to open sea",
+      "source_ar": "خرائط الموانئ: أشرطة العمق من الشاطئ إلى البحر",
+      "ratio": "3:4",
+      "layout": "bands",
+      "motif": null,
+      "motion": "draw",
+      "type_en": "Lexend alone: widened letters that are easy to read on the move",
+      "type_ar": "خط Lexend وحده: حروف واسعة سهلة القراءة أثناء الحركة"
     }
   },
   {
@@ -1298,6 +1458,16 @@
         1280,
         1440
       ]
+    },
+    "signature": {
+      "source_en": "Compass-and-straightedge construction of the twelve-fold star",
+      "source_ar": "رسم النجمة الاثني عشرية بالفرجار والمسطرة",
+      "ratio": "1:√2",
+      "layout": "medallion",
+      "motif": "12-hex",
+      "motion": "fill",
+      "type_en": "Red Hat Display for the mark + Red Hat Text for notes, one family drawn on one grid",
+      "type_ar": "Red Hat Display للشعار مع Red Hat Text للملاحظات، عائلة واحدة على شبكة واحدة"
     }
   },
   {
@@ -1375,6 +1545,16 @@
         1280,
         1440
       ]
+    },
+    "signature": {
+      "source_en": "Sumi ink and ma: black, white and empty space",
+      "source_ar": "حبر السومي والـ ما: أسود وأبيض وفراغ",
+      "ratio": "1:2",
+      "layout": "ma-space",
+      "motif": null,
+      "motion": "crossfade",
+      "type_en": "Space Grotesk for headlines + Space Mono for dot-matrix figures",
+      "type_ar": "Space Grotesk للعناوين مع Space Mono لأرقام النقاط"
     }
   },
   {
@@ -1451,6 +1631,16 @@
         1280,
         1440
       ]
+    },
+    "signature": {
+      "source_en": "Hanafuda cards: small cards in a fixed 2:3 shape",
+      "source_ar": "أوراق الهانافودا: بطاقات صغيرة بشكل 2:3 ثابت",
+      "ratio": "2:3",
+      "layout": "tatami",
+      "motif": null,
+      "motion": "rise",
+      "type_en": "The phone's own system face, so the app feels native on each device",
+      "type_ar": "خط النظام نفسه في كل هاتف، ليبدو التطبيق أصيلًا على كل جهاز"
     }
   },
   {
@@ -1528,6 +1718,16 @@
         1280,
         1440
       ]
+    },
+    "signature": {
+      "source_en": "Kabuki stage: one moving figure on a dark stage",
+      "source_ar": "مسرح الكابوكي: شخص واحد يتحرك على مسرح مظلم",
+      "ratio": "2:3",
+      "layout": "ma-space",
+      "motif": null,
+      "motion": "spotlight",
+      "type_en": "Plus Jakarta Sans for titles + Inter for small labels that move",
+      "type_ar": "Plus Jakarta Sans للعناوين مع Inter للتسميات الصغيرة المتحركة"
     }
   },
   {
@@ -1605,6 +1805,16 @@
         1280,
         1440
       ]
+    },
+    "signature": {
+      "source_en": "Soft-fired clay tiles laid by hand",
+      "source_ar": "بلاطات طين مشوية تُرصف باليد",
+      "ratio": "3:4",
+      "layout": "tatami",
+      "motif": null,
+      "motion": "sheen",
+      "type_en": "Nunito alone: rounded ends that match the soft bevels",
+      "type_ar": "خط Nunito وحده: نهايات دائرية تطابق الحواف اللينة"
     }
   },
   {
@@ -1682,6 +1892,16 @@
         1280,
         1440
       ]
+    },
+    "signature": {
+      "source_en": "Night-market stalls in a row of narrow strips",
+      "source_ar": "بسطات سوق الليل في صف من الأشرطة الضيقة",
+      "ratio": "1:2",
+      "layout": "kente-strips",
+      "motif": null,
+      "motion": "shimmer",
+      "type_en": "Albert Sans alone, set tight for headlines and loose for KPIs",
+      "type_ar": "خط Albert Sans وحده، متقارب في العناوين ومتباعد في المؤشرات"
     }
   },
   {
@@ -1760,6 +1980,16 @@
         1280,
         1440
       ]
+    },
+    "signature": {
+      "source_en": "Andalusian zellige and the striped ablaq arches of Córdoba",
+      "source_ar": "الزليج الأندلسي وأقواس الأبلق المخططة في قرطبة",
+      "ratio": "3:4",
+      "layout": "ablaq",
+      "motif": "8-square",
+      "motion": "draw",
+      "type_en": "IBM Plex Sans Arabic: tabular figures and wide counters for money",
+      "type_ar": "IBM Plex Sans Arabic: أرقام جدولية وفتحات واسعة تناسب المال"
     }
   },
   {
@@ -1836,6 +2066,16 @@
         1280,
         1440
       ]
+    },
+    "signature": {
+      "source_en": "Six-fold construction from one circle and six equal circles",
+      "source_ar": "البناء السداسي من دائرة واحدة وست دوائر متساوية",
+      "ratio": "golden",
+      "layout": "quadrants",
+      "motif": "6-hex",
+      "motion": "fill",
+      "type_en": "Plus Jakarta Sans for names + IBM Plex Mono for grid measurements",
+      "type_ar": "Plus Jakarta Sans للأسماء مع IBM Plex Mono لقياسات الشبكة"
     }
   },
   {
@@ -1913,6 +2153,16 @@
         1024,
         1440
       ]
+    },
+    "signature": {
+      "source_en": "Railway timetable boards: one line per departure",
+      "source_ar": "لوحات مواعيد القطارات: سطر لكل رحلة",
+      "ratio": "1:2",
+      "layout": "registers",
+      "motif": null,
+      "motion": "rise",
+      "type_en": "Inter alone, kept because the hub lists many tool names at small sizes",
+      "type_ar": "خط Inter وحده، أبقيناه لأن المركز يعرض أسماء أدوات كثيرة بأحجام صغيرة"
     }
   },
   {
@@ -1989,6 +2239,16 @@
         1200,
         1440
       ]
+    },
+    "signature": {
+      "source_en": "Sunflower head: seeds placed at the golden angle",
+      "source_ar": "قرص دوار الشمس: بذور مرتبة بالزاوية الذهبية",
+      "ratio": "golden",
+      "layout": "medallion",
+      "motif": null,
+      "motion": "crossfade",
+      "type_en": "Albert Sans for headings + Work Sans for chart labels",
+      "type_ar": "Albert Sans للعناوين مع Work Sans لتسميات الرسوم البيانية"
     }
   },
   {
@@ -2065,6 +2325,16 @@
         1280,
         1440
       ]
+    },
+    "signature": {
+      "source_en": "Moroccan riad: a courtyard of four quarters",
+      "source_ar": "الرياض المغربي: فناء من أربعة أرباع",
+      "ratio": "2:3",
+      "layout": "quadrants",
+      "motif": "12-square",
+      "motion": "shimmer",
+      "type_en": "Newsreader for travel stories + DM Sans for captions",
+      "type_ar": "Newsreader لقصص السفر مع DM Sans للتعليقات"
     }
   },
   {
@@ -2142,6 +2412,16 @@
         1280,
         1440
       ]
+    },
+    "signature": {
+      "source_en": "Printed trend books on ISO paper",
+      "source_ar": "كتب الاتجاهات المطبوعة على ورق ISO",
+      "ratio": "1:√2",
+      "layout": "ma-space",
+      "motif": null,
+      "motion": "rise",
+      "type_en": "Instrument Serif and Sans at one weight, as a printer would set them",
+      "type_ar": "Instrument Serif و Sans بوزن واحد كما تصفّهما المطبعة"
     }
   },
   {
@@ -2218,6 +2498,16 @@
         768,
         1024
       ]
+    },
+    "signature": {
+      "source_en": "A rose-quartz stone in a dark rock garden",
+      "source_ar": "حجر الكوارتز الوردي في حديقة صخرية مظلمة",
+      "ratio": "golden",
+      "layout": "ma-space",
+      "motif": null,
+      "motion": "crossfade",
+      "type_en": "Urbanist for round, quiet headings + the system face for body text",
+      "type_ar": "Urbanist لعناوين دائرية هادئة مع خط النظام للنص"
     }
   },
   {
@@ -2295,6 +2585,16 @@
         1024,
         1440
       ]
+    },
+    "signature": {
+      "source_en": "Film reels and jade bi discs",
+      "source_ar": "بكرات الأفلام وأقراص اليشم",
+      "ratio": "2:3",
+      "layout": "kente-strips",
+      "motif": null,
+      "motion": "sheen",
+      "type_en": "Bricolage Grotesque for brand headlines + Geist for case notes",
+      "type_ar": "Bricolage Grotesque لعناوين العلامة مع Geist لملاحظات الأعمال"
     }
   },
   {
@@ -2371,6 +2671,16 @@
         1224,
         1440
       ]
+    },
+    "signature": {
+      "source_en": "Shaker catalogue: plain goods on a 3:4 grid",
+      "source_ar": "كتالوج الشيكرز: سلع بسيطة على شبكة 3:4",
+      "ratio": "3:4",
+      "layout": "tatami",
+      "motif": null,
+      "motion": "rise",
+      "type_en": "Work Sans alone at weights 400 to 600: neutral, like a catalogue page",
+      "type_ar": "خط Work Sans وحده بأوزان 400 إلى 600: محايد كصفحة كتالوج"
     }
   },
   {
@@ -2447,6 +2757,16 @@
         1280,
         1440
       ]
+    },
+    "signature": {
+      "source_en": "Aldine octavo pages and the first italic type",
+      "source_ar": "صفحات ألدين الصغيرة وأول خط مائل",
+      "ratio": "2:3",
+      "layout": "registers",
+      "motif": null,
+      "motion": "draw",
+      "type_en": "Instrument Serif italics for headlines + Geist for body and badges",
+      "type_ar": "Instrument Serif المائل للعناوين مع Geist للنص والشارات"
     }
   },
   {
@@ -2524,6 +2844,16 @@
         1280,
         1440
       ]
+    },
+    "signature": {
+      "source_en": "Teletype printout: one column of fixed-width lines",
+      "source_ar": "مطبوعة التلتايب: عمود واحد من أسطر ثابتة العرض",
+      "ratio": "1:2",
+      "layout": "kente-strips",
+      "motif": null,
+      "motion": "fill",
+      "type_en": "JetBrains Mono alone: every glyph on one width, like the teletype",
+      "type_ar": "خط JetBrains Mono وحده: كل حرف بعرض واحد كما في التلتايب"
     }
   },
   {
@@ -2601,6 +2931,16 @@
         1280,
         1440
       ]
+    },
+    "signature": {
+      "source_en": "A printed form on A4 paper: a field and its border",
+      "source_ar": "نموذج مطبوع على ورق A4: حقل وإطاره",
+      "ratio": "1:√2",
+      "layout": "field-border",
+      "motif": null,
+      "motion": "spotlight",
+      "type_en": "Source Sans 3 alone: clear figures and labels for long forms",
+      "type_ar": "خط Source Sans 3 وحده: أرقام وتسميات واضحة للنماذج الطويلة"
     }
   },
   {
@@ -2677,6 +3017,16 @@
         768,
         1280
       ]
+    },
+    "signature": {
+      "source_en": "Levantine olive-press courtyards and striped Mamluk stone",
+      "source_ar": "ساحات معاصر الزيتون في الشام وحجر الأبلق المملوكي",
+      "ratio": "2:3",
+      "layout": "ablaq",
+      "motif": "6-hex",
+      "motion": "sheen",
+      "type_en": "Literata for product names + Inter for prices and the trust bar",
+      "type_ar": "Literata لأسماء المنتجات مع Inter للأسعار وشريط الثقة"
     }
   }
 ]
