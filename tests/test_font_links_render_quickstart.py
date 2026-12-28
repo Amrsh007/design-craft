@@ -149,7 +149,7 @@ class QuickStart(unittest.TestCase):
             self.assertTrue((ROOT / script).exists(), script)
 
     def test_agent_with_nobody_to_ask_writes_assumptions(self):
-        self.assertRegex(self.text, r"nobody to ask, state assumptions in `PRODUCT\.md` and go on")
+        self.assertRegex(self.text, r"working alone, write assumptions in `PRODUCT\.md`")
 
 
 if __name__ == "__main__":
