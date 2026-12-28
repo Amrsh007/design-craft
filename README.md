@@ -333,7 +333,7 @@ design-craft/
 │   ├── sitedb.py + dbkit/               # Site database: validate, search, compare, rank, measure, report
 │   ├── sector_brief.py                  # Sector references, remix patterns and three original directions
 │   ├── capture_site.py + render_check.py # Optional Playwright local captures & browser audit
-│   ├── font_links.py                    # Google Fonts links for the generated pages
+│   ├── font_links.py                    # Google Fonts links for the generated pages; CLI: families in, <link> tags out
 │   └── validate_ui.py                   # Deterministic 37-rule UI + skill + hygiene auditor
 ├── templates/                           # Bilingual deliverable templates, PRODUCT.md, DESIGN.md & stress data
 ├── platforms/                           # Cursor rule + tool-less ChatGPT/Gemini system prompts

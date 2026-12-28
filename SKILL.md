@@ -15,7 +15,7 @@ description: Design or redesign UI with character, not AI sameness - apps, websi
 - **With `vibe-kit`:** this skill owns visual design; vibe-kit owns engineering and store review.
 
 ## 8-Step Design Workflow
-1. **Frame:** Read `PRODUCT.md` (with dials); state user, primary action, worst-case state. Ask once. Named sector: `scripts/sector_brief.py`.
+1. **Frame:** Read `PRODUCT.md` (with dials); state user, primary action, worst-case state. Ask once; with nobody to ask, state assumptions in `PRODUCT.md` and go on. Named sector: `scripts/sector_brief.py`.
 2. **Reuse Project Tokens:** If `DESIGN.md` or theme files exist, extract them (`scripts/extract_tokens.py`) and keep the brand; skip step 3.
 3. **Palette Source (no project tokens only):** One origin (nature, era, region, artwork, mood) for every colour. An image the user gives comes first (`scripts/image_palette.py`), else `scripts/heritage_palette.py`.
 4. **Explore Visually:** For redesigns or style choice only, build a 4-direction board with `scripts/generate_design_board.py` (search: `scripts/query_styles.py`).
@@ -23,6 +23,9 @@ description: Design or redesign UI with character, not AI sameness - apps, websi
 6. **Lock Tokens:** Define semantic tokens (`scripts/palette.py`, modular type, spacing from the proportion, concentric radii, motion) and export via `scripts/export_design_md.py` or `scripts/export_tokens.py` (7 token formats, plus DESIGN.md). Never scatter raw hex.
 7. **Build Core + Stress:** Design **Home + Busiest Screen** across every state (focus, loading, empty, error, offline, dark, RTL).
 8. **Audit:** Run the De-AI checklist, `scripts/validate_ui.py` (37 rules) and `scripts/signature_check.py` (swap test: another source must change more than colours).
+
+## Quick Start (one screen)
+`scripts/sector_brief.py "<brief>"` → `scripts/heritage_palette.py --list` → `<id> --format css` → `PRODUCT.md` + `DESIGN.md` `## Signature` → build the screen in every state → `scripts/validate_ui.py --ui page.html` → `scripts/signature_check.py page.html`.
 
 ## Environment Modes
 - **Tool-enabled:** Deliver code first, then run `python3 <skill-dir>/scripts/validate_ui.py`.
