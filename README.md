@@ -2,7 +2,7 @@
 
 # Design Craft (`design-craft`)
 
-**A complete UI/UX design engineering skill for AI agents — with 35 original multi-page design systems (175 live pages), 4 native Arabic-first product demos, an interactive 4-page design generator, an 11-page pattern library, 277 RTL-aware Lucide icons, 8 export formats (7 token formats from `export_tokens.py`: CSS, W3C DTCG, Tailwind 4, Flutter, Qt QSS, Compose, SwiftUI; plus `DESIGN.md` from `export_design_md.py`), a design intelligence database of 118 real websites across 14 sectors (104 measured from locked npm packages and live browser stylesheets), 12 workflow commands, 36 palettes traced to nature, seasons, eras and regions, a photo-to-palette tool, an Islamic geometry SVG generator, and a deterministic 36-rule UI auditor with a signature step against AI sameness.**
+**A complete UI/UX design engineering skill for AI agents — with 35 original multi-page design systems (175 live pages), 4 native Arabic-first product demos, an interactive 4-page design generator, an 11-page pattern library, 277 RTL-aware Lucide icons, 8 export formats (7 token formats from `export_tokens.py`: CSS, W3C DTCG, Tailwind 4, Flutter, Qt QSS, Compose, SwiftUI; plus `DESIGN.md` from `export_design_md.py`), a design intelligence database of 118 real websites across 14 sectors (104 measured from locked npm packages and live browser stylesheets), 12 workflow commands, 36 palettes traced to nature, seasons, eras and regions, a photo-to-palette tool, an Islamic geometry SVG generator, and a deterministic 37-rule UI auditor with a signature step against AI sameness.**
 
 [**Live Showcase & Complete Catalog**](https://amrsh007.github.io/design-craft/) · [English](#why-design-craft) · [Screenshots](#visual-showcase) · [Installation](#installation) · [العربية](#arabic)
 
@@ -334,7 +334,7 @@ design-craft/
 │   ├── sector_brief.py                  # Sector references, remix patterns and three original directions
 │   ├── capture_site.py + render_check.py # Optional Playwright local captures & browser audit
 │   ├── font_links.py                    # Google Fonts links for the generated pages
-│   └── validate_ui.py                   # Deterministic 36-rule UI + skill + hygiene auditor
+│   └── validate_ui.py                   # Deterministic 37-rule UI + skill + hygiene auditor
 ├── templates/                           # Bilingual deliverable templates, PRODUCT.md, DESIGN.md & stress data
 ├── platforms/                           # Cursor rule + tool-less ChatGPT/Gemini system prompts
 └── .github/workflows/

@@ -19,6 +19,7 @@ Pages with lang="ar" or dir="rtl" also get the RTL checks from references/07-ara
 """
 
 import argparse
+import html
 import json
 import math
 import re
@@ -87,6 +88,7 @@ RULES = [
     ("DC-034", "Default typeface only", "Not Inter or system-ui as the only typeface"),
     ("DC-035", "Uniform radius", "Not one border-radius value on every element"),
     ("DC-036", "Repeated demo figures", "The same demo figure is not reused across pages"),
+    ("DC-037", "Repeated template copy", "The same sentence is not reused across many demos (each product has its own words)"),
 ]
 RULE_ID = {check: rid for rid, check, _ in RULES}
 IGNORE_RE = re.compile(r"dc-ignore\s+(DC-\d{3})(?:\s*:\s*([^\n*>-][^\n]*?))?\s*(?:-->|\*/|$)", re.I | re.M)
@@ -1351,6 +1353,27 @@ def check_repeated_figures(paths: list[Path], min_files: int = 3) -> list[dict]:
              "detail": f"{listed}. Write content that belongs to each product"}]
 
 
+SPEC_PAGE_RE = re.compile(r'<section class="page-view[^"]*" id="dc-page-4">.*?</section>|<dialog\b.*?</dialog>', re.S | re.I)
+
+
+def check_repeated_copy(paths: list[Path], min_files: int = 5, min_chars: int = 25) -> list[dict]:
+    """DC-037 across demos: a sentence shared by many products reads as one template in new colours.
+    The engineering spec page and the specs drawer are left out, since their labels are meant to repeat."""
+    seen = {}
+    for p in paths:
+        text = SPEC_PAGE_RE.sub("", re.sub(r"<(script|style)[^>]*>.*?</\1>", "", p.read_text(encoding="utf-8", errors="ignore"),
+                                           flags=re.S | re.I))
+        for phrase in set(re.findall(r'data-en="([^"]{%d,})"' % min_chars, text)):
+            seen.setdefault(phrase, set()).add(p.name)
+    repeated = sorted(((s, files) for s, files in seen.items() if len(files) >= min_files), key=lambda kv: -len(kv[1]))
+    if not repeated:
+        return [{"level": "PASS", "check": "Repeated template copy", "id": "DC-037",
+                 "detail": f"No sentence repeated on {min_files}+ of {len(paths)} demos"}]
+    listed = "; ".join(f"'{html.unescape(s)[:48]}' on {len(files)} demos" for s, files in repeated[:3])
+    return [{"level": "WARN", "check": "Repeated template copy", "id": "DC-037",
+             "detail": f"{len(repeated)} sentence(s) shared: {listed}. Give each product its own brief (data/system-briefs.json)"}]
+
+
 # Rules the old showcase breaks today. Its pages are rebuilt in ROADMAP-v2 W5; until then the
 # findings are shown as IGNORED with that reason, never hidden. Remove an id here once its pages pass.
 SHOWCASE_PENDING: dict[str, str] = {}  # empty since W5: every showcase page passes the anti-sameness rules
@@ -1680,6 +1703,8 @@ def main():
             if demos:
                 figures = _hold_pending(demos[0], check_repeated_figures(demos))
                 total_fails += print_report("Showcase Audit: repeated demo figures", figures, compact=True)
+                copy = _hold_pending(demos[0], check_repeated_copy(demos))
+                total_fails += print_report("Showcase Audit: repeated template copy", copy, compact=True)
 
     sys.exit(1 if total_fails > 0 or (args.strict and warn_count) else 0)
 

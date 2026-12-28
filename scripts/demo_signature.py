@@ -233,7 +233,7 @@ def css(sys_obj: dict) -> str:
 
 
 GROUP_RE = re.compile(r'<(div|section) class="grid-3"')
-DEVICE_ROW_RE = re.compile(r'<div style="display:grid;grid-template-columns:repeat\(auto-fit,minmax\(330px,380px\)\);gap:24px;justify-content:center">')
+DEVICE_ROW_RE = re.compile(r'<div class="device-row">|<div style="display:grid;grid-template-columns:repeat\(auto-fit,minmax\(330px,380px\)\);gap:24px;justify-content:center">')
 
 
 def _bi(ar: str, en: str, tag: str, cls: str = "") -> str:

@@ -1,0 +1,3922 @@
+{
+ "ember-paper": {
+  "kind": "mobile",
+  "variant": "reading",
+  "product": [
+   "Folio",
+   "فوليو"
+  ],
+  "pages": [
+   [
+    "Today",
+    "اليوم"
+   ],
+   [
+    "Library",
+    "المكتبة"
+   ],
+   [
+    "Notes",
+    "الملاحظات"
+   ],
+   [
+    "Reading log",
+    "سجل القراءة"
+   ]
+  ],
+  "headline": [
+   "A quiet place for what you read",
+   "مكان هادئ لما تقرؤه"
+  ],
+  "lead": [
+   "Folio keeps your books, highlights and margin notes on one warm page, with one red mark for what matters.",
+   "يحفظ فوليو كتبك واقتباساتك وملاحظات الهامش في صفحة دافئة واحدة، مع علامة حمراء واحدة لما يهم."
+  ],
+  "items": [
+   [
+    "Highlights",
+    "الاقتباسات",
+    "Every passage you marked, by book and by date.",
+    "كل مقطع علّمته، حسب الكتاب والتاريخ."
+   ],
+   [
+    "Margin notes",
+    "ملاحظات الهامش",
+    "Write beside the line, the way you would in pencil.",
+    "اكتب بجانب السطر كما تفعل بقلم الرصاص."
+   ],
+   [
+    "Reading log",
+    "سجل القراءة",
+    "Pages per day, without streaks or badges.",
+    "صفحات كل يوم، بلا سلاسل ولا أوسمة."
+   ]
+  ],
+  "records": [
+   [
+    "The Book of Tea",
+    "كتاب الشاي",
+    "Okakura · chapter 4",
+    "أوكاكورا · الفصل 4",
+    "62%"
+   ],
+   [
+    "Season of Migration",
+    "موسم الهجرة",
+    "Tayeb Salih · chapter 2",
+    "الطيب صالح · الفصل 2",
+    "38%"
+   ],
+   [
+    "In Praise of Shadows",
+    "مديح الظل",
+    "Tanizaki · finished",
+    "تانيزاكي · منتهٍ",
+    "100%"
+   ],
+   [
+    "The Rings of Saturn",
+    "حلقات زحل",
+    "Sebald · chapter 1",
+    "زيبالد · الفصل 1",
+    "12%"
+   ],
+   [
+    "Sea of Poppies",
+    "بحر الخشخاش",
+    "Ghosh · chapter 9",
+    "غوش · الفصل 9",
+    "71%"
+   ]
+  ],
+  "kpis": [
+   [
+    "Pages this week",
+    "صفحات هذا الأسبوع",
+    "184"
+   ],
+   [
+    "Highlights",
+    "اقتباسات",
+    "42"
+   ],
+   [
+    "Books open",
+    "كتب مفتوحة",
+    "4"
+   ]
+  ],
+  "cta": [
+   "Continue reading",
+   "تابع القراءة"
+  ]
+ },
+ "prism-bento": {
+  "kind": "launch",
+  "variant": null,
+  "product": [
+   "Prism",
+   "بريزم"
+  ],
+  "pages": [
+   [
+    "Product",
+    "المنتج"
+   ],
+   [
+    "Use cases",
+    "الاستخدامات"
+   ],
+   [
+    "Changelog",
+    "سجل التغييرات"
+   ],
+   [
+    "Pricing",
+    "الأسعار"
+   ]
+  ],
+  "headline": [
+   "Read a hundred papers before lunch",
+   "اقرأ مئة ورقة بحثية قبل الغداء"
+  ],
+  "lead": [
+   "Prism reads the literature for your team, cites every claim to the page, and lays the findings out in one board.",
+   "يقرأ بريزم الأبحاث لفريقك، وينسب كل ادعاء إلى صفحته، ويرتب النتائج في لوحة واحدة."
+  ],
+  "items": [
+   [
+    "Cited answers",
+    "إجابات موثقة",
+    "Each sentence links to the page it came from.",
+    "كل جملة مرتبطة بالصفحة التي جاءت منها."
+   ],
+   [
+    "Shared boards",
+    "لوحات مشتركة",
+    "Findings grouped by question, not by file.",
+    "نتائج مجمعة حسب السؤال لا حسب الملف."
+   ],
+   [
+    "Your library",
+    "مكتبتك",
+    "PDFs, notes and links in one searchable place.",
+    "ملفات وملاحظات وروابط في مكان واحد قابل للبحث."
+   ]
+  ],
+  "records": [
+   [
+    "Board templates",
+    "قوالب اللوحات",
+    "Dec 18",
+    "18 ديسمبر",
+    "New"
+   ],
+   [
+    "Citation export to BibTeX",
+    "تصدير المراجع إلى BibTeX",
+    "Dec 9",
+    "9 ديسمبر",
+    "New"
+   ],
+   [
+    "Faster PDF reading",
+    "قراءة أسرع لملفات PDF",
+    "Nov 30",
+    "30 نوفمبر",
+    "Improved"
+   ],
+   [
+    "Team spaces",
+    "مساحات الفرق",
+    "Nov 14",
+    "14 نوفمبر",
+    "New"
+   ],
+   [
+    "Arabic papers",
+    "الأبحاث العربية",
+    "Oct 28",
+    "28 أكتوبر",
+    "Improved"
+   ]
+  ],
+  "kpis": [
+   [
+    "Papers read",
+    "أوراق مقروءة",
+    "2.1M"
+   ],
+   [
+    "Teams",
+    "فرق",
+    "1,340"
+   ],
+   [
+    "Median answer",
+    "وسيط الإجابة",
+    "8 s"
+   ]
+  ],
+  "cta": [
+   "Try Prism free",
+   "جرّب بريزم مجانًا"
+  ]
+ },
+ "quiet-ledger": {
+  "kind": "dashboard",
+  "variant": null,
+  "product": [
+   "Tally",
+   "تالي"
+  ],
+  "pages": [
+   [
+    "Overview",
+    "نظرة عامة"
+   ],
+   [
+    "Invoices",
+    "الفواتير"
+   ],
+   [
+    "Clients",
+    "العملاء"
+   ],
+   [
+    "Payouts",
+    "المدفوعات"
+   ]
+  ],
+  "headline": [
+   "Invoices for small studios",
+   "فواتير للاستوديوهات الصغيرة"
+  ],
+  "lead": [
+   "Tally sends, chases and reconciles invoices so a five-person studio can close the month in an afternoon.",
+   "يرسل تالي الفواتير ويتابعها ويطابقها حتى يغلق استوديو من خمسة أشخاص الشهر في عصر واحد."
+  ],
+  "items": [
+   [
+    "Outstanding",
+    "مستحق",
+    "Seven invoices, two of them past due.",
+    "سبع فواتير، اثنتان منها متأخرتان."
+   ],
+   [
+    "Paid this month",
+    "مدفوع هذا الشهر",
+    "Up on November, mostly from two clients.",
+    "أعلى من نوفمبر، أغلبه من عميلين."
+   ],
+   [
+    "Next payout",
+    "الدفعة القادمة",
+    "Lands in the studio account on Friday.",
+    "تصل إلى حساب الاستوديو يوم الجمعة."
+   ]
+  ],
+  "records": [
+   [
+    "Atelier Nour",
+    "أتيليه نور",
+    "Brand refresh · due Jan 4",
+    "تجديد الهوية · يستحق 4 يناير",
+    "€4,200"
+   ],
+   [
+    "Hollow Pine Films",
+    "هولو باين للأفلام",
+    "Title design · overdue 6 days",
+    "تصميم العناوين · متأخر 6 أيام",
+    "€2,750"
+   ],
+   [
+    "Maison Sel",
+    "ميزون سِل",
+    "Packaging · paid",
+    "تغليف · مدفوع",
+    "€6,180"
+   ],
+   [
+    "Cedar & Co",
+    "سيدار وشركاه",
+    "Website · due Jan 12",
+    "موقع · يستحق 12 يناير",
+    "€9,400"
+   ],
+   [
+    "Studio Lark",
+    "استوديو لارك",
+    "Illustration · draft",
+    "رسوم · مسودة",
+    "€1,320"
+   ]
+  ],
+  "kpis": [
+   [
+    "Outstanding",
+    "مستحق",
+    "€23,850"
+   ],
+   [
+    "Paid in December",
+    "مدفوع في ديسمبر",
+    "€31,460"
+   ],
+   [
+    "Days to get paid",
+    "أيام التحصيل",
+    "18"
+   ]
+  ],
+  "cta": [
+   "New invoice",
+   "فاتورة جديدة"
+  ]
+ },
+ "sky-pulse": {
+  "kind": "mobile",
+  "variant": "ring",
+  "product": [
+   "Dawn",
+   "فجر"
+  ],
+  "pages": [
+   [
+    "Today",
+    "اليوم"
+   ],
+   [
+    "Sleep",
+    "النوم"
+   ],
+   [
+    "Trends",
+    "الاتجاهات"
+   ],
+   [
+    "Coach",
+    "المدرب"
+   ]
+  ],
+  "headline": [
+   "How ready you are, in one ring",
+   "جاهزيتك في حلقة واحدة"
+  ],
+  "lead": [
+   "Dawn reads your night and tells you how hard to push today, with one number and four quiet details.",
+   "يقرأ فجر ليلتك ويخبرك كم تجهد نفسك اليوم، برقم واحد وأربع تفاصيل هادئة."
+  ],
+  "items": [
+   [
+    "Readiness",
+    "الجاهزية",
+    "A morning score from sleep, heart rate and recovery.",
+    "درجة صباحية من النوم ونبض القلب والتعافي."
+   ],
+   [
+    "Gentle alerts",
+    "تنبيهات لطيفة",
+    "A nudge only when something changed.",
+    "تنبيه فقط عندما يتغير شيء."
+   ],
+   [
+    "Weekly view",
+    "عرض أسبوعي",
+    "Seven mornings side by side.",
+    "سبعة صباحات جنبًا إلى جنب."
+   ]
+  ],
+  "records": [
+   [
+    "Deep sleep",
+    "النوم العميق",
+    "1h 46m · above your average",
+    "1س 46د · فوق متوسطك",
+    "Good"
+   ],
+   [
+    "Resting heart rate",
+    "نبض الراحة",
+    "52 bpm · steady",
+    "52 نبضة · ثابت",
+    "Good"
+   ],
+   [
+    "HRV",
+    "تقلب النبض",
+    "68 ms · down 6",
+    "68 م.ث · أقل بـ 6",
+    "Watch"
+   ],
+   [
+    "Bedtime",
+    "وقت النوم",
+    "23:40 · 25 min late",
+    "23:40 · متأخر 25 دقيقة",
+    "Watch"
+   ],
+   [
+    "Steps yesterday",
+    "خطوات الأمس",
+    "9,120",
+    "9,120",
+    "Good"
+   ]
+  ],
+  "kpis": [
+   [
+    "Readiness",
+    "الجاهزية",
+    "84"
+   ],
+   [
+    "Sleep",
+    "النوم",
+    "7h 12m"
+   ],
+   [
+    "Recovery",
+    "التعافي",
+    "91%"
+   ]
+  ],
+  "cta": [
+   "Start morning check-in",
+   "ابدأ فحص الصباح"
+  ]
+ },
+ "tactile-noir": {
+  "kind": "component",
+  "variant": null,
+  "product": [
+   "Amber Desk",
+   "أمبر ديسك"
+  ],
+  "pages": [
+   [
+    "Faders",
+    "المنزلقات"
+   ],
+   [
+    "Knobs & meters",
+    "المقابض والعدادات"
+   ],
+   [
+    "Transport",
+    "التحكم بالتشغيل"
+   ],
+   [
+    "States",
+    "الحالات"
+   ]
+  ],
+  "headline": [
+   "Controls for a studio mixing desk",
+   "أدوات تحكم لطاولة مزج صوت"
+  ],
+  "lead": [
+   "Amber Desk is a kit of faders, knobs and meters on black glass, with amber kept for the one channel that is live.",
+   "أمبر ديسك مجموعة من المنزلقات والمقابض والعدادات على زجاج أسود، واللون الكهرماني محجوز للقناة الحية وحدها."
+  ],
+  "items": [
+   [
+    "Fader",
+    "المنزلق",
+    "100 mm travel, 0.5 dB steps, fine mode on hold.",
+    "مسار 100 مم، خطوات 0.5 ديسيبل، وضع دقيق عند الضغط."
+   ],
+   [
+    "Rotary knob",
+    "المقبض الدوار",
+    "Drag up to turn, double-tap to reset.",
+    "اسحب للأعلى للتدوير، وانقر مرتين للإعادة."
+   ],
+   [
+    "Level meter",
+    "عداد المستوى",
+    "Peak hold for 1.5 s, clip lamp in amber.",
+    "حفظ الذروة 1.5 ثانية، ومصباح التشبع كهرماني."
+   ]
+  ],
+  "records": [
+   [
+    "Fader",
+    "المنزلق",
+    "default · hover · active · disabled",
+    "افتراضي · تحويم · نشط · معطل",
+    "48×240"
+   ],
+   [
+    "Knob",
+    "المقبض",
+    "default · turning · reset",
+    "افتراضي · يدور · إعادة",
+    "56×56"
+   ],
+   [
+    "Meter",
+    "العداد",
+    "idle · signal · clip",
+    "خامل · إشارة · تشبع",
+    "12×200"
+   ],
+   [
+    "Mute button",
+    "زر الكتم",
+    "off · on · solo",
+    "مطفأ · مفعل · منفرد",
+    "44×44"
+   ],
+   [
+    "Transport bar",
+    "شريط التشغيل",
+    "stopped · playing · recording",
+    "متوقف · يعمل · يسجل",
+    "320×56"
+   ]
+  ],
+  "kpis": [
+   [
+    "Components",
+    "مكونات",
+    "14"
+   ],
+   [
+    "States covered",
+    "حالات مغطاة",
+    "61"
+   ],
+   [
+    "Min target",
+    "أصغر هدف",
+    "44 px"
+   ]
+  ],
+  "cta": [
+   "Open the kit",
+   "افتح المجموعة"
+  ]
+ },
+ "keyline-shell": {
+  "kind": "dashboard",
+  "variant": null,
+  "product": [
+   "Keyline Desk",
+   "كيلاين ديسك"
+  ],
+  "pages": [
+   [
+    "Inbox",
+    "البريد"
+   ],
+   [
+    "Customers",
+    "العملاء"
+   ],
+   [
+    "Macros",
+    "الردود الجاهزة"
+   ],
+   [
+    "Reports",
+    "التقارير"
+   ]
+  ],
+  "headline": [
+   "A support inbox you can run from the keyboard",
+   "صندوق دعم تديره من لوحة المفاتيح"
+  ],
+  "lead": [
+   "Keyline Desk lets a support team triage, answer and close tickets without touching the mouse.",
+   "يتيح كيلاين ديسك لفريق الدعم فرز التذاكر والرد عليها وإغلاقها دون لمس الفأرة."
+  ],
+  "items": [
+   [
+    "Open tickets",
+    "تذاكر مفتوحة",
+    "Twelve waiting, three over the first-reply target.",
+    "اثنتا عشرة بانتظار الرد، ثلاث تجاوزت هدف الرد الأول."
+   ],
+   [
+    "First reply",
+    "الرد الأول",
+    "Median time today across the team.",
+    "الوسيط اليوم على مستوى الفريق."
+   ],
+   [
+    "Solved today",
+    "حُلّت اليوم",
+    "Closed with a customer reply or a macro.",
+    "أُغلقت برد العميل أو برد جاهز."
+   ]
+  ],
+  "records": [
+   [
+    "Refund for order 4471",
+    "استرداد للطلب 4471",
+    "Lina M. · waiting 2h",
+    "لينا م. · ينتظر ساعتين",
+    "Urgent"
+   ],
+   [
+    "Can't reset password",
+    "لا أستطيع إعادة كلمة المرور",
+    "Omar K. · waiting 40m",
+    "عمر ك. · ينتظر 40 دقيقة",
+    "Normal"
+   ],
+   [
+    "Invoice in Arabic?",
+    "فاتورة بالعربية؟",
+    "Rania S. · replied",
+    "رانيا س. · تم الرد",
+    "Pending"
+   ],
+   [
+    "Export to CSV fails",
+    "التصدير إلى CSV يفشل",
+    "Theo B. · waiting 3h",
+    "ثيو ب. · ينتظر 3 ساعات",
+    "Urgent"
+   ],
+   [
+    "Add a second admin",
+    "إضافة مسؤول ثانٍ",
+    "Mei L. · new",
+    "مي ل. · جديدة",
+    "Normal"
+   ]
+  ],
+  "kpis": [
+   [
+    "Open tickets",
+    "تذاكر مفتوحة",
+    "12"
+   ],
+   [
+    "First reply",
+    "الرد الأول",
+    "14 min"
+   ],
+   [
+    "Solved today",
+    "حُلّت اليوم",
+    "37"
+   ]
+  ],
+  "cta": [
+   "Next ticket (J)",
+   "التذكرة التالية (J)"
+  ]
+ },
+ "orbit-launch": {
+  "kind": "launch",
+  "variant": null,
+  "product": [
+   "Orbit",
+   "أوربت"
+  ],
+  "pages": [
+   [
+    "Product",
+    "المنتج"
+   ],
+   [
+    "Imagery",
+    "الصور"
+   ],
+   [
+    "Changelog",
+    "سجل التغييرات"
+   ],
+   [
+    "Pricing",
+    "الأسعار"
+   ]
+  ],
+  "headline": [
+   "Fresh satellite imagery through one API call",
+   "صور أقمار صناعية حديثة باستدعاء واحد"
+  ],
+  "lead": [
+   "Orbit gives developers yesterday's imagery of any field, port or city, cloud-masked and ready to compare.",
+   "يمنح أوربت المطورين صور الأمس لأي حقل أو ميناء أو مدينة، مع حجب الغيوم وجاهزة للمقارنة."
+  ],
+  "items": [
+   [
+    "Daily passes",
+    "مرور يومي",
+    "Every land point revisited within 24 hours.",
+    "كل نقطة يابسة تُصوَّر من جديد خلال 24 ساعة."
+   ],
+   [
+    "Cloud mask",
+    "حجب الغيوم",
+    "Clouds and shadows removed before delivery.",
+    "الغيوم وظلالها تُزال قبل التسليم."
+   ],
+   [
+    "Change maps",
+    "خرائط التغير",
+    "What moved between two dates, as vectors.",
+    "ما تغير بين تاريخين، على شكل متجهات."
+   ]
+  ],
+  "records": [
+   [
+    "Port activity layer",
+    "طبقة نشاط الموانئ",
+    "Dec 20",
+    "20 ديسمبر",
+    "New"
+   ],
+   [
+    "3 m resolution tier",
+    "فئة دقة 3 أمتار",
+    "Dec 6",
+    "6 ديسمبر",
+    "New"
+   ],
+   [
+    "Faster cloud mask",
+    "حجب أسرع للغيوم",
+    "Nov 22",
+    "22 نوفمبر",
+    "Improved"
+   ],
+   [
+    "Python SDK 2.0",
+    "حزمة بايثون 2.0",
+    "Nov 3",
+    "3 نوفمبر",
+    "New"
+   ],
+   [
+    "Archive back to 2019",
+    "أرشيف حتى 2019",
+    "Oct 15",
+    "15 أكتوبر",
+    "Improved"
+   ]
+  ],
+  "kpis": [
+   [
+    "Revisit",
+    "إعادة التصوير",
+    "24 h"
+   ],
+   [
+    "Archive",
+    "الأرشيف",
+    "7 yrs"
+   ],
+   [
+    "Median delivery",
+    "وسيط التسليم",
+    "38 min"
+   ]
+  ],
+  "cta": [
+   "Get an API key",
+   "احصل على مفتاح"
+  ]
+ },
+ "crimson-cart": {
+  "kind": "commerce",
+  "variant": null,
+  "product": [
+   "Carmine Homes",
+   "كارمن هومز"
+  ],
+  "pages": [
+   [
+    "Listings",
+    "العقارات"
+   ],
+   [
+    "Home",
+    "العقار"
+   ],
+   [
+    "Saved",
+    "المحفوظة"
+   ],
+   [
+    "Book a viewing",
+    "احجز معاينة"
+   ]
+  ],
+  "headline": [
+   "Homes worth crossing town for",
+   "بيوت تستحق أن تعبر المدينة لأجلها"
+  ],
+  "lead": [
+   "Carmine Homes lists fewer homes and shows more of each: real floor plans, light at noon and the walk to the bakery.",
+   "تعرض كارمن هومز بيوتًا أقل وتُظهر أكثر عن كل بيت: مخطط حقيقي وضوء الظهيرة والمسافة إلى المخبز."
+  ],
+  "items": [
+   [
+    "Floor plans first",
+    "المخطط أولًا",
+    "Every listing opens on its plan, not a wide-angle photo.",
+    "كل إعلان يبدأ بمخططه لا بصورة واسعة الزاوية."
+   ],
+   [
+    "Honest light",
+    "ضوء صادق",
+    "Photos at noon and at five, unedited.",
+    "صور عند الظهر وعند الخامسة، دون تعديل."
+   ],
+   [
+    "Walk times",
+    "مسافات المشي",
+    "School, bakery and tram stop, in minutes.",
+    "المدرسة والمخبز ومحطة الترام، بالدقائق."
+   ]
+  ],
+  "records": [
+   [
+    "Courtyard flat, Old Quarter",
+    "شقة بفناء، الحي القديم",
+    "2 bed · 84 m² · 3rd floor",
+    "غرفتان · 84 م² · الطابق 3",
+    "$412,000"
+   ],
+   [
+    "Brick terrace, Canal Row",
+    "بيت طوبي، صف القناة",
+    "3 bed · 126 m² · garden",
+    "3 غرف · 126 م² · حديقة",
+    "$638,000"
+   ],
+   [
+    "Loft over the bakery",
+    "علية فوق المخبز",
+    "1 bed · 61 m² · skylights",
+    "غرفة · 61 م² · نوافذ سقفية",
+    "$305,000"
+   ],
+   [
+    "Corner house, Hill Lane",
+    "بيت زاوية، درب التلة",
+    "4 bed · 172 m² · terrace",
+    "4 غرف · 172 م² · شرفة",
+    "$879,000"
+   ],
+   [
+    "Studio by the tram",
+    "استوديو قرب الترام",
+    "Studio · 38 m² · new",
+    "استوديو · 38 م² · جديد",
+    "$214,000"
+   ]
+  ],
+  "kpis": [
+   [
+    "Homes listed",
+    "بيوت معروضة",
+    "48"
+   ],
+   [
+    "Viewings this week",
+    "معاينات هذا الأسبوع",
+    "126"
+   ],
+   [
+    "Median walk to tram",
+    "وسيط المشي إلى الترام",
+    "6 min"
+   ]
+  ],
+  "cta": [
+   "Book a viewing",
+   "احجز معاينة"
+  ]
+ },
+ "tidewater-night": {
+  "kind": "mobile",
+  "variant": "balance",
+  "product": [
+   "Tide",
+   "تايد"
+  ],
+  "pages": [
+   [
+    "Pots",
+    "الحصالات"
+   ],
+   [
+    "Activity",
+    "النشاط"
+   ],
+   [
+    "Goals",
+    "الأهداف"
+   ],
+   [
+    "Move money",
+    "تحويل"
+   ]
+  ],
+  "headline": [
+   "Savings that rise like a tide",
+   "مدخرات ترتفع كالمد"
+  ],
+  "lead": [
+   "Tide splits your pay into pots for rent, travel and the rainy day, and shows each one filling at night.",
+   "يقسم تايد راتبك إلى حصالات للإيجار والسفر ويوم المطر، ويُريك كل واحدة تمتلئ ليلًا."
+  ],
+  "items": [
+   [
+    "Pots",
+    "الحصالات",
+    "One pot per goal, filled on payday.",
+    "حصالة لكل هدف، تمتلئ يوم الراتب."
+   ],
+   [
+    "Round-ups",
+    "التقريب",
+    "Spare change from each card payment.",
+    "الفكة من كل دفعة بالبطاقة."
+   ],
+   [
+    "Night summary",
+    "ملخص الليل",
+    "One calm line about the day's money.",
+    "سطر هادئ واحد عن مال اليوم."
+   ]
+  ],
+  "records": [
+   [
+    "Rent",
+    "الإيجار",
+    "Fills on the 1st",
+    "تمتلئ يوم 1",
+    "$1,450"
+   ],
+   [
+    "Lisbon in May",
+    "لشبونة في مايو",
+    "64% of goal",
+    "64٪ من الهدف",
+    "$832"
+   ],
+   [
+    "Rainy day",
+    "يوم المطر",
+    "3.1 months covered",
+    "تغطي 3.1 أشهر",
+    "$4,960"
+   ],
+   [
+    "New bike",
+    "دراجة جديدة",
+    "Round-ups only",
+    "التقريب فقط",
+    "$187"
+   ],
+   [
+    "Gifts",
+    "الهدايا",
+    "Paused",
+    "متوقفة",
+    "$95"
+   ]
+  ],
+  "kpis": [
+   [
+    "In pots",
+    "في الحصالات",
+    "$7,524"
+   ],
+   [
+    "This month",
+    "هذا الشهر",
+    "+$612"
+   ],
+   [
+    "Round-ups",
+    "التقريب",
+    "$38"
+   ]
+  ],
+  "cta": [
+   "Move money",
+   "حوّل المال"
+  ]
+ },
+ "rust-and-paper": {
+  "kind": "editorial",
+  "variant": null,
+  "product": [
+   "Rust Quarterly",
+   "رست الفصلية"
+  ],
+  "pages": [
+   [
+    "Issue 14",
+    "العدد 14"
+   ],
+   [
+    "Feature",
+    "المقال الرئيسي"
+   ],
+   [
+    "Archive",
+    "الأرشيف"
+   ],
+   [
+    "Subscribe",
+    "اشترك"
+   ]
+  ],
+  "headline": [
+   "Issue 14: the repair shops",
+   "العدد 14: ورش التصليح"
+  ],
+  "lead": [
+   "A print quarterly about people who fix things, set in wood type and printed on uncoated paper.",
+   "فصلية مطبوعة عن أناس يصلحون الأشياء، مصفوفة بحروف خشبية ومطبوعة على ورق غير مصقول."
+  ],
+  "items": [
+   [
+    "The last radio man",
+    "آخر مصلّح راديو",
+    "Forty years behind one counter in Aleppo.",
+    "أربعون عامًا خلف طاولة واحدة في حلب."
+   ],
+   [
+    "Bicycles by the kilo",
+    "دراجات بالكيلو",
+    "A yard that rebuilds what the city throws away.",
+    "ساحة تعيد بناء ما ترميه المدينة."
+   ],
+   [
+    "Notes on solder",
+    "ملاحظات عن اللحام",
+    "A short guide in eleven drawings.",
+    "دليل قصير في إحدى عشرة رسمة."
+   ]
+  ],
+  "records": [
+   [
+    "Issue 13: Night shifts",
+    "العدد 13: نوبات الليل",
+    "Autumn 2026",
+    "خريف 2026",
+    "64 pp"
+   ],
+   [
+    "Issue 12: Kitchens",
+    "العدد 12: المطابخ",
+    "Summer 2026",
+    "صيف 2026",
+    "72 pp"
+   ],
+   [
+    "Issue 11: Bus routes",
+    "العدد 11: خطوط الحافلات",
+    "Spring 2026",
+    "ربيع 2026",
+    "60 pp"
+   ],
+   [
+    "Issue 10: Gardens",
+    "العدد 10: الحدائق",
+    "Winter 2025",
+    "شتاء 2025",
+    "68 pp"
+   ],
+   [
+    "Issue 9: Tailors",
+    "العدد 9: الخياطون",
+    "Autumn 2025",
+    "خريف 2025",
+    "56 pp"
+   ]
+  ],
+  "kpis": [
+   [
+    "Issues",
+    "أعداد",
+    "14"
+   ],
+   [
+    "Subscribers",
+    "مشتركون",
+    "3,900"
+   ],
+   [
+    "Pages a year",
+    "صفحات بالسنة",
+    "264"
+   ]
+  ],
+  "cta": [
+   "Subscribe for four issues",
+   "اشترك بأربعة أعداد"
+  ]
+ },
+ "obsidian-flare": {
+  "kind": "dashboard",
+  "variant": null,
+  "product": [
+   "Forge",
+   "فورج"
+  ],
+  "pages": [
+   [
+    "Floor",
+    "أرضية المصنع"
+   ],
+   [
+    "Orders",
+    "الطلبات"
+   ],
+   [
+    "Machines",
+    "الآلات"
+   ],
+   [
+    "Shifts",
+    "الورديات"
+   ]
+  ],
+  "headline": [
+   "The factory floor, live",
+   "أرضية المصنع، مباشرة"
+  ],
+  "lead": [
+   "Forge follows every work order through the floor and lights the one machine that needs a person now.",
+   "يتابع فورج كل أمر عمل عبر المصنع ويضيء الآلة الوحيدة التي تحتاج شخصًا الآن."
+  ],
+  "items": [
+   [
+    "Line output",
+    "إنتاج الخط",
+    "Units since the shift began.",
+    "وحدات منذ بداية الوردية."
+   ],
+   [
+    "Machines down",
+    "آلات متوقفة",
+    "One press waiting for a die change.",
+    "مكبس واحد ينتظر تغيير القالب."
+   ],
+   [
+    "On-time orders",
+    "طلبات في وقتها",
+    "Share of orders due this week on track.",
+    "نسبة طلبات هذا الأسبوع التي تسير في موعدها."
+   ]
+  ],
+  "records": [
+   [
+    "WO-7781 Hinge brackets",
+    "أمر 7781 دعامات مفصلات",
+    "Press 3 · 62% done",
+    "مكبس 3 · منجز 62٪",
+    "On track"
+   ],
+   [
+    "WO-7779 Valve housings",
+    "أمر 7779 أغلفة صمامات",
+    "CNC 2 · waiting die",
+    "CNC 2 · بانتظار القالب",
+    "Stopped"
+   ],
+   [
+    "WO-7774 Rail clips",
+    "أمر 7774 مشابك السكك",
+    "Line A · 91% done",
+    "الخط أ · منجز 91٪",
+    "On track"
+   ],
+   [
+    "WO-7770 Pump covers",
+    "أمر 7770 أغطية مضخات",
+    "Paint · queued",
+    "الطلاء · في الانتظار",
+    "Late"
+   ],
+   [
+    "WO-7768 Gear blanks",
+    "أمر 7768 قطع تروس",
+    "Lathe 1 · 40% done",
+    "مخرطة 1 · منجز 40٪",
+    "On track"
+   ]
+  ],
+  "kpis": [
+   [
+    "Line output",
+    "إنتاج الخط",
+    "2,418"
+   ],
+   [
+    "Machines down",
+    "آلات متوقفة",
+    "1"
+   ],
+   [
+    "On-time orders",
+    "طلبات في وقتها",
+    "93%"
+   ]
+  ],
+  "cta": [
+   "Assign technician",
+   "عيّن فنيًا"
+  ]
+ },
+ "frost-glass": {
+  "kind": "component",
+  "variant": null,
+  "product": [
+   "Frost Pass",
+   "فروست باس"
+  ],
+  "pages": [
+   [
+    "Sign in",
+    "الدخول"
+   ],
+   [
+    "Code entry",
+    "إدخال الرمز"
+   ],
+   [
+    "Devices",
+    "الأجهزة"
+   ],
+   [
+    "States",
+    "الحالات"
+   ]
+  ],
+  "headline": [
+   "Sign-in screens that stay calm",
+   "شاشات دخول تبقى هادئة"
+  ],
+  "lead": [
+   "Frost Pass is a kit for sign-in, one-time codes and trusted devices, on frosted panels with a dimmed layer under every line of text.",
+   "فروست باس مجموعة للدخول والرموز لمرة واحدة والأجهزة الموثوقة، على ألواح مصقولة مع طبقة معتمة تحت كل نص."
+  ],
+  "items": [
+   [
+    "Code field",
+    "حقل الرمز",
+    "Six boxes, paste fills all, autofill on phones.",
+    "ست خانات، اللصق يملؤها كلها، وتعبئة تلقائية على الهواتف."
+   ],
+   [
+    "Device list",
+    "قائمة الأجهزة",
+    "Last seen, place and a remove button.",
+    "آخر ظهور والمكان وزر الإزالة."
+   ],
+   [
+    "Error copy",
+    "نص الخطأ",
+    "Says what happened and what to do next.",
+    "يقول ما حدث وما العمل بعده."
+   ]
+  ],
+  "records": [
+   [
+    "Code field",
+    "حقل الرمز",
+    "empty · typing · wrong · expired",
+    "فارغ · كتابة · خاطئ · منتهٍ",
+    "6×48"
+   ],
+   [
+    "Sign-in card",
+    "بطاقة الدخول",
+    "default · loading · locked",
+    "افتراضي · تحميل · مقفل",
+    "400×520"
+   ],
+   [
+    "Device row",
+    "سطر جهاز",
+    "current · other · removing",
+    "الحالي · آخر · قيد الإزالة",
+    "100%×64"
+   ],
+   [
+    "Resend link",
+    "رابط إعادة الإرسال",
+    "waiting 30s · ready",
+    "انتظار 30ث · جاهز",
+    "auto"
+   ],
+   [
+    "Dock",
+    "الشريط العائم",
+    "rest · hover · pressed",
+    "سكون · تحويم · مضغوط",
+    "5×56"
+   ]
+  ],
+  "kpis": [
+   [
+    "Components",
+    "مكونات",
+    "11"
+   ],
+   [
+    "States covered",
+    "حالات مغطاة",
+    "38"
+   ],
+   [
+    "Text on glass",
+    "نص على الزجاج",
+    "≥ 4.5:1"
+   ]
+  ],
+  "cta": [
+   "Open the kit",
+   "افتح المجموعة"
+  ]
+ },
+ "deep-ink-shader": {
+  "kind": "launch",
+  "variant": null,
+  "product": [
+   "Ink Lab",
+   "إنك لاب"
+  ],
+  "pages": [
+   [
+    "Studio",
+    "الاستوديو"
+   ],
+   [
+    "Works",
+    "الأعمال"
+   ],
+   [
+    "Log",
+    "السجل"
+   ],
+   [
+    "Commissions",
+    "الطلبات"
+   ]
+  ],
+  "headline": [
+   "Generative pieces drawn in copper and ink",
+   "أعمال توليدية مرسومة بالنحاس والحبر"
+  ],
+  "lead": [
+   "Ink Lab writes code that draws: ten-fold star fields, flow lines and slow shaders for walls, screens and print.",
+   "يكتب إنك لاب شيفرة ترسم: حقول نجوم عشرية وخطوط تدفق ومظللات بطيئة للجدران والشاشات والطباعة."
+  ],
+  "items": [
+   [
+    "Wall pieces",
+    "أعمال جدارية",
+    "Shaders that run for hours without repeating.",
+    "مظللات تعمل لساعات دون تكرار."
+   ],
+   [
+    "Print editions",
+    "طبعات ورقية",
+    "Plotted in copper ink, fifty of each.",
+    "مرسومة بحبر نحاسي، خمسون نسخة من كل عمل."
+   ],
+   [
+    "Open sketches",
+    "مسودات مفتوحة",
+    "The code behind each piece, readable.",
+    "الشيفرة وراء كل عمل، قابلة للقراءة."
+   ]
+  ],
+  "records": [
+   [
+    "Girih field, edition of 50",
+    "حقل الگره، 50 نسخة",
+    "Dec 19",
+    "19 ديسمبر",
+    "Print"
+   ],
+   [
+    "Tide shader for a lobby",
+    "مظلل المد لبهو",
+    "Dec 2",
+    "2 ديسمبر",
+    "Wall"
+   ],
+   [
+    "Flow study 7",
+    "دراسة التدفق 7",
+    "Nov 21",
+    "21 نوفمبر",
+    "Sketch"
+   ],
+   [
+    "Copper rain",
+    "مطر نحاسي",
+    "Nov 8",
+    "8 نوفمبر",
+    "Screen"
+   ],
+   [
+    "Ten-fold clock",
+    "ساعة عشرية",
+    "Oct 30",
+    "30 أكتوبر",
+    "Wall"
+   ]
+  ],
+  "kpis": [
+   [
+    "Pieces",
+    "أعمال",
+    "86"
+   ],
+   [
+    "Editions sold",
+    "طبعات مباعة",
+    "1,120"
+   ],
+   [
+    "Hours of shader",
+    "ساعات مظلل",
+    "9,400"
+   ]
+  ],
+  "cta": [
+   "Commission a piece",
+   "اطلب عملًا"
+  ]
+ },
+ "swiss-rulebook": {
+  "kind": "desktop",
+  "variant": null,
+  "product": [
+   "Rulebook",
+   "رولبوك"
+  ],
+  "pages": [
+   [
+    "Rules",
+    "القواعد"
+   ],
+   [
+    "Components",
+    "المكونات"
+   ],
+   [
+    "Search",
+    "البحث"
+   ],
+   [
+    "Changes",
+    "التغييرات"
+   ]
+  ],
+  "headline": [
+   "The design rules, numbered",
+   "قواعد التصميم، مرقمة"
+  ],
+  "lead": [
+   "Rulebook is a desktop reader for a team's design guidelines: every rule has a number, an example and a reason.",
+   "رولبوك قارئ مكتبي لإرشادات تصميم الفريق: لكل قاعدة رقم ومثال وسبب."
+  ],
+  "items": [
+   [
+    "Numbered rules",
+    "قواعد مرقمة",
+    "Cite 4.2 in a review instead of a paragraph.",
+    "استشهد بـ 4.2 في المراجعة بدل فقرة."
+   ],
+   [
+    "Do and don't",
+    "افعل ولا تفعل",
+    "Two images under every rule.",
+    "صورتان تحت كل قاعدة."
+   ],
+   [
+    "Change log",
+    "سجل التغييرات",
+    "What moved since your last visit.",
+    "ما تغير منذ زيارتك الأخيرة."
+   ]
+  ],
+  "records": [
+   [
+    "1.1 Grid and margins",
+    "1.1 الشبكة والهوامش",
+    "12 columns, 24 px gutter",
+    "12 عمودًا، فاصل 24 بكسل",
+    "Stable"
+   ],
+   [
+    "2.3 Type scale",
+    "2.3 سلم الخطوط",
+    "1.25 ratio, 16 px base",
+    "نسبة 1.25، أساس 16 بكسل",
+    "Stable"
+   ],
+   [
+    "3.4 Signal red",
+    "3.4 الأحمر الإشاري",
+    "One use per screen",
+    "مرة واحدة لكل شاشة",
+    "Changed"
+   ],
+   [
+    "4.2 Error messages",
+    "4.2 رسائل الخطأ",
+    "Cause, then the fix",
+    "السبب ثم الحل",
+    "New"
+   ],
+   [
+    "5.1 Tables",
+    "5.1 الجداول",
+    "Numbers right-aligned",
+    "الأرقام محاذاة لليمين",
+    "Stable"
+   ]
+  ],
+  "kpis": [
+   [
+    "Rules",
+    "قواعد",
+    "148"
+   ],
+   [
+    "Changed this month",
+    "تغيرت هذا الشهر",
+    "6"
+   ],
+   [
+    "Readers",
+    "قراء",
+    "212"
+   ]
+  ],
+  "cta": [
+   "Open rule 1.1",
+   "افتح القاعدة 1.1"
+  ]
+ },
+ "iris-console": {
+  "kind": "desktop",
+  "variant": null,
+  "product": [
+   "Iris",
+   "آيرس"
+  ],
+  "pages": [
+   [
+    "My issues",
+    "مهامي"
+   ],
+   [
+    "Board",
+    "اللوحة"
+   ],
+   [
+    "Cycles",
+    "الدورات"
+   ],
+   [
+    "Insights",
+    "المؤشرات"
+   ]
+  ],
+  "headline": [
+   "Issues at the speed of typing",
+   "مهام بسرعة الكتابة"
+  ],
+  "lead": [
+   "Iris is an issue tracker for small product teams: 32 px rows, a command bar on K and nothing that waits for a spinner.",
+   "آيرس متتبع مهام لفرق المنتجات الصغيرة: صفوف 32 بكسل وشريط أوامر على K ولا شيء ينتظر مؤشر تحميل."
+  ],
+  "items": [
+   [
+    "Command bar",
+    "شريط الأوامر",
+    "Every action by name, two keys away.",
+    "كل إجراء باسمه، على بعد زرين."
+   ],
+   [
+    "Cycles",
+    "الدورات",
+    "Two-week batches with a burn line.",
+    "دفعات أسبوعين مع خط الإنجاز."
+   ],
+   [
+    "Triage",
+    "الفرز",
+    "New issues land in one queue.",
+    "المهام الجديدة تصل إلى طابور واحد."
+   ]
+  ],
+  "records": [
+   [
+    "IRI-482 Sync drops comments",
+    "IRI-482 المزامنة تُسقط التعليقات",
+    "Bug · Mira",
+    "خلل · ميرا",
+    "In progress"
+   ],
+   [
+    "IRI-479 Arabic search ranking",
+    "IRI-479 ترتيب البحث العربي",
+    "Feature · Sami",
+    "ميزة · سامي",
+    "Todo"
+   ],
+   [
+    "IRI-476 Faster board load",
+    "IRI-476 تحميل أسرع للوحة",
+    "Perf · Jun",
+    "أداء · جون",
+    "Review"
+   ],
+   [
+    "IRI-471 Keyboard map sheet",
+    "IRI-471 ورقة اختصارات",
+    "Docs · Ade",
+    "توثيق · أدي",
+    "Done"
+   ],
+   [
+    "IRI-468 Empty cycle state",
+    "IRI-468 حالة الدورة الفارغة",
+    "Design · Lea",
+    "تصميم · ليا",
+    "Todo"
+   ]
+  ],
+  "kpis": [
+   [
+    "Open",
+    "مفتوحة",
+    "64"
+   ],
+   [
+    "This cycle",
+    "هذه الدورة",
+    "23"
+   ],
+   [
+    "Median close",
+    "وسيط الإغلاق",
+    "2.4 d"
+   ]
+  ],
+  "cta": [
+   "Create issue (C)",
+   "أنشئ مهمة (C)"
+  ]
+ },
+ "harbor-service": {
+  "kind": "mobile",
+  "variant": "booking",
+  "product": [
+   "Harbor",
+   "هاربر"
+  ],
+  "pages": [
+   [
+    "Trips",
+    "الرحلات"
+   ],
+   [
+    "Ferries",
+    "العبّارات"
+   ],
+   [
+    "Tickets",
+    "التذاكر"
+   ],
+   [
+    "Book",
+    "احجز"
+   ]
+  ],
+  "headline": [
+   "The next boat, and a seat on it",
+   "القارب التالي، ومقعد عليه"
+  ],
+  "lead": [
+   "Harbor books ferries and water taxis around the bay, with live departures and tickets that work offline.",
+   "يحجز هاربر العبّارات وتاكسي الماء حول الخليج، مع مواعيد مباشرة وتذاكر تعمل دون اتصال."
+  ],
+  "items": [
+   [
+    "Live departures",
+    "مغادرات مباشرة",
+    "Delays shown before you reach the pier.",
+    "التأخير يظهر قبل وصولك إلى الرصيف."
+   ],
+   [
+    "Offline tickets",
+    "تذاكر دون اتصال",
+    "A QR code that works with no signal.",
+    "رمز QR يعمل دون إشارة."
+   ],
+   [
+    "Bikes on board",
+    "الدراجات على المتن",
+    "Reserve a rack with your seat.",
+    "احجز مكان دراجة مع مقعدك."
+   ]
+  ],
+  "records": [
+   [
+    "Old Port → Lantern Isle",
+    "الميناء القديم ← جزيرة الفنار",
+    "Departs 09:20 · pier 3",
+    "تغادر 09:20 · رصيف 3",
+    "On time"
+   ],
+   [
+    "Lantern Isle → North Beach",
+    "جزيرة الفنار ← الشاطئ الشمالي",
+    "Departs 10:05 · pier 1",
+    "تغادر 10:05 · رصيف 1",
+    "+8 min"
+   ],
+   [
+    "Water taxi, any pier",
+    "تاكسي ماء، أي رصيف",
+    "On request",
+    "عند الطلب",
+    "4 min"
+   ],
+   [
+    "Old Port → Fish Market",
+    "الميناء القديم ← سوق السمك",
+    "Departs 11:40 · pier 2",
+    "تغادر 11:40 · رصيف 2",
+    "On time"
+   ],
+   [
+    "Night ferry",
+    "عبّارة الليل",
+    "Departs 22:15 · pier 3",
+    "تغادر 22:15 · رصيف 3",
+    "Few seats"
+   ]
+  ],
+  "kpis": [
+   [
+    "Next boat",
+    "القارب التالي",
+    "09:20"
+   ],
+   [
+    "Seats left",
+    "مقاعد متبقية",
+    "18"
+   ],
+   [
+    "Crossing",
+    "مدة العبور",
+    "25 min"
+   ]
+  ],
+  "cta": [
+   "Book this crossing",
+   "احجز هذا العبور"
+  ]
+ },
+ "mono-glyph": {
+  "kind": "brand",
+  "variant": null,
+  "product": [
+   "Glyph Studio",
+   "استوديو غليف"
+  ],
+  "pages": [
+   [
+    "Wordmark",
+    "الشعار النصي"
+   ],
+   [
+    "Construction",
+    "البناء"
+   ],
+   [
+    "Icon set",
+    "الأيقونات"
+   ],
+   [
+    "Usage",
+    "الاستخدام"
+   ]
+  ],
+  "headline": [
+   "A wordmark built from circles and squares",
+   "شعار نصي مبني من دوائر ومربعات"
+  ],
+  "lead": [
+   "Glyph Studio draws marks with a compass and a ruler: every curve sits on a circle, every stem on the grid.",
+   "يرسم استوديو غليف العلامات بالفرجار والمسطرة: كل منحنى على دائرة، وكل جذع على الشبكة."
+  ],
+  "items": [
+   [
+    "Construction grid",
+    "شبكة البناء",
+    "Twelve-fold circle, 4-unit stems.",
+    "دائرة اثنا عشرية، وجذوع بأربع وحدات."
+   ],
+   [
+    "Clear space",
+    "المساحة الآمنة",
+    "The height of the o on every side.",
+    "ارتفاع حرف o من كل جانب."
+   ],
+   [
+    "Smallest size",
+    "أصغر حجم",
+    "16 px on screen, 6 mm in print.",
+    "16 بكسل على الشاشة، 6 مم في الطباعة."
+   ]
+  ],
+  "records": [
+   [
+    "Primary wordmark",
+    "الشعار الرئيسي",
+    "Oxblood on paper",
+    "أحمر قاتم على ورق",
+    "SVG"
+   ],
+   [
+    "Monogram",
+    "الحرف المختصر",
+    "One colour, 24-unit grid",
+    "لون واحد، شبكة 24 وحدة",
+    "SVG"
+   ],
+   [
+    "App icon",
+    "أيقونة التطبيق",
+    "1024 px squircle",
+    "مربع مستدير 1024 بكسل",
+    "PNG"
+   ],
+   [
+    "Favicon",
+    "أيقونة المتصفح",
+    "16 and 32 px",
+    "16 و32 بكسل",
+    "ICO"
+   ],
+   [
+    "Stamp",
+    "الختم",
+    "Round, for print only",
+    "دائري، للطباعة فقط",
+    "PDF"
+   ]
+  ],
+  "kpis": [
+   [
+    "Marks",
+    "علامات",
+    "5"
+   ],
+   [
+    "Grid units",
+    "وحدات الشبكة",
+    "24"
+   ],
+   [
+    "Colours",
+    "ألوان",
+    "2"
+   ]
+  ],
+  "cta": [
+   "Download the kit",
+   "حمّل المجموعة"
+  ]
+ },
+ "zero-chroma": {
+  "kind": "desktop",
+  "variant": null,
+  "product": [
+   "Zero",
+   "زيرو"
+  ],
+  "pages": [
+   [
+    "Sensors",
+    "الحساسات"
+   ],
+   [
+    "Streams",
+    "التدفقات"
+   ],
+   [
+    "Alerts",
+    "التنبيهات"
+   ],
+   [
+    "Export",
+    "التصدير"
+   ]
+  ],
+  "headline": [
+   "Sensor data in black and white",
+   "بيانات الحساسات بالأبيض والأسود"
+  ],
+  "lead": [
+   "Zero shows thousands of industrial sensors as dot-matrix traces, with no colour at all so a spike reads by shape.",
+   "يعرض زيرو آلاف الحساسات الصناعية كآثار نقطية، بلا أي لون كي تُقرأ القفزة من شكلها."
+  ],
+  "items": [
+   [
+    "Dot traces",
+    "آثار نقطية",
+    "Each reading a dot, each stream a line.",
+    "كل قراءة نقطة، وكل تدفق خط."
+   ],
+   [
+    "Thresholds",
+    "العتبات",
+    "A dashed rule where a sensor should stay.",
+    "خط متقطع حيث يجب أن يبقى الحساس."
+   ],
+   [
+    "Raw export",
+    "تصدير خام",
+    "Parquet or CSV, any window.",
+    "Parquet أو CSV لأي نافذة زمنية."
+   ]
+  ],
+  "records": [
+   [
+    "Boiler 2 · pressure",
+    "المرجل 2 · الضغط",
+    "4.1 bar · steady",
+    "4.1 بار · ثابت",
+    "OK"
+   ],
+   [
+    "Line B · vibration",
+    "الخط ب · الاهتزاز",
+    "7.8 mm/s · rising",
+    "7.8 مم/ث · يرتفع",
+    "Watch"
+   ],
+   [
+    "Cold room · temperature",
+    "غرفة التبريد · الحرارة",
+    "−18.4 °C",
+    "−18.4 °م",
+    "OK"
+   ],
+   [
+    "Compressor 1 · current",
+    "الضاغط 1 · التيار",
+    "31 A · spike",
+    "31 أمبير · قفزة",
+    "Alert"
+   ],
+   [
+    "Roof · wind",
+    "السطح · الرياح",
+    "22 km/h",
+    "22 كم/س",
+    "OK"
+   ]
+  ],
+  "kpis": [
+   [
+    "Sensors",
+    "حساسات",
+    "4,812"
+   ],
+   [
+    "Readings a second",
+    "قراءات بالثانية",
+    "19k"
+   ],
+   [
+    "Open alerts",
+    "تنبيهات مفتوحة",
+    "3"
+   ]
+  ],
+  "cta": [
+   "Open stream",
+   "افتح التدفق"
+  ]
+ },
+ "pocket-cards": {
+  "kind": "mobile",
+  "variant": "list",
+  "product": [
+   "Pocket",
+   "بوكيت"
+  ],
+  "pages": [
+   [
+    "Lists",
+    "القوائم"
+   ],
+   [
+    "Shared",
+    "مشتركة"
+   ],
+   [
+    "Recipes",
+    "الوصفات"
+   ],
+   [
+    "Shop",
+    "التسوق"
+   ]
+  ],
+  "headline": [
+   "One shopping list for the whole house",
+   "قائمة تسوق واحدة للبيت كله"
+  ],
+  "lead": [
+   "Pocket keeps the family's shopping list in sync, sorts it by aisle and ticks items off as anyone buys them.",
+   "يحافظ بوكيت على تزامن قائمة تسوق العائلة، ويرتبها حسب الممر، ويشطب ما يشتريه أي فرد."
+  ],
+  "items": [
+   [
+    "Shared lists",
+    "قوائم مشتركة",
+    "Everyone adds, everyone sees.",
+    "الجميع يضيف والجميع يرى."
+   ],
+   [
+    "By aisle",
+    "حسب الممر",
+    "Sorted the way your shop is laid out.",
+    "مرتبة كما رُتب متجرك."
+   ],
+   [
+    "From recipes",
+    "من الوصفات",
+    "Add a dinner, get its ingredients.",
+    "أضف عشاء واحصل على مكوناته."
+   ]
+  ],
+  "records": [
+   [
+    "Tomatoes",
+    "طماطم",
+    "Produce · Maya added",
+    "خضار · أضافتها مايا",
+    "1 kg"
+   ],
+   [
+    "Labneh",
+    "لبنة",
+    "Dairy · Yusuf added",
+    "ألبان · أضافها يوسف",
+    "2"
+   ],
+   [
+    "Flatbread",
+    "خبز",
+    "Bakery · you added",
+    "مخبز · أضفته",
+    "6"
+   ],
+   [
+    "Za'atar",
+    "زعتر",
+    "Spices · Maya added",
+    "بهارات · أضافتها مايا",
+    "1"
+   ],
+   [
+    "Olive oil",
+    "زيت زيتون",
+    "Pantry · bought",
+    "مؤونة · اشتُري",
+    "1 L"
+   ]
+  ],
+  "kpis": [
+   [
+    "Items",
+    "أصناف",
+    "14"
+   ],
+   [
+    "People",
+    "أشخاص",
+    "4"
+   ],
+   [
+    "Bought",
+    "اشتُري",
+    "5"
+   ]
+  ],
+  "cta": [
+   "Start shopping",
+   "ابدأ التسوق"
+  ]
+ },
+ "choreo-dark": {
+  "kind": "component",
+  "variant": null,
+  "product": [
+   "Choreo",
+   "كوريو"
+  ],
+  "pages": [
+   [
+    "Springs",
+    "النوابض"
+   ],
+   [
+    "Shared elements",
+    "العناصر المشتركة"
+   ],
+   [
+    "Sequences",
+    "التسلسلات"
+   ],
+   [
+    "States",
+    "الحالات"
+   ]
+  ],
+  "headline": [
+   "Motion presets that know when to stop",
+   "إعدادات حركة تعرف متى تتوقف"
+  ],
+  "lead": [
+   "Choreo is a kit of tuned springs and shared-element transitions, with lime kept for the element that is moving.",
+   "كوريو مجموعة من النوابض المضبوطة وانتقالات العناصر المشتركة، والأخضر الليموني محجوز للعنصر المتحرك."
+  ],
+  "items": [
+   [
+    "Spring presets",
+    "إعدادات النوابض",
+    "Snappy, calm and heavy, each with its numbers.",
+    "سريع وهادئ وثقيل، ولكل واحد أرقامه."
+   ],
+   [
+    "Shared element",
+    "العنصر المشترك",
+    "A card that becomes the page it opens.",
+    "بطاقة تصبح الصفحة التي تفتحها."
+   ],
+   [
+    "Reduced motion",
+    "حركة مخففة",
+    "Every preset has a crossfade twin.",
+    "لكل إعداد توأم بالتلاشي."
+   ]
+  ],
+  "records": [
+   [
+    "Snappy spring",
+    "نابض سريع",
+    "stiffness 520 · damping 34",
+    "صلابة 520 · تخميد 34",
+    "180 ms"
+   ],
+   [
+    "Calm spring",
+    "نابض هادئ",
+    "stiffness 260 · damping 30",
+    "صلابة 260 · تخميد 30",
+    "320 ms"
+   ],
+   [
+    "Card to page",
+    "بطاقة إلى صفحة",
+    "shared element",
+    "عنصر مشترك",
+    "420 ms"
+   ],
+   [
+    "List stagger",
+    "تتابع القائمة",
+    "40 ms between rows",
+    "40 م.ث بين الصفوف",
+    "240 ms"
+   ],
+   [
+    "Sheet",
+    "اللوح السفلي",
+    "drag to dismiss",
+    "اسحب للإغلاق",
+    "spring"
+   ]
+  ],
+  "kpis": [
+   [
+    "Presets",
+    "إعدادات",
+    "12"
+   ],
+   [
+    "Transitions",
+    "انتقالات",
+    "8"
+   ],
+   [
+    "Reduced twins",
+    "توائم مخففة",
+    "12"
+   ]
+  ],
+  "cta": [
+   "Open the kit",
+   "افتح المجموعة"
+  ]
+ },
+ "soft-bevel": {
+  "kind": "mobile",
+  "variant": "canvas",
+  "product": [
+   "Clay",
+   "كلاي"
+  ],
+  "pages": [
+   [
+    "Canvas",
+    "اللوحة"
+   ],
+   [
+    "Brushes",
+    "الفرش"
+   ],
+   [
+    "Layers",
+    "الطبقات"
+   ],
+   [
+    "Export",
+    "التصدير"
+   ]
+  ],
+  "headline": [
+   "A sketch pad that feels like clay",
+   "دفتر رسم يشبه الطين"
+  ],
+  "lead": [
+   "Clay is a drawing app with soft, pressable tools: thumb-sized brushes, a lavender undo and paper that keeps its grain.",
+   "كلاي تطبيق رسم بأدوات لينة قابلة للضغط: فرش بحجم الإبهام وزر تراجع بنفسجي وورق يحتفظ بحبيباته."
+  ],
+  "items": [
+   [
+    "Pressable tools",
+    "أدوات قابلة للضغط",
+    "Every tool sinks a little when held.",
+    "كل أداة تنخفض قليلًا عند الضغط."
+   ],
+   [
+    "Paper grain",
+    "حبيبات الورق",
+    "Four papers, from smooth to rough.",
+    "أربعة أنواع ورق من الناعم إلى الخشن."
+   ],
+   [
+    "Layers",
+    "الطبقات",
+    "Up to twelve, named by colour.",
+    "حتى اثنتي عشرة، مسماة بالألوان."
+   ]
+  ],
+  "records": [
+   [
+    "Pencil",
+    "قلم رصاص",
+    "HB · pressure on",
+    "HB · الضغط مفعل",
+    "2 px"
+   ],
+   [
+    "Ink brush",
+    "فرشاة حبر",
+    "Tapered ends",
+    "أطراف مستدقة",
+    "6 px"
+   ],
+   [
+    "Watercolour",
+    "ألوان مائية",
+    "Wet edges",
+    "حواف مبللة",
+    "24 px"
+   ],
+   [
+    "Smudge",
+    "تمويه",
+    "Soft",
+    "ناعم",
+    "18 px"
+   ],
+   [
+    "Eraser",
+    "ممحاة",
+    "Hard edge",
+    "حافة حادة",
+    "12 px"
+   ]
+  ],
+  "kpis": [
+   [
+    "Layers",
+    "طبقات",
+    "5"
+   ],
+   [
+    "Brushes",
+    "فرش",
+    "18"
+   ],
+   [
+    "Undo steps",
+    "خطوات تراجع",
+    "100"
+   ]
+  ],
+  "cta": [
+   "New sketch",
+   "رسمة جديدة"
+  ]
+ },
+ "midnight-launch": {
+  "kind": "launch",
+  "variant": null,
+  "product": [
+   "Midnight One",
+   "ميدنايت ون"
+  ],
+  "pages": [
+   [
+    "Product",
+    "المنتج"
+   ],
+   [
+    "Sound",
+    "الصوت"
+   ],
+   [
+    "Changelog",
+    "سجل التغييرات"
+   ],
+   [
+    "Pre-order",
+    "الطلب المسبق"
+   ]
+  ],
+  "headline": [
+   "Headphones that disappear at night",
+   "سماعات تختفي في الليل"
+  ],
+  "lead": [
+   "Midnight One is a pair of open headphones tuned for late listening: low volume, full bass and a case that charges in the dark.",
+   "ميدنايت ون سماعات مفتوحة مضبوطة للاستماع المتأخر: صوت منخفض وجهير كامل وعلبة تشحن في الظلام."
+  ],
+  "items": [
+   [
+    "Night tuning",
+    "ضبط ليلي",
+    "Full bass at a quarter of the volume.",
+    "جهير كامل بربع مستوى الصوت."
+   ],
+   [
+    "40-hour case",
+    "علبة 40 ساعة",
+    "Charges by touch, glows only when asked.",
+    "تشحن باللمس، ولا تضيء إلا عند الطلب."
+   ],
+   [
+    "Open fit",
+    "تصميم مفتوح",
+    "You still hear the door and the kettle.",
+    "ما زلت تسمع الباب والإبريق."
+   ]
+  ],
+  "records": [
+   [
+    "Firmware 1.4: sleep timer",
+    "البرنامج 1.4: مؤقت النوم",
+    "Dec 21",
+    "21 ديسمبر",
+    "Update"
+   ],
+   [
+    "Case in moss green",
+    "العلبة بالأخضر الطحلبي",
+    "Dec 10",
+    "10 ديسمبر",
+    "New"
+   ],
+   [
+    "Lower latency for games",
+    "تأخير أقل للألعاب",
+    "Nov 26",
+    "26 نوفمبر",
+    "Update"
+   ],
+   [
+    "Arabic voice prompts",
+    "تنبيهات صوتية بالعربية",
+    "Nov 12",
+    "12 نوفمبر",
+    "New"
+   ],
+   [
+    "Pre-orders open",
+    "فتح الطلب المسبق",
+    "Oct 31",
+    "31 أكتوبر",
+    "Launch"
+   ]
+  ],
+  "kpis": [
+   [
+    "Battery with case",
+    "البطارية مع العلبة",
+    "40 h"
+   ],
+   [
+    "Weight",
+    "الوزن",
+    "5.8 g"
+   ],
+   [
+    "Ships",
+    "الشحن",
+    "Feb 2027"
+   ]
+  ],
+  "cta": [
+   "Pre-order",
+   "اطلب مسبقًا"
+  ]
+ },
+ "arabic-rtl-fintech": {
+  "kind": "dashboard",
+  "variant": null,
+  "product": [
+   "Sanad",
+   "سند"
+  ],
+  "pages": [
+   [
+    "Treasury",
+    "الخزينة"
+   ],
+   [
+    "Payments",
+    "المدفوعات"
+   ],
+   [
+    "Suppliers",
+    "الموردون"
+   ],
+   [
+    "Approvals",
+    "الموافقات"
+   ]
+  ],
+  "headline": [
+   "Treasury for small and mid-size firms",
+   "خزينة للشركات الصغيرة والمتوسطة"
+  ],
+  "lead": [
+   "Sanad shows a firm's cash across banks in one view, schedules supplier payments and routes each one for approval.",
+   "يعرض سند نقد الشركة في كل البنوك بعرض واحد، ويجدول مدفوعات الموردين ويرسل كل دفعة للموافقة."
+  ],
+  "items": [
+   [
+    "Cash today",
+    "النقد اليوم",
+    "Across four banks, updated every hour.",
+    "في أربعة بنوك، يتحدث كل ساعة."
+   ],
+   [
+    "Due this week",
+    "مستحق هذا الأسبوع",
+    "Supplier payments waiting for a signature.",
+    "مدفوعات موردين بانتظار توقيع."
+   ],
+   [
+    "Runway",
+    "المدى النقدي",
+    "Months of costs the cash covers.",
+    "عدد أشهر التكاليف التي يغطيها النقد."
+   ]
+  ],
+  "records": [
+   [
+    "Al-Waha Packaging",
+    "الواحة للتغليف",
+    "Due Jan 2 · awaiting CFO",
+    "يستحق 2 يناير · بانتظار المدير المالي",
+    "SAR 48,200"
+   ],
+   [
+    "Najd Logistics",
+    "نجد للخدمات اللوجستية",
+    "Due Jan 4 · approved",
+    "يستحق 4 يناير · موافق عليها",
+    "SAR 19,750"
+   ],
+   [
+    "Riyadh Print House",
+    "دار الرياض للطباعة",
+    "Due Jan 6 · draft",
+    "يستحق 6 يناير · مسودة",
+    "SAR 7,300"
+   ],
+   [
+    "Gulf Cloud",
+    "سحابة الخليج",
+    "Monthly · auto",
+    "شهري · تلقائي",
+    "SAR 3,980"
+   ],
+   [
+    "Tihama Foods",
+    "تهامة للأغذية",
+    "Overdue 3 days",
+    "متأخرة 3 أيام",
+    "SAR 26,400"
+   ]
+  ],
+  "kpis": [
+   [
+    "Cash today",
+    "النقد اليوم",
+    "SAR 1.84M"
+   ],
+   [
+    "Due this week",
+    "مستحق هذا الأسبوع",
+    "SAR 105k"
+   ],
+   [
+    "Runway",
+    "المدى النقدي",
+    "9.6"
+   ]
+  ],
+  "cta": [
+   "Review approvals",
+   "راجع الموافقات"
+  ]
+ },
+ "icon-brand-grid": {
+  "kind": "brand",
+  "variant": null,
+  "product": [
+   "Grid Book",
+   "غريد بوك"
+  ],
+  "pages": [
+   [
+    "Icon grid",
+    "شبكة الأيقونات"
+   ],
+   [
+    "Keylines",
+    "الخطوط المرجعية"
+   ],
+   [
+    "Brand",
+    "الهوية"
+   ],
+   [
+    "Exports",
+    "التصدير"
+   ]
+  ],
+  "headline": [
+   "An icon book drawn on one circle",
+   "كتاب أيقونات مرسوم على دائرة واحدة"
+  ],
+  "lead": [
+   "Grid Book is a brand and icon kit built from one construction: six equal circles, a 24-unit grid and a 1.75 px stroke.",
+   "غريد بوك مجموعة هوية وأيقونات مبنية من بناء واحد: ست دوائر متساوية وشبكة 24 وحدة وخط 1.75 بكسل."
+  ],
+  "items": [
+   [
+    "Keyline shapes",
+    "أشكال مرجعية",
+    "Circle, square and two rectangles of equal weight.",
+    "دائرة ومربع ومستطيلان بوزن بصري متساوٍ."
+   ],
+   [
+    "Stroke",
+    "الخط",
+    "1.75 px at 24, scaled, never thinned.",
+    "1.75 بكسل عند 24، يتدرج ولا يرق."
+   ],
+   [
+    "App icon",
+    "أيقونة التطبيق",
+    "1024 px squircle with a 6-fold mark.",
+    "مربع مستدير 1024 بكسل بعلامة سداسية."
+   ]
+  ],
+  "records": [
+   [
+    "Icon grid",
+    "شبكة الأيقونات",
+    "24 units · 2 px padding",
+    "24 وحدة · هامش 2 بكسل",
+    "SVG"
+   ],
+   [
+    "Keyline sheet",
+    "ورقة الخطوط",
+    "circle · square · 2 rects",
+    "دائرة · مربع · مستطيلان",
+    "PDF"
+   ],
+   [
+    "App icon",
+    "أيقونة التطبيق",
+    "iOS, Android, macOS",
+    "iOS وأندرويد وماك",
+    "PNG"
+   ],
+   [
+    "Mark",
+    "العلامة",
+    "six-fold, one colour",
+    "سداسية، لون واحد",
+    "SVG"
+   ],
+   [
+    "Icon set",
+    "مجموعة الأيقونات",
+    "96 icons",
+    "96 أيقونة",
+    "SVG"
+   ]
+  ],
+  "kpis": [
+   [
+    "Icons",
+    "أيقونات",
+    "96"
+   ],
+   [
+    "Grid",
+    "الشبكة",
+    "24 u"
+   ],
+   [
+    "Stroke",
+    "الخط",
+    "1.75 px"
+   ]
+  ],
+  "cta": [
+   "Download the book",
+   "حمّل الكتاب"
+  ]
+ },
+ "rail-grid": {
+  "kind": "desktop",
+  "variant": null,
+  "product": [
+   "Railyard",
+   "ريل يارد"
+  ],
+  "pages": [
+   [
+    "Directory",
+    "الدليل"
+   ],
+   [
+    "Collections",
+    "المجموعات"
+   ],
+   [
+    "Submit",
+    "أضف أداة"
+   ],
+   [
+    "About",
+    "عن الموقع"
+   ]
+  ],
+  "headline": [
+   "A directory of small, sharp tools",
+   "دليل لأدوات صغيرة ودقيقة"
+  ],
+  "lead": [
+   "Railyard lists independent developer tools on one dashed grid, one line each, sorted by what they do.",
+   "يعرض ريل يارد أدوات المطورين المستقلة على شبكة متقطعة واحدة، سطر لكل أداة، مرتبة حسب ما تفعله."
+  ],
+  "items": [
+   [
+    "One line each",
+    "سطر لكل أداة",
+    "Name, what it does and its licence.",
+    "الاسم وما تفعله ورخصتها."
+   ],
+   [
+    "Collections",
+    "مجموعات",
+    "Hand-picked sets for one job.",
+    "مجموعات مختارة لمهمة واحدة."
+   ],
+   [
+    "No sponsors",
+    "بلا رعاة",
+    "Order is by category, never by payment.",
+    "الترتيب حسب الفئة لا حسب الدفع."
+   ]
+  ],
+  "records": [
+   [
+    "jq-lite",
+    "jq-lite",
+    "JSON in the terminal",
+    "JSON في الطرفية",
+    "MIT"
+   ],
+   [
+    "tint",
+    "tint",
+    "Colour contrast checker",
+    "فاحص تباين الألوان",
+    "Apache-2.0"
+   ],
+   [
+    "slowtype",
+    "slowtype",
+    "Font subsetting",
+    "تقسيم الخطوط",
+    "MIT"
+   ],
+   [
+    "pressd",
+    "pressd",
+    "Static site from Markdown",
+    "موقع ثابت من Markdown",
+    "ISC"
+   ],
+   [
+    "glyphr",
+    "glyphr",
+    "Icon font builder",
+    "باني خطوط الأيقونات",
+    "MIT"
+   ]
+  ],
+  "kpis": [
+   [
+    "Tools",
+    "أدوات",
+    "1,206"
+   ],
+   [
+    "Collections",
+    "مجموعات",
+    "48"
+   ],
+   [
+    "Added this week",
+    "أضيفت هذا الأسبوع",
+    "19"
+   ]
+  ],
+  "cta": [
+   "Submit a tool",
+   "أضف أداة"
+  ]
+ },
+ "meadow-grid": {
+  "kind": "dashboard",
+  "variant": null,
+  "product": [
+   "Meadow",
+   "ميدو"
+  ],
+  "pages": [
+   [
+    "Today",
+    "اليوم"
+   ],
+   [
+    "Sites",
+    "المحطات"
+   ],
+   [
+    "Forecast",
+    "التوقعات"
+   ],
+   [
+    "Reports",
+    "التقارير"
+   ]
+  ],
+  "headline": [
+   "Solar and wind, field by field",
+   "الشمس والرياح، حقلًا بحقل"
+  ],
+  "lead": [
+   "Meadow watches a cooperative's solar fields and wind turbines and says which source carries the grid this hour.",
+   "يراقب ميدو حقول الطاقة الشمسية وتوربينات الرياح لتعاونية، ويقول أي مصدر يحمل الشبكة هذه الساعة."
+  ],
+  "items": [
+   [
+    "Generation now",
+    "التوليد الآن",
+    "Solar leads until 15:00, then wind.",
+    "الشمس تتقدم حتى 15:00 ثم الرياح."
+   ],
+   [
+    "Storage",
+    "التخزين",
+    "Batteries charged for the evening peak.",
+    "البطاريات مشحونة لذروة المساء."
+   ],
+   [
+    "Carbon saved",
+    "الكربون الموفر",
+    "Against the regional grid mix.",
+    "مقارنة بمزيج الشبكة الإقليمية."
+   ]
+  ],
+  "records": [
+   [
+    "North field",
+    "الحقل الشمالي",
+    "Solar · 412 panels",
+    "شمسي · 412 لوحًا",
+    "1.8 MW"
+   ],
+   [
+    "Ridge turbines",
+    "توربينات التلة",
+    "Wind · 6 turbines",
+    "رياح · 6 توربينات",
+    "2.6 MW"
+   ],
+   [
+    "Barn roofs",
+    "أسطح الحظائر",
+    "Solar · 96 panels",
+    "شمسي · 96 لوحًا",
+    "0.4 MW"
+   ],
+   [
+    "Battery hall",
+    "قاعة البطاريات",
+    "Storage · 82% full",
+    "تخزين · ممتلئة 82٪",
+    "3.1 MWh"
+   ],
+   [
+    "Creek turbine",
+    "توربين الجدول",
+    "Wind · offline",
+    "رياح · متوقف",
+    "0 MW"
+   ]
+  ],
+  "kpis": [
+   [
+    "Generation now",
+    "التوليد الآن",
+    "4.8 MW"
+   ],
+   [
+    "Storage",
+    "التخزين",
+    "82%"
+   ],
+   [
+    "CO₂ saved today",
+    "CO₂ موفر اليوم",
+    "11.2 t"
+   ]
+  ],
+  "cta": [
+   "Open forecast",
+   "افتح التوقعات"
+  ]
+ },
+ "pine-voyage": {
+  "kind": "editorial",
+  "variant": null,
+  "product": [
+   "Pine Voyage",
+   "باين فوياج"
+  ],
+  "pages": [
+   [
+    "Journeys",
+    "الرحلات"
+   ],
+   [
+    "Story",
+    "القصة"
+   ],
+   [
+    "Routes",
+    "المسارات"
+   ],
+   [
+    "Book",
+    "احجز"
+   ]
+  ],
+  "headline": [
+   "Seven nights on the northern line",
+   "سبع ليالٍ على الخط الشمالي"
+  ],
+  "lead": [
+   "Pine Voyage plans slow rail journeys through pine country, with a written story for every stop on the line.",
+   "تخطط باين فوياج رحلات قطار بطيئة عبر بلاد الصنوبر، مع قصة مكتوبة لكل محطة على الخط."
+  ],
+  "items": [
+   [
+    "The sleeper",
+    "عربة النوم",
+    "Brass lamps and a window the length of the bed.",
+    "مصابيح نحاسية ونافذة بطول السرير."
+   ],
+   [
+    "Stops with stories",
+    "محطات بقصص",
+    "A short essay waits at each station.",
+    "مقال قصير ينتظر في كل محطة."
+   ],
+   [
+    "Small groups",
+    "مجموعات صغيرة",
+    "Twelve travellers, one guide.",
+    "اثنا عشر مسافرًا ودليل واحد."
+   ]
+  ],
+  "records": [
+   [
+    "The Northern Line",
+    "الخط الشمالي",
+    "7 nights · March",
+    "7 ليالٍ · مارس",
+    "€2,480"
+   ],
+   [
+    "Lakes and Ferries",
+    "البحيرات والعبّارات",
+    "5 nights · May",
+    "5 ليالٍ · مايو",
+    "€1,760"
+   ],
+   [
+    "Midsummer Light",
+    "ضوء منتصف الصيف",
+    "6 nights · June",
+    "6 ليالٍ · يونيو",
+    "€2,150"
+   ],
+   [
+    "Autumn Larches",
+    "صنوبر الخريف",
+    "4 nights · October",
+    "4 ليالٍ · أكتوبر",
+    "€1,390"
+   ],
+   [
+    "Winter Sleeper",
+    "قطار الشتاء",
+    "8 nights · January",
+    "8 ليالٍ · يناير",
+    "€2,920"
+   ]
+  ],
+  "kpis": [
+   [
+    "Journeys",
+    "رحلات",
+    "5"
+   ],
+   [
+    "Stations",
+    "محطات",
+    "41"
+   ],
+   [
+    "Group size",
+    "حجم المجموعة",
+    "12"
+   ]
+  ],
+  "cta": [
+   "Book a journey",
+   "احجز رحلة"
+  ]
+ },
+ "plain-press": {
+  "kind": "editorial",
+  "variant": null,
+  "product": [
+   "Plain Press",
+   "بلين برس"
+  ],
+  "pages": [
+   [
+    "Trend book",
+    "كتاب الاتجاهات"
+   ],
+   [
+    "Chapter",
+    "الفصل"
+   ],
+   [
+    "Index",
+    "الفهرس"
+   ],
+   [
+    "Order",
+    "اطلب"
+   ]
+  ],
+  "headline": [
+   "Trend book 2027: things made to last",
+   "كتاب الاتجاهات 2027: أشياء صُنعت لتدوم"
+  ],
+  "lead": [
+   "A printed trend book in one weight and two colours, about objects people keep for thirty years.",
+   "كتاب اتجاهات مطبوع بوزن واحد ولونين، عن أشياء يحتفظ بها الناس ثلاثين عامًا."
+  ],
+  "items": [
+   [
+    "Repairable",
+    "قابل للإصلاح",
+    "Screws instead of glue, and the manual inside.",
+    "براغٍ بدل الغراء، والدليل في الداخل."
+   ],
+   [
+    "Plain materials",
+    "مواد بسيطة",
+    "Ash, wool, steel and paper.",
+    "خشب الدردار والصوف والفولاذ والورق."
+   ],
+   [
+    "Slow colour",
+    "لون بطيء",
+    "Undyed first, one colour if any.",
+    "دون صبغ أولًا، ولون واحد إن وُجد."
+   ]
+  ],
+  "records": [
+   [
+    "Chapter 1: The chair",
+    "الفصل 1: الكرسي",
+    "24 pages",
+    "24 صفحة",
+    "p. 9"
+   ],
+   [
+    "Chapter 2: The coat",
+    "الفصل 2: المعطف",
+    "18 pages",
+    "18 صفحة",
+    "p. 33"
+   ],
+   [
+    "Chapter 3: The kettle",
+    "الفصل 3: الإبريق",
+    "16 pages",
+    "16 صفحة",
+    "p. 51"
+   ],
+   [
+    "Chapter 4: The bicycle",
+    "الفصل 4: الدراجة",
+    "22 pages",
+    "22 صفحة",
+    "p. 67"
+   ],
+   [
+    "Chapter 5: The notebook",
+    "الفصل 5: الدفتر",
+    "14 pages",
+    "14 صفحة",
+    "p. 89"
+   ]
+  ],
+  "kpis": [
+   [
+    "Chapters",
+    "فصول",
+    "5"
+   ],
+   [
+    "Pages",
+    "صفحات",
+    "112"
+   ],
+   [
+    "Print run",
+    "الطبعة",
+    "1,500"
+   ]
+  ],
+  "cta": [
+   "Order the book",
+   "اطلب الكتاب"
+  ]
+ },
+ "rose-glass": {
+  "kind": "mobile",
+  "variant": "breath",
+  "product": [
+   "Rose",
+   "روز"
+  ],
+  "pages": [
+   [
+    "Breathe",
+    "تنفس"
+   ],
+   [
+    "Sessions",
+    "الجلسات"
+   ],
+   [
+    "Journal",
+    "المذكرات"
+   ],
+   [
+    "Sleep",
+    "النوم"
+   ]
+  ],
+  "headline": [
+   "Two minutes of slower breathing",
+   "دقيقتان من التنفس الأبطأ"
+  ],
+  "lead": [
+   "Rose guides short breathing sessions on a dark screen, with one rose-quartz circle that grows as you inhale.",
+   "يرشد روز جلسات تنفس قصيرة على شاشة داكنة، بدائرة وردية واحدة تكبر مع الشهيق."
+  ],
+  "items": [
+   [
+    "Box breathing",
+    "التنفس المربع",
+    "Four in, four hold, four out, four hold.",
+    "أربعة شهيق، أربعة حبس، أربعة زفير، أربعة حبس."
+   ],
+   [
+    "Before sleep",
+    "قبل النوم",
+    "A 6-minute wind-down, screen dimmed.",
+    "تهدئة 6 دقائق والشاشة خافتة."
+   ],
+   [
+    "No streaks",
+    "بلا سلاسل",
+    "Come back when you like.",
+    "عد متى شئت."
+   ]
+  ],
+  "records": [
+   [
+    "Morning reset",
+    "إعادة ضبط الصباح",
+    "Box · 2 min",
+    "مربع · دقيقتان",
+    "Today"
+   ],
+   [
+    "Before a call",
+    "قبل مكالمة",
+    "4-7-8 · 3 min",
+    "4-7-8 · 3 دقائق",
+    "Yesterday"
+   ],
+   [
+    "Wind-down",
+    "تهدئة",
+    "Slow · 6 min",
+    "بطيء · 6 دقائق",
+    "Mon"
+   ],
+   [
+    "Walk",
+    "مشي",
+    "Paced · 10 min",
+    "منتظم · 10 دقائق",
+    "Sun"
+   ],
+   [
+    "Wind-down",
+    "تهدئة",
+    "Slow · 6 min",
+    "بطيء · 6 دقائق",
+    "Sat"
+   ]
+  ],
+  "kpis": [
+   [
+    "This week",
+    "هذا الأسبوع",
+    "5"
+   ],
+   [
+    "Minutes",
+    "دقائق",
+    "27"
+   ],
+   [
+    "Breaths a minute",
+    "أنفاس بالدقيقة",
+    "6"
+   ]
+  ],
+  "cta": [
+   "Begin",
+   "ابدأ"
+  ]
+ },
+ "warm-obsidian": {
+  "kind": "mobile",
+  "variant": "reel",
+  "product": [
+   "Obsidian Reel",
+   "أوبسيديان ريل"
+  ],
+  "pages": [
+   [
+    "Reel",
+    "العرض"
+   ],
+   [
+    "Cases",
+    "الأعمال"
+   ],
+   [
+    "Studio",
+    "الاستوديو"
+   ],
+   [
+    "Contact",
+    "تواصل"
+   ]
+  ],
+  "headline": [
+   "A studio's work, one case at a time",
+   "أعمال استوديو، عملًا عملًا"
+  ],
+  "lead": [
+   "Obsidian Reel is a design studio's portfolio as an app: each case plays like a reel, with the brief and the result on one card.",
+   "أوبسيديان ريل معرض أعمال استوديو تصميم على شكل تطبيق: كل عمل يُعرض كبكرة، مع المطلوب والنتيجة على بطاقة واحدة."
+  ],
+  "items": [
+   [
+    "Case reels",
+    "بكرات الأعمال",
+    "Swipe through one project's frames.",
+    "اسحب بين لقطات مشروع واحد."
+   ],
+   [
+    "Brief and result",
+    "المطلوب والنتيجة",
+    "Two lines, no superlatives.",
+    "سطران بلا مبالغة."
+   ],
+   [
+    "Studio notes",
+    "ملاحظات الاستوديو",
+    "Who worked on it and for how long.",
+    "من عمل عليه وكم استغرق."
+   ]
+  ],
+  "records": [
+   [
+    "Jade Tea House",
+    "بيت شاي اليشم",
+    "Identity · 2026",
+    "هوية · 2026",
+    "12 frames"
+   ],
+   [
+    "Harbour Opera",
+    "أوبرا الميناء",
+    "Posters · 2026",
+    "ملصقات · 2026",
+    "9 frames"
+   ],
+   [
+    "North Mill",
+    "المطحنة الشمالية",
+    "Packaging · 2025",
+    "تغليف · 2025",
+    "14 frames"
+   ],
+   [
+    "Lantern Books",
+    "كتب الفانوس",
+    "Covers · 2025",
+    "أغلفة · 2025",
+    "20 frames"
+   ],
+   [
+    "Atlas Bikes",
+    "دراجات أطلس",
+    "App · 2025",
+    "تطبيق · 2025",
+    "11 frames"
+   ]
+  ],
+  "kpis": [
+   [
+    "Cases",
+    "أعمال",
+    "32"
+   ],
+   [
+    "Years",
+    "سنوات",
+    "9"
+   ],
+   [
+    "People",
+    "أشخاص",
+    "7"
+   ]
+  ],
+  "cta": [
+   "Start a project",
+   "ابدأ مشروعًا"
+  ]
+ },
+ "catalog-mono": {
+  "kind": "commerce",
+  "variant": null,
+  "product": [
+   "Second Shelf",
+   "الرف الثاني"
+  ],
+  "pages": [
+   [
+    "Browse",
+    "تصفح"
+   ],
+   [
+    "Item",
+    "الصنف"
+   ],
+   [
+    "Basket",
+    "السلة"
+   ],
+   [
+    "Checkout",
+    "الدفع"
+   ]
+  ],
+  "headline": [
+   "Secondhand furniture, checked and photographed plainly",
+   "أثاث مستعمل، مفحوص ومصوّر ببساطة"
+  ],
+  "lead": [
+   "Second Shelf sells used furniture from people nearby, each piece checked, measured and shot on the same grey floor.",
+   "يبيع الرف الثاني أثاثًا مستعملًا من أناس قريبين، كل قطعة مفحوصة ومقاسة ومصورة على الأرضية الرمادية نفسها."
+  ],
+  "items": [
+   [
+    "Checked",
+    "مفحوص",
+    "We open every drawer before it is listed.",
+    "نفتح كل درج قبل عرضه."
+   ],
+   [
+    "Measured",
+    "مقاس",
+    "Width, depth, height and the door it fits through.",
+    "العرض والعمق والارتفاع والباب الذي يمر منه."
+   ],
+   [
+    "Same floor",
+    "الأرضية نفسها",
+    "Every photo on one grey, so pieces compare.",
+    "كل صورة على رمادي واحد لتسهل المقارنة."
+   ]
+  ],
+  "records": [
+   [
+    "Oak sideboard",
+    "خزانة بلوط",
+    "160 × 45 × 78 cm · good",
+    "160 × 45 × 78 سم · جيدة",
+    "$340"
+   ],
+   [
+    "Bentwood chair",
+    "كرسي خشب منحني",
+    "Set of 2 · very good",
+    "طقم من 2 · جيدة جدًا",
+    "$120"
+   ],
+   [
+    "Steel shelf",
+    "رف فولاذي",
+    "90 × 30 × 180 cm · worn",
+    "90 × 30 × 180 سم · مستعمل",
+    "$75"
+   ],
+   [
+    "Teak desk",
+    "مكتب ساج",
+    "120 × 60 cm · good",
+    "120 × 60 سم · جيد",
+    "$290"
+   ],
+   [
+    "Wool rug",
+    "سجادة صوف",
+    "200 × 140 cm · as new",
+    "200 × 140 سم · كالجديدة",
+    "$160"
+   ]
+  ],
+  "kpis": [
+   [
+    "Pieces",
+    "قطع",
+    "2,340"
+   ],
+   [
+    "Sold this week",
+    "بيعت هذا الأسبوع",
+    "184"
+   ],
+   [
+    "Median price",
+    "وسيط السعر",
+    "$140"
+   ]
+  ],
+  "cta": [
+   "Add to basket",
+   "أضف إلى السلة"
+  ]
+ },
+ "italic-agency": {
+  "kind": "editorial",
+  "variant": null,
+  "product": [
+   "Italic",
+   "إيتاليك"
+  ],
+  "pages": [
+   [
+    "Work",
+    "الأعمال"
+   ],
+   [
+    "Case",
+    "دراسة"
+   ],
+   [
+    "Studio",
+    "الاستوديو"
+   ],
+   [
+    "Contact",
+    "تواصل"
+   ]
+  ],
+  "headline": [
+   "Brands that read well at any size",
+   "هويات تُقرأ جيدًا بأي حجم"
+  ],
+  "lead": [
+   "Italic is a branding studio that starts from type: the name, set well, before any symbol.",
+   "إيتاليك استوديو هويات يبدأ من الخط: الاسم مصفوفًا جيدًا قبل أي رمز."
+  ],
+  "items": [
+   [
+    "Name first",
+    "الاسم أولًا",
+    "We set the name before we draw anything.",
+    "نصف الاسم قبل أن نرسم أي شيء."
+   ],
+   [
+    "One typeface",
+    "خط واحد",
+    "Most of our brands use a single family.",
+    "أغلب هوياتنا تستخدم عائلة خط واحدة."
+   ],
+   [
+    "Small sizes",
+    "الأحجام الصغيرة",
+    "Tested on a receipt before a billboard.",
+    "تُجرب على إيصال قبل اللوحة الإعلانية."
+   ]
+  ],
+  "records": [
+   [
+    "Marlow Coffee",
+    "قهوة مارلو",
+    "Identity, menus · 2026",
+    "هوية وقوائم · 2026",
+    "Case"
+   ],
+   [
+    "Verso Bank",
+    "بنك فيرسو",
+    "Wordmark, app · 2026",
+    "شعار وتطبيق · 2026",
+    "Case"
+   ],
+   [
+    "Kiln Ceramics",
+    "سيراميك الفرن",
+    "Packaging · 2025",
+    "تغليف · 2025",
+    "Case"
+   ],
+   [
+    "Atlas Atlas",
+    "أطلس أطلس",
+    "Editorial · 2025",
+    "تحريري · 2025",
+    "Case"
+   ],
+   [
+    "Nadi Clinics",
+    "عيادات نادي",
+    "Signage · 2025",
+    "لافتات · 2025",
+    "Case"
+   ]
+  ],
+  "kpis": [
+   [
+    "Brands",
+    "هويات",
+    "64"
+   ],
+   [
+    "Years",
+    "سنوات",
+    "11"
+   ],
+   [
+    "Team",
+    "الفريق",
+    "9"
+   ]
+  ],
+  "cta": [
+   "Start a project",
+   "ابدأ مشروعًا"
+  ]
+ },
+ "terminal-noir": {
+  "kind": "desktop",
+  "variant": null,
+  "product": [
+   "tty",
+   "تي تي واي"
+  ],
+  "pages": [
+   [
+    "Deploys",
+    "النشر"
+   ],
+   [
+    "Logs",
+    "السجلات"
+   ],
+   [
+    "Env",
+    "البيئة"
+   ],
+   [
+    "Keys",
+    "المفاتيح"
+   ]
+  ],
+  "headline": [
+   "Deploy from a terminal that explains itself",
+   "انشر من طرفية تشرح نفسها"
+  ],
+  "lead": [
+   "tty is a deploy console in pure monospace: every action is a command you can read, copy and run again.",
+   "تي تي واي لوحة نشر بخط ثابت العرض: كل إجراء أمر يمكنك قراءته ونسخه وتشغيله من جديد."
+  ],
+  "items": [
+   [
+    "Readable commands",
+    "أوامر مقروءة",
+    "The button shows the command it runs.",
+    "الزر يعرض الأمر الذي ينفذه."
+   ],
+   [
+    "Live logs",
+    "سجلات مباشرة",
+    "Tail any service, filter by level.",
+    "تابع أي خدمة وصفِّ حسب المستوى."
+   ],
+   [
+    "Rollback",
+    "التراجع",
+    "One key to the last good release.",
+    "زر واحد للعودة إلى آخر إصدار سليم."
+   ]
+  ],
+  "records": [
+   [
+    "api@4f2c1e",
+    "api@4f2c1e",
+    "main · 3 min ago",
+    "main · قبل 3 دقائق",
+    "live"
+   ],
+   [
+    "web@9a7b30",
+    "web@9a7b30",
+    "main · 18 min ago",
+    "main · قبل 18 دقيقة",
+    "live"
+   ],
+   [
+    "worker@1c88d2",
+    "worker@1c88d2",
+    "fix/queue · building",
+    "fix/queue · يُبنى",
+    "build"
+   ],
+   [
+    "api@e01f77",
+    "api@e01f77",
+    "main · 2 h ago",
+    "main · قبل ساعتين",
+    "replaced"
+   ],
+   [
+    "cron@55aa10",
+    "cron@55aa10",
+    "main · failed tests",
+    "main · فشل الاختبارات",
+    "failed"
+   ]
+  ],
+  "kpis": [
+   [
+    "Services",
+    "خدمات",
+    "6"
+   ],
+   [
+    "Deploys today",
+    "نشرات اليوم",
+    "14"
+   ],
+   [
+    "Failed",
+    "فشلت",
+    "1"
+   ]
+  ],
+  "cta": [
+   "$ tty deploy api",
+   "$ tty deploy api"
+  ]
+ },
+ "clear-forms": {
+  "kind": "component",
+  "variant": null,
+  "product": [
+   "Clear Forms",
+   "كلير فورمز"
+  ],
+  "pages": [
+   [
+    "Inputs",
+    "الحقول"
+   ],
+   [
+    "Validation",
+    "التحقق"
+   ],
+   [
+    "Steps",
+    "الخطوات"
+   ],
+   [
+    "States",
+    "الحالات"
+   ]
+  ],
+  "headline": [
+   "Forms people finish",
+   "نماذج يُكملها الناس"
+  ],
+  "lead": [
+   "Clear Forms is a kit for long public-service forms: 60 px fields with labels inside, plain errors and contrast that never drops.",
+   "كلير فورمز مجموعة للنماذج الحكومية الطويلة: حقول 60 بكسل بتسميات داخلها، وأخطاء واضحة، وتباين لا ينخفض."
+  ],
+  "items": [
+   [
+    "Inside labels",
+    "تسميات داخلية",
+    "The label stays visible after you type.",
+    "التسمية تبقى ظاهرة بعد الكتابة."
+   ],
+   [
+    "Plain errors",
+    "أخطاء واضحة",
+    "What went wrong and how to fix it, under the field.",
+    "ما الخطأ وكيف تصلحه، تحت الحقل."
+   ],
+   [
+    "Save and return",
+    "احفظ وعد",
+    "Long forms keep your place for 30 days.",
+    "النماذج الطويلة تحفظ مكانك 30 يومًا."
+   ]
+  ],
+  "records": [
+   [
+    "Text field",
+    "حقل نص",
+    "empty · filled · error · disabled",
+    "فارغ · ممتلئ · خطأ · معطل",
+    "100%×60"
+   ],
+   [
+    "Date field",
+    "حقل تاريخ",
+    "day · month · year",
+    "يوم · شهر · سنة",
+    "3×60"
+   ],
+   [
+    "Radio card",
+    "بطاقة اختيار",
+    "default · checked · focus",
+    "افتراضي · مختار · تركيز",
+    "100%×72"
+   ],
+   [
+    "Step bar",
+    "شريط الخطوات",
+    "done · current · next",
+    "منجزة · حالية · تالية",
+    "100%×40"
+   ],
+   [
+    "Error summary",
+    "ملخص الأخطاء",
+    "links to each field",
+    "روابط لكل حقل",
+    "100%"
+   ]
+  ],
+  "kpis": [
+   [
+    "Components",
+    "مكونات",
+    "16"
+   ],
+   [
+    "Base unit",
+    "الوحدة الأساسية",
+    "12 px"
+   ],
+   [
+    "Lowest contrast",
+    "أدنى تباين",
+    "4.8:1"
+   ]
+  ],
+  "cta": [
+   "Open the kit",
+   "افتح المجموعة"
+  ]
+ },
+ "olive-checkout": {
+  "kind": "mobile",
+  "variant": "product",
+  "product": [
+   "Olive & Stone",
+   "زيتون وحجر"
+  ],
+  "pages": [
+   [
+    "Shop",
+    "المتجر"
+   ],
+   [
+    "Oil",
+    "الزيت"
+   ],
+   [
+    "Basket",
+    "السلة"
+   ],
+   [
+    "Checkout",
+    "الدفع"
+   ]
+  ],
+  "headline": [
+   "Olive oil from one village press",
+   "زيت زيتون من معصرة قرية واحدة"
+  ],
+  "lead": [
+   "Olive & Stone sells oil pressed in one Levantine village, with the harvest date and the grove on every tin.",
+   "يبيع زيتون وحجر زيتًا معصورًا في قرية شامية واحدة، مع تاريخ القطاف والبستان على كل علبة."
+  ],
+  "items": [
+   [
+    "Harvest date",
+    "تاريخ القطاف",
+    "Printed on the tin, not the shipping day.",
+    "مطبوع على العلبة لا يوم الشحن."
+   ],
+   [
+    "One press",
+    "معصرة واحدة",
+    "Cold-pressed within six hours of picking.",
+    "معصور على البارد خلال ست ساعات من القطاف."
+   ],
+   [
+    "Bundles",
+    "باقات",
+    "Three tins cost less than three single tins.",
+    "ثلاث علب أرخص من ثلاث علب منفردة."
+   ]
+  ],
+  "records": [
+   [
+    "Early harvest, 1 L",
+    "قطاف مبكر، 1 لتر",
+    "Oct 2026 · peppery",
+    "أكتوبر 2026 · لاذع",
+    "$28"
+   ],
+   [
+    "Village blend, 3 L",
+    "خلطة القرية، 3 لترات",
+    "Nov 2026 · round",
+    "نوفمبر 2026 · متوازن",
+    "$64"
+   ],
+   [
+    "Bundle of three",
+    "باقة من ثلاث",
+    "1 L each · save $9",
+    "لتر لكل علبة · توفير 9$",
+    "$75"
+   ],
+   [
+    "Za'atar & oil set",
+    "طقم زعتر وزيت",
+    "Gift box",
+    "علبة هدية",
+    "$36"
+   ],
+   [
+    "Olive soap",
+    "صابون زيتون",
+    "Pack of 4",
+    "عبوة من 4",
+    "$14"
+   ]
+  ],
+  "kpis": [
+   [
+    "Harvest",
+    "القطاف",
+    "Oct 2026"
+   ],
+   [
+    "Acidity",
+    "الحموضة",
+    "0.2%"
+   ],
+   [
+    "Ships in",
+    "يُشحن خلال",
+    "2 days"
+   ]
+  ],
+  "cta": [
+   "Add to basket",
+   "أضف إلى السلة"
+  ]
+ }
+}
