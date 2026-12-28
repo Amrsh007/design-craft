@@ -100,6 +100,17 @@ format is checked by `npx @google/design.md lint DESIGN.md`. Delete this comment
 - Animate `transform` and `opacity` only, never `transition: all`.
 - Honour `prefers-reduced-motion` (and Low Power Mode on iOS) with an instant crossfade.
 
+## Signature
+
+Source: <the one palette origin>
+- Proportion: <one ratio and what it sizes>
+- Layout: <one heritage layout and the screen where it replaces a card grid>
+- Type: <faces and why they belong to the source>
+- Motif: <one star or tile and its one place, or none>
+- Motion: <the one animated moment and its curve>
+
+At least three filled lines are required (validate_ui.py DC-031; references/19-signature.md).
+
 ## Components
 
 <Buttons, cards, inputs, lists; every state: hover, active, focus-visible, disabled, loading, empty, error, RTL.>

@@ -8,6 +8,15 @@
 - **Worst-Case State:** [Offline / 40+ char overflow / 360px viewport / empty data]
 - **Selected Direction:** [Style ID from `showcase/` or bespoke blend]
 
+## 1b) Signature (`references/19-signature.md`)
+- **Source:** [The one origin of the palette: a landscape, era, region, artwork or photo]
+- **Proportion:** [One ratio (2:3, 3:4, 1:2, 1:√2, golden) and what it sizes on screen]
+- **Layout:** [One heritage layout (bands, registers, field + border, quadrants, strips, ma, medallion, tatami) and the screen where it replaces a card grid]
+- **Type:** [Two faces, or one, and why they belong to the source]
+- **Motif:** [One geometric star or tile and its single place, or "none"]
+- **Motion:** [The one animated moment and its curve]
+- **Product words:** [The product's own name, headline and records; no sentence shared with another design]
+
 ## 2) Semantic Design Tokens
 ```css
 :root {
@@ -48,3 +57,14 @@
 | **P0** | ... | ... |
 | **P1** | ... | ... |
 | **P2** | ... | ... |
+
+## 5) Test and Analysis (for a review or a skill test)
+| Check | Command or method | Result | Evidence |
+|---|---|---|---|
+| Validator | `python3 scripts/validate_ui.py --ui page.html` | score / 100 | WARN and FAIL lines |
+| Signature and swap test | `python3 scripts/signature_check.py page.html --swap other.html` | n / 5 | changed parts |
+| Contrast in both themes | WCAG 2 and APCA per text pair | pass / fail | lowest pair |
+| Real use | A fresh agent builds one screen from a one-line brief | what it did | the page and its score |
+
+**Strengths:** [What held up, with the evidence above]
+**Weaknesses:** [What failed or was missing, each with its fix and priority P0 / P1 / P2]
