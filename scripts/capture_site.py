@@ -23,6 +23,7 @@ import argparse
 import datetime as dt
 import json
 import sys
+sys.dont_write_bytecode = True  # the scripts import each other; keep __pycache__ out of the skill folder
 import urllib.parse
 import urllib.robotparser
 from pathlib import Path

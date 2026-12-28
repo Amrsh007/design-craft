@@ -79,8 +79,8 @@ screens calm. Checks only warn: `heritage_palette.py <id> --mix 50,30,20` and va
 Light theme ratios are WCAG 2 against `--bg`; accent-fill ratios are the label on the fill; dark ink is
 against the dark `--bg`. Every row passes `validate_ui.check_contrast` in both themes. Regenerate after
 any change: `python3 scripts/heritage_palette.py <id> --format report`. See all of them side by side,
-with sample screens in light and dark, Arabic and English: `showcase/palettes.html` (built by
-`scripts/palette_gallery.py` through `build_showcase.py`).
+with sample screens in light and dark, Arabic and English: https://amrsh007.github.io/design-craft/palettes.html (built in the
+repository by `scripts/palette_gallery.py` through `build_showcase.py`).
 
 | id | Source | bg / ink | accent fill (label) | accent-2 text | ornament (text on it) | dark bg / ink | 60/30/10 |
 |---|---|---|---|---|---|---|---|

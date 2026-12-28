@@ -6,7 +6,7 @@
 - **Target User:** [Who uses this screen/product?]
 - **Single Primary Action:** [One explicit action verb]
 - **Worst-Case State:** [Offline / 40+ char overflow / 360px viewport / empty data]
-- **Selected Direction:** [Style ID from `showcase/` or bespoke blend]
+- **Selected Direction:** [Style ID from `references/06-style-systems-index.md` (live: https://amrsh007.github.io/design-craft/systems.html) or bespoke blend]
 
 ## 1b) Signature (`references/19-signature.md`)
 - **Source:** [The one origin of the palette: a landscape, era, region, artwork or photo]

@@ -22,6 +22,9 @@ import json
 import re
 from pathlib import Path
 
+import sys
+sys.dont_write_bytecode = True  # the scripts import each other; keep __pycache__ out of the skill folder
+
 from geometry_svg import tile_css
 
 ROOT = Path(__file__).resolve().parent.parent

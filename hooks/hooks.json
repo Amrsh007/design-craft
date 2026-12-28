@@ -1,4 +1,5 @@
 {
+  "description": "Template: the command needs this folder's absolute path. Run python3 scripts/install_hooks.py to print this block with the real path, --write SETTINGS.json to add it to an agent's settings, or --in-place to fill it in here. See hooks/README.md.",
   "hooks": {
     "PostToolUse": [
       {

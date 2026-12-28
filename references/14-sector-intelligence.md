@@ -59,13 +59,13 @@ A short digest of `data/sectors.json` (design-craft's own guidance, `Inferred`):
 | Government | Restrained palette; strong focus; colour never the only signal | Marketing language; requirements hidden until after Start |
 
 Measured figures per sector are in `data/reports/README.md`; the full guidance is in
-`data/sectors.json`; the showcase pages are in `showcase/intelligence/` (directory, systems,
+`data/sectors.json`; the showcase pages are at https://amrsh007.github.io/design-craft/intelligence/ (directory, systems,
 colours, type, geometry, motion, components, galleries, comparison and one report per site).
 
 ## Originality
 References are for study. Never reuse a reference's logo, pictures, fonts, exact palette or page
-layout. The brief's directions are design-craft's own (`Inferred`), and the galleries in
-`showcase/intelligence/galleries.html` are original samples drawn with those palettes.
+layout. The brief's directions are design-craft's own (`Inferred`), and the galleries at
+https://amrsh007.github.io/design-craft/intelligence/galleries.html are original samples drawn with those palettes.
 
 ## بالعربية
 `scripts/sector_brief.py` يحوّل طلباً عادياً بالعربية أو الإنجليزية إلى موجز تصميم: يحدد القطاع، يختار

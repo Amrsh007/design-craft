@@ -7,15 +7,15 @@ file has findings, exits with code 2 so the agent sees them and can fix them in 
 Any other file, or a clean file, exits 0 silently. Set DC_HOOK_LEVEL=fail to report failures only.
 
 hooks/hooks.json is a template, not a live install: the agent runs the command from the user's project
-folder, so a relative path would not find this file. Copy the block into the agent's project settings and
-replace the path with the absolute path of this folder:
-  {"hooks": {"PostToolUse": [{"matcher": "Write|Edit|MultiEdit",
-    "hooks": [{"type": "command", "command": "python3 path/to/design-craft/hooks/validate_on_edit.py", "timeout": 20}]}]}}
+folder, so a relative path would not find this file. `python3 scripts/install_hooks.py` prints the block with
+this folder's real path, `--write SETTINGS.json` adds it to an agent's settings file and `--in-place` fills in
+hooks/hooks.json (hooks/README.md).
 """
 
 import json
 import os
 import sys
+sys.dont_write_bytecode = True  # the scripts import each other; keep __pycache__ out of the skill folder
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
