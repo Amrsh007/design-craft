@@ -22,6 +22,9 @@ asks you anything. Leave a line empty rather than guess.
 - Motion (still 0 – expressive 100), and why:
 - Character (quiet 0 – bold 100), and why:
 
+## Its own words
+<The product's name, a headline only it could say, and five real records (listings, issues, articles, rows). No sentence borrowed from another design (validate_ui.py DC-037).>
+
 ## Constraints
 - Platforms (web, iOS, Android, desktop):
 - Existing brand: colours, typefaces, logo rules:
