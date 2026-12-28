@@ -1017,6 +1017,7 @@ def render_global_nav(active_slug: str, root_prefix: str = "", default_lang: str
         ("library", "index.html" if active_slug == "library" and root_prefix == "../" else f"{root_prefix}library/index.html", "مكتبة الأنماط (11)", "Pattern Library (11)"),
         ("palettes", f"{root_prefix}palettes.html", f"باليتات التراث ({counts['palettes']})", f"Heritage Palettes ({counts['palettes']})"),
         ("intelligence", "index.html" if active_slug == "intelligence" and root_prefix == "../" else f"{root_prefix}intelligence/index.html", f"ذكاء التصميم ({counts['sites']})", f"Design Intelligence ({counts['sites']})"),
+        ("sites", f"{root_prefix}sites.html", f"المواقع الحقيقية ({counts['measured']})", f"Real Sites ({counts['measured']})"),
         ("generator", f"{root_prefix}generator.html", "المولّد والتصدير", "Generator"),
     ]
     links = []

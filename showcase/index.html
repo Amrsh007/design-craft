@@ -514,7 +514,45 @@ footer.foot {
     .preview-iframe-shell iframe { inline-size: 100%; block-size: 640px; border: 0; display: block; }
     .code-box { background: var(--code-bg); color: var(--code-ink); padding: 16px; border-radius: var(--radius-inner); font-family: var(--font-mono); font-size: 12px; overflow-x: auto; white-space: pre; line-height: 1.55; max-block-size: 260px; }
     .export-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    </style>
+    
+  .sites-lead { max-inline-size: 62ch; color: var(--muted); }
+  .spec { inline-size: 230px; flex: none; scroll-snap-align: start; display: grid; grid-template-rows: auto 1fr;
+    border: 1px solid var(--line); border-radius: var(--r-inner, 10px); overflow: hidden; background: var(--surface); }
+  .spec-face { aspect-ratio: 4 / 3; background: var(--s-bg); color: var(--s-ink); padding: var(--s-pad);
+    display: grid; grid-template-rows: auto 1fr auto auto; gap: 6px; font-family: var(--s-font); }
+  .spec-name { margin: 0; font-weight: 600; font-size: 15px; }
+  .spec-aa { margin: 0; font-size: 46px; line-height: 1; letter-spacing: -0.02em; align-self: center; }
+  .spec-btn { justify-self: start; font: 600 12px/1 var(--s-font); padding: 8px 12px; border-radius: var(--s-r);
+    background: var(--s-accent); color: var(--s-accent-ink); }
+  .spec-swatches { margin: 0; display: flex; gap: 0; block-size: 10px; border-radius: 2px; overflow: hidden; }
+  .spec-swatches i { flex: 1; }
+  .spec-meta { padding: 10px 12px 12px; font-size: 12.5px; color: var(--muted); display: grid; gap: 4px; }
+  .spec-meta p { margin: 0; }
+  .spec-font { color: var(--ink); font-weight: 600; }
+  .spec-note { font-size: 11.5px; }
+  .spec-links a { color: var(--accent-text, var(--accent)); }
+  /* Sector registers: a narrow ruled label column, a strip of specimens beside it */
+  .sector-reg { display: grid; grid-template-columns: 1fr 3fr; gap: 24px; padding-block: 26px;
+    border-block-end: 1px solid var(--ink); }
+  .sector-reg:first-of-type { border-block-start: 2px solid var(--ink); }
+  .sector-reg h3 { margin: 0 0 6px; font-family: var(--font-display); font-size: 22px; }
+  .sector-reg .reg-meta { margin: 0; color: var(--muted); font-size: 13px; }
+  .reg-strip { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-block-end: 8px; }
+  @media (max-width: 760px) { .sector-reg { grid-template-columns: 1fr; } }
+  /* Accent wheel and ledger side by side in a 2:3 split */
+  .sites-top { display: grid; grid-template-columns: 2fr 3fr; gap: 32px; align-items: start; margin-block: 8px 28px; }
+  .accent-wheel { inline-size: 100%; max-inline-size: 420px; block-size: auto; }
+  .accent-wheel circle.dot { stroke: var(--bg); stroke-width: 1.5; }
+  .ledger { list-style: none; margin: 0; padding: 0; counter-reset: rank; }
+  .ledger li { counter-increment: rank; display: grid; grid-template-columns: 2.2em 1fr 7em; gap: 10px; align-items: center;
+    padding-block: 7px; border-block-end: 1px solid var(--line); font-size: 14px; }
+  .ledger li::before { content: counter(rank, decimal-leading-zero); color: var(--muted); font-variant-numeric: tabular-nums; }
+  .ledger .bar { block-size: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+  .ledger .bar i { display: block; block-size: 100%; background: var(--accent); }
+  .ledger small { color: var(--muted); }
+  @media (max-width: 860px) { .sites-top { grid-template-columns: 1fr; } }
+  .sites-band { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-block: 6px 10px; }
+</style>
 </head>
 <body>
   <header class="topbar">
@@ -540,6 +578,7 @@ footer.foot {
           <a class="cat-pill" href="library/index.html" data-ar="مكتبة الأنماط (11)" data-en="Pattern Library (11)">Pattern Library (11)</a>
           <a class="cat-pill" href="palettes.html" data-ar="باليتات التراث (36)" data-en="Heritage Palettes (36)">Heritage Palettes (36)</a>
           <a class="cat-pill" href="intelligence/index.html" data-ar="ذكاء التصميم (118)" data-en="Design Intelligence (118)">Design Intelligence (118)</a>
+          <a class="cat-pill" href="sites.html" data-ar="المواقع الحقيقية (104)" data-en="Real Sites (104)">Real Sites (104)</a>
           <a class="cat-pill" href="generator.html" data-ar="المولّد والتصدير" data-en="Generator">Generator</a>
         </nav>
         <button type="button" class="tab-step" data-tab-step="1" hidden aria-label="Scroll tabs forward" data-ar-label="تمرير التبويبات للأمام" data-en-label="Scroll tabs forward"><svg class="icon icon--mirror" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
@@ -634,6 +673,210 @@ footer.foot {
         <p data-ar="فاحص validate_ui.py بـ36 قاعدة (تباين WCAG و APCA، RTL، أهداف اللمس، zoom الجوال، a11y، 60/30/10، حجم العربي، التوقيع وضد التشابه)، مولّد الألوان palette.py وباليتات التراث heritage_palette.py، مستخرج CSS، وموجز القطاع sector_brief.py --remix، و12 أمر مراجعة." data-en="Deterministic 36-rule auditor (DC-001..DC-036: WCAG/APCA, RTL, tap targets, iOS zoom, a11y, 60/30/10, Arabic size, signature and anti-sameness), OKLCH palette solver, CSS token extractor, sector brief + remix generator, and 12 review commands.">Deterministic 36-rule auditor (DC-001..DC-036: WCAG/APCA, RTL, tap targets, iOS zoom, a11y, 60/30/10, Arabic size, signature and anti-sameness), OKLCH palette solver, CSS token extractor, sector brief + remix generator, and 12 review commands.</p>
         <div class="dir-links"><a class="dir-link dir-link-main" href="#catalog-index" data-ar="جدول المكونات الكامل" data-en="Full Component Index">Full Component Index</a><a class="dir-link" href="library/icons.html" data-ar="بحث الأيقونات" data-en="Icon Explorer">Icon Explorer</a><a class="dir-link" href="intelligence/reports.html" data-ar="تقارير الفحص" data-en="Site Reports">Site Reports</a></div>
       </div></div>
+    </section>
+
+    <section aria-labelledby="sitesHeading">
+      <h2 class="section-title" id="sitesHeading">
+        <span data-ar="104 موقعًا حقيقيًا قسنا تصميمه" data-en="104 real sites, measured">104 real sites, measured</span>
+        <a class="count" href="sites.html"><span data-ar="كل المواقع ↗" data-en="All sites ↗">All sites ↗</span></a>
+      </h2>
+      <p class="sites-lead"><span data-ar="كل بطاقة مرسومة بألوان الموقع وزواياه وكثافته كما قيست من صفحاته أو حزمة نظامه، مع اسم خطه ونسبته من النقاط المفحوصة. هنا أفضل موقع في كل قطاع." data-en="Each specimen is drawn in the site&#x27;s own colours, corner radius and density as measured from its pages or its design-system package, with the name of its typeface and its score on the points that could be checked. Shown here: the best site in each sector.">Each specimen is drawn in the site&#x27;s own colours, corner radius and density as measured from its pages or its design-system package, with the name of its typeface and its score on the points that could be checked. Shown here: the best site in each sector.</span></p>
+      <div class="sites-band"><article class="spec" id="site-bbc" data-sector="media" style="--s-bg:#FFFFFF;--s-ink:#111111;--s-accent:#111111;--s-accent-ink:#FFFFFF;--s-r:0px;--s-pad:16px;--s-font:&#x27;ReithSans&#x27;, system-ui, sans-serif">
+  <div class="spec-face">
+    <p class="spec-name">BBC</p>
+    <p class="spec-aa" aria-hidden="true">Aa</p>
+    <span class="spec-btn" aria-hidden="true">bbc.co.uk</span>
+    <p class="spec-swatches" aria-hidden="true"></p>
+  </div>
+  <div class="spec-meta">
+    <p class="spec-font" dir="ltr">ReithSans</p>
+    <p><span data-ar="حادة · متوسطة" data-en="sharp corners · regular">sharp corners · regular</span> · <bdi dir="ltr" class="num">100%</bdi> <span data-ar="من المفحوص" data-en="of checked">of checked</span></p>
+    <p class="spec-note" data-ar="لون النص معدّل هنا؛ نسبة الموقع 18.88:1" data-en="Text colour adjusted here; the site&#x27;s own ratio is 18.88:1">Text colour adjusted here; the site&#x27;s own ratio is 18.88:1</p>
+    <p class="spec-links"><a href="intelligence/reports.html#bbc"><span data-ar="التقرير" data-en="Report">Report</span></a> · <a href="https://www.bbc.co.uk/" rel="noopener"><span data-ar="الموقع" data-en="Site">Site</span></a></p>
+  </div>
+</article>
+<article class="spec" id="site-atlassian" data-sector="technology" style="--s-bg:#FFFFFF;--s-ink:#111111;--s-accent:#1868DB;--s-accent-ink:#FFFFFF;--s-r:6px;--s-pad:16px;--s-font:&#x27;Atlassian Sans&#x27;, system-ui, sans-serif">
+  <div class="spec-face">
+    <p class="spec-name">Atlassian</p>
+    <p class="spec-aa" aria-hidden="true">Aa</p>
+    <span class="spec-btn" aria-hidden="true">atlassian.com</span>
+    <p class="spec-swatches" aria-hidden="true"><i style="background:#505258" title="#505258"></i><i style="background:#1868DB" title="#1868DB"></i><i style="background:#37471F" title="#37471F"></i><i style="background:#693200" title="#693200"></i><i style="background:#5D1F1A" title="#5D1F1A"></i></p>
+  </div>
+  <div class="spec-meta">
+    <p class="spec-font" dir="ltr">Atlassian Sans</p>
+    <p><span data-ar="ناعمة · متوسطة" data-en="soft corners · regular">soft corners · regular</span> · <bdi dir="ltr" class="num">100%</bdi> <span data-ar="من المفحوص" data-en="of checked">of checked</span></p>
+    <p class="spec-note" data-ar="لون النص معدّل هنا؛ نسبة الموقع 18.88:1" data-en="Text colour adjusted here; the site&#x27;s own ratio is 18.88:1">Text colour adjusted here; the site&#x27;s own ratio is 18.88:1</p>
+    <p class="spec-links"><a href="intelligence/reports.html#atlassian"><span data-ar="التقرير" data-en="Report">Report</span></a> · <a href="https://www.atlassian.com/" rel="noopener"><span data-ar="الموقع" data-en="Site">Site</span></a></p>
+  </div>
+</article>
+<article class="spec" id="site-autodesk" data-sector="engineering" style="--s-bg:#FFFFFF;--s-ink:#3C3C3C;--s-accent:#0696D7;--s-accent-ink:#111111;--s-r:3px;--s-pad:22px;--s-font:&#x27;ArtifaktElement&#x27;, system-ui, sans-serif">
+  <div class="spec-face">
+    <p class="spec-name">Autodesk</p>
+    <p class="spec-aa" aria-hidden="true">Aa</p>
+    <span class="spec-btn" aria-hidden="true">autodesk.com</span>
+    <p class="spec-swatches" aria-hidden="true"><i style="background:#FFFFFF" title="#FFFFFF"></i><i style="background:#3C3C3C" title="#3C3C3C"></i><i style="background:#5A7D91" title="#5A7D91"></i><i style="background:#0696D7" title="#0696D7"></i><i style="background:#6A9728" title="#6A9728"></i><i style="background:#FAA21B" title="#FAA21B"></i><i style="background:#DD2222" title="#DD2222"></i></p>
+  </div>
+  <div class="spec-meta">
+    <p class="spec-font" dir="ltr">ArtifaktElement</p>
+    <p><span data-ar="ناعمة · واسعة" data-en="soft corners · airy">soft corners · airy</span> · <bdi dir="ltr" class="num">100%</bdi> <span data-ar="من المفحوص" data-en="of checked">of checked</span></p>
+    
+    <p class="spec-links"><a href="intelligence/reports.html#autodesk"><span data-ar="التقرير" data-en="Report">Report</span></a> · <a href="https://www.autodesk.com/" rel="noopener"><span data-ar="الموقع" data-en="Site">Site</span></a></p>
+  </div>
+</article>
+<article class="spec" id="site-seb" data-sector="finance" style="--s-bg:#FFFFFF;--s-ink:#111111;--s-accent:#111111;--s-accent-ink:#FFFFFF;--s-r:999px;--s-pad:16px;--s-font:&#x27;SEB SansSerif&#x27;, system-ui, sans-serif">
+  <div class="spec-face">
+    <p class="spec-name">SEB</p>
+    <p class="spec-aa" aria-hidden="true">Aa</p>
+    <span class="spec-btn" aria-hidden="true">sebgroup.com</span>
+    <p class="spec-swatches" aria-hidden="true"><i style="background:#027839" title="#027839"></i><i style="background:#8F530A" title="#8F530A"></i><i style="background:#B92F13" title="#B92F13"></i></p>
+  </div>
+  <div class="spec-meta">
+    <p class="spec-font" dir="ltr">SEB SansSerif</p>
+    <p><span data-ar="مستديرة · متوسطة" data-en="rounded · regular">rounded · regular</span> · <bdi dir="ltr" class="num">94%</bdi> <span data-ar="من المفحوص" data-en="of checked">of checked</span></p>
+    <p class="spec-note" data-ar="لون النص معدّل هنا؛ نسبة الموقع 18.88:1" data-en="Text colour adjusted here; the site&#x27;s own ratio is 18.88:1">Text colour adjusted here; the site&#x27;s own ratio is 18.88:1</p>
+    <p class="spec-links"><a href="intelligence/reports.html#seb"><span data-ar="التقرير" data-en="Report">Report</span></a> · <a href="https://sebgroup.com/" rel="noopener"><span data-ar="الموقع" data-en="Site">Site</span></a></p>
+  </div>
+</article>
+<article class="spec" id="site-astro-uxds" data-sector="space" style="--s-bg:#FFFFFF;--s-ink:#292A2D;--s-accent:#292A2D;--s-accent-ink:#FFFFFF;--s-r:3px;--s-pad:16px;--s-font:&#x27;Roboto&#x27;, system-ui, sans-serif">
+  <div class="spec-face">
+    <p class="spec-name">Astro UX Design System</p>
+    <p class="spec-aa" aria-hidden="true">Aa</p>
+    <span class="spec-btn" aria-hidden="true">astrouxds.com</span>
+    <p class="spec-swatches" aria-hidden="true"><i style="background:#FFFFFF" title="#FFFFFF"></i><i style="background:#1B2D3E" title="#1B2D3E"></i><i style="background:#292A2D" title="#292A2D"></i><i style="background:#51555B" title="#51555B"></i><i style="background:#7B8089" title="#7B8089"></i><i style="background:#00E200" title="#00E200"></i><i style="background:#FAD800" title="#FAD800"></i></p>
+  </div>
+  <div class="spec-meta">
+    <p class="spec-font" dir="ltr">Roboto</p>
+    <p><span data-ar="ناعمة · متوسطة" data-en="soft corners · regular">soft corners · regular</span> · <bdi dir="ltr" class="num">93%</bdi> <span data-ar="من المفحوص" data-en="of checked">of checked</span></p>
+    
+    <p class="spec-links"><a href="intelligence/reports.html#astro-uxds"><span data-ar="التقرير" data-en="Report">Report</span></a> · <a href="https://www.astrouxds.com/" rel="noopener"><span data-ar="الموقع" data-en="Site">Site</span></a></p>
+  </div>
+</article>
+<article class="spec" id="site-wikipedia" data-sector="education" style="--s-bg:#FFFFFF;--s-ink:#111111;--s-accent:#3366CC;--s-accent-ink:#FFFFFF;--s-r:2px;--s-pad:16px;--s-font:&#x27;Helvetica Neue&#x27;, system-ui, sans-serif">
+  <div class="spec-face">
+    <p class="spec-name">Wikipedia</p>
+    <p class="spec-aa" aria-hidden="true">Aa</p>
+    <span class="spec-btn" aria-hidden="true">wikipedia.org</span>
+    <p class="spec-swatches" aria-hidden="true"><i style="background:#FFFFFF" title="#FFFFFF"></i><i style="background:#A2A9B1" title="#A2A9B1"></i><i style="background:#3366CC" title="#3366CC"></i><i style="background:#177860" title="#177860"></i><i style="background:#886425" title="#886425"></i><i style="background:#BF3C2C" title="#BF3C2C"></i></p>
+  </div>
+  <div class="spec-meta">
+    <p class="spec-font" dir="ltr">Helvetica Neue</p>
+    <p><span data-ar="حادة · متوسطة" data-en="sharp corners · regular">sharp corners · regular</span> · <bdi dir="ltr" class="num">91%</bdi> <span data-ar="من المفحوص" data-en="of checked">of checked</span></p>
+    <p class="spec-note" data-ar="لون النص معدّل هنا؛ نسبة الموقع 18.88:1" data-en="Text colour adjusted here; the site&#x27;s own ratio is 18.88:1">Text colour adjusted here; the site&#x27;s own ratio is 18.88:1</p>
+    <p class="spec-links"><a href="intelligence/reports.html#wikipedia"><span data-ar="التقرير" data-en="Report">Report</span></a> · <a href="https://www.wikipedia.org/" rel="noopener"><span data-ar="الموقع" data-en="Site">Site</span></a></p>
+  </div>
+</article>
+<article class="spec" id="site-mapbox" data-sector="earth-science" style="--s-bg:#FFFFFF;--s-ink:#111111;--s-accent:#111111;--s-accent-ink:#FFFFFF;--s-r:6px;--s-pad:16px;--s-font:&#x27;Open Sans&#x27;, system-ui, sans-serif">
+  <div class="spec-face">
+    <p class="spec-name">Mapbox</p>
+    <p class="spec-aa" aria-hidden="true">Aa</p>
+    <span class="spec-btn" aria-hidden="true">mapbox.com</span>
+    <p class="spec-swatches" aria-hidden="true"><i style="background:#2AA75C" title="#2AA75C"></i></p>
+  </div>
+  <div class="spec-meta">
+    <p class="spec-font" dir="ltr">Open Sans</p>
+    <p><span data-ar="ناعمة · متوسطة" data-en="soft corners · regular">soft corners · regular</span> · <bdi dir="ltr" class="num">90%</bdi> <span data-ar="من المفحوص" data-en="of checked">of checked</span></p>
+    <p class="spec-note" data-ar="لون النص معدّل هنا؛ نسبة الموقع 18.88:1" data-en="Text colour adjusted here; the site&#x27;s own ratio is 18.88:1">Text colour adjusted here; the site&#x27;s own ratio is 18.88:1</p>
+    <p class="spec-links"><a href="intelligence/reports.html#mapbox"><span data-ar="التقرير" data-en="Report">Report</span></a> · <a href="https://www.mapbox.com/" rel="noopener"><span data-ar="الموقع" data-en="Site">Site</span></a></p>
+  </div>
+</article>
+<article class="spec" id="site-cern" data-sector="science" style="--s-bg:#FFFFFF;--s-ink:#151515;--s-accent:#4486E6;--s-accent-ink:#111111;--s-r:10px;--s-pad:16px;--s-font:&#x27;Roboto&#x27;, system-ui, sans-serif">
+  <div class="spec-face">
+    <p class="spec-name">CERN</p>
+    <p class="spec-aa" aria-hidden="true">Aa</p>
+    <span class="spec-btn" aria-hidden="true">home.cern</span>
+    <p class="spec-swatches" aria-hidden="true"><i style="background:#FFFFFF" title="#FFFFFF"></i><i style="background:#16222B" title="#16222B"></i><i style="background:#151515" title="#151515"></i><i style="background:#3D3D41" title="#3D3D41"></i><i style="background:#265CBF" title="#265CBF"></i><i style="background:#4486E6" title="#4486E6"></i><i style="background:#3EC65F" title="#3EC65F"></i></p>
+  </div>
+  <div class="spec-meta">
+    <p class="spec-font" dir="ltr">Roboto</p>
+    <p><span data-ar="مستديرة · متوسطة" data-en="rounded · regular">rounded · regular</span> · <bdi dir="ltr" class="num">89%</bdi> <span data-ar="من المفحوص" data-en="of checked">of checked</span></p>
+    
+    <p class="spec-links"><a href="intelligence/reports.html#cern"><span data-ar="التقرير" data-en="Report">Report</span></a> · <a href="https://home.cern/" rel="noopener"><span data-ar="الموقع" data-en="Site">Site</span></a></p>
+  </div>
+</article>
+<article class="spec" id="site-dhis2" data-sector="health" style="--s-bg:#FFFFFF;--s-ink:#111111;--s-accent:#111111;--s-accent-ink:#FFFFFF;--s-r:0px;--s-pad:16px;--s-font:system-ui, sans-serif">
+  <div class="spec-face">
+    <p class="spec-name">DHIS2</p>
+    <p class="spec-aa" aria-hidden="true">Aa</p>
+    <span class="spec-btn" aria-hidden="true">dhis2.org</span>
+    <p class="spec-swatches" aria-hidden="true"><i style="background:#43A047" title="#43A047"></i></p>
+  </div>
+  <div class="spec-meta">
+    <p class="spec-font" dir="ltr">system font</p>
+    <p><span data-ar="حادة · متوسطة" data-en="sharp corners · regular">sharp corners · regular</span> · <bdi dir="ltr" class="num">88%</bdi> <span data-ar="من المفحوص" data-en="of checked">of checked</span></p>
+    <p class="spec-note" data-ar="لون النص معدّل هنا؛ نسبة الموقع 18.88:1" data-en="Text colour adjusted here; the site&#x27;s own ratio is 18.88:1">Text colour adjusted here; the site&#x27;s own ratio is 18.88:1</p>
+    <p class="spec-links"><a href="intelligence/reports.html#dhis2"><span data-ar="التقرير" data-en="Report">Report</span></a> · <a href="https://dhis2.org/" rel="noopener"><span data-ar="الموقع" data-en="Site">Site</span></a></p>
+  </div>
+</article>
+<article class="spec" id="site-premier-league" data-sector="sports" style="--s-bg:#7D5980;--s-ink:#FFFFFF;--s-accent:#37003C;--s-accent-ink:#FFFFFF;--s-r:999px;--s-pad:22px;--s-font:&#x27;PremierLeagueBold&#x27;, system-ui, sans-serif">
+  <div class="spec-face">
+    <p class="spec-name">Premier League</p>
+    <p class="spec-aa" aria-hidden="true">Aa</p>
+    <span class="spec-btn" aria-hidden="true">premierleague.com</span>
+    <p class="spec-swatches" aria-hidden="true"><i style="background:#7D5980" title="#7D5980"></i><i style="background:#FFFFFF" title="#FFFFFF"></i><i style="background:#E5E5E5" title="#E5E5E5"></i><i style="background:#A68DA8" title="#A68DA8"></i><i style="background:#37003C" title="#37003C"></i><i style="background:#2A8642" title="#2A8642"></i><i style="background:#E60023" title="#E60023"></i></p>
+  </div>
+  <div class="spec-meta">
+    <p class="spec-font" dir="ltr">PremierLeagueBold</p>
+    <p><span data-ar="مستديرة جدًا · واسعة" data-en="very rounded · airy">very rounded · airy</span> · <bdi dir="ltr" class="num">88%</bdi> <span data-ar="من المفحوص" data-en="of checked">of checked</span></p>
+    
+    <p class="spec-links"><a href="intelligence/reports.html#premier-league"><span data-ar="التقرير" data-en="Report">Report</span></a> · <a href="https://www.premierleague.com/" rel="noopener"><span data-ar="الموقع" data-en="Site">Site</span></a></p>
+  </div>
+</article>
+<article class="spec" id="site-tesla" data-sector="industry" style="--s-bg:#111111;--s-ink:#8E8E8E;--s-accent:#3E6AE1;--s-accent-ink:#FFFFFF;--s-r:6px;--s-pad:16px;--s-font:&#x27;Universal Sans Display V2&#x27;, system-ui, sans-serif">
+  <div class="spec-face">
+    <p class="spec-name">Tesla</p>
+    <p class="spec-aa" aria-hidden="true">Aa</p>
+    <span class="spec-btn" aria-hidden="true">tesla.com</span>
+    <p class="spec-swatches" aria-hidden="true"><i style="background:#111111" title="#111111"></i><i style="background:#000000" title="#000000"></i><i style="background:#8E8E8E" title="#8E8E8E"></i><i style="background:#A2A3A5" title="#A2A3A5"></i><i style="background:#393C41" title="#393C41"></i><i style="background:#3E6AE1" title="#3E6AE1"></i></p>
+  </div>
+  <div class="spec-meta">
+    <p class="spec-font" dir="ltr">Universal Sans Display V2</p>
+    <p><span data-ar="ناعمة · متوسطة" data-en="soft corners · regular">soft corners · regular</span> · <bdi dir="ltr" class="num">87%</bdi> <span data-ar="من المفحوص" data-en="of checked">of checked</span></p>
+    
+    <p class="spec-links"><a href="intelligence/reports.html#tesla"><span data-ar="التقرير" data-en="Report">Report</span></a> · <a href="https://www.tesla.com/" rel="noopener"><span data-ar="الموقع" data-en="Site">Site</span></a></p>
+  </div>
+</article>
+<article class="spec" id="site-kiwi" data-sector="commerce" style="--s-bg:#FFFFFF;--s-ink:#111111;--s-accent:#111111;--s-accent-ink:#FFFFFF;--s-r:8px;--s-pad:16px;--s-font:&#x27;Roboto&#x27;, system-ui, sans-serif">
+  <div class="spec-face">
+    <p class="spec-name">Kiwi.com</p>
+    <p class="spec-aa" aria-hidden="true">Aa</p>
+    <span class="spec-btn" aria-hidden="true">kiwi.com</span>
+    <p class="spec-swatches" aria-hidden="true"></p>
+  </div>
+  <div class="spec-meta">
+    <p class="spec-font" dir="ltr">Roboto</p>
+    <p><span data-ar="مستديرة · متوسطة" data-en="rounded · regular">rounded · regular</span> · <bdi dir="ltr" class="num">87%</bdi> <span data-ar="من المفحوص" data-en="of checked">of checked</span></p>
+    <p class="spec-note" data-ar="لون النص معدّل هنا؛ نسبة الموقع 18.88:1" data-en="Text colour adjusted here; the site&#x27;s own ratio is 18.88:1">Text colour adjusted here; the site&#x27;s own ratio is 18.88:1</p>
+    <p class="spec-links"><a href="intelligence/reports.html#kiwi"><span data-ar="التقرير" data-en="Report">Report</span></a> · <a href="https://www.kiwi.com/" rel="noopener"><span data-ar="الموقع" data-en="Site">Site</span></a></p>
+  </div>
+</article>
+<article class="spec" id="site-british-museum" data-sector="culture" style="--s-bg:#FFFFFF;--s-ink:#212121;--s-accent:#1976D2;--s-accent-ink:#FFFFFF;--s-r:4px;--s-pad:16px;--s-font:&#x27;Helvetica Neue&#x27;, system-ui, sans-serif">
+  <div class="spec-face">
+    <p class="spec-name">British Museum</p>
+    <p class="spec-aa" aria-hidden="true">Aa</p>
+    <span class="spec-btn" aria-hidden="true">britishmuseum.org</span>
+    <p class="spec-swatches" aria-hidden="true"><i style="background:#FFFFFF" title="#FFFFFF"></i><i style="background:#000000" title="#000000"></i><i style="background:#212121" title="#212121"></i><i style="background:#575759" title="#575759"></i><i style="background:#DDDDDD" title="#DDDDDD"></i><i style="background:#1976D2" title="#1976D2"></i><i style="background:#76D275" title="#76D275"></i></p>
+  </div>
+  <div class="spec-meta">
+    <p class="spec-font" dir="ltr">Helvetica Neue</p>
+    <p><span data-ar="ناعمة · متوسطة" data-en="soft corners · regular">soft corners · regular</span> · <bdi dir="ltr" class="num">87%</bdi> <span data-ar="من المفحوص" data-en="of checked">of checked</span></p>
+    
+    <p class="spec-links"><a href="intelligence/reports.html#british-museum"><span data-ar="التقرير" data-en="Report">Report</span></a> · <a href="https://www.britishmuseum.org/" rel="noopener"><span data-ar="الموقع" data-en="Site">Site</span></a></p>
+  </div>
+</article>
+<article class="spec" id="site-canada-ca" data-sector="government" style="--s-bg:#FFFFFF;--s-ink:#43474E;--s-accent:#26374A;--s-accent-ink:#FFFFFF;--s-r:6px;--s-pad:22px;--s-font:&#x27;Noto Sans&#x27;, system-ui, sans-serif">
+  <div class="spec-face">
+    <p class="spec-name">Canada.ca</p>
+    <p class="spec-aa" aria-hidden="true">Aa</p>
+    <span class="spec-btn" aria-hidden="true">canada.ca</span>
+    <p class="spec-swatches" aria-hidden="true"><i style="background:#FFFFFF" title="#FFFFFF"></i><i style="background:#333333" title="#333333"></i><i style="background:#43474E" title="#43474E"></i><i style="background:#7D828B" title="#7D828B"></i><i style="background:#26374A" title="#26374A"></i><i style="background:#289F58" title="#289F58"></i><i style="background:#BE5A00" title="#BE5A00"></i></p>
+  </div>
+  <div class="spec-meta">
+    <p class="spec-font" dir="ltr">Noto Sans</p>
+    <p><span data-ar="ناعمة · واسعة" data-en="soft corners · airy">soft corners · airy</span> · <bdi dir="ltr" class="num">85%</bdi> <span data-ar="من المفحوص" data-en="of checked">of checked</span></p>
+    
+    <p class="spec-links"><a href="intelligence/reports.html#canada-ca"><span data-ar="التقرير" data-en="Report">Report</span></a> · <a href="https://www.canada.ca/en.html" rel="noopener"><span data-ar="الموقع" data-en="Site">Site</span></a></p>
+  </div>
+</article></div>
     </section>
 
     <section id="generator" aria-labelledby="genHeading" style="scroll-margin-block-start:128px">

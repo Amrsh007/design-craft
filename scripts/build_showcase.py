@@ -34,6 +34,7 @@ import intelligence_pages  # noqa: E402
 import library_pages  # noqa: E402
 import palette_gallery  # noqa: E402
 import study_pages  # noqa: E402
+import sites_page  # noqa: E402
 import heritage_palette  # noqa: E402
 from palette import hexa  # noqa: E402
 from font_links import font_href  # noqa: E402
@@ -623,6 +624,7 @@ def build_overview_page(systems: list, meta: dict) -> None:
       </h2>
       <div class="dir-grid">{dir_boxes}</div>
     </section>
+{sites_page.home_band(sites_page.load_specs())}
 
     <section id="generator" aria-labelledby="genHeading" style="scroll-margin-block-start:128px">
       <h2 class="section-title" id="genHeading">
@@ -762,7 +764,7 @@ def build_overview_page(systems: list, meta: dict) -> None:
         hero_h1_html=hero_h1,
         hero_cta_html=hero_cta,
         stats_html=stats,
-        extra_css=gen_css,
+        extra_css=gen_css + sites_page.CSS,
         extra_js=overview_js,
         include_modal=True,
         foot_ar=f"design-craft v1.7 — {len(systems)} نظاماً ({len(systems)*5} صفحة) · 4 منتجات عربية · 11 صفحة أنماط · {counts['sites']} موقعاً · رخصة MIT.",
@@ -906,6 +908,7 @@ def main() -> None:
     build_generator_page(systems, meta)
     palette_count = palette_gallery.generate(SHOWCASE / "palettes.html")
     study_count = study_pages.generate(SHOWCASE / "study")
+    sites_count = sites_page.generate(SHOWCASE / "sites.html")
     print(
         f"design-craft showcase built:\n"
         f"  - {demo_count} multi-page interactive demos ({demo_count * 5} live pages) in {SHOWCASE / 'demos'}\n"
