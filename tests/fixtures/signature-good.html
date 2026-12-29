@@ -1,9 +1,16 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>
-:root{--bg:#f4f1ea;--ink:#1d1a16}
-body{font-family:"Amiri", serif;background:var(--bg);color:var(--ink)}
+:root{--bg:#f4f1ea;--stone:#e3dccb;--ink:#1d1a16;--s1:8px;--s2:12px;--s3:18px;--s4:27px}
+body{font-family:"Amiri", serif;background:var(--bg);color:var(--ink);margin:0}
 .ui{font-family:"IBM Plex Sans Arabic", sans-serif}
-.split{display:grid;grid-template-columns:2fr 3fr}
-.crop{aspect-ratio:2/3;border-radius:4px}.band{border-radius:0 0 18px 18px}
-.pattern-8-square{background-image:none}
-</style></head><body><section class="band band--ablaq pattern-8-square"><h1>دمشق</h1><a href="#">ادخل</a></section>
-<section class="split"><div class="crop"></div><p>نص</p></section></body></html>
+.band{padding:var(--s4) var(--s3)}
+.band:nth-child(even){background:var(--stone)}
+.band--ablaq{border-block-end:6px solid transparent;border-image:repeating-linear-gradient(90deg,var(--ink) 0 18px,var(--stone) 18px 36px) 6}
+.split{display:grid;grid-template-columns:2fr 3fr;gap:var(--s3)}
+.crop{aspect-ratio:2/3;border-radius:4px}.band h1{border-radius:0 0 18px 18px}
+.star{block-size:96px}
+.pattern-8-square { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%231D1A16' stroke-width='1' stroke-linecap='round' stroke-linejoin='round' opacity='0.06'%3E%3Cpath d='M0 48 L-24 38.059 M0 48 L-24 57.941 M48 0 L57.941 -24 M48 0 L38.059 -24 M81.941 81.941 L57.941 72 M48 96 L57.941 72 M48 96 L38.059 72 M14.059 81.941 L38.059 72 M14.059 81.941 L24 57.941 M0 48 L24 57.941 M0 48 L24 38.059 M14.059 14.059 L24 38.059 M14.059 14.059 L38.059 24 M48 0 L38.059 24 M48 0 L57.941 24 M81.941 14.059 L57.941 24 M81.941 14.059 L72 38.059 M96 48 L72 38.059 M96 48 L72 57.941 M81.941 81.941 L72 57.941 M14.059 14.059 L0 8.235 M-14.059 14.059 L0 8.235 M14.059 -14.059 L8.235 0 M14.059 14.059 L8.235 0 M48 96 L38.059 120 M48 96 L57.941 120 M-14.059 81.941 L0 87.765 M14.059 81.941 L0 87.765 M14.059 81.941 L8.235 96 M14.059 110.059 L8.235 96 M96 48 L120 57.941 M96 48 L120 38.059 M110.059 14.059 L96 8.235 M81.941 14.059 L96 8.235 M81.941 14.059 L87.765 0 M81.941 -14.059 L87.765 0 M81.941 110.059 L87.765 96 M81.941 81.941 L87.765 96 M81.941 81.941 L96 87.765 M110.059 81.941 L96 87.765'/%3E%3C/g%3E%3C/svg%3E"); background-size: 96px 96px; background-repeat: repeat;}
+</style></head><body><main>
+<section class="band band--ablaq"><h1>دمشق</h1><a href="#">ادخل</a><div class="star pattern-8-square" aria-hidden="true"></div></section>
+<section class="band split"><div class="crop"></div><p class="ui">نص</p></section>
+<section class="band"><p class="ui">شريط ثالث</p></section>
+</main></body></html>

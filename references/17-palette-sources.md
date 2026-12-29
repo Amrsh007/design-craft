@@ -10,6 +10,19 @@ One of: a natural scene or biome (§3), an era or region (§4), an artwork or ph
 (§2.1), or an emotional tone (§5). If the user gives none, pick one that fits the product, say which
 in one line, and keep it for the whole product. Trace every token back to it.
 
+**Which colour source wins.** Three tools can propose colours; one rule decides:
+1. **The user's brand** (their tokens, `DESIGN.md`, a brand hex) always wins; the source then shapes
+   structure and ornament only (`19 §1`).
+2. **The chosen palette source**: an image the user gives (`image_palette.py`), else a heritage
+   palette (`heritage_palette.py`), else a catalogue style picked on the board *as* the source.
+3. **Sector-brief hues** (`sector_brief.py`, the "Sector norm" and other directions) are a reference
+   for what the sector expects and which accents competitors use. They become the source only when
+   the user picks that direction.
+
+A catalogue style supplies structure (type, radii, spacing, motion, signature), never colour, unless it
+was chosen as the source: `export_design_md.py --style <id> --heritage <palette>` (or `--brand`,
+`--image`) keeps the style's structure and takes every colour role from the source.
+
 ## 2. From Source to Tokens
 ### 2.1 From a photo, painting or scene
 1. Downscale to about 200 px and convert pixels to OKLab.
@@ -78,14 +91,15 @@ screens calm. Checks only warn: `heritage_palette.py <id> --mix 50,30,20` and va
 
 ## 4. The 36 Palettes (computed)
 Light theme ratios are WCAG 2 against `--bg`; accent-fill ratios are the label on the fill; dark ink is
-against the dark `--bg`. Every row passes `validate_ui.check_contrast` in both themes. Regenerate after
+against the dark `--bg`, a tinted near-black inside the dark-canvas bound of `02 §3` (a source's saturated
+dark, such as Bauhaus Prussian blue `#12355B`, is a field for one band or panel). Every row passes `validate_ui.check_contrast` in both themes. Regenerate after
 any change: `python3 scripts/heritage_palette.py <id> --format report`. See all of them side by side,
 with sample screens in light and dark, Arabic and English: https://amrsh007.github.io/design-craft/palettes.html (built in the
 repository by `scripts/palette_gallery.py` through `build_showcase.py`).
 
 | id | Source | bg / ink | accent fill (label) | accent-2 text | ornament (text on it) | dark bg / ink | 60/30/10 |
 |---|---|---|---|---|---|---|---|
-| `sand-sky` | Sand & Sky · رمل وسماء | `#F6F1E7` / `#22252A` 13.66 | `#2D6A8E` (5.89) | `#974D0E` 5.51 | `#D9A441` (8.59) | `#2B3A55` / `#F4EFE5` 9.96 | fits |
+| `sand-sky` | Sand & Sky · رمل وسماء | `#F6F1E7` / `#22252A` 13.66 | `#2D6A8E` (5.89) | `#974D0E` 5.51 | `#D9A441` (8.59) | `#141E30` / `#F0EBE1` 14.05 | fits |
 | `desert` | Desert · الصحراء | `#F6EEDF` / `#261E17` 14.22 | `#9A4A17` (6.24) | `#256593` 5.42 | `#D8B26A` (9.65) | `#1E1A16` / `#F2EADB` 14.46 | fits |
 | `mediterranean` | Mediterranean · المتوسط | `#FAFCFC` / `#1A212C` 15.71 | `#1D5D9B` (6.79) | `#A8482B` 5.62 | `#8A8F3C` (5.59) | `#0F1C2B` / `#EAEBEB` 14.40 | fits |
 | `rainforest` | Rainforest · الغابة المطيرة | `#EEF3EC` / `#14231B` 14.52 | `#1E6B3F` (6.50) | `#A8324A` 5.80 | `#E8B923` (10.48) | `#0C1A12` / `#E8EDE6` 15.09 | fits |
@@ -99,10 +113,10 @@ repository by `scripts/palette_gallery.py` through `build_showcase.py`).
 | `summer` | Summer · الصيف | `#FFF8EC` / `#1F1A14` 16.36 | `#0B5FB0` (6.41) | `#B8321E` 5.66 | `#FFC22E` (11.97) | `#0E1A2A` / `#F1EADE` 14.64 | fits |
 | `autumn` | Autumn · الخريف | `#F8F1E6` / `#2A1E16` 14.44 | `#A0341E` (6.99) | `#8A5A12` 5.27 | `#D99A2B` (7.92) | `#1E1612` / `#F1EADF` 14.91 | fits |
 | `winter` | Winter · الشتاء | `#F2F4F7` / `#1A2029` 14.86 | `#2A5285` (7.94) | `#2F5E4E` 6.73 | `#B7C7D9` (11.21) | `#10151D` / `#E9EBEE` 15.33 | fits |
-| `prehistoric-caves` | Prehistoric caves · رسوم الكهوف | `#EDE3D1` / `#1F1A17` 13.55 | `#8E2B1E` (8.35) | `#A94823` 4.54 | `#C8962E` (7.23) | `#2B2522` / `#F4EAD8` 12.66 | fits |
-| `mesopotamia-levant` | Mesopotamia & Levant · بلاد الرافدين والشام | `#E9DCC3` / `#1E1B18` 12.64 | `#26428B` (9.40) | `#AB3922` 4.64 | `#D4A63A` (8.57) | `#14213D` / `#F7EAD0` 13.41 | fits |
-| `ancient-egypt` | Ancient Egypt · مصر القديمة | `#EFE4C8` / `#1C1A17` 13.73 | `#1F4FA0` (7.82) | `#A8322A` 5.26 | `#E3B23C` (9.84) | `#0F2A3F` / `#F6EBCE` 12.43 | fits |
-| `greco-roman-byzantine` | Greece, Rome & Byzantium · اليونان وروما وبيزنطة | `#F3F3F1` / `#1A1714` 16.06 | `#9E2B25` (7.43) | `#1F3A93` 9.07 | `#C9A44C` (8.18) | `#141B33` / `#EBEBE9` 14.25 | fits |
+| `prehistoric-caves` | Prehistoric caves · رسوم الكهوف | `#EDE3D1` / `#1F1A17` 13.55 | `#8E2B1E` (8.35) | `#A94823` 4.54 | `#C8962E` (7.23) | `#221D1A` / `#F4EAD8` 13.99 | fits |
+| `mesopotamia-levant` | Mesopotamia & Levant · بلاد الرافدين والشام | `#E9DCC3` / `#1E1B18` 12.64 | `#26428B` (9.40) | `#AB3922` 4.64 | `#D4A63A` (8.57) | `#151E30` / `#F7EAD0` 13.99 | fits |
+| `ancient-egypt` | Ancient Egypt · مصر القديمة | `#EFE4C8` / `#1C1A17` 13.73 | `#1F4FA0` (7.82) | `#A8322A` 5.26 | `#E3B23C` (9.84) | `#0D202F` / `#F6EBCE` 13.99 | fits |
+| `greco-roman-byzantine` | Greece, Rome & Byzantium · اليونان وروما وبيزنطة | `#F3F3F1` / `#1A1714` 16.06 | `#9E2B25` (7.43) | `#1F3A93` 9.07 | `#C9A44C` (8.18) | `#161C2F` / `#EBEBE9` 14.17 | fits |
 | `safavid-persia` | Safavid Persia · فارس الصفوية | `#F5EEDC` / `#1E1B18` 14.81 | `#1B3F8B` (9.86) | `#B23A24` 5.15 | `#E0C060` (10.93) | `#0A111F` / `#F2EBD9` 15.87 | fits |
 | `ottoman-iznik` | Ottoman Iznik · إزنيق العثمانية | `#F7F9FA` / `#1A2230` 15.12 | `#1F3C88` (10.19) | `#B5332A` 5.73 | `#C9A227` (7.98) | `#121826` / `#E9EBEC` 14.83 | breaks on purpose |
 | `najd-asir` | Najd & Asir · نجد وعسير | `#FAF7F0` / `#1B1A1A` 16.23 | `#2A5DA8` (6.50) | `#B23B2E` 5.52 | `#E8B931` (10.50) | `#09121F` / `#EEEBE4` 15.78 | breaks on purpose |
@@ -112,7 +126,7 @@ repository by `scripts/palette_gallery.py` through `build_showcase.py`).
 | `sub-saharan-africa` | Sub-Saharan Africa · أفريقيا جنوب الصحراء | `#EFE6D6` / `#231B15` 13.69 | `#1E2F57` (13.13) | `#991E16` 6.65 | `#E0A526` (8.81) | `#0D111A` / `#F3EADA` 15.82 | breaks on purpose |
 | `mesoamerica-andes` | Mesoamerica & Andes · أمريكا الوسطى والأنديز | `#F1E7D6` / `#1D1A1A` 14.11 | `#1F6F86` (5.71) | `#A3153A` 6.29 | `#73B7C7` (8.58) | `#071418` / `#F4EAD9` 15.70 | fits |
 | `europe-medieval-baroque` | Medieval to Baroque Europe · أوروبا الوسيطة والباروك | `#F4EDE0` / `#2B221B` 13.39 | `#1E2F6B` (12.54) | `#A8302A` 5.78 | `#B8892A` (6.12) | `#141210` / `#F1EADD` 15.62 | fits |
-| `bauhaus-modern` | Modern & Bauhaus · الحداثة والباوهاوس | `#F6F6F4` / `#111111` 17.45 | `#1F4E9C` (7.99) | `#B8231A` 5.89 | `#F7C600` (11.99) | `#12355B` / `#EBEBE9` 10.43 | breaks on purpose |
+| `bauhaus-modern` | Modern & Bauhaus · الحداثة والباوهاوس | `#F6F6F4` / `#111111` 17.45 | `#1F4E9C` (7.99) | `#B8231A` 5.89 | `#F7C600` (11.99) | `#111F30` / `#EBEBE9` 13.93 | breaks on purpose |
 | `contemporary-digital` | Contemporary & digital · المعاصر والرقمي | `#F4F5F7` / `#1C1B1F` 15.70 | `#002FA7` (10.69) | `#B3261E` 5.99 | `#F6A21E` (9.30) | `#0B0B0F` / `#EAEBED` 16.47 | fits |
 | `damascus-umayyad` | Umayyad Damascus · دمشق الأموية | `#F2F1EE` / `#1E1C1A` 15.04 | `#2F6B4F` (6.29) | `#23477A` 8.25 | `#C9A23F` (8.02) | `#1C1B19` / `#ECEBE8` 14.44 | fits |
 | `andalusia-alhambra` | Al-Andalus: Alhambra · الأندلس: قصر الحمراء | `#F5EEDD` / `#2A1F17` 13.89 | `#23508F` (8.03) | `#3D6B3A` 5.40 | `#C9922E` (7.02) | `#21180F` / `#F2EBDA` 14.70 | fits |

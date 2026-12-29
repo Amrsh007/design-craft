@@ -123,7 +123,10 @@ def css(sys_obj: dict) -> str:
             out.append(f"    {g}.ablaq > * {{ border-block-start: 10px solid transparent;"
                        " border-image: repeating-linear-gradient(90deg, var(--accent) 0 24px, var(--bg) 24px 48px) 10; }\n")
     elif lay == "field-border":
-        frame = "var(--accent)" if not sig.get("motif") else "var(--surface)"
+        # The frame is patterned: the motif tile when the system has one, otherwise a fine hatch on the accent.
+        frame = ("var(--surface)" if sig.get("motif") else
+                 "var(--accent); background-image: repeating-linear-gradient(45deg, transparent 0 6px,"
+                 " color-mix(in srgb, var(--ink) 22%, transparent) 6px 8px)")
         out.append(f"""
     {g}.field-border {{ padding: clamp(12px, 2vw, 22px); gap: 12px; background-color: {frame};
       border: 1px solid var(--line); border-radius: var(--r-card); }}
@@ -168,11 +171,12 @@ def css(sys_obj: dict) -> str:
         "bands": f"{st}.bands {{ background: repeating-linear-gradient(180deg, var(--surface) 0 140px, var(--bg) 140px 280px); }}",
         "registers": f"{st}.registers {{ border-block: 2px solid var(--ink); }}",
         "ablaq": f"{st}.ablaq {{ border-block: 12px solid transparent; border-image: repeating-linear-gradient(90deg, var(--accent) 0 28px, var(--bg) 28px 56px) 12; }}",
-        "field-border": f"{st}.field-border {{ border: 10px solid var(--accent); }}",
+        "field-border": (f"{st}.field-border {{ border: 10px solid var(--accent);"
+                         " border-image: repeating-linear-gradient(45deg, var(--accent) 0 6px, var(--ink) 6px 8px) 10; }"),
         "quadrants": f"{st}.quadrants {{ background: var(--line); }}",
         "kente-strips": f"{st}.kente-strips {{ background: repeating-linear-gradient(90deg, var(--surface) 0 56px, var(--bg) 56px 70px, var(--accent) 70px 76px, var(--bg) 76px 90px); }}",
         "ma-space": f"{st}.ma-space {{ padding-block: clamp(32px, 6vw, 72px); }} {st}.ma-space .device-row {{ justify-content: end; }}",
-        "medallion": (f"{st}.medallion {{ background: radial-gradient(circle at 62% 50%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 62%); }}"
+        "medallion": (f"{st}.medallion .device-row {{ background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 62%); }}"
                       f" {st}.medallion .device:nth-child(2) {{ outline: 1px solid var(--accent); outline-offset: 10px; }}"),
         "tatami": (f"{st}.tatami {{ background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);"
                    " background-size: 240px 120px; }"),

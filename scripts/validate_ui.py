@@ -1854,8 +1854,8 @@ def check_uniform_radius(css: str, kind: str) -> list[dict]:
             values.extend([v] * len([part for part in selector.split(",") if part.strip()]))
     if len(values) >= 6 and len(set(values)) == 1:
         return [{"level": _sameness_level(kind), "check": "Uniform radius",
-                 "detail": f"All {len(values)} radii are {values[0]}; nest radii concentrically and let the "
-                           "proportion system set a small, a medium and a large step"}]
+                 "detail": f"All {len(values)} radii are {values[0]}; nest radii concentrically with at least an inner and an "
+                           "outer step (two at a quiet Character dial, more as it rises: references/11)"}]
     return [{"level": "PASS", "check": "Uniform radius", "detail": f"{len(set(values))} radius value(s)"}]
 
 

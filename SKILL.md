@@ -17,7 +17,7 @@ description: Design or redesign UI with character, not AI sameness - apps, websi
 ## 8-Step Design Workflow
 1. **Frame:** Read `PRODUCT.md` (with dials); state user, primary action, worst-case state. Ask once; working alone, write assumptions in `PRODUCT.md`. Named sector: `scripts/sector_brief.py`.
 2. **Reuse Project Tokens:** If `DESIGN.md` or theme files exist, extract them (`scripts/extract_tokens.py`) and keep the brand; skip step 3.
-3. **Palette Source (no project tokens only):** One origin (nature, era, region, artwork, mood) for every colour. An image the user gives comes first (`scripts/image_palette.py`), else `scripts/heritage_palette.py`.
+3. **Palette Source (no project tokens only):** One origin (nature, era, region, artwork, mood) for every colour. An image the user gives comes first (`scripts/image_palette.py`), else `scripts/heritage_palette.py`. Precedence: user's brand > chosen source > sector hues, reference only (`references/17 §1`).
 4. **Explore Visually:** For redesigns or style choice only, build a 4-direction board with `scripts/generate_design_board.py` (search: `scripts/query_styles.py`).
 5. **Signature (required):** Declare at least 3 decisions under `## Signature` in `DESIGN.md`: proportion system, heritage layout pattern instead of a card grid, type pairing with a reason, plus one geometric motif and one motion moment when they fit. Each names where it shows (`references/19-signature.md`).
 6. **Lock Tokens:** Define semantic tokens (`scripts/palette.py`, modular type, spacing from the proportion, concentric radii, motion) and export via `scripts/export_design_md.py` or `scripts/export_tokens.py` (7 token formats, plus DESIGN.md). Never scatter raw hex.

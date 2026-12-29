@@ -35,6 +35,37 @@ class HeritagePalettes(unittest.TestCase):
                 for theme in ("light", "dark"):
                     self.assertNotIn(hexa(sets[theme]["ink"]), ("#000000", "#FFFFFF"))  # 02 §1: no pure black or white ink
 
+    def test_every_dark_ground_is_a_tinted_near_black(self):
+        """references/02 §3: the dark canvas sits at OKLCH L 0.14-0.24 with chroma at most 0.04."""
+        lo, hi = heritage_palette.DARK_CANVAS_L
+        self.assertEqual((lo, hi, heritage_palette.DARK_CANVAS_C), (0.14, 0.24, 0.04))
+        doc = (ROOT / "references" / "02-color-type-darkmode.md").read_text(encoding="utf-8")
+        self.assertIn("oklch(0.14–0.24 L, chroma ≤ 0.04)", doc)
+        for p in heritage_palette.load():
+            with self.subTest(palette=p["id"]):
+                for colour in ([p["dark_bg"]] if p.get("dark_bg") else []):  # the data itself
+                    big_l, c, _ = to_oklch(heritage_palette.rgb(colour))
+                    self.assertTrue(lo <= big_l <= hi and c <= 0.04, f"dark_bg {colour}: L {big_l:.3f} C {c:.3f}")
+                sets, notes = heritage_palette.build(p["id"])  # and what the generator writes
+                big_l, c, _ = to_oklch(sets["dark"]["bg"])
+                self.assertTrue(lo <= big_l <= hi and c <= 0.04, f"--bg {hexa(sets['dark']['bg'])}: L {big_l:.3f} C {c:.3f}")
+                self.assertFalse([n for n in notes if "colour field" in n])
+
+    def test_a_saturated_dark_is_moved_into_the_canvas_bound(self):
+        canvas, moved = heritage_palette.dark_canvas(heritage_palette.rgb("#12355B"))
+        big_l, c, h = to_oklch(canvas)
+        self.assertTrue(moved)
+        self.assertLessEqual(big_l, 0.24)
+        self.assertLessEqual(c, 0.04)
+        self.assertLess(abs(h - to_oklch(heritage_palette.rgb("#12355B"))[2]), 3)  # hue kept
+        self.assertEqual(heritage_palette.dark_canvas(heritage_palette.rgb("#141A2B")), (heritage_palette.rgb("#141A2B"), False))
+
+    def test_brand_palette_dark_ground_meets_the_bound(self):
+        for brand in ("#1F7A6D", "#E11D48", "#2563EB"):
+            grounds = re.findall(r"--bg:\s*(#[0-9A-Fa-f]{6})", run(SCRIPTS / "palette.py", brand).stdout)
+            big_l, c, _ = to_oklch(heritage_palette.rgb(grounds[1]))  # light first, then dark
+            self.assertTrue(0.14 <= big_l <= 0.24 and c <= 0.04, f"{brand}: {grounds[1]}")
+
     def test_changed_colours_keep_their_hue(self):
         for p in heritage_palette.load():
             sets, _ = heritage_palette.build(p["id"])

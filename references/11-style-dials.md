@@ -41,11 +41,15 @@ learning app near density 25, motion 70, character 70; a government form near 40
 ## Character
 | Value | Type | Scale ratio | Colour | Shape |
 |---|---|---|---|---|
-| 0–25 | One family, system or neutral sans | `1.125–1.2` | Tinted neutrals, one accent for actions only | One radius, hairlines |
-| 26–60 | One family with a distinct display weight | `1.2–1.25` | Accent also marks selection and key data | Two radii, soft depth |
+| 0–25 | One neutral family (system-ui or Inter only in product screens) | `1.125–1.2` | Tinted neutrals, one accent for actions only | Two small radius steps nested inner/outer, hairlines |
+| 26–60 | One family with a distinct display weight | `1.2–1.25` | Accent also marks selection and key data | Three radius steps, soft depth |
 | 61–85 | A display face for headings, a plain face for text | `1.25–1.333` | One brand colour field per screen (a header or a hero band) | Shapes from the brand |
 | 86–100 | Expressive display type, large contrast between sizes | `1.333–1.5` | Colour fields and duotone imagery | A signature shape or crop |
 
+- A low dial is quiet, not uniform, so it never conflicts with the anti-sameness rules (`19 §3`): even at
+  0–25 the radii keep two steps (DC-035 flags one radius on every element), and a landing or brand page
+  names a family that is not a default (DC-034 flags Inter, system-ui, Roboto or Arial alone there; a neutral sans
+  such as IBM Plex Sans or Source Sans 3 passes). In product screens a system face is fine.
 - Character is not decoration: every step up must come from the product's point of view in `PRODUCT.md`
   ("three words for how it should feel"), not from the default looks the De-AI checklist bans.
 - The `quieter` command moves Character and Density down; `bolder` moves Character up. Both report the

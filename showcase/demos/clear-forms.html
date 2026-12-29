@@ -207,10 +207,10 @@
     .device-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 380px)); gap: 24px; justify-content: center; }
     @media (min-width: 1100px) { .sig-stage { grid-template-columns: 1fr 1.414fr; } }
 
-    .sig-layout.field-border { padding: clamp(12px, 2vw, 22px); gap: 12px; background-color: var(--accent);
+    .sig-layout.field-border { padding: clamp(12px, 2vw, 22px); gap: 12px; background-color: var(--accent); background-image: repeating-linear-gradient(45deg, transparent 0 6px, color-mix(in srgb, var(--ink) 22%, transparent) 6px 8px);
       border: 1px solid var(--line); border-radius: var(--r-card); }
     .sig-layout.field-border > * { aspect-ratio: 1.414 / 1; box-shadow: none; }
-    .sig-stage.field-border { border: 10px solid var(--accent); }
+    .sig-stage.field-border { border: 10px solid var(--accent); border-image: repeating-linear-gradient(45deg, var(--accent) 0 6px, var(--ink) 6px 8px) 10; }
 
     @keyframes sig-spotlight { from { opacity: 0.35; } to { opacity: 1; } }
     .page-view.active .sig-layout > *, .page-view.active .sig-stage .device { animation: sig-spotlight 520ms var(--ease) 260ms both; }
