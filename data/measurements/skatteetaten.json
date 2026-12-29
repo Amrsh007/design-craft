@@ -1043,8 +1043,8 @@
    48.0,
    64.0
   ],
-  "base_px": 2,
-  "on_4px_grid_pct": 100.0
+  "base_px": 4,
+  "on_4px_grid_pct": 88.9
  },
  "radius": {
   "values_px": [],

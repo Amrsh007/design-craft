@@ -186,8 +186,7 @@ def descriptors(m: dict | None) -> dict:
     body = m["typography"]["body_px_nearest_16"] or 16
     sp = m["spacing"]["values_px"]
     big = sum(1 for v in sp if v > 24) / len(sp) if sp else 0
-    small = sum(1 for v in sp if v < 8) / len(sp) if sp else 0
-    if m["spacing"]["base_px"] == 2 and small > 0.4 or body < 15:
+    if body < 15:
         density = "compact"
     elif body >= 18 or big > 0.6:
         density = "airy"
