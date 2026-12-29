@@ -31,6 +31,7 @@ import html
 import json
 import statistics
 import sys
+sys.dont_write_bytecode = True  # the scripts import each other; keep __pycache__ out of the skill folder
 from collections import Counter
 from pathlib import Path
 
