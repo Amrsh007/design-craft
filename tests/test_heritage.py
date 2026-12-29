@@ -161,6 +161,14 @@ class ArabicSize(unittest.TestCase):
         out = run(SCRIPTS / "arabic_size.py", "--arabic", "Cairo", "--latin", "Inter", "--format", "css")
         self.assertEqual(out.returncode, 0, out.stderr)
         self.assertIn("--ar-scale: 1.09", out.stdout)
+        # The printed CSS scales once and carries no tracking, so the validator stays quiet on it.
+        self.assertNotIn("letter-spacing", out.stdout)
+        page = ('<!doctype html><html lang="ar" dir="rtl"><head><style>' + out.stdout +
+                "</style></head><body><p>نص</p></body></html>")
+        css = re.findall(r"<style>(.*)</style>", page, re.S)[0]
+        rules = {i["check"]: i for i in validate_ui.check_colour_rules(css, "") + validate_ui.check_rtl(page, css)}
+        self.assertEqual(rules["Arabic size ratio"]["level"], "PASS", rules["Arabic size ratio"]["detail"])
+        self.assertEqual(rules["Arabic letter-spacing"]["level"], "PASS")
         self.assertEqual(run(SCRIPTS / "arabic_size.py", "--list").returncode, 0)
 
 
@@ -189,7 +197,12 @@ class ColourRules(unittest.TestCase):
     def test_arabic_size_ratio(self):
         cases = {
             ":lang(ar){font-size:1.3em}": "WARN",
-            ":lang(ar){font-size:1.1em}": "PASS",
+            ":lang(ar){font-size:1.1em}": "WARN",  # bare :lang(ar) in em compounds per nesting level
+            ":lang(ar){font-size:calc(1em * var(--ar-scale))}": "WARN",
+            '[lang="ar"]{font-size:110%}': "WARN",
+            "html:lang(ar){font-size:calc(100% * var(--ar-scale))}:root{--ar-scale:1.1;}": "PASS",
+            ":lang(ar):not(html):not(:lang(ar) *){font-size:calc(1em * 1.1)}": "PASS",
+            ":lang(ar){font-size:1.1rem}": "PASS",  # rem does not compound
             'html[lang="ar"]{font-size:110%}': "PASS",
             '[dir="rtl"]{font-size:calc(1em * 1.02)}': "WARN",
             ":root{--ar-scale: 1.25;}": "WARN",
@@ -201,11 +214,21 @@ class ColourRules(unittest.TestCase):
             with self.subTest(css=css):
                 self.assertEqual(self.rule(css, "", "Arabic size ratio")["level"], level)
 
+    def test_zero_tracking_is_not_tracking(self):
+        page = '<html lang="ar" dir="rtl">'
+        for body, level in {"letter-spacing: 0;": "PASS", "letter-spacing:0": "PASS", "letter-spacing: normal;": "PASS",
+                            "letter-spacing:  0em !important;": "PASS", "letter-spacing: .05em;": "WARN",
+                            "letter-spacing: -0.01em;": "WARN"}.items():
+            with self.subTest(body=body):
+                css = f":lang(ar) {{ line-height: 1.75; {body} }}"
+                got = {i["check"]: i for i in validate_ui.check_rtl(page, css)}["Arabic letter-spacing"]
+                self.assertEqual(got["level"], level)
+
     def test_rules_are_registered(self):
         ids = [rid for rid, _, _ in validate_ui.RULES]
         self.assertEqual(ids[28:30], ["DC-029", "DC-030"])
-        self.assertEqual(len(ids), 37)
-        self.assertEqual(ids, [f"DC-{i:03d}" for i in range(1, 38)])
+        self.assertEqual(len(ids), 38)
+        self.assertEqual(ids, [f"DC-{i:03d}" for i in range(1, 39)])
 
 
 if __name__ == "__main__":

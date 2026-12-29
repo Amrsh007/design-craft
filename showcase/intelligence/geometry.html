@@ -539,13 +539,16 @@ thead th { background: var(--surface-2); font-family: var(--font-mono); font-siz
   color: var(--muted); white-space: nowrap; }
 .conf-Measured, .conf-Verified { background: var(--accent-soft); color: var(--accent-text); }
 .sample { border: 1px solid var(--line); border-radius: var(--radius-outer); padding: 18px; background: var(--s-bg);
-  color: var(--s-ink); display: grid; gap: 12px; }
+  color: var(--s-ink); display: grid; gap: 12px;
+  /* a light sample keeps its own tokens in the dark theme too, so page parts inside it stay readable */
+  --ink: var(--s-ink); --muted: var(--s-muted); --line: var(--s-line); --surface: var(--s-surface);
+  --surface-2: var(--s-soft); --accent-text: var(--s-accent-text); --accent-soft: var(--s-soft); }
 .sample .s-surface { background: var(--s-surface); border: 1px solid var(--s-line); border-radius: var(--s-r); padding: 14px; }
 .sample .s-muted { color: var(--s-muted); }
 .sample .s-btn { display: inline-flex; align-items: center; gap: 8px; min-block-size: 44px; padding-inline: 16px;
   border: 0; border-radius: var(--s-r); background: var(--s-accent); color: var(--s-accent-ink); font: inherit; font-weight: 600; cursor: pointer; }
 .sample .s-chip { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px;
-  background: var(--s-soft); color: var(--s-accent-text); font-size: 13px; font-weight: 600; }
+  background: var(--s-soft); color: var(--s-ink); font-size: 13px; font-weight: 600; }
 .sample .s-ok { color: var(--s-success); } .sample .s-bad { color: var(--s-danger); } .sample .s-warn { color: var(--s-warn); }
 .sample .kpis { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
 .sample .kpi strong { display: block; font-size: 24px; font-variant-numeric: tabular-nums; }
