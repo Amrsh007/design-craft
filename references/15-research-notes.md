@@ -23,7 +23,7 @@ it. Where sources disagree, both sides are given.
 - **Data colour:** sequential data gets a perceptually uniform ramp that reads in greyscale; red
   and green are never the only difference; series are named on the chart. A rainbow is allowed
   only when the task is reading exact values off a ruler-like legend, and then with even lightness
-  steps. The science gallery (`showcase/intelligence/galleries.html#science`) uses Okabe–Ito
+  steps. The science gallery (https://amrsh007.github.io/design-craft/intelligence/galleries.html#science) uses Okabe–Ito
   colours with a name on every line; `references/02-color-type-darkmode.md` carries the rule.
 - **Arabic text:** `references/07-arabic-rtl.md` sets Arabic 1.05–1.20× the Latin size of the same
   role, starting at 1.10× and tuned per font pair from measured letter heights; on a 16 px Latin body

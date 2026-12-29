@@ -547,15 +547,21 @@ def _ratio(sizes: list[float]) -> float | None:
 
 
 def _base(values: list[float]) -> tuple[int | None, float | None]:
+    """The spacing grid (8 or 4) and the share of all steps on a 4px grid.
+
+    The grid is the one that at least 90% of the steps from 4px up sit on. Steps under 4px are
+    hairlines and half steps that nearly every system has, so they do not decide it. 2px is not
+    reported as a grid: any list of even numbers sits on it, so it says nothing about the design.
+    """
     vals = [v for v in values if 0 < v <= 128]
     if not vals:
         return None, None
-    for base in (8, 4, 2):
-        on = sum(1 for v in vals if abs(v / base - round(v / base)) < 0.01)
-        if on / len(vals) >= 0.9:
-            return base, round(on / len(vals) * 100, 1)
-    on4 = sum(1 for v in vals if abs(v / 4 - round(v / 4)) < 0.01)
-    return None, round(on4 / len(vals) * 100, 1)
+    on4 = round(sum(1 for v in vals if abs(v / 4 - round(v / 4)) < 0.01) / len(vals) * 100, 1)
+    steps = [v for v in vals if v >= 4]
+    for base in (8, 4):
+        if steps and sum(1 for v in steps if abs(v / base - round(v / base)) < 0.01) / len(steps) >= 0.9:
+            return base, on4
+    return None, on4
 
 
 NOT_FONTS = {"true", "false", "normal", "swap", "fallback", "optional", "block", "auto", "inherit", "initial",

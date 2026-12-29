@@ -11,6 +11,9 @@ import re
 import json
 from pathlib import Path
 
+import sys
+sys.dont_write_bytecode = True  # the scripts import each other; keep __pycache__ out of the skill folder
+
 from font_links import font_link_tags
 from icons import inline_svg
 from validate_ui import contrast_ratio, parse_color

@@ -1,20 +1,25 @@
 #!/usr/bin/env python3
 """
-Build the light skill package: what an agent needs at run time, without the showcase site, tests,
+Build the light skill package: what an agent needs at run time, without the full showcase site, tests,
 evals or build caches.
 
   python3 scripts/package_skill.py                  # writes dist/design-craft-skill.zip
   python3 scripts/package_skill.py --out my.zip --check
 
 Kept: SKILL.md, LICENSE, references/, scripts/ (with dbkit), icons/, templates/, commands/,
-platforms/, hooks/, and the data files the scripts read at run time. Left out: showcase/ (the site,
-about 8 MB), data/build and data/pages (site-database build output), tests/, evals/, docs/.
---check unpacks the zip into a temporary folder and runs the core tools there.
+platforms/, hooks/, the data files the scripts read at run time, and showcase/library/ (the pattern
+pages SKILL.md points to, under 1 MB; their links to the rest of the site go to the live site). Left out:
+the rest of showcase/ (about 8 MB, live at https://amrsh007.github.io/design-craft/), data/build and data/pages (site-database build
+output), tests/, evals/, docs/. The repository README (screenshots, local showcase paths) is replaced
+by a short package README.
+--check unpacks the zip into a temporary folder, runs the core tools there and runs
+`validate_ui.py --skill` on the unpacked copy, which must score 100.
 """
 
 from __future__ import annotations
 
 import argparse
+import re
 import subprocess
 import sys
 import tempfile
@@ -23,7 +28,20 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 KEEP_DIRS = ["references", "scripts", "icons", "templates", "commands", "platforms", "hooks"]
-KEEP_FILES = ["SKILL.md", "LICENSE", "README.md"]
+KEEP_FILES = ["SKILL.md", "LICENSE"]
+KEEP_SHOWCASE = ["library"]
+LIVE_SITE = "https://amrsh007.github.io/design-craft/"
+REPO = "https://github.com/Amrsh007/design-craft"
+PACKAGE_README = f"""# design-craft (skill package)
+
+Start with `SKILL.md`. This package holds what an agent needs at run time: references, scripts, icons,
+templates, commands, platform rules, hooks (`hooks/README.md`), the data the scripts read and the pattern
+pages in `showcase/library/`.
+
+- Full showcase (35 systems, palettes, site reports): {LIVE_SITE}
+- Source, tests and the full README: {REPO}
+- Check this copy: `python3 scripts/validate_ui.py --skill`
+"""
 KEEP_DATA = ["heritage-palettes.json", "arabic-font-metrics.json", "icon-colors.json", "sectors.json",
              "taxonomy.json", "sites", "measurements", "schema", "sources"]
 SKIP_PARTS = {"__pycache__", ".cache", ".pytest_cache"}
@@ -32,7 +50,8 @@ LIMIT_MB = 8
 
 def files() -> list[Path]:
     out = [ROOT / f for f in KEEP_FILES if (ROOT / f).exists()]
-    roots = [ROOT / d for d in KEEP_DIRS] + [ROOT / "data" / d for d in KEEP_DATA]
+    roots = ([ROOT / d for d in KEEP_DIRS] + [ROOT / "data" / d for d in KEEP_DATA]
+             + [ROOT / "showcase" / d for d in KEEP_SHOWCASE])
     for r in roots:
         if r.is_file():
             out.append(r)
@@ -47,8 +66,18 @@ def build(out: Path) -> tuple[int, float]:
     chosen = files()
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         for p in chosen:
-            z.write(p, Path("design-craft") / p.relative_to(ROOT))
-    return len(chosen), out.stat().st_size / 1_000_000
+            name = str(Path("design-craft") / p.relative_to(ROOT))
+            if p.suffix == ".html" and "showcase" in p.relative_to(ROOT).parts:
+                z.writestr(name, live_links(p.read_text(encoding="utf-8")))
+            else:
+                z.write(p, name)
+        z.writestr("design-craft/README.md", PACKAGE_README)
+    return len(chosen) + 1, out.stat().st_size / 1_000_000
+
+
+def live_links(page: str) -> str:
+    """Point a library page's links to site pages left out of the package (`../x.html`) at the live site."""
+    return re.sub(r'(["\'])\.\./', lambda m: m.group(1) + LIVE_SITE, page)
 
 
 def check(out: Path) -> list[str]:
@@ -78,6 +107,11 @@ def check(out: Path) -> list[str]:
             allowed = ok_codes.get(Path(cmd[0]).name, (0,))
             if run.returncode not in allowed or "Traceback" in run.stderr:
                 failed.append(" ".join(cmd) + f" -> {run.returncode}: {run.stderr.strip()[-200:]}")
+        run = subprocess.run([sys.executable, "scripts/validate_ui.py", "--skill"], cwd=skill,
+                             capture_output=True, text=True)
+        if "score 100/100" not in run.stdout:
+            bad = [line.strip() for line in run.stdout.splitlines() if "[FAIL]" in line or "[WARN]" in line]
+            failed.append("scripts/validate_ui.py --skill -> " + ("; ".join(bad) or run.stdout.strip()[-200:]))
     return failed
 
 

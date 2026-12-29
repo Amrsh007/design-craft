@@ -1135,7 +1135,7 @@
    40.0,
    48.0
   ],
-  "base_px": null,
+  "base_px": 4,
   "on_4px_grid_pct": 85.7
  },
  "radius": {

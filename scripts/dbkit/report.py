@@ -17,31 +17,33 @@ def _median(values):
 
 def sector_summary(records: list[dict]) -> dict:
     tax = {s["id"]: s for s in db.taxonomy()["sectors"]}
-    out = {}
-    for sector in tax:
-        recs = [r for r in records if r["site"]["sector"] == sector]
-        meas = [r for r in recs if r["measurement"]]
-        d = [r["descriptors"] for r in meas]
-        text_c = [r["measurement"]["color"]["contrast"].get("text_on_background", {}).get("ratio") for r in meas]
-        out[sector] = {
-            "en": tax[sector]["en"], "ar": tax[sector]["ar"],
-            "sites": len(recs),
-            "depth": dict(Counter(r["site"]["analysis"]["depth"] for r in recs)),
-            "measured_sites": [r["site"]["id"] for r in meas],
-            "confidence": "Measured" if meas else "Unavailable",
-            "median_text_contrast": _median(text_c),
-            "geometry": dict(Counter(x["geometry"] for x in d)),
-            "density": dict(Counter(x["density"] for x in d)),
-            "temperature": dict(Counter(x["temperature"] for x in d)),
-            "accent_families": dict(Counter(x["accent_family"] for x in d if x.get("accent_family"))),
-            "dark_theme_share": round(sum(1 for x in d if x["has_dark_theme"]) / len(d), 2) if d else None,
-            "spacing_base": dict(Counter(str(r["measurement"]["spacing"]["base_px"]) for r in meas)),
-            "median_body_px": _median([r["measurement"]["typography"]["body_px_nearest_16"] for r in meas]),
-            "median_scale_ratio": _median([r["measurement"]["typography"]["scale_ratio"] for r in meas]),
-            "ui_families": dict(Counter(x["ui_family"] for x in d if x.get("ui_family")).most_common(6)),
-            "patterns": dict(Counter(p for r in recs for p in r["site"]["patterns"]).most_common(10)),
-        }
-    return out
+    return {sector: summarise([r for r in records if r["site"]["sector"] == sector], tax[sector]["en"], tax[sector]["ar"])
+            for sector in tax}
+
+
+def summarise(recs: list[dict], en: str, ar: str) -> dict:
+    """Coverage and measured findings for one group of site records."""
+    meas = [r for r in recs if r["measurement"]]
+    d = [r["descriptors"] for r in meas]
+    text_c = [r["measurement"]["color"]["contrast"].get("text_on_background", {}).get("ratio") for r in meas]
+    return {
+        "en": en, "ar": ar,
+        "sites": len(recs),
+        "depth": dict(Counter(r["site"]["analysis"]["depth"] for r in recs)),
+        "measured_sites": [r["site"]["id"] for r in meas],
+        "confidence": "Measured" if meas else "Unavailable",
+        "median_text_contrast": _median(text_c),
+        "geometry": dict(Counter(x["geometry"] for x in d)),
+        "density": dict(Counter(x["density"] for x in d)),
+        "temperature": dict(Counter(x["temperature"] for x in d)),
+        "accent_families": dict(Counter(x["accent_family"] for x in d if x.get("accent_family"))),
+        "dark_theme_share": round(sum(1 for x in d if x["has_dark_theme"]) / len(d), 2) if d else None,
+        "spacing_base": dict(Counter(str(r["measurement"]["spacing"]["base_px"]) for r in meas)),
+        "median_body_px": _median([r["measurement"]["typography"]["body_px_nearest_16"] for r in meas]),
+        "median_scale_ratio": _median([r["measurement"]["typography"]["scale_ratio"] for r in meas]),
+        "ui_families": dict(Counter(x["ui_family"] for x in d if x.get("ui_family")).most_common(6)),
+        "patterns": dict(Counter(p for r in recs for p in r["site"]["patterns"]).most_common(10)),
+    }
 
 
 def build_reports(out_dir=None) -> dict:

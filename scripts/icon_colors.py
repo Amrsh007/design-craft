@@ -20,6 +20,7 @@ import argparse
 import json
 import math
 import sys
+sys.dont_write_bytecode = True  # the scripts import each other; keep __pycache__ out of the skill folder
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))

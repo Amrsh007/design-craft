@@ -15,6 +15,7 @@ import json
 import re
 import statistics
 import sys
+sys.dont_write_bytecode = True  # the scripts import each other; keep __pycache__ out of the skill folder
 from collections import Counter
 from pathlib import Path
 
@@ -183,7 +184,7 @@ def sw(hex_value: str, big: bool = False, label: str = "") -> str:
 
 
 def sector_names() -> dict:
-    return {s["id"]: s for s in db.taxonomy()["sectors"]}
+    return sector_brief.sector_names()
 
 
 def select(key: str, label: tuple, options: list[tuple]) -> str:
@@ -348,7 +349,7 @@ def industries_page(records: list[dict]) -> str:
     rules = db.sector_rules()
     blocks = []
     for sector, rule in rules.items():
-        recs = [r for r in records if r["site"]["sector"] == sector]
+        recs = sector_brief.sector_records(sector, records)
         traits = sector_brief.shared_traits(sector_brief.references(sector, 100), rule)
         refs = ", ".join(f'<a href="reports.html#{E(r["site"]["id"])}">{E(r["site"]["name"])}</a>' for r in recs)
         comps = "".join(f"<li>{E(c)}</li>" for c in rule["components"])
