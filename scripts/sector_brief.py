@@ -31,6 +31,7 @@ import html
 import json
 import statistics
 import sys
+sys.dont_write_bytecode = True  # the scripts import each other; keep __pycache__ out of the skill folder
 from collections import Counter
 from pathlib import Path
 
@@ -39,7 +40,7 @@ sys.path.insert(0, str(SCRIPTS))
 
 from dbkit import colors as C  # noqa: E402
 from dbkit import db  # noqa: E402
-from dbkit.search import detect_sector  # noqa: E402
+from dbkit.search import SECTOR_PRIORITY, match_sectors  # noqa: E402
 from icons import inline_svg, load_manifest  # noqa: E402
 from palette import ORDER, build, hexa, to_css  # noqa: E402
 from validate_ui import check_contrast  # noqa: E402
@@ -68,20 +69,68 @@ def _median(values: list, digits: int = 2):
     return round(statistics.median(values), digits) if values else None
 
 
+GENERAL = "general"
+GENERAL_RULES = {
+    # Used when the request names no sector: plain guidance, no references (design-craft's own, Inferred).
+    "en": "General (no sector found)", "ar": "عام (لم يُعرف القطاع)",
+    "goals_en": ["Make the main task obvious on the first screen", "Say what happened after every action"],
+    "goals_ar": ["جعل المهمة الرئيسية واضحة في الشاشة الأولى", "قول ما حدث بعد كل إجراء"],
+    "components": ["navigation", "forms", "lists", "empty-states", "feedback"],
+    "color": "Tinted neutrals with one accent for the main action; status colours always paired with text or an icon.",
+    "type": "One readable body face at 16px or more; a second face only with a reason (references/19-signature.md).",
+    "density": "regular", "geometry": "soft",
+    "motion": "Short and functional; honour reduced motion.",
+    "accessibility": ["AA contrast in light and dark", "44px tap targets", "Visible focus"],
+    "avoid": ["The hero + three cards + stat strip default", "A second accent"],
+    "icon_domains": ["navigation", "communication", "data-visualization"],
+    "direction_hues": [250, 160, 30, 300],
+}
+
+
+def sector_names() -> dict:
+    """Display names: the database sectors, plus brief-only sectors that carry their own names."""
+    names = {s["id"]: s for s in db.taxonomy()["sectors"]}
+    for k, v in db.sector_rules().items():
+        if k not in names and v.get("en"):
+            names[k] = {"id": k, "en": v["en"], "ar": v["ar"]}
+    return names | {GENERAL: {"id": GENERAL, "en": GENERAL_RULES["en"], "ar": GENERAL_RULES["ar"]}}
+
+
 def pick_sector(text: str, sector: str = "") -> tuple[str, list]:
+    """The sector id and the ranked matches [(sector, [words]), ...].
+
+    Best is the sector with the most distinct matched words; a tie goes to the sector listed first in
+    dbkit.search.SECTOR_PRIORITY (specific fields before generic ones such as technology). With no
+    match the brief falls back to GENERAL and says so, instead of failing."""
     rules = db.sector_rules()
     if sector:
         if sector not in rules:
             raise ValueError(f"Unknown sector {sector!r}. Sectors: {', '.join(rules)}")
         return sector, []
-    hits = detect_sector(text)
+    hits = match_sectors(text)
     if not hits:
-        raise ValueError("No sector words found in the request. Pass --sector (one of: " + ", ".join(rules) + ")")
+        return GENERAL, []
     return hits[0][0], hits
 
 
+def rules_for(sector: str) -> dict:
+    return GENERAL_RULES if sector == GENERAL else db.sector_rules()[sector]
+
+
+def sector_records(sector: str, records: list[dict] | None = None) -> list[dict]:
+    """The sites a sector studies: those filed under it, or, for a brief-only sector, those whose
+    subsector it lists (data/sectors.json reference_subsectors)."""
+    records = db.full_records() if records is None else records
+    if sector == GENERAL:
+        return []
+    subs = db.sector_rules()[sector].get("reference_subsectors")
+    if subs:
+        return [r for r in records if r["site"]["subsector"] in subs]
+    return [r for r in records if r["site"]["sector"] == sector]
+
+
 def references(sector: str, limit: int) -> list[dict]:
-    recs = [r for r in db.full_records() if r["site"]["sector"] == sector]
+    recs = sector_records(sector)
     depth_rank = {"measured": 0, "page-structure": 1, "registry": 2}
     recs.sort(key=lambda r: (depth_rank[r["site"]["analysis"]["depth"]], -(r["score"]["percent_of_checked"] or 0),
                              r["site"]["id"]))
@@ -92,6 +141,7 @@ def shared_traits(refs: list[dict], rules: dict) -> dict:
     measured = [r for r in refs if r["measurement"]]
     d = [r["descriptors"] for r in measured]
     m = [r["measurement"] for r in measured]
+    grids = [x["spacing"]["base_px"] for x in m if x["spacing"]["values_px"]]
     return {
         "measured_references": len(measured),
         "confidence": "Measured" if measured else "Unavailable",
@@ -105,7 +155,10 @@ def shared_traits(refs: list[dict], rules: dict) -> dict:
         "median_radius_px": _median([x["median_radius_px"] for x in d], 1),
         "body_px": _median([x["typography"]["body_px_nearest_16"] for x in m], 1),
         "type_scale_ratio": _median([x["typography"]["scale_ratio"] for x in m], 3),
-        "spacing_base_px": _majority([x["spacing"]["base_px"] for x in m], None),
+        # The grid most measured references share, or None when most have no single grid; a tie goes
+        # to a found grid, then the coarser one. 2px is never a grid (dbkit/measure.py _base).
+        "spacing_base_px": max(set(grids), key=lambda g: (grids.count(g), g is not None, g or 0), default=None),
+        "spacing_grids": dict(Counter(str(b) if b else "none" for b in grids).most_common()),
         "ui_families": [f for f, _ in Counter(x["ui_family"] for x in d if x["ui_family"]).most_common(3)],
         "accent_families": dict(Counter(x["accent_family"] for x in d if x["accent_family"]).most_common()),
     }
@@ -156,16 +209,30 @@ def directions(rules: dict, traits: dict, refs: list[dict], count: int = 3) -> l
 
 
 def sector_icons(rules: dict, per_domain: int = 6) -> list[dict]:
-    # Icons whose main subject area is the domain come first, then those that only touch it.
-    icons = sorted(load_manifest()["icons"], key=lambda e: (e.get("domains", [""])[:1] != [e["category"]], e["name"]))
+    """Icons for the sector: its icons_first, then up to per_domain icons from each subject area.
+
+    In each area, icons whose main (first) area it is come first, then by category and name. An icon
+    whose main area is another subject the sector does not list is skipped: radiation belongs to
+    physics, so it is not offered to a bank for its security area."""
+    manifest = load_manifest()["icons"]
+    by_name = {e["name"]: e for e in manifest}
+    areas = {d["id"] for d in db.taxonomy()["icon_domains"]}
+    own = set(rules["icon_domains"])
     picked, seen = [], set()
+
+    def add(e: dict, dom: str) -> None:
+        picked.append({"name": e["name"], "domain": dom, "ar": e["keywords_ar"][0], "rtl": e["rtl"]})
+        seen.add(e["name"])
+
+    for name in rules.get("icons_first", []):
+        e = by_name[name]
+        add(e, next((d for d in rules["icon_domains"] if d in e.get("domains", [])), e["domains"][0]))
     for dom in rules["icon_domains"]:
-        n = 0
-        for e in icons:
-            if dom in e.get("domains", []) and e["name"] not in seen and n < per_domain:
-                picked.append({"name": e["name"], "domain": dom, "ar": e["keywords_ar"][0], "rtl": e["rtl"]})
-                seen.add(e["name"])
-                n += 1
+        pool = [e for e in manifest if dom in e.get("domains", []) and e["name"] not in seen
+                and not (e["domains"][0] in areas and e["domains"][0] not in own)]
+        pool.sort(key=lambda e: (e["domains"][0] != dom, e["category"] != dom, e["name"]))
+        for e in pool[:per_domain]:
+            add(e, dom)
     return picked
 
 
@@ -180,7 +247,7 @@ def cross_pollinate(sector: str, donors: list[str] | None = None, seed: int | No
     if not donors:
         others = [x for x in sector_ids if x != sector]
         donors = rng.sample(others, k=min(2, len(others)))
-    own = {p for s in sites if s["sector"] == sector for p in s["patterns"]}
+    own = {p for r in sector_records(sector) for p in r["site"]["patterns"]}
     pool: dict[str, list[dict]] = {}
     for s in sorted(sites, key=lambda x: x["id"]):
         if s["sector"] in donors and s["sector"] != sector:
@@ -208,15 +275,20 @@ def cross_pollinate(sector: str, donors: list[str] | None = None, seed: int | No
 def make_brief(text: str, sector: str = "", refs: int = 5, remix: list[str] | None = None,
                seed: int | None = None) -> dict:
     sector, hits = pick_sector(text, sector)
-    rules = db.sector_rules()[sector]
-    names = {s["id"]: s for s in db.taxonomy()["sectors"]}
-    chosen = references(sector, refs)
+    rules = rules_for(sector)
+    names = sector_names()
+    chosen = references(sector, refs) if sector != GENERAL else []
     traits = shared_traits(chosen, rules)
     extra = {"cross_pollination": cross_pollinate(sector, remix, seed)} if (remix or seed is not None) else {}
     return extra | {
         "request": text,
         "sector": {"id": sector, "en": names[sector]["en"], "ar": names[sector]["ar"],
-                   "matched_words": dict(hits), "confidence": "Inferred"},
+                   "matched_words": dict(hits[:1]), "confidence": "Inferred",
+                   "runner_up": ({"id": hits[1][0], "en": names[hits[1][0]]["en"], "ar": names[hits[1][0]]["ar"],
+                                  "matched_words": hits[1][1]} if len(hits) > 1 else None),
+                   "tie_break": ("same number of matched words: the sector listed first in SECTOR_PRIORITY wins ("
+                                 + " > ".join(SECTOR_PRIORITY) + ")") if len(hits) > 1 and len(hits[0][1]) == len(hits[1][1]) else None,
+                   "note": _sector_note(sector, text, hits)},
         "references": [{
             "id": r["site"]["id"], "name": r["site"]["name"], "url": r["site"]["url"],
             "depth": r["site"]["analysis"]["depth"],
@@ -238,11 +310,29 @@ def make_brief(text: str, sector: str = "", refs: int = 5, remix: list[str] | No
     }
 
 
+def _sector_note(sector: str, text: str, hits: list) -> str | None:
+    if sector == GENERAL:
+        return ("No sector words found in the request, so this is a general brief with no sector references. "
+                "Pass --sector to choose one: " + ", ".join(db.sector_rules()) + ".")
+    note = db.sector_rules()[sector].get("reference_note")
+    return note
+
+
 # --- output -----------------------------------------------------------------------------------
 def to_text(b: dict, lang: str = "en") -> str:
     ar = lang == "ar"
     s, t = b["sector"], b["shared_traits"]
-    lines = [f"{'القطاع' if ar else 'Sector'}: {s['ar'] if ar else s['en']} ({s['id']})", ""]
+    lines = [f"{'القطاع' if ar else 'Sector'}: {s['ar'] if ar else s['en']} ({s['id']})"]
+    if s["matched_words"]:
+        lines.append(f"  {'الكلمات' if ar else 'matched'}: {', '.join(next(iter(s['matched_words'].values())))}")
+    ru = s.get("runner_up")
+    if ru:
+        lines.append(f"  {'الثاني' if ar else 'runner-up'}: {ru['ar'] if ar else ru['en']} ({ru['id']}: {', '.join(ru['matched_words'])})")
+    if s.get("tie_break"):
+        lines.append(f"  tie: {s['tie_break']}")
+    if s.get("note"):
+        lines.append(f"  {s['note']}")
+    lines.append("")
     lines.append("المراجع (للدراسة فقط):" if ar else "References (study only):")
     for r in b["references"]:
         sc = r["score"]
@@ -253,7 +343,7 @@ def to_text(b: dict, lang: str = "en") -> str:
     if not t["measured_references"]:
         lines.append("  " + t["source"])
     for k in ("geometry", "density", "default_theme", "median_radius_px", "body_px", "type_scale_ratio",
-              "spacing_base_px", "ui_families", "accent_families"):
+              "spacing_base_px", "spacing_grids", "ui_families", "accent_families"):
         lines.append(f"  {k:<18} {t[k]}")
     g = b["guidance"]
     lines += ["", "الأهداف:" if ar else "Goals:"] + [f"  - {x}" for x in (g["goals_ar"] if ar else g["goals_en"])]
@@ -350,6 +440,7 @@ def to_html(b: dict, lang: str = "ar") -> str:
     goals = "".join(f"<li>{e(x)}</li>" for x in (g["goals_ar"] if ar else g["goals_en"]))
     a11y = "".join(f"<li>{e(x)}</li>" for x in g["accessibility"])
     avoid = "".join(f"<li>{e(x)}</li>" for x in g["avoid"])
+    note = f'\n  <p class="note">{e(s["note"])}</p>' if s.get("note") else ""
     trait_rows = "".join(f"<tr><th scope=\"row\">{e(k)}</th><td>{e(str(t[k]))}</td></tr>"
                          for k in ("geometry", "density", "default_theme", "median_radius_px", "body_px",
                                    "type_scale_ratio", "spacing_base_px", "ui_families"))
@@ -367,7 +458,7 @@ def to_html(b: dict, lang: str = "ar") -> str:
 <body>
 <main>
   <h1>{L('موجز تصميم', 'Design brief')}: {L(s['ar'], s['en'])}</h1>
-  <p class="muted">{e(b['request'])}</p>
+  <p class="muted">{e(b['request'])}</p>{note}
   <h2>{L('ثلاثة اتجاهات أصلية', 'Three original directions')}</h2>
   <div class="grid">{''.join(dirs)}
   </div>

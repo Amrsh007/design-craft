@@ -81,8 +81,12 @@ class Brief(unittest.TestCase):
                     self.assertGreaterEqual(gap, sector_brief.MIN_HUE_GAP, sector)
 
     def test_unknown_or_missing_sector(self):
-        with self.assertRaises(ValueError):
-            sector_brief.make_brief("zzz qqq")
+        b = sector_brief.make_brief("zzz qqq")  # no sector words: a general brief that says so, not an error
+        self.assertEqual(b["sector"]["id"], sector_brief.GENERAL)
+        self.assertIn("--sector", b["sector"]["note"])
+        self.assertEqual(b["references"], [])
+        self.assertEqual(len(b["directions"]), 3)
+        self.assertEqual(run("sector_brief.py", "zzz qqq").returncode, 0)
         with self.assertRaises(ValueError):
             sector_brief.make_brief("x", sector="nope")
 
@@ -122,6 +126,80 @@ class Brief(unittest.TestCase):
         data = json.loads(res.stdout)
         self.assertEqual(data["sector"]["id"], "finance")
         self.assertEqual(data["shared_traits"]["confidence"], "Measured")
+
+
+class SectorWords(unittest.TestCase):
+    """Whole-word matching, the tester's four briefs, ties and the logistics sector (NOTES 3.2)."""
+    BRIEFS = {b["id"]: b["brief"] for b in json.loads((ROOT / "evals/briefs.json").read_text(encoding="utf-8"))["briefs"]}
+
+    def test_tester_briefs_pick_sensible_sectors(self):
+        want = {"saas-landing": {"finance", "technology"}, "ops-dashboard": {"logistics"},
+                "news-reader": {"media"}, "clinic-booking": {"health"}, "grocery-checkout": {"commerce"}}
+        for brief_id, sectors in want.items():
+            with self.subTest(brief=brief_id):
+                self.assertIn(sector_brief.make_brief(self.BRIEFS[brief_id])["sector"]["id"], sectors)
+
+    def test_no_match_inside_longer_words(self):
+        from dbkit.search import match_sectors, words_in
+        self.assertEqual(words_in("a chart by hour", ["art"]), [])  # art inside chart
+        self.assertEqual(words_in("تطبيق", ["طبي"]), [])  # طبي inside تطبيق
+        self.assertEqual(words_in("في الرياض", ["رياضة"]), [])  # the city, not sport
+        self.assertEqual(words_in("a parts list", ["art"]), [])
+        self.assertNotIn("culture", dict(match_sectors(self.BRIEFS["ops-dashboard"])))
+        self.assertNotIn("health", dict(match_sectors(self.BRIEFS["news-reader"])))
+
+    def test_arabic_clitics_and_endings_and_english_plurals(self):
+        from dbkit.search import words_in
+        self.assertEqual(words_in("لعيادة والطبيب", ["عيادة", "طبيب"]), ["عيادة", "طبيب"])
+        self.assertEqual(words_in("بالمستشفيات", ["مستشفى"]), ["مستشفى"])
+        self.assertEqual(words_in("عيادات طبية", ["عيادة", "طبي"]), ["عيادة", "طبي"])
+        self.assertEqual(words_in("late deliveries and drivers", ["delivery", "driver"]), ["delivery", "driver"])
+        self.assertEqual(words_in("invoicing for freelancers", ["invoice", "freelance"]), ["invoice", "freelance"])
+        self.assertEqual(words_in("a public service portal", ["public service"]), ["public service"])
+        self.assertEqual(words_in("invoices and an invoice", ["invoice", "invoices"]), ["invoice"])  # one match
+
+    def test_ties_go_by_distinct_words_then_the_documented_order(self):
+        from dbkit.search import SECTOR_PRIORITY, SECTOR_WORDS, match_sectors
+        self.assertEqual(sorted(SECTOR_PRIORITY), sorted(SECTOR_WORDS))
+        self.assertEqual(sorted(SECTOR_WORDS), sorted(db.sector_rules()))
+        self.assertEqual([s for s, _ in match_sectors("clinic booking")], ["health", "commerce"])
+        b = sector_brief.make_brief("clinic booking")
+        self.assertEqual(b["sector"]["runner_up"]["id"], "commerce")
+        self.assertIn("SECTOR_PRIORITY", b["sector"]["tie_break"])
+        b = sector_brief.make_brief(self.BRIEFS["news-reader"])
+        self.assertEqual(b["sector"]["runner_up"]["id"], "technology")
+        self.assertIsNone(b["sector"]["tie_break"])  # media won on two words to one
+        self.assertIn("runner-up", sector_brief.to_text(b))
+
+    def test_logistics_references_are_real_logistics_sites(self):
+        b = sector_brief.make_brief(self.BRIEFS["ops-dashboard"])
+        self.assertEqual({r["id"] for r in b["references"]}, {"maersk", "swiss-post"})
+        self.assertIn("Industry", b["sector"]["note"])
+        self.assertIn("truck", [i["name"] for i in b["icons"]])
+        res = run("sitedb.py", "sector", "logistics")
+        self.assertEqual(res.returncode, 0, res.stderr)
+        self.assertIn("2 sites", res.stdout)
+
+    def test_icons_stay_in_the_sector(self):
+        names = [i["name"] for i in sector_brief.make_brief("x", sector="finance")["icons"]]
+        self.assertNotIn("radiation", names)  # a physics icon that only touches security
+        self.assertNotIn("gem", names)  # a geology icon that only touches finance
+        self.assertEqual(names[:4], ["wallet", "receipt", "lock", "shield-check"])
+        for sector, rules in db.sector_rules().items():
+            names = [i["name"] for i in sector_brief.sector_icons(rules)]
+            self.assertEqual(len(names), len(set(names)), sector)
+
+    def test_spacing_grid_is_not_a_2px_artefact(self):
+        from dbkit.measure import _base
+        self.assertEqual(_base([2, 4, 6, 8, 12, 16, 20, 24, 32, 40, 48, 64]), (4, 83.3))  # half steps under a 4px grid
+        self.assertEqual(_base([1, 2, 8, 16, 24, 32, 48]), (8, 71.4))  # 1-2px hairlines do not decide it
+        self.assertEqual(_base([2, 6, 10, 14, 18, 22]), (None, 0.0))  # even numbers are not a grid
+        for m in (db.load_measurement(s["id"]) for s in db.load_sites()):
+            if m:
+                self.assertNotEqual(m["spacing"]["base_px"], 2, m["id"])
+        bases = {sector_brief.make_brief("x", sector=s)["shared_traits"]["spacing_base_px"] for s in db.sector_rules()}
+        self.assertGreater(len(bases), 1)
+        self.assertNotIn(2, bases)
 
 
 class Capture(unittest.TestCase):

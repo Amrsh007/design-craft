@@ -48,7 +48,8 @@ design-craft token set (`--bg … --accent-ink`, status colours, a dark theme, p
 and the report lists each change. Export it like any style:
 `scripts/export_tokens.py --style <style> --heritage <id> --mode light|dark --format compose`
 (also `flutter`, `qss`, `swiftui`, `tailwind4`, `dtcg`, `css`) and
-`scripts/export_design_md.py --style <style> --heritage <id>`.
+`scripts/export_design_md.py --heritage <id>` (no style needed; add `--style <style> --take type,shape`
+to borrow only those parts of a catalogue style, never its product copy).
 
 ### 2.3 Roles, not colours
 - Every colour gets one fixed job, as Egyptian painters and Forbidden City roof tiles did: page,
@@ -93,8 +94,8 @@ Light theme ratios are WCAG 2 against `--bg`; accent-fill ratios are the label o
 against the dark `--bg`, a tinted near-black inside the dark-canvas bound of `02 §3` (a source's saturated
 dark, such as Bauhaus Prussian blue `#12355B`, is a field for one band or panel). Every row passes `validate_ui.check_contrast` in both themes. Regenerate after
 any change: `python3 scripts/heritage_palette.py <id> --format report`. See all of them side by side,
-with sample screens in light and dark, Arabic and English: `showcase/palettes.html` (built by
-`scripts/palette_gallery.py` through `build_showcase.py`).
+with sample screens in light and dark, Arabic and English: https://amrsh007.github.io/design-craft/palettes.html (built in the
+repository by `scripts/palette_gallery.py` through `build_showcase.py`).
 
 | id | Source | bg / ink | accent fill (label) | accent-2 text | ornament (text on it) | dark bg / ink | 60/30/10 |
 |---|---|---|---|---|---|---|---|

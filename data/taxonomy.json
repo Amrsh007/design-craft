@@ -149,7 +149,7 @@
   "pill": "has a full-pill radius token"
  },
  "density": {
-  "compact": "spacing base 2px or many values under 8px, body under 15px",
+  "compact": "body under 15px",
   "regular": "4px or 8px base, body 15 to 17px",
   "airy": "body 18px or more, or most spacing values above 24px"
  },

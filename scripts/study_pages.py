@@ -14,6 +14,7 @@ from __future__ import annotations
 import html
 import re
 import sys
+sys.dont_write_bytecode = True  # the scripts import each other; keep __pycache__ out of the skill folder
 from pathlib import Path
 
 SCRIPT_DIR = Path(__file__).resolve().parent

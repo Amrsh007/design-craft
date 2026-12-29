@@ -22,7 +22,10 @@ class LightPackage(unittest.TestCase):
         for need in ("design-craft/SKILL.md", "design-craft/scripts/validate_ui.py",
                      "design-craft/references/19-signature.md", "design-craft/data/heritage-palettes.json"):
             self.assertIn(need, names)
-        for skip in ("showcase/", "tests/", "evals/", "data/build/", "__pycache__"):
+        self.assertIn("design-craft/showcase/library/index.html", names)
+        self.assertFalse(any(n.startswith("design-craft/showcase/") and "/showcase/library/" not in n
+                             for n in names), "only showcase/library/ ships")
+        for skip in ("tests/", "evals/", "data/build/", "__pycache__"):
             self.assertFalse(any(skip in n for n in names), skip)
 
 

@@ -19,7 +19,8 @@ Usage:
 
 Dark theme is applied two ways at once: the prefers-color-scheme media feature and a
 data-theme="dark" attribute on <html>, which is how the design-craft pages switch.
-Exit codes: 0 clean, 1 findings at FAIL level, 3 Playwright missing.
+Exit codes: 0 clean, 1 findings at FAIL level, 3 Playwright missing, 4 Playwright installed but no browser
+it can start (one line on stderr says how to install one).
 """
 
 from __future__ import annotations
@@ -28,6 +29,10 @@ import argparse
 import json
 import sys
 from pathlib import Path
+
+NO_BROWSER_EXIT = 4
+NO_BROWSER_HELP = ("render_check: no browser is available to Playwright; install one with "
+                   "`python3 -m playwright install chromium` (on Linux add --with-deps if system libraries are missing)")
 
 MEASURE_JS = r"""
 (() => {
@@ -114,6 +119,16 @@ MEASURE_JS = r"""
 """
 
 
+def launch(p):
+    """Start Chromium, or exit with NO_BROWSER_EXIT and one line of help when no browser can start."""
+    from playwright.sync_api import Error as PlaywrightError
+    try:
+        return p.chromium.launch()
+    except PlaywrightError:
+        print(NO_BROWSER_HELP, file=sys.stderr)
+        sys.exit(NO_BROWSER_EXIT)
+
+
 def run(target: str, widths: list[int], themes: list[str], shots: Path | None) -> list[dict]:
     try:
         from playwright.sync_api import sync_playwright
@@ -125,7 +140,7 @@ def run(target: str, widths: list[int], themes: list[str], shots: Path | None) -
     url = target if target.startswith(("http://", "https://", "file://")) else Path(target).resolve().as_uri()
     results = []
     with sync_playwright() as p:
-        browser = p.chromium.launch()
+        browser = launch(p)
         for theme in themes:
             for width in widths:
                 page = browser.new_page(viewport={"width": width, "height": 900}, color_scheme=theme,

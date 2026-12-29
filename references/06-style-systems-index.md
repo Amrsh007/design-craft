@@ -1,6 +1,6 @@
 # 06 — Style Systems Index (35 Original Systems)
 
-The 35 design systems that power `showcase/` and `scripts/generate_design_board.py`. Every system is an original
+The 35 design systems that power the showcase (https://amrsh007.github.io/design-craft/) and `scripts/generate_design_board.py`. Every system is an original
 direction written for this skill: its own name, palette, open-licensed fonts and layout rules. Full tokens and
 engineering specs live in `references/catalog-data.json`; pass an ID to the board generator with `--styles`.
 

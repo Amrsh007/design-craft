@@ -102,7 +102,7 @@ Most AI design skills are one long prompt of style opinions. `design-craft` keep
 | Platform | Setup |
 |---|---|
 | **Agent skills CLI** | `npx skills add Amrsh007/design-craft` |
-| **Light package** | `python3 scripts/package_skill.py` writes `dist/design-craft-skill.zip` (about 1 MB): only what an agent needs at run time, without the showcase site, tests or build caches |
+| **Light package** | `python3 scripts/package_skill.py` writes `dist/design-craft-skill.zip` (about 1.3 MB): only what an agent needs at run time, with the pattern pages (`showcase/library/`) but without the rest of the showcase site, tests or build caches; `--check` runs the core tools and `validate_ui.py --skill` (score 100) from the unpacked copy |
 | **Antigravity** | Copy this folder to `~/.gemini/config/skills/design-craft` |
 | **OpenAI Codex** | Copy this folder to `~/.codex/skills/design-craft` |
 | **Cursor** | Copy `platforms/cursor-rule.mdc` to `.cursor/rules/design-craft.mdc` |
@@ -127,11 +127,12 @@ python3 scripts/validate_ui.py --all
 # 4) Rebuild the showcase (8 category pages, the generator, the 35 demos and the Arabic demos)
 python3 scripts/build_showcase.py
 
-# 5) Export a chosen style as DESIGN.md for coding agents, then lint it
+# 5) Export a palette or a chosen style as DESIGN.md for coding agents (light and dark together)
 python3 scripts/export_design_md.py --list
+python3 scripts/export_design_md.py --heritage mamluk-cairo --lang ar --out DESIGN.md
 python3 scripts/export_design_md.py --style ember-paper --out DESIGN.md
-python3 scripts/export_design_md.py --style ember-paper --brand "#1F7A6D" --mode dark --out DESIGN.md
-npx @google/design.md lint DESIGN.md
+python3 scripts/export_design_md.py --brand "#1F7A6D" --style ember-paper --take type,shape --out DESIGN.md
+# optional, needs npm and a network: npx @google/design.md lint DESIGN.md
 
 # 6) Find an icon (English or Arabic) and print inline SVG with the RTL class
 python3 scripts/icons.py search cart
@@ -226,7 +227,7 @@ When the skill is installed elsewhere, run the scripts from its folder, e.g. `py
 - **Style dials** (`references/11-style-dials.md`): density, motion and character from 0 to 100 in `PRODUCT.md`, each mapped to the exact tokens it changes, so "calmer" or "bolder" becomes a checkable change.
 - **Native CSS first** (`references/12-modern-css.md`): what the browser now does without a script (container queries, `:has()`, `<dialog>`, popovers, anchor positioning, view transitions, scroll-driven animation, `field-sizing`), each with its Baseline status from December 2026 and a fallback.
 - **Review commands** (`commands/`): `brief` writes `PRODUCT.md` from what the project shows, `extract` turns existing CSS into draft tokens, light and dark (`scripts/extract_tokens.py`), `adapt` carries a design to another platform, `clarify` rewrites UI copy in Arabic and English, `heuristic` walks Nielsen's ten heuristics, `critique` scores five axes, `audit` lists P0–P2, `polish`, `harden`, `stress` (worst-case Arabic and English data from `templates/stress-data.json`), `quieter` and `bolder`. They read `PRODUCT.md` first (`templates/product-md-template.md`).
-- **After-edit check** (`hooks/`): in agents that support edit hooks, every HTML or CSS file the agent writes is audited and the findings go straight back to it. `hooks/hooks.json` is a template: put the absolute path of this folder in its command, because the agent runs it from your project folder.
+- **After-edit check** (`hooks/`): in agents that support edit hooks, every HTML or CSS file the agent writes is audited and the findings go straight back to it. `hooks/hooks.json` is a template, because the agent runs the command from your project folder: `python3 scripts/install_hooks.py` fills in this folder's absolute path (print, `--write SETTINGS.json` or `--in-place`; see `hooks/README.md`).
 - **GitHub Action** (`action.yml`):
 
 ```yaml
@@ -312,7 +313,7 @@ design-craft/
 │   ├── lucide/*.svg                     # 277 Lucide icons (ISC licence in LICENSE-lucide.txt)
 │   └── manifest.json                    # Category, subject areas, EN/AR keywords and RTL mirror flag per icon
 ├── commands/                            # 12 focused review & workflow commands (brief, extract, adapt, audit…)
-├── hooks/                               # Post-edit HTML/CSS validator hook for coding agents
+├── hooks/                               # Post-edit HTML/CSS validator hook (install: scripts/install_hooks.py)
 ├── evals/                               # 8 fixed bilingual briefs and A/B eval runner
 ├── scripts/
 │   ├── build_showcase.py + showcase_shell.py # Unified showcase shell, scrollable tabs and page builder
@@ -333,7 +334,7 @@ design-craft/
 │   ├── sitedb.py + dbkit/               # Site database: validate, search, compare, rank, measure, report
 │   ├── sector_brief.py                  # Sector references, remix patterns and three original directions
 │   ├── capture_site.py + render_check.py # Optional Playwright local captures & browser audit
-│   ├── font_links.py                    # Google Fonts links for the generated pages
+│   ├── font_links.py                    # Google Fonts links for the generated pages; CLI: families in, <link> tags out
 │   └── validate_ui.py                   # Deterministic 37-rule UI + skill + hygiene auditor
 ├── templates/                           # Bilingual deliverable templates, PRODUCT.md, DESIGN.md & stress data
 ├── platforms/                           # Cursor rule + tool-less ChatGPT/Gemini system prompts
