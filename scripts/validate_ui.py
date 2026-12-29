@@ -19,12 +19,15 @@ Pages with lang="ar" or dir="rtl" also get the RTL checks from references/07-ara
 """
 
 import argparse
+import functools
 import html
 import json
 import math
 import re
 import sys
 from pathlib import Path
+
+sys.dont_write_bytecode = True  # keep the skill folder free of __pycache__ (it imports font_links)
 
 SKILL_ROOT = Path(__file__).resolve().parent.parent
 
@@ -89,6 +92,7 @@ RULES = [
     ("DC-035", "Uniform radius", "Not one border-radius value on every element"),
     ("DC-036", "Repeated demo figures", "The same demo figure is not reused across pages"),
     ("DC-037", "Repeated template copy", "The same sentence is not reused across many demos (each product has its own words)"),
+    ("DC-038", "Model default taste", "Not the look a model picks whatever the brief: cream + display serif + red-orange accent, Inter + slate + one big radius, or dark + neon (references/04 #13)"),
 ]
 RULE_ID = {check: rid for rid, check, _ in RULES}
 IGNORE_RE = re.compile(r"dc-ignore\s+(DC-\d{3})(?:\s*:\s*([^\n*>-][^\n]*?))?\s*(?:-->|\*/|$)", re.I | re.M)
@@ -442,6 +446,349 @@ def check_literal_contrast(css: str, markup: str) -> list[str]:
     return fails
 
 
+# What the page paints (DC-011): text colours resolved per element against the nearest background.
+STATE_PSEUDO_RE = re.compile(
+    r":(?:hover|focus|focus-visible|focus-within|active|visited|disabled|checked|target|placeholder-shown|"
+    r"invalid|valid|indeterminate|empty|has|is|where|host|defined|popover-open|open|modal|fullscreen)\b"
+    r"|::(?:placeholder|selection|marker|backdrop|first-line|first-letter|file-selector-button|-webkit-[\w-]+|-moz-[\w-]+)", re.I)
+STRUCTURAL_PSEUDO_RE = re.compile(r":(?:nth-[\w-]+|first-child|last-child|first-of-type|last-of-type|only-child|"
+                                  r"only-of-type|root|lang|dir)(?:\([^()]*\))?", re.I)
+NOT_PSEUDO_RE = re.compile(r":not\(([^()]*)\)", re.I)
+SCRIPTED_TEXT_TAGS = {"p", "a", "li", "span", "h1", "h2", "h3", "h4", "h5", "h6", "small", "strong", "em", "b",
+                      "td", "th", "label", "dd", "dt", "figcaption", "time", "blockquote", "cite", "q"}
+COMPOUND_RE = re.compile(r"^([a-zA-Z][\w-]*|\*)?((?:[.#][\w-]+)*)$")
+FONT_SHORTHAND_SIZE_RE = re.compile(
+    r"(?:^|\s)(\d+(?:\.\d+)?)(px|rem|em)(?:\s*/\s*[^\s,]+)?\s+[\"'\w-]", re.I)
+
+
+def _compound(part: str):
+    """(tag, classes, ids, negated compounds) for `li`, `.rel`, `a.card#x`, `.btn:not(.btn-primary)`; None if it holds more."""
+    nots = []
+    for arg in NOT_PSEUDO_RE.findall(part):
+        inner = _compound(arg) if not NOT_PSEUDO_RE.search(arg) else None
+        if inner is None or "," in arg:
+            return None
+        nots.append(inner)
+    part = STRUCTURAL_PSEUDO_RE.sub("", NOT_PSEUDO_RE.sub("", part.strip()))
+    m = COMPOUND_RE.match(part)
+    if not m or not part:
+        return None
+    tag = (m.group(1) or "").lower()
+    rest = m.group(2) or ""
+    return (tag if tag != "*" else "", frozenset(re.findall(r"\.([\w-]+)", rest)),
+            frozenset(re.findall(r"#([\w-]+)", rest)), tuple(nots))
+
+
+def _selector_chain(part: str):
+    """([(combinator, compound), ...] right-most last, pseudo-element or "") for descendant and child
+    selectors made of simple compounds; None for attribute, state and sibling selectors."""
+    part = part.strip()
+    if not part or "[" in part or STATE_PSEUDO_RE.search(part) or re.search(r"[+~]", part):
+        return None
+    pseudo = ""
+    m = re.search(r"::?(before|after)\s*$", part, re.I)
+    if m:
+        pseudo, part = m.group(1).lower(), part[:m.start()]
+    chain, combinator = [], " "
+    for piece in re.findall(r">|[^\s>]+(?:\([^()]*\)[^\s>]*)*", part.strip()):
+        if piece == ">":
+            combinator = ">"
+            continue
+        c = _compound(piece)
+        if c is None:
+            return None
+        chain.append((combinator, c))
+        combinator = " "
+    return (chain, pseudo) if chain else None
+
+
+def _node_matches(node, compound) -> bool:
+    tag, classes, ids, nots = compound
+    if tag and node.tag != tag:
+        return False
+    if classes and not classes <= set(node.cls.split()):
+        return False
+    if ids and node.attrs.get("id", "") not in ids:
+        return False
+    return not any(_node_matches(node, n) for n in nots)
+
+
+def _chain_matches(node, ancestors, chain) -> bool:
+    if not _node_matches(node, chain[-1][1]):
+        return False
+    if len(chain) == 1:
+        return True
+    if chain[-1][0] == ">":
+        return bool(ancestors) and _chain_matches(ancestors[-1], ancestors[:-1], chain[:-1])
+    return any(_chain_matches(ancestors[i], ancestors[:i], chain[:-1]) for i in range(len(ancestors) - 1, -1, -1))
+
+
+def _specificity(chain) -> tuple:
+    def one(c):
+        tag, classes, ids, nots = c
+        inner = [one(n) for n in nots]
+        return (len(ids) + sum(i[0] for i in inner), len(classes) + sum(i[1] for i in inner),
+                (1 if tag else 0) + sum(i[2] for i in inner))
+    parts = [one(c) for _comb, c in chain]
+    return tuple(sum(p[k] for p in parts) for k in range(3))
+
+
+def _font_px(body: str, tokens: dict):
+    m = re.search(r"(?:^|;)\s*font-size\s*:\s*([^;]+)", body, re.I)
+    if m:
+        value = m.group(1).strip()
+        clamp = re.match(r"clamp\(\s*([^,]+),", value)
+        return _css_px(clamp.group(1) if clamp else value, tokens)
+    m = re.search(r"(?:^|;)\s*font\s*:\s*([^;]+)", body, re.I)
+    if m:
+        value = re.sub(r"var\(\s*(--[\w-]+)[^)]*\)", lambda v: str(tokens.get(v.group(1), v.group(0))), m.group(1))
+        size = FONT_SHORTHAND_SIZE_RE.search(" " + value)
+        if size:
+            return float(size.group(1)) * (1 if size.group(2).lower() == "px" else 16)
+    return None
+
+
+def check_painted_contrast(css: str, markup: str) -> list[tuple[str, str]]:
+    """(level, message) for text whose resolved colour misses WCAG AA on the nearest resolvable background.
+
+    Each text element takes the winning `color` of the rules that match it (or of its nearest ancestor),
+    var() resolved through :root and every theme block, and is measured against the closest ancestor
+    background (translucent layers flattened). Text on an image, gradient or unknown background is skipped.
+    Under 4.5:1 (3:1 for large or bold text) is a FAIL when the size is known; with no size, 3-4.5:1 is a WARN.
+    """
+    themes = theme_tokens(css)
+    if not themes or not markup:
+        return []
+    color_rules, bg_rules, size_rules, labels = [], [], [], {}
+    order = 0
+    for media, selector, body in _css_rules(css):
+        if media and not re.search(r"prefers-color-scheme", media, re.I):
+            continue  # width, print and forced-colors queries are left out
+        scheme = re.search(r"prefers-color-scheme\s*:\s*(dark|light)", media or "", re.I)
+        for part in selector.split(","):
+            parsed = _selector_chain(part)
+            if not parsed:
+                continue
+            chain, pseudo = parsed
+            order += 1
+            key = (_specificity(chain), order)
+            when = scheme.group(1).lower() if scheme else None
+            # Every rule is (cascade key, chain, pseudo-element, value, colour scheme, body).
+            fg = FG_DECL_RE.search(body)
+            if fg:
+                color_rules.append((key, chain, pseudo, fg.group(1).strip(), when, body))
+                labels[id(color_rules[-1])] = " ".join(part.split())
+            bg = BG_DECL_RE.search(body)
+            if bg:
+                bg_rules.append((key, chain, pseudo, bg.group(1).strip(), when, body))
+            if re.search(r"(?:^|;)\s*font(?:-size)?\s*:", body, re.I):
+                size_rules.append((key, chain, pseudo, "", when, body))
+
+    page_bg_raw = None
+    for _key, chain, _pseudo, raw, scheme, _body in sorted(bg_rules, key=lambda r: r[0]):
+        if len(chain) == 1 and chain[0][1][0] in ("html", "body") and not chain[0][1][1] and scheme is None:
+            page_bg_raw = raw
+
+    matched = set()
+    indexes = {}
+
+    def index(rules):
+        """Rules keyed by what their right-most compound needs (an id, a class, a tag or nothing)."""
+        by = {}
+        for rule in rules:
+            tag, classes, ids, _nots = rule[1][-1][1]
+            k = ("#" + min(ids)) if ids else ("." + min(classes)) if classes else (tag or "*")
+            by.setdefault(k, []).append(rule)
+        return by
+
+    def winner(rules, node, ancestors, pseudo, dark):
+        by = indexes.get(id(rules))
+        if by is None:
+            by = indexes[id(rules)] = index(rules)
+        keys = ["*", node.tag, *("." + c for c in node.cls.split())]
+        if node.attrs.get("id"):
+            keys.append("#" + node.attrs["id"])
+        best = None
+        for rule in (r for k in keys for r in by.get(k, ())):
+            key, chain, rp, _value, scheme, _body = rule
+            if rp != pseudo or (scheme == "dark" and not dark) or (scheme == "light" and dark):
+                continue
+            if _chain_matches(node, ancestors, chain):
+                matched.add(id(rule))
+                if best is None or key > best[0]:
+                    best = rule
+        return best
+
+    def style_decl(node, prop_re):
+        m = re.search(prop_re, node.attrs.get("style", ""), re.I)
+        return m.group(1).strip() if m else None
+
+    # Custom properties declared on elements (class rules, style="--x: ...") inherit down the tree.
+    var_rules = []
+    for media, selector, body in _css_rules(css):
+        decls = dict(re.findall(r"(--[\w-]+)\s*:\s*([^;]+?)\s*(?:;|$)", body))
+        if media or not decls:
+            continue
+        for part in selector.split(","):
+            if part.strip() in (":root", "html") or THEME_SELECTOR_RE.match(part.strip()):
+                continue  # theme blocks are already in theme_tokens
+            parsed = _selector_chain(part)
+            if parsed and not parsed[1]:
+                order += 1
+                var_rules.append(((_specificity(parsed[0]), order), parsed[0], "", "", None, decls))
+
+    found, scope = {}, {}
+    stack = [(child, []) for child in reversed(_tree(markup).children)]
+    texts = []
+    while stack:
+        node, ancestors = stack.pop()
+        if node.tag in ("svg", "head", "title", "meta", "link", "noscript") or node.attrs.get("aria-hidden") == "true":
+            continue  # aria-hidden specimens and ornaments are decoration (WCAG 1.4.3 "incidental")
+        own = dict(scope.get(id(ancestors[-1]), {})) if ancestors else {}
+        for rule in sorted((r for r in var_rules if _chain_matches(node, ancestors, r[1])), key=lambda r: r[0]):
+            own.update(rule[5])
+        own.update(re.findall(r"(--[\w-]+)\s*:\s*([^;]+?)\s*(?:;|$)", node.attrs.get("style", "")))
+        scope[id(node)] = own
+        texts.append((node, ancestors))
+        for child in reversed(node.children):
+            stack.append((child, ancestors + [node]))
+
+    for label, theme in themes:
+        dark = "dark" in label
+        for node, ancestors in texts:
+            tokens = {**theme, **scope[id(node)]}
+            pseudos = []
+            if any(re.search(r"\w", t) for t in node.text):
+                pseudos.append("")
+            for pseudo in ("before", "after"):
+                rule = winner(color_rules, node, ancestors, pseudo, dark)
+                if rule and re.search(r"content\s*:\s*(?:\"[^\"]*\w[^\"]*\"|'[^']*\w[^']*'|counter)", rule[5], re.I):
+                    pseudos.append(pseudo)
+            for pseudo in pseudos:
+                chain_nodes = [node] + ancestors[::-1]
+                rule, fg_raw, sel = None, None, ""
+                if pseudo:
+                    rule = winner(color_rules, node, ancestors, pseudo, dark)
+                else:
+                    for n_i, n in enumerate(chain_nodes):  # colour inherits: the nearest element that sets one
+                        inline = style_decl(n, r"(?:^|;)\s*color\s*:\s*([^;]+)")
+                        if inline:
+                            fg_raw, sel = inline, f'{n.tag} style="color:{inline}"'
+                            break
+                        rule = winner(color_rules, n, chain_nodes[n_i + 1:][::-1], "", dark)
+                        if rule:
+                            break
+                if rule is not None:
+                    fg_raw, sel = rule[3], labels.get(id(rule), node.tag)
+                if fg_raw is None or re.match(r"(?:inherit|currentcolor|transparent)\b", fg_raw, re.I):
+                    continue
+                fg = parse_color(re.sub(r"\s*!important$", "", fg_raw), tokens)
+                if not fg:
+                    continue
+                layers, bg, bg_raw = [], None, None
+                steps = ([(node, pseudo)] if pseudo else []) + [(n, "") for n in chain_nodes]
+                for n, n_pseudo in steps:
+                    inline = None if n_pseudo else style_decl(n, r"(?:^|;)\s*background(?:-color)?\s*:\s*([^;]+)")
+                    k = chain_nodes.index(n)
+                    up = chain_nodes[k + 1:][::-1]  # the ancestors of the element (or of the pseudo's element)
+                    b = winner(bg_rules, n, up, n_pseudo, dark) if not inline else None
+                    raw = inline if inline else (b[3] if b else None)
+                    if raw is None or re.match(r"(?:none|transparent|inherit|initial|unset)\b", raw, re.I):
+                        continue
+                    n_tokens = {**theme, **scope[id(n)]}
+                    first = re.split(r"\s+(?![^()]*\))", re.sub(r"\s*!important$", "", raw))[0]
+                    c = parse_color(first, n_tokens) or parse_color(raw, n_tokens)
+                    if c is None or re.search(r"url\(|gradient\(", raw, re.I):
+                        layers = None
+                        break
+                    if c[3] >= 0.99:
+                        bg, bg_raw = c, raw
+                        break
+                    layers.append(c)
+                if layers is None:
+                    continue  # text on an image, a gradient or a colour that can't be read
+                if bg is None and page_bg_raw:
+                    bg, bg_raw = parse_color(page_bg_raw, theme), page_bg_raw
+                if bg is None or bg[3] < 0.99:
+                    continue
+                for layer in reversed(layers):
+                    bg = _flatten(layer, bg)
+                if fg[3] < 0.99:
+                    fg = _flatten(fg, bg)
+                ratio = contrast_ratio(fg, bg)
+                if ratio >= 4.5:
+                    continue
+                px, body = None, ""
+                for n_i in range(len(chain_nodes)):  # font-size inherits
+                    n, up = chain_nodes[n_i], chain_nodes[n_i + 1:][::-1]
+                    inline = None if (pseudo and n_i == 0) else style_decl(n, r"(?:^|;)\s*(font(?:-size)?\s*:\s*[^;]+)")
+                    size_rule = winner(size_rules, n, up, pseudo if n_i == 0 else "", dark)
+                    for candidate in ([inline] if inline else []) + ([size_rule[5]] if size_rule else []):
+                        px = _font_px(candidate, tokens)
+                        if px is not None:
+                            body = candidate
+                            break
+                    if px is not None:
+                        break
+                bold = re.search(r"font(?:-weight)?\s*:[^;]*\b(?:bold|[6-9]00)\b", body, re.I) or node.tag in ("b", "strong", "th") \
+                    or re.fullmatch(r"h[1-4]", node.tag)
+                if px is None and re.fullmatch(r"h[12]", node.tag):
+                    px = 24.0
+                large = px is not None and (px >= 24 or (px >= 18.66 and bool(bold)))
+                minimum = 3.0 if large else 4.5
+                if ratio >= minimum:
+                    continue
+                level = "FAIL" if (px is not None or ratio < 3.0) else "WARN"
+                what = f"{sel.strip() or node.tag} {fg_raw} on {bg_raw}{label}"
+                note = f"needs {minimum:g}:1" if px is not None else "needs 4.5:1, or 3:1 if it is large text"
+                key = (sel, fg_raw, bg_raw, label)
+                if key not in found:
+                    found[key] = (level, f"{what[:70]} = {ratio:.2f}:1 ({note})")
+
+    # Lists a script builds (innerHTML) are not in the static markup: read their text rules by selector,
+    # against the nearest background the selector's own compounds declare, else the page background.
+    for rule in color_rules:
+        _key, chain, pseudo, fg_raw, scheme, body = rule
+        if id(rule) in matched or scheme:
+            continue
+        classes = set().union(*(c[1] for _comb, c in chain))
+        if not classes or not all(re.search(rf"[\"' ]{re.escape(c)}[\"' ]", markup) for c in classes):
+            continue
+        if pseudo:
+            if not re.search(r"content\s*:\s*(?:\"[^\"]*\w[^\"]*\"|'[^']*\w[^']*'|counter)", body, re.I):
+                continue
+        elif chain[-1][1][0] not in SCRIPTED_TEXT_TAGS:
+            continue
+        for label, tokens in themes:
+            fg = parse_color(re.sub(r"\s*!important$", "", fg_raw), tokens)
+            if not fg or fg[3] < 0.99:
+                continue
+            bg_raw = None
+            for i in range(len(chain), 0, -1):
+                for b in bg_rules:
+                    if len(b[1]) == 1 and b[1][0][1] == chain[i - 1][1] and b[2] == (pseudo if i == len(chain) else "") and not b[4]:
+                        bg_raw = b[3]
+                if bg_raw:
+                    break
+            bg_raw = bg_raw or page_bg_raw
+            bg = parse_color(re.split(r"\s+(?![^()]*\))", bg_raw)[0], tokens) if bg_raw else None
+            if not bg or bg[3] < 0.99 or re.search(r"url\(|gradient\(", bg_raw or "", re.I):
+                continue
+            ratio = contrast_ratio(fg, bg)
+            px = _font_px(body, tokens)
+            bold = re.search(r"font(?:-weight)?\s*:[^;]*\b(?:bold|[6-9]00)\b", body, re.I)
+            large = px is not None and (px >= 24 or (px >= 18.66 and bool(bold)))
+            minimum = 3.0 if large else 4.5
+            if ratio >= minimum:
+                continue
+            sel = labels.get(id(rule), "")
+            note = f"needs {minimum:g}:1" if px is not None else "needs 4.5:1, or 3:1 if it is large text"
+            level = "FAIL" if (px is not None or ratio < 3.0) else "WARN"
+            found.setdefault((sel, fg_raw, bg_raw, label),
+                             (level, f"{sel.strip()} {fg_raw} on {bg_raw}{label}"[:70] + f" = {ratio:.2f}:1 ({note})"))
+    return list(found.values())
+
+
 def check_contrast(css: str) -> list[dict]:
     """Contrast of the token pairs, once per theme (see theme_tokens)."""
     themes = theme_tokens(css)
@@ -498,7 +845,16 @@ TAP_TARGET_MIN = 44   # design-craft rule (iOS/Web 44pt)
 TAP_TARGET_FLOOR = 24  # WCAG 2.2 AA 2.5.8 absolute minimum
 INTERACTIVE_TAG_RE = re.compile(r"^(button|a|input|select|summary|textarea)(?![\w-])", re.I)
 INTERACTIVE_WORDS = {"btn", "button", "tab", "chip", "toggle", "cta", "pill"}
-SIZE_DECL_RE = re.compile(r"(?<![\w-])(min-height|height|min-width|width)\s*:\s*(\d+(?:\.\d+)?)px\s*(?:!important\s*)?(?=;|$)", re.I)
+# Physical and logical sizes; values may be px, rem/em or var() tokens that resolve to them.
+SIZE_DECL_RE = re.compile(
+    r"(?<![\w-])(min-height|height|min-block-size|block-size|min-width|width|min-inline-size|inline-size)"
+    r"\s*:\s*([^;{}]+?)\s*(?:!important\s*)?(?=;|$)", re.I)
+# Screen-reader-only helpers are 1px on purpose and never a hit area.
+VISUALLY_HIDDEN_SELECTOR_RE = re.compile(
+    r"(?:^|[.\s])(?:sr-only|visually-hidden|visuallyhidden|screen-reader[\w-]*|assistive[\w-]*|a11y-hidden|offscreen|hidden-visually)\b", re.I)
+VISUALLY_HIDDEN_BODY_RE = re.compile(r"(?<![\w-])clip\s*:\s*rect\(|clip-path\s*:\s*inset\(\s*50%", re.I)
+# An absolutely placed control that is invisible (opacity 0) takes its hit area from the label around it.
+INVISIBLE_CONTROL_RE = re.compile(r"(?:^|;)\s*opacity\s*:\s*0(?:\.0+)?\s*(?:;|$)", re.I)
 MARKUP_TAG_RE = re.compile(r"<([a-zA-Z][\w-]*)\b([^<>]*)>")
 
 
@@ -544,65 +900,205 @@ def _used_as_control(selector: str, interactive_cls: set) -> bool:
                 or any(c in interactive_cls for c in re.findall(r"\.([\w-]+)", bare)))
 
 
-def _padded_height(selector_text: str, body: str):
+def _css_px(value: str, tokens: dict, depth: int = 0):
+    """A length in px: px, rem/em (16px), 0, var() through the custom properties, min()/max()/clamp().
+
+    None when it can't be told (calc, %, viewport units, auto)."""
+    v = re.sub(r"\s*!important$", "", (value or "").strip())
+    if depth > 8 or not v:
+        return None
+    m = VAR_FN_RE.match(v)
+    if m:
+        if m.group(1) in tokens:
+            return _css_px(tokens[m.group(1)], tokens, depth + 1)
+        return _css_px(m.group(2), tokens, depth + 1) if m.group(2) else None
+    m = re.fullmatch(r"([\d.]+)(px|rem|em)?", v, re.I)
+    if m:
+        if not m.group(2):
+            return 0.0 if float(m.group(1)) == 0 else None
+        return float(m.group(1)) * (1 if m.group(2).lower() == "px" else 16)
+    m = re.fullmatch(r"(min|max|clamp)\((.*)\)", v, re.I | re.S)
+    if m:
+        args, depth_p, start = [], 0, 0
+        for k, ch in enumerate(m.group(2)):
+            depth_p += {"(": 1, ")": -1}.get(ch, 0)
+            if ch == "," and depth_p == 0:
+                args.append(m.group(2)[start:k])
+                start = k + 1
+        args.append(m.group(2)[start:])
+        vals = [_css_px(a, tokens, depth + 1) for a in args]
+        fn = m.group(1).lower()
+        if fn == "clamp":  # the smallest it can render is its lower bound
+            return vals[0] if len(vals) == 3 else None
+        known = [x for x in vals if x is not None]
+        if not known:
+            return None
+        return max(known) if fn == "max" else (min(known) if len(known) == len(vals) else None)
+    return None
+
+
+def _paddings(body: str, tokens: dict) -> dict:
+    """Padding per side in px from padding, padding-block/-inline and the single sides (None if unknown)."""
+    side = {"top": None, "bottom": None, "left": None, "right": None}
+    for prop, value in re.findall(r"(?:^|;)\s*(padding(?:-[a-z-]+)?)\s*:\s*([^;]+)", body, re.I):
+        parts = [_css_px(x, tokens) for x in re.split(r"\s+(?![^()]*\))", re.sub(r"\s*!important$", "", value.strip()))]
+        prop = prop.lower()
+        if prop == "padding":
+            if not 1 <= len(parts) <= 4:
+                continue
+            t, r = parts[0], parts[1] if len(parts) > 1 else parts[0]
+            b = parts[2] if len(parts) > 2 else t
+            l = parts[3] if len(parts) > 3 else r
+            side.update(top=t, right=r, bottom=b, left=l)
+        elif prop in ("padding-block", "padding-inline"):
+            a, b = parts[0], parts[1] if len(parts) > 1 else parts[0]
+            if prop == "padding-block":
+                side.update(top=a, bottom=b)
+            else:
+                side.update(left=a, right=b)
+        else:
+            name = {"padding-block-start": "top", "padding-block-end": "bottom", "padding-inline-start": "left",
+                    "padding-inline-end": "right"}.get(prop, prop.replace("padding-", ""))
+            if name in side and parts:
+                side[name] = parts[0]
+    return side
+
+
+def _line_box(body: str, tokens: dict) -> float:
+    size = re.search(r"(?:^|;)\s*font-size\s*:\s*([^;]+)", body, re.I)
+    font = (_css_px(size.group(1), tokens) if size else None) or 16.0
+    lh = re.search(r"(?:^|;)\s*line-height\s*:\s*([\d.]+)(px)?\s*(?:;|$)", body, re.I)
+    return (float(lh.group(1)) if lh.group(2) else float(lh.group(1)) * font) if lh else font * 1.2
+
+
+def _padded_height(selector_text: str, body: str, tokens: dict | None = None):
     """Height of a button-like control from its vertical padding and line box, when it declares no size.
 
     Only for button-like selectors with px padding; links inside text are exempt (WCAG 2.5.8 inline).
     """
     if not BUTTONISH_SELECTOR_RE.search(selector_text) or re.search(r"display\s*:\s*(?:none|contents)", body, re.I):
         return None
-    pad = re.search(r"(?:^|;)\s*padding\s*:\s*([^;]+)", body, re.I)
-    top = bottom = None
-    if pad:
-        parts = pad.group(1).split()
-        px = [re.fullmatch(r"(\d+(?:\.\d+)?)px|0", v) for v in parts]
-        if not parts or not all(px):
-            return None
-        vals = [float(m.group(1) or 0) for m in px]
-        top = vals[0]
-        bottom = vals[2] if len(vals) > 2 else vals[0]
-    for side in ("top", "bottom"):
-        m = re.search(rf"padding-(?:{side}|block(?:-{'start' if side == 'top' else 'end'})?)\s*:\s*(\d+(?:\.\d+)?)px", body, re.I)
-        if m:
-            if side == "top":
-                top = float(m.group(1))
-            else:
-                bottom = float(m.group(1))
-    if top is None or bottom is None:
+    pad = _paddings(body, tokens or {})
+    if pad["top"] is None or pad["bottom"] is None:
         return None
-    size = re.search(r"font-size\s*:\s*(\d+(?:\.\d+)?)(px|rem)", body, re.I)
-    font = float(size.group(1)) * (16 if size.group(2).lower() == "rem" else 1) if size else 16.0
-    lh = re.search(r"line-height\s*:\s*(\d+(?:\.\d+)?)(px)?\s*(?:;|$)", body, re.I)
-    line = (float(lh.group(1)) if lh.group(2) else float(lh.group(1)) * font) if lh else font * 1.2
-    return top + bottom + line
+    return pad["top"] + pad["bottom"] + _line_box(body, tokens or {})
+
+
+def _all_custom_properties(css: str) -> dict:
+    """Custom properties from every rule, :root and html last so they win (enough to size controls)."""
+    found, root = {}, {}
+    for _media, selector, body in _css_rules(css):
+        decls = dict(re.findall(r"(--[\w-]+)\s*:\s*([^;]+?)\s*(?:;|$)", body))
+        if any(part.strip() in (":root", "html") for part in selector.split(",")):
+            root.update(decls)
+        else:
+            for k, v in decls.items():
+                found.setdefault(k, v)
+    return {**found, **root}
 
 
 def check_tap_targets(css: str, markup: str) -> list[dict]:
-    """Declared heights (and icon-button widths) of buttons, links, tabs and fields vs 44px."""
+    """Declared heights (and icon-button widths) of buttons, links, tabs and fields vs 44px.
+
+    Reads physical and logical sizes (inline-size, block-size and their min-), var() tokens and px/rem
+    values; padding adds to a content-box size and gives the height of an unsized button-like control.
+    Screen-reader-only helpers (.sr-only, clip patterns) are skipped."""
     css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
     interactive_cls, seen_cls = _markup_classes(markup)
+    tokens = _all_custom_properties(css)
+    border_box = bool(re.search(r"box-sizing\s*:\s*border-box", css, re.I))
+    rules = re.findall(r"([^{}]+)\{([^{}]*)\}", css)
+    # Heights declared by single-class rules, so a modifier (.btn-icon { padding: 0 }) on an element whose
+    # base class (.btn { min-block-size: 44px }) sets the height is not estimated from its padding alone.
+    class_height = {}
+    for selector_text, body in rules:
+        for prop, value in SIZE_DECL_RE.findall(body):
+            if "height" in prop.lower() or "block" in prop.lower():
+                px = _css_px(value, tokens)
+                for part in selector_text.split(","):
+                    m = re.fullmatch(r"\s*(?:[a-z]+)?\.([\w-]+)\s*", part, re.I)
+                    if m and px:
+                        class_height[m.group(1)] = max(px, class_height.get(m.group(1), 0))
+    element_classes = [set(m.group(1).split()) for m in re.finditer(r"class\s*=\s*[\"']([^\"']+)[\"']", markup or "")]
+
+    def base_height(sel: str):
+        """The smallest height that the other classes of every element using this selector declare."""
+        last = re.split(r"[\s>+~]+", sel.strip())[-1]
+        want = set(re.findall(r"\.([\w-]+)", re.sub(r":[\w-]+(\([^)]*\))?", "", last)))
+        users = [c for c in element_classes if want and want <= c]
+        if not users:
+            return None
+        found = [max([class_height[c] for c in classes - want if c in class_height] or [0]) for classes in users]
+        return min(found) or None
+
+    tree_nodes = []
+    if markup:
+        stack = [(child, []) for child in _tree(markup).children]
+        while stack:
+            node, ancestors = stack.pop()
+            tree_nodes.append((node, ancestors))
+            stack.extend((child, ancestors + [node]) for child in node.children)
+
+    def native_choice(sel: str) -> bool:
+        """Every element the selector matches is a checkbox or radio, whose hit area is its label (2.5.8)."""
+        parsed = _selector_chain(sel)
+        if not parsed or not tree_nodes:
+            return False
+        hits = [n for n, anc in tree_nodes if _chain_matches(n, anc, parsed[0])]
+        return bool(hits) and all(n.tag == "input" and n.attrs.get("type", "").lower() in ("checkbox", "radio")
+                                  for n in hits)
+
     small = {}
-    for selector_text, body in re.findall(r"([^{}]+)\{([^{}]*)\}", css):
+    for selector_text, body in rules:
         if selector_text.strip().startswith("@"):
             continue
-        sizes = {prop.lower(): float(px) for prop, px in SIZE_DECL_RE.findall(body)}
-        height = sizes.get("min-height", sizes.get("height"))
+        if VISUALLY_HIDDEN_SELECTOR_RE.search(selector_text) or VISUALLY_HIDDEN_BODY_RE.search(body):
+            continue
+        if INVISIBLE_CONTROL_RE.search(body) and re.search(r"position\s*:\s*(?:absolute|fixed)", body, re.I):
+            continue
+        sizes = {}
+        for prop, value in SIZE_DECL_RE.findall(body):
+            px = _css_px(value, tokens)
+            if px:  # 0 is a flex reset (min-width: 0), not a size
+                sizes[prop.lower()] = px
+        pad = _paddings(body, tokens)
+        content_box = not border_box or re.search(r"box-sizing\s*:\s*content-box", body, re.I)
+
+        def axis(names, a, b):
+            vals = [sizes[n] for n in names if n in sizes]
+            if not vals:
+                return None
+            extra = (pad[a] or 0) + (pad[b] or 0) if content_box else 0
+            return max(vals) + extra
+
+        height = axis(("min-height", "height", "min-block-size", "block-size"), "top", "bottom")
         estimated = False
+        padded = _padded_height(selector_text, body, tokens)
         if height is None:
-            height = _padded_height(selector_text, body)
+            height = padded
             if height is None:
                 continue
             estimated = True
-        width = sizes.get("min-width", sizes.get("width"))
+        elif padded is not None and not any(n in sizes for n in ("height", "block-size")):
+            height = max(height, padded)  # a min-height grows with its padding and line box
+        width = axis(("min-width", "width", "min-inline-size", "inline-size"), "left", "right")
         smallest = min(height, width) if width is not None else height
         if smallest >= TAP_TARGET_MIN:
             continue
         for sel in selector_text.split(","):
-            # An estimate from padding counts only for controls the markup really uses as such.
-            if estimated and not _used_as_control(sel, interactive_cls):
-                continue
-            if _is_interactive(sel, interactive_cls, seen_cls):
-                small[sel.strip()] = min(smallest, small.get(sel.strip(), smallest))
+            size = smallest
+            if estimated:
+                # An estimate from padding counts only for controls the markup really uses as such,
+                # and gives way to a height that another class on the same elements declares.
+                if not _used_as_control(sel, interactive_cls):
+                    continue
+                base = base_height(sel)
+                if base:
+                    size = min(max(height, base), width) if width is not None else max(height, base)
+                    if size >= TAP_TARGET_MIN:
+                        continue
+            if _is_interactive(sel, interactive_cls, seen_cls) and not native_choice(sel):
+                small[sel.strip()] = min(size, small.get(sel.strip(), size))
 
     if not small:
         return [{"level": "PASS", "check": "Tap targets", "detail": f"No interactive selector declares a size under {TAP_TARGET_MIN}px"}]
@@ -625,7 +1121,10 @@ PHYSICAL_PROP_RE = re.compile(
     r"|(?:^|;)\s*(?:text-align|float|clear)\s*:\s*(?:left|right)\b",
     re.I,
 )
-TRACKING_RE = re.compile(r"(?:^|;)\s*letter-spacing\s*:\s*(?!0(?:\.0+)?(?:em|px|rem)?\s*(?:;|$)|normal)[^;]+", re.I)
+# The lookahead starts with \s so `:\s*` cannot give back a space and let `0` or `normal` through.
+TRACKING_RE = re.compile(
+    r"(?:^|;)\s*letter-spacing\s*:\s*(?!\s|[+-]?(?:0+(?:\.0*)?|\.0+)(?:em|px|rem|ch|ex|%)?\s*(?:!important\s*)?(?:;|$)"
+    r"|normal\b)[^;]+", re.I)
 UPPERCASE_RE = re.compile(r"(?:^|;)\s*text-transform\s*:\s*uppercase", re.I)
 MIRROR_RE = re.compile(r"scaleX\(\s*-1\s*\)|scale\(\s*-1\s*,\s*1\s*\)", re.I)
 # Selectors that already say which direction or script they are for are left alone.
@@ -799,8 +1298,12 @@ ACCENT_FILL_MAX = 3
 DATA_MARK_CLASS_RE = re.compile(r"(?:^|[-_])(?:bars?|dots?|swatch(?:es)?|charts?|spark\w*|meters?|progress|track|fill|marks?|legend)(?:[-_]|$)", re.I)
 AR_SCALE_MIN, AR_SCALE_MAX = 1.05, 1.20
 # Whole-language selectors only (`:lang(ar)`, `html[lang="ar"]`, `[dir="rtl"]`), not `[dir=rtl] .tag`.
+# `:lang(ar):not(html):not(:lang(ar) *)` is the outermost Arabic block only, so it scales once too.
 AR_SELECTOR_RE = re.compile(
-    r"^(?:html|body|:root)?(?::lang\(\s*ar\s*\)|\[lang\s*[|^]?=\s*[\"']?ar[\w-]*[\"']?\]|\[dir\s*=\s*[\"']?rtl[\"']?\])$", re.I)
+    r"^(html|body|:root)?(:lang\(\s*ar\s*\)|\[lang\s*[|^]?=\s*[\"']?ar[\w-]*[\"']?\]|\[dir\s*=\s*[\"']?rtl[\"']?\])"
+    r"((?::not\(\s*html\s*\))?:not\(\s*(?::lang\(\s*ar\s*\)|\[lang[^\]]*\])\s+\*\s*\))?$", re.I)
+# A font-size relative to the parent (em, %, larger/smaller), which multiplies on every nested match.
+RELATIVE_FONT_SIZE_RE = re.compile(r"(?<![\w-])font-size\s*:\s*[^;]*(?:\d(?:em|%)(?![\w-])|\b(?:larger|smaller)\b)", re.I)
 AR_SCALE_TOKEN_RE = re.compile(r"--(?:ar|arabic)-(?:scale|size-ratio|font-scale)\s*:\s*([\d.]+)\s*[;}]", re.I)
 FONT_SIZE_SCALE_RE = re.compile(
     r"(?<![\w-])font-size\s*:\s*(?:([\d.]+)em|([\d.]+)%|calc\(\s*1em\s*\*\s*([\d.]+)\s*\)|calc\(\s*([\d.]+)\s*\*\s*1em\s*\))", re.I)
@@ -850,15 +1353,28 @@ def check_colour_rules(css: str, markup: str) -> list[dict]:
     scales = []
     for m in AR_SCALE_TOKEN_RE.finditer(css_nc):
         scales.append(("--ar-scale", float(m.group(1))))
+    compounding = []
     for _media, selector, body in _css_rules(css_nc):
-        if not any(AR_SELECTOR_RE.match(part.strip()) for part in selector.split(",")):
+        matches = [m for m in (AR_SELECTOR_RE.match(part.strip()) for part in selector.split(",")) if m]
+        if not matches:
             continue
+        # Bare :lang(ar) / [lang=ar] (no html, body or :root, no :not(:lang(ar) *)) in em or % compounds.
+        if RELATIVE_FONT_SIZE_RE.search(body) and any(
+                not m.group(1) and not m.group(3) and not m.group(2).lower().startswith("[dir") for m in matches):
+            compounding.append(selector.split(",")[0].strip()[:30])
         for m in FONT_SIZE_SCALE_RE.finditer(body):
             em, pct, c1, c2 = m.groups()
             value = float(em or c1 or c2) if (em or c1 or c2) else float(pct) / 100
             scales.append((selector.split(",")[0].strip()[:30], value))
     off = [f"{where} {v:g}" for where, v in scales if not AR_SCALE_MIN - 1e-9 <= v <= AR_SCALE_MAX + 1e-9]
-    if off:
+    if compounding:
+        issues.append({"level": "WARN", "check": "Arabic size ratio",
+                       "detail": f"Arabic scale compounds: {', '.join(compounding[:3])} sets font-size in em/% and matches "
+                                 "every nested element (about 2x four levels down); scale once with "
+                                 "`html:lang(ar) { font-size: calc(100% * var(--ar-scale)); }` and rem type, or "
+                                 "`:lang(ar):not(html):not(:lang(ar) *)` for an Arabic block in a Latin page "
+                                 "(scripts/arabic_size.py --format css)"})
+    elif off:
         issues.append({"level": "WARN", "check": "Arabic size ratio",
                        "detail": f"Arabic scale outside 1.05-1.20: {', '.join(off[:3])}; start at 1.10 and tune with "
                                  "scripts/arabic_size.py (matches Arabic body height to the Latin x-height)"})
@@ -1276,21 +1792,51 @@ def check_hero_stats_eyebrows(css: str, markup: str, kind: str) -> list[dict]:
              "detail": "; ".join(problems) + ". Say one specific thing in the hero; keep labels for where they help"}]
 
 
+FONT_SIZE_TOKEN_RE = re.compile(
+    r"(?:^|\s)(?:[\d.]+(?:px|rem|em|%|pt|vw|vh|ch|ex|lh|rlh)|xx-small|x-small|small|medium|large|x-large|xx-large|"
+    r"xxx-large|smaller|larger|(?:clamp|calc|min|max)\((?:[^()]|\([^()]*\))*\))(?:\s*/\s*[^\s,\"']+)?\s+", re.I)
+
+
+def _resolve_vars(value: str, tokens: dict, depth: int = 0) -> str:
+    if depth > 6 or "var(" not in value:
+        return value
+    out = re.sub(r"var\(\s*(--[\w-]+)\s*(?:,\s*([^()]*))?\)",
+                 lambda m: tokens.get(m.group(1), m.group(2) or ""), value)
+    return _resolve_vars(out, tokens, depth + 1)
+
+
+def font_families(prop: str, value: str, tokens: dict) -> list[str]:
+    """The family names a font-family or font shorthand declares, in order, lower case and unquoted."""
+    value = _resolve_vars(re.sub(r"\s*!important$", "", value.strip()), tokens).strip()
+    if prop.lower() == "font":
+        if re.fullmatch(r"(?:inherit|initial|unset|revert|caption|icon|menu|message-box|small-caption|status-bar)", value, re.I):
+            return []
+        sizes = list(FONT_SIZE_TOKEN_RE.finditer(value))
+        if not sizes:
+            return []  # a shorthand always names a size before its families
+        value = value[sizes[-1].end():]
+    families = []
+    for part in re.split(r",(?![^()]*\))", value):
+        face = part.strip().strip("\"'").strip().lower()
+        if face and not face.startswith(("var(", "inherit", "initial", "unset")):
+            families.append(face)
+    return families
+
+
 def check_default_typeface(css: str, kind: str) -> list[dict]:
-    faces = set()
+    faces, primary = set(), []
     tokens = {}
     for name, value in re.findall(r"(--[\w-]+)\s*:\s*([^;}{]+)", css):
         tokens[name] = value
-    for value in re.findall(r"font(?:-family)?\s*:\s*([^;}{]+)", css, re.I):
-        value = re.sub(r"var\(\s*(--[\w-]+)[^)]*\)", lambda m: tokens.get(m.group(1), ""), value)
-        for part in value.split(","):
-            face = part.strip().strip("\"'").lower()
-            face = re.sub(r"^(?:italic|bold|normal|\d{3}|[\d.]+(?:px|rem|em|%)(?:/[\d.]+\w*)?)\s+", "", face)
-            if face and not re.search(r"mono|code|courier|consolas|menlo", face) and face not in GENERIC_FACES - {"system-ui"}:
-                faces.add(face)
+    for prop, value in re.findall(r"(?<![\w-])(font(?:-family)?)\s*:\s*([^;}{]+)", css, re.I):
+        stack = [f for f in font_families(prop, value, tokens) if not re.search(r"mono|code|courier|consolas|menlo", f)]
+        if stack and stack[0] not in GENERIC_FACES - {"system-ui"} and stack[0] not in primary:
+            primary.append(stack[0])
+        faces |= {f for f in stack if f not in GENERIC_FACES - {"system-ui"}}
     if not faces or not faces <= DEFAULT_FACES:
+        shown = primary[:6] or sorted(faces)[:6]
         return [{"level": "PASS", "check": "Default typeface only",
-                 "detail": f"Typefaces: {', '.join(sorted(faces)[:4]) or 'none declared'}"}]
+                 "detail": f"Typefaces: {', '.join(shown) or 'none declared'}"}]
     level = _sameness_level(kind) if kind in ("landing", "brand") else "PASS"
     return [{"level": level, "check": "Default typeface only",
              "detail": f"Only default faces ({', '.join(sorted(faces))})"
@@ -1313,6 +1859,176 @@ def check_uniform_radius(css: str, kind: str) -> list[dict]:
     return [{"level": "PASS", "check": "Uniform radius", "detail": f"{len(set(values))} radius value(s)"}]
 
 
+# What each signature line must name to count as a decision (references/19 §2, 18 §1, §2, §4, §6).
+SIGNATURE_CONCRETE = {
+    "proportion": (re.compile(r"\d+(?:\.\d+)?\s*[:/×]\s*(?:\d|√)|√\s*2|\bgolden\b|1\.618|φ|\bphi\b|tatami|"
+                              r"18-square|canon|modulor|ibn muqla|phyllotaxis|137\.5|\d+(?:\.\d+)?fr\s+\d", re.I),
+                   "a ratio such as 2:3, 1:√2 or 1:2 tatami"),
+    "layout": (re.compile(r"quadrant|quarters?\b|chahar|\bbands?\b|register|field\b.{0,40}\bborder|field-border|"
+                          r"\bstrips?\b|kente|\bma\b|ma-space|empty space|vanishing point|medallion|ablaq|tatami", re.I),
+               "a heritage layout: bands, registers, field + border, quadrants, strips, ma, medallion or vanishing point"),
+    "type": (None, "a font family, such as Amiri + IBM Plex Sans Arabic"),
+    "motif": (re.compile(r"\d+\s*-?\s*(?:point|fold)|\{\d+/\d+\}|star|tile|girih|zellige|lattice|rosette|arabesque|"
+                         r"seal|hanko|knot|meander|key pattern|chevron|asanoha|seigaiha|kikko|sadu|kilim|muqarnas|"
+                         r"geometry_svg|svg|shapes?\b|circle|triangle|square|hexagon", re.I),
+              "a named motif, such as an 8-point star tile from geometry_svg.py"),
+    "motion": (re.compile(r"\d+\s*ms\b|\d(?:\.\d+)?s\b|cubic-bezier|ease|curve|spring|keyframe|decelerat|accelerat|"
+                          r"linear|fade|crossfade|slide|draws?\b|rise|rises|sheen|shimmer|spotlight|stamp|scale|rotate|"
+                          r"turns?\b|grows?\b|settles?|reveal", re.I),
+               "the one animated moment and its curve or duration"),
+}
+FAMILY_SUFFIX_RE = re.compile(
+    r"\b[A-Z][\w-]*(?:\s+[A-Z0-9][\w-]*)*\s+(?:Sans|Serif|Mono|Grotesk|Grotesque|Display|Text|Arabic|Kufi|Naskh|"
+    r"Slab|Neue|Pro|Tight|Gothic|Mincho|Std)\b")
+
+
+@functools.lru_cache(maxsize=1)
+def _known_families() -> frozenset:
+    """Family names the skill knows (font_links, the Arabic metrics, the catalogue tokens), lower case."""
+    names = set()
+    try:
+        from font_links import FONT_WEIGHTS
+        names |= {n.lower() for n in FONT_WEIGHTS}
+    except Exception:
+        pass
+    root = Path(__file__).resolve().parent.parent
+    try:
+        data = json.loads((root / "data" / "arabic-font-metrics.json").read_text(encoding="utf-8"))
+        names |= {f["family"].lower() for f in data.get("fonts", []) if f.get("family")}
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    names |= {"georgia", "times new roman", "helvetica", "arial", "segoe ui", "sf pro", "new york", "palatino",
+              "garamond", "baskerville", "futura", "gill sans", "frutiger", "univers", "avenir", "optima"}
+    return frozenset(names)
+
+
+def _names_family(text: str) -> bool:
+    if re.search(r"[\"'`][^\"'`]{2,40}[\"'`]|system(?:-ui| face| font| ui)\b|-apple-system", text, re.I):
+        return True
+    if FAMILY_SUFFIX_RE.search(text):
+        return True
+    low = text.lower()
+    return any(re.search(rf"(?<![\w-]){re.escape(name)}(?![\w-])", low) for name in _known_families())
+
+
+def _vague_signature_lines(fields: dict) -> list[str]:
+    """Signature decisions that name nothing concrete (no ratio, layout, family, motif or curve)."""
+    vague = []
+    for key, (regex, want) in SIGNATURE_CONCRETE.items():
+        value = fields.get(key)
+        if not value:
+            continue
+        ok = _names_family(value) if key == "type" else bool(regex.search(value))
+        if not ok:
+            vague.append(f"{key.capitalize()}: \"{value[:30]}\" (name {want})")
+    return vague
+
+
+# Telltale #13 (references/04): the look a model reaches for whatever the brief says.
+SERIF_FACES = {"newsreader", "fraunces", "playfair display", "instrument serif", "dm serif display", "dm serif text",
+               "cormorant", "cormorant garamond", "eb garamond", "lora", "merriweather", "libre baskerville",
+               "source serif 4", "source serif pro", "noto serif", "crimson pro", "crimson text", "spectral",
+               "georgia", "times new roman", "pt serif", "literata", "recoleta", "gloock", "young serif",
+               "bodoni moda", "libre caslon text", "libre caslon display", "gelasio", "petrona", "besley", "amiri"}
+ACCENT_FAMILY_RE = re.compile(r"^--(?:accent|primary|brand|cta|highlight|seal|secondary)(?:-\d|-2|-alt|-bg|-fill)?$", re.I)
+DISPLAY_SELECTOR_RE = re.compile(r"(?:^|[\s,>])(?:h1|h2)\b|display|headline|hero|title|masthead", re.I)
+DISPLAY_TOKEN_RE = re.compile(r"^--(?:font-)?(?:display|heading|headline|serif|title)(?:-font)?$|^--font-(?:display|heading|head|title)", re.I)
+
+
+def _hsl(rgb):
+    r, g, b = (x / 255 for x in rgb[:3])
+    hi, lo = max(r, g, b), min(r, g, b)
+    light = (hi + lo) / 2
+    if hi == lo:
+        return 0.0, 0.0, light
+    d = hi - lo
+    sat = d / (1 - abs(2 * light - 1))
+    hue = (60 * ((g - b) / d % 6) if hi == r else 60 * ((b - r) / d + 2) if hi == g else 60 * ((r - g) / d + 4))
+    return hue % 360, sat, light
+
+
+def _first_token(tokens: dict, names) -> tuple:
+    for name in names:
+        if name in tokens:
+            c = parse_color(tokens[name], tokens)
+            if c and c[3] >= 0.99:
+                return name, c
+    return None, None
+
+
+def check_default_taste(css: str) -> list[dict]:
+    """DC-038: WARN when the page wears one of the three default looks of references/04 telltale #13."""
+    themes = theme_tokens(css)
+    tokens = themes[0][1] if themes else {}
+    bg_name, bg = _first_token(tokens, ("--bg", "--background", "--color-bg", "--page", "--canvas", "--paper"))
+    if bg is None:
+        for media, selector, body in _css_rules(css):
+            if not media and any(p.strip() in ("html", "body") for p in selector.split(",")):
+                bg = _decl_color(BG_DECL_RE, body, tokens) or bg
+        bg_name = "page background"
+    accent_name, accent = _first_token(tokens, ("--accent", "--primary", "--brand", "--cta-bg", "--color-accent", "--color-primary"))
+    _ink_name, ink = _first_token(tokens, ("--ink", "--text", "--fg", "--foreground", "--color-text"))
+    if bg is None or accent is None:
+        return [{"level": "PASS", "check": "Model default taste", "detail": "No ground and accent tokens to judge"}]
+
+    all_tokens = {}
+    for name, value in re.findall(r"(--[\w-]+)\s*:\s*([^;}{]+)", css):
+        all_tokens[name] = value
+    display, faces = [], set()
+    for name, value in all_tokens.items():
+        if DISPLAY_TOKEN_RE.search(name):
+            display.append(font_families("font-family", value, all_tokens))
+    for _media, selector, body in _css_rules(css):
+        for prop, value in re.findall(r"(?<![\w-])(font(?:-family)?)\s*:\s*([^;]+)", body, re.I):
+            stack = font_families(prop, value, all_tokens)
+            faces |= {f for f in stack if f not in GENERIC_FACES - {"system-ui"} and not re.search(r"mono|code", f)}
+            if DISPLAY_SELECTOR_RE.search(selector):
+                display.append(stack)
+    serif = [st[0] for st in display if st and (st[0] in SERIF_FACES or ("serif" in st and "sans-serif" not in st))]
+
+    _bh, _bs, bl = _hsl(bg)
+    ah, _as, _al = _hsl(accent)
+    found = None
+    # (a) warm cream ground + display serif + one red / orange (terracotta) accent
+    cream = bl >= 0.88 and bg[0] >= bg[1] >= bg[2] and 8 <= bg[0] - bg[2] <= 60
+    warm_accent = None  # the main accent or a second one (a seal, a highlight), never a status colour
+    for name in [accent_name] + sorted(n for n in tokens if ACCENT_FAMILY_RE.match(n) and n != accent_name):
+        c = parse_color(tokens[name], tokens)
+        if c and c[3] >= 0.99:
+            h, sat, light = _hsl(c)
+            if (h <= 40 or h >= 345) and sat >= 0.35 and 0.25 <= light <= 0.68:
+                warm_accent = name
+                break
+    if cream and serif and warm_accent:
+        found = (f"warm cream ground ({bg_name}), display serif ({serif[0]}) and a red-orange accent ({warm_accent}); "
+                 "the cream + serif + terracotta look")
+    # (b) Inter (or system-ui) alone + slate neutrals + one large radius on everything
+    radii = []
+    for _media, selector, body in _css_rules(css):
+        for value in re.findall(r"(?<![\w-])border-radius\s*:\s*([^;}{]+)", body, re.I):
+            px = _css_px(value.strip(), all_tokens)
+            if px is not None and px < 999:
+                radii.append(px)
+    if not found and faces and faces <= DEFAULT_FACES and ink is not None and len(radii) >= 4:
+        ih, is_, il = _hsl(ink)
+        slate = 200 <= ih <= 235 and 0.08 <= is_ <= 0.6 and il <= 0.35
+        top = max(set(radii), key=radii.count)
+        if slate and 12 <= top <= 24 and radii.count(top) >= 0.75 * len(radii):
+            found = f"Inter / system-ui alone, slate text ({_ink_name}) and {top:g}px radius on {radii.count(top)} of {len(radii)} elements"
+    # (c) dark ground + neon accent
+    hi, lo = max(accent[:3]) / 255, min(accent[:3]) / 255
+    hsv_s = 0 if hi == 0 else (hi - lo) / hi
+    neon = hsv_s >= 0.65 and hi >= 0.85 and 55 <= ah <= 330
+    if not found and relative_luminance(bg) < 0.03 and neon:
+        found = f"dark ground ({bg_name}) with a neon accent ({accent_name}); the dark + neon look"
+    if found:
+        return [{"level": "WARN", "check": "Model default taste",
+                 "detail": f"{found}. This is the look a model picks whatever the brief (references/04 #13): derive "
+                           "the ground, type and accent from the product, audience and palette source "
+                           "(references/17, 19), or keep it with `dc-ignore DC-038: <why this product needs it>`"}]
+    return [{"level": "PASS", "check": "Model default taste", "detail": "Not one of the three default looks"}]
+
+
 def check_signature(path: Path, content: str, kind: str) -> list[dict]:
     design = None
     for folder in [path.parent, *list(path.parent.parents)[:2]]:
@@ -1325,12 +2041,21 @@ def check_signature(path: Path, content: str, kind: str) -> list[dict]:
                  "detail": "No DESIGN.md beside the page" + ("; declare the signature (references/19)" if level != "PASS" else "")}]
     text = design.read_text(encoding="utf-8", errors="ignore")
     m = re.search(r"^## Signature\s*$(.*?)(?=^## |\Z)", text, re.M | re.S)
-    filled = []
+    filled, fields = [], {}
     if m:
         for key, value in re.findall(r"^\s*[-*]\s*\**([A-Za-z ]+?)\**\s*:\s*(.+)$", m.group(1), re.M):
             if value.strip() and not re.search(r"\bTODO\b|<[^>]+>", value):
+                if re.match(r"(?:none|n/a|-)\b", value.strip(), re.I):
+                    continue  # a decision left out on purpose ("Motif: none")
                 filled.append(key.strip().lower())
+                name = next((k for k in SIGNATURE_CONCRETE if k in key.lower()), key.strip().lower())
+                fields.setdefault(name, value.strip())
     if len(filled) >= 3:
+        vague = _vague_signature_lines(fields)
+        if vague:
+            return [{"level": "WARN", "check": "Signature declared",
+                     "detail": f"{design.name}: {len(vague)} signature line(s) name nothing concrete: "
+                               + "; ".join(vague[:3]) + " (references/19-signature.md §2)"}]
         return [{"level": "PASS", "check": "Signature declared", "detail": f"{design.name}: {', '.join(filled)}"}]
     return [{"level": _sameness_level(kind), "check": "Signature declared",
              "detail": f"{design.name} has {len(filled)} filled signature decision(s){'' if m else ' and no ## Signature section'}; "
@@ -1496,6 +2221,15 @@ def audit_ui_file(path: Path) -> list[dict]:
         if token_fail:
             detail = token_fail["detail"] + "; " + detail
         contrast = [{"level": "FAIL", "check": "Colour contrast", "detail": detail}]
+    # Text the page paints, resolved per element against its nearest background (not only token pairs).
+    painted = check_painted_contrast(css_all, markup)
+    if painted:
+        worst = "FAIL" if any(level == "FAIL" for level, _ in painted) else "WARN"
+        msgs = [m for _, m in sorted(painted, key=lambda lm: lm[0] != "FAIL")]
+        detail = "Painted text: " + "; ".join(msgs[:4]) + (f" (+{len(msgs) - 4} more)" if len(msgs) > 4 else "")
+        prior = next((i for i in contrast if i["level"] in ("FAIL", "WARN")), None)
+        level = "FAIL" if worst == "FAIL" or (prior and prior["level"] == "FAIL") else "WARN"
+        contrast = [{"level": level, "check": "Colour contrast", "detail": (prior["detail"] + "; " if prior else "") + detail}]
     issues.extend(contrast)
     issues.extend(check_tap_targets(css_all, markup))
 
@@ -1521,6 +2255,7 @@ def audit_ui_file(path: Path) -> list[dict]:
         issues.extend(check_hero_stats_eyebrows(css_all, markup, kind))
     issues.extend(check_default_typeface(css_all, kind))
     issues.extend(check_uniform_radius(css_all, kind))
+    issues.extend(check_default_taste(css_all))
 
     return _hold_pending(path, apply_ignores(issues, content))
 

@@ -111,7 +111,8 @@ def evidence(css: str, markup: str) -> dict:
     radii = {re.sub(r"\s+", " ", v.strip().lower())
              for v in re.findall(r"(?<![\w-])border-radius\s*:\s*([^;}{]+)", css, re.I)}
     radii -= {"0", "0px", "50%", "inherit"}
-    faces = vu.check_default_typeface(css, "landing")[0]
+    # The page's own kind: system faces alone are a fair choice on a product screen (DC-034), not on a landing page.
+    faces = vu.check_default_typeface(css, vu._page_kind(content))[0]
     classes = {c for group in re.findall(r"class\s*=\s*[\"']([^\"']+)", markup) for c in group.split()}
     return {
         "proportion": sorted({r for r in (re.sub(r"\s", "", x) for x in ASPECT_RE.findall(css)) if _heritage_ratio(r)}
